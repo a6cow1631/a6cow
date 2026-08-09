@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="The personal website of a6cow — building useful things for the web."
+    />
+    <title>a6cow — Digital Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="logo" href="#top" aria-label="a6cow home">
+          <span class="logo-mark">a6</span>cow
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a class="nav-cta" href="https://github.com/a6cow1631-cmd">GitHub ↗</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            Available for interesting projects
+          </div>
+          <h1 id="hero-title">
+            I make digital things
+            <span>that feel <em>human.</em></span>
+          </h1>
+          <p class="hero-copy">
+            Hey, I'm <strong>a6cow</strong> — a curious builder turning ideas
+            into useful, thoughtful experiences on the web.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">See my work</a>
+            <a class="button button-text" href="#about">More about me ↓</a>
+          </div>
+          <div class="hero-stamp" aria-hidden="true">
+            <span>DESIGN • BUILD • LEARN • </span>
+            <strong>✦</strong>
+          </div>
+        </section>
+
+        <section class="marquee" aria-label="Skills">
+          <div class="marquee-track">
+            <span>WEB DEVELOPMENT</span><i>✦</i>
+            <span>CREATIVE CODE</span><i>✦</i>
+            <span>PROBLEM SOLVING</span><i>✦</i>
+            <span>OPEN SOURCE</span><i>✦</i>
+          </div>
+        </section>
+
+        <section class="about section" id="about">
+          <div class="section-label">01 / ABOUT</div>
+          <div class="about-content">
+            <h2>Always learning.<br />Always making.</h2>
+            <div class="about-copy">
+              <p>
+                I enjoy exploring the space where technology and creativity
+                meet. My goal is simple: make things that work well, look good,
+                and help someone.
+              </p>
+              <p>
+                This corner of the internet is where I share what I'm building
+                and what I learn along the way.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="work section" id="work">
+          <div class="section-label">02 / SELECTED WORK</div>
+          <div class="project-grid">
+            <article class="project-card featured">
+              <div class="card-top">
+                <span>001</span>
+                <span>PERSONAL PROJECT</span>
+              </div>
+              <div class="project-visual">
+                <div class="browser-window">
+                  <div class="browser-bar"><i></i><i></i><i></i></div>
+                  <div class="browser-content">
+                    <span>a6</span>
+                    <div></div>
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <h3>This website</h3>
+                  <p>Designed and built from scratch.</p>
+                </div>
+                <a href="https://github.com/a6cow1631-cmd/a6cow" aria-label="View this website on GitHub">↗</a>
+              </div>
+            </article>
+
+            <article class="project-card project-next">
+              <div class="card-top">
+                <span>002</span>
+                <span>COMING SOON</span>
+              </div>
+              <div class="next-content">
+                <span class="big-plus">+</span>
+                <p>The next idea<br />starts here.</p>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <h3>Something new</h3>
+                  <p>Currently being imagined.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div>
+          <p>Have an idea?</p>
+          <h2>Let's make it real.</h2>
+        </div>
+        <a class="button button-light" href="https://github.com/a6cow1631-cmd">Find me on GitHub ↗</a>
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> a6cow</span>
+          <span>Made with curiosity + code</span>
+        </div>
+      </footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
