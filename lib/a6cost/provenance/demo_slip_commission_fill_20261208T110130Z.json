@@ -1,0 +1,3069 @@
+{
+  "stamp": "20261208T110130Z",
+  "started_utc": "2026-12-08T11:01:30.738551+00:00",
+  "finished_utc": "2026-12-08T11:01:51.009322+00:00",
+  "host": "DESKTOP-PKSLKH3",
+  "terminal_build": 6230,
+  "account": {
+    "login_mask": "27*****18",
+    "name": "Standard",
+    "server": "Exness-MT5Trial5",
+    "company": "Exness Technologies Ltd",
+    "currency": "USD",
+    "balance": 5000.0,
+    "equity": 5000.0,
+    "leverage": 200,
+    "trade_mode": 0,
+    "trade_mode_name": "demo",
+    "trade_allowed": true,
+    "trade_expert": true
+  },
+  "hard_lines": {
+    "real_money": false,
+    "ENABLE": false,
+    "AllowSend_live": false,
+    "AllowSend_demo_probe_only": true,
+    "trade_mode_required": 0,
+    "flatten_required": true,
+    "fake_PASS_forbidden": true
+  },
+  "symbols_probed": {
+    "EURUSD": "EURUSDm",
+    "GBPUSD": "GBPUSDm",
+    "USDJPY": "USDJPYm"
+  },
+  "symbols_missing": [],
+  "pre_flat": [],
+  "post_flat": [
+    {
+      "action": "close",
+      "ticket": 3082428995,
+      "symbol": "EURUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473162894,
+        "order": 3082430939,
+        "volume": 0.01,
+        "price": 1.0855400000000002,
+        "bid": 1.0855400000000002,
+        "ask": 1.0856000000000001,
+        "comment": "ok",
+        "request_id": 1037127429,
+        "request": {
+          "action": 1,
+          "symbol": "EURUSDm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 1.08554,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.08554,
+          "ask": 1.0856,
+          "quote_side": "bid",
+          "quote_px": 1.08554,
+          "time_utc": "2026-12-08T11:01:36.246857+00:00"
+        },
+        "elapsed_ms": 44.99649999979738,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 1.08554,
+          "fill_px": 1.0855400000000002,
+          "slippage_price": 2.220446049250313e-16,
+          "adverse_price": -2.220446049250313e-16,
+          "adverse_points": -2.2204460492503128e-11
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082429028,
+      "symbol": "EURUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473162942,
+        "order": 3082430985,
+        "volume": 0.01,
+        "price": 1.0856000000000001,
+        "bid": 1.0855400000000002,
+        "ask": 1.0856000000000001,
+        "comment": "ok",
+        "request_id": 1037127430,
+        "request": {
+          "action": 1,
+          "symbol": "EURUSDm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 1.0856,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.08554,
+          "ask": 1.0856,
+          "quote_side": "ask",
+          "quote_px": 1.0856,
+          "time_utc": "2026-12-08T11:01:36.642182+00:00"
+        },
+        "elapsed_ms": 45.6211999999141,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 1.0856,
+          "fill_px": 1.0856000000000001,
+          "slippage_price": 2.220446049250313e-16,
+          "adverse_price": 2.220446049250313e-16,
+          "adverse_points": 2.2204460492503128e-11
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082429085,
+      "symbol": "EURUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473162965,
+        "order": 3082431007,
+        "volume": 0.01,
+        "price": 1.0856000000000001,
+        "bid": 1.0855400000000002,
+        "ask": 1.0856000000000001,
+        "comment": "ok",
+        "request_id": 1037127431,
+        "request": {
+          "action": 1,
+          "symbol": "EURUSDm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 1.0856,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.08554,
+          "ask": 1.0856,
+          "quote_side": "ask",
+          "quote_px": 1.0856,
+          "time_utc": "2026-12-08T11:01:37.038460+00:00"
+        },
+        "elapsed_ms": 45.86080000080983,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 1.0856,
+          "fill_px": 1.0856000000000001,
+          "slippage_price": 2.220446049250313e-16,
+          "adverse_price": 2.220446049250313e-16,
+          "adverse_points": 2.2204460492503128e-11
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082429118,
+      "symbol": "EURUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473162978,
+        "order": 3082431028,
+        "volume": 0.01,
+        "price": 1.0856000000000001,
+        "bid": 1.0855400000000002,
+        "ask": 1.0856000000000001,
+        "comment": "ok",
+        "request_id": 1037127432,
+        "request": {
+          "action": 1,
+          "symbol": "EURUSDm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 1.0856,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.08554,
+          "ask": 1.0856,
+          "quote_side": "ask",
+          "quote_px": 1.0856,
+          "time_utc": "2026-12-08T11:01:37.434865+00:00"
+        },
+        "elapsed_ms": 44.86689999976079,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 1.0856,
+          "fill_px": 1.0856000000000001,
+          "slippage_price": 2.220446049250313e-16,
+          "adverse_price": 2.220446049250313e-16,
+          "adverse_points": 2.2204460492503128e-11
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082429148,
+      "symbol": "GBPUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163005,
+        "order": 3082431060,
+        "volume": 0.01,
+        "price": 1.3007600000000001,
+        "bid": 1.3007600000000001,
+        "ask": 1.3008400000000002,
+        "comment": "ok",
+        "request_id": 1037127433,
+        "request": {
+          "action": 1,
+          "symbol": "GBPUSDm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 1.30076,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.30076,
+          "ask": 1.30084,
+          "quote_side": "bid",
+          "quote_px": 1.30076,
+          "time_utc": "2026-12-08T11:01:37.830239+00:00"
+        },
+        "elapsed_ms": 45.37919999984297,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 1.30076,
+          "fill_px": 1.3007600000000001,
+          "slippage_price": 2.220446049250313e-16,
+          "adverse_price": -2.220446049250313e-16,
+          "adverse_points": -2.2204460492503128e-11
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082429164,
+      "symbol": "GBPUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163033,
+        "order": 3082431094,
+        "volume": 0.01,
+        "price": 1.3008600000000001,
+        "bid": 1.30078,
+        "ask": 1.3008600000000001,
+        "comment": "ok",
+        "request_id": 1037127434,
+        "request": {
+          "action": 1,
+          "symbol": "GBPUSDm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 1.3008600000000001,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.30078,
+          "ask": 1.3008600000000001,
+          "quote_side": "ask",
+          "quote_px": 1.3008600000000001,
+          "time_utc": "2026-12-08T11:01:38.226236+00:00"
+        },
+        "elapsed_ms": 45.40090000045893,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 1.3008600000000001,
+          "fill_px": 1.3008600000000001,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082430177,
+      "symbol": "GBPUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163049,
+        "order": 3082431128,
+        "volume": 0.01,
+        "price": 1.3008600000000001,
+        "bid": 1.30078,
+        "ask": 1.3008600000000001,
+        "comment": "ok",
+        "request_id": 1037127435,
+        "request": {
+          "action": 1,
+          "symbol": "GBPUSDm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 1.3008600000000001,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.30078,
+          "ask": 1.3008600000000001,
+          "quote_side": "ask",
+          "quote_px": 1.3008600000000001,
+          "time_utc": "2026-12-08T11:01:38.622087+00:00"
+        },
+        "elapsed_ms": 46.373099999982514,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 1.3008600000000001,
+          "fill_px": 1.3008600000000001,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082430450,
+      "symbol": "GBPUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163076,
+        "order": 3082431148,
+        "volume": 0.01,
+        "price": 1.3008600000000001,
+        "bid": 1.30078,
+        "ask": 1.3008600000000001,
+        "comment": "ok",
+        "request_id": 1037127436,
+        "request": {
+          "action": 1,
+          "symbol": "GBPUSDm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 1.3008600000000001,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.30078,
+          "ask": 1.3008600000000001,
+          "quote_side": "ask",
+          "quote_px": 1.3008600000000001,
+          "time_utc": "2026-12-08T11:01:39.019095+00:00"
+        },
+        "elapsed_ms": 45.96729999957461,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 1.3008600000000001,
+          "fill_px": 1.3008600000000001,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082430595,
+      "symbol": "USDJPYm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163122,
+        "order": 3082431206,
+        "volume": 0.01,
+        "price": 160.541,
+        "bid": 160.541,
+        "ask": 160.551,
+        "comment": "ok",
+        "request_id": 1037127437,
+        "request": {
+          "action": 1,
+          "symbol": "USDJPYm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 160.541,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 160.541,
+          "ask": 160.551,
+          "quote_side": "bid",
+          "quote_px": 160.541,
+          "time_utc": "2026-12-08T11:01:39.415982+00:00"
+        },
+        "elapsed_ms": 45.317899999645306,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 160.541,
+          "fill_px": 160.541,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082430667,
+      "symbol": "USDJPYm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163141,
+        "order": 3082431217,
+        "volume": 0.01,
+        "price": 160.551,
+        "bid": 160.541,
+        "ask": 160.551,
+        "comment": "ok",
+        "request_id": 1037127438,
+        "request": {
+          "action": 1,
+          "symbol": "USDJPYm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 160.551,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 160.541,
+          "ask": 160.551,
+          "quote_side": "ask",
+          "quote_px": 160.551,
+          "time_utc": "2026-12-08T11:01:39.811552+00:00"
+        },
+        "elapsed_ms": 45.39010000007693,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 160.551,
+          "fill_px": 160.551,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082430824,
+      "symbol": "USDJPYm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163149,
+        "order": 3082431227,
+        "volume": 0.01,
+        "price": 160.54999999999998,
+        "bid": 160.54,
+        "ask": 160.54999999999998,
+        "comment": "ok",
+        "request_id": 1037127439,
+        "request": {
+          "action": 1,
+          "symbol": "USDJPYm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 160.551,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 160.541,
+          "ask": 160.551,
+          "quote_side": "ask",
+          "quote_px": 160.551,
+          "time_utc": "2026-12-08T11:01:40.207634+00:00"
+        },
+        "elapsed_ms": 45.834600000489445,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 160.551,
+          "fill_px": 160.54999999999998,
+          "slippage_price": -0.0010000000000047748,
+          "adverse_price": -0.0010000000000047748,
+          "adverse_points": -1.0000000000047748
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082430874,
+      "symbol": "USDJPYm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163158,
+        "order": 3082431242,
+        "volume": 0.01,
+        "price": 160.54999999999998,
+        "bid": 160.54,
+        "ask": 160.54999999999998,
+        "comment": "ok",
+        "request_id": 1037127440,
+        "request": {
+          "action": 1,
+          "symbol": "USDJPYm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 160.55,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 160.54,
+          "ask": 160.55,
+          "quote_side": "ask",
+          "quote_px": 160.55,
+          "time_utc": "2026-12-08T11:01:40.604066+00:00"
+        },
+        "elapsed_ms": 45.36880000068777,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 160.55,
+          "fill_px": 160.54999999999998,
+          "slippage_price": -2.842170943040401e-14,
+          "adverse_price": -2.842170943040401e-14,
+          "adverse_points": -2.8421709430404007e-11
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082428995,
+      "symbol": "EURUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163204,
+        "order": 3082431298,
+        "volume": 0.01,
+        "price": 1.08556,
+        "bid": 1.08556,
+        "ask": 1.08562,
+        "comment": "ok",
+        "request_id": 1037127441,
+        "request": {
+          "action": 1,
+          "symbol": "EURUSDm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 1.08556,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.08556,
+          "ask": 1.08562,
+          "quote_side": "bid",
+          "quote_px": 1.08556,
+          "time_utc": "2026-12-08T11:01:41.500586+00:00"
+        },
+        "elapsed_ms": 45.36449999977776,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 1.08556,
+          "fill_px": 1.08556,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082429028,
+      "symbol": "EURUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163209,
+        "order": 3082431307,
+        "volume": 0.01,
+        "price": 1.08562,
+        "bid": 1.08556,
+        "ask": 1.08562,
+        "comment": "ok",
+        "request_id": 1037127442,
+        "request": {
+          "action": 1,
+          "symbol": "EURUSDm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 1.08562,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.08556,
+          "ask": 1.08562,
+          "quote_side": "ask",
+          "quote_px": 1.08562,
+          "time_utc": "2026-12-08T11:01:41.896820+00:00"
+        },
+        "elapsed_ms": 46.04680000011285,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 1.08562,
+          "fill_px": 1.08562,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082429085,
+      "symbol": "EURUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163215,
+        "order": 3082431325,
+        "volume": 0.01,
+        "price": 1.08562,
+        "bid": 1.08556,
+        "ask": 1.08562,
+        "comment": "ok",
+        "request_id": 1037127443,
+        "request": {
+          "action": 1,
+          "symbol": "EURUSDm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 1.08562,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.08556,
+          "ask": 1.08562,
+          "quote_side": "ask",
+          "quote_px": 1.08562,
+          "time_utc": "2026-12-08T11:01:42.293482+00:00"
+        },
+        "elapsed_ms": 45.453200000338256,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 1.08562,
+          "fill_px": 1.08562,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082429118,
+      "symbol": "EURUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163245,
+        "order": 3082431349,
+        "volume": 0.01,
+        "price": 1.08562,
+        "bid": 1.08556,
+        "ask": 1.08562,
+        "comment": "ok",
+        "request_id": 1037127444,
+        "request": {
+          "action": 1,
+          "symbol": "EURUSDm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 1.08562,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.08556,
+          "ask": 1.08562,
+          "quote_side": "ask",
+          "quote_px": 1.08562,
+          "time_utc": "2026-12-08T11:01:42.689760+00:00"
+        },
+        "elapsed_ms": 45.04240000005666,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 1.08562,
+          "fill_px": 1.08562,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082429148,
+      "symbol": "GBPUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163253,
+        "order": 3082431363,
+        "volume": 0.01,
+        "price": 1.3008000000000002,
+        "bid": 1.3008000000000002,
+        "ask": 1.3008800000000003,
+        "comment": "ok",
+        "request_id": 1037127445,
+        "request": {
+          "action": 1,
+          "symbol": "GBPUSDm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 1.3008,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.3008,
+          "ask": 1.30088,
+          "quote_side": "bid",
+          "quote_px": 1.3008,
+          "time_utc": "2026-12-08T11:01:43.085336+00:00"
+        },
+        "elapsed_ms": 45.74759999923117,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 1.3008,
+          "fill_px": 1.3008000000000002,
+          "slippage_price": 2.220446049250313e-16,
+          "adverse_price": -2.220446049250313e-16,
+          "adverse_points": -2.2204460492503128e-11
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082429164,
+      "symbol": "GBPUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163266,
+        "order": 3082431383,
+        "volume": 0.01,
+        "price": 1.3008500000000003,
+        "bid": 1.3007700000000002,
+        "ask": 1.3008500000000003,
+        "comment": "ok",
+        "request_id": 1037127446,
+        "request": {
+          "action": 1,
+          "symbol": "GBPUSDm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 1.3008899999999999,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.30081,
+          "ask": 1.3008899999999999,
+          "quote_side": "ask",
+          "quote_px": 1.3008899999999999,
+          "time_utc": "2026-12-08T11:01:43.481547+00:00"
+        },
+        "elapsed_ms": 45.383399999991525,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 1.3008899999999999,
+          "fill_px": 1.3008500000000003,
+          "slippage_price": -3.9999999999595914e-05,
+          "adverse_price": -3.9999999999595914e-05,
+          "adverse_points": -3.999999999959591
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082430177,
+      "symbol": "GBPUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163284,
+        "order": 3082431399,
+        "volume": 0.01,
+        "price": 1.3008300000000002,
+        "bid": 1.30075,
+        "ask": 1.3008300000000002,
+        "comment": "ok",
+        "request_id": 1037127447,
+        "request": {
+          "action": 1,
+          "symbol": "GBPUSDm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 1.30083,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.30075,
+          "ask": 1.30083,
+          "quote_side": "ask",
+          "quote_px": 1.30083,
+          "time_utc": "2026-12-08T11:01:43.877515+00:00"
+        },
+        "elapsed_ms": 45.74930000035238,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 1.30083,
+          "fill_px": 1.3008300000000002,
+          "slippage_price": 2.220446049250313e-16,
+          "adverse_price": 2.220446049250313e-16,
+          "adverse_points": 2.2204460492503128e-11
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082430450,
+      "symbol": "GBPUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163296,
+        "order": 3082431409,
+        "volume": 0.01,
+        "price": 1.3008300000000002,
+        "bid": 1.30075,
+        "ask": 1.3008300000000002,
+        "comment": "ok",
+        "request_id": 1037127448,
+        "request": {
+          "action": 1,
+          "symbol": "GBPUSDm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 1.30083,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.30075,
+          "ask": 1.30083,
+          "quote_side": "ask",
+          "quote_px": 1.30083,
+          "time_utc": "2026-12-08T11:01:44.274139+00:00"
+        },
+        "elapsed_ms": 45.39530000056402,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 1.30083,
+          "fill_px": 1.3008300000000002,
+          "slippage_price": 2.220446049250313e-16,
+          "adverse_price": 2.220446049250313e-16,
+          "adverse_points": 2.2204460492503128e-11
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082430595,
+      "symbol": "USDJPYm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163308,
+        "order": 3082431428,
+        "volume": 0.01,
+        "price": 160.54,
+        "bid": 160.54,
+        "ask": 160.54999999999998,
+        "comment": "ok",
+        "request_id": 1037127449,
+        "request": {
+          "action": 1,
+          "symbol": "USDJPYm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 160.54,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 160.54,
+          "ask": 160.55,
+          "quote_side": "bid",
+          "quote_px": 160.54,
+          "time_utc": "2026-12-08T11:01:44.670055+00:00"
+        },
+        "elapsed_ms": 45.06929999934073,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 160.54,
+          "fill_px": 160.54,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082430667,
+      "symbol": "USDJPYm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163326,
+        "order": 3082431449,
+        "volume": 0.01,
+        "price": 160.54999999999998,
+        "bid": 160.54,
+        "ask": 160.54999999999998,
+        "comment": "ok",
+        "request_id": 1037127450,
+        "request": {
+          "action": 1,
+          "symbol": "USDJPYm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 160.55,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 160.54,
+          "ask": 160.55,
+          "quote_side": "ask",
+          "quote_px": 160.55,
+          "time_utc": "2026-12-08T11:01:45.065598+00:00"
+        },
+        "elapsed_ms": 45.31500000030064,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 160.55,
+          "fill_px": 160.54999999999998,
+          "slippage_price": -2.842170943040401e-14,
+          "adverse_price": -2.842170943040401e-14,
+          "adverse_points": -2.8421709430404007e-11
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082430824,
+      "symbol": "USDJPYm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163338,
+        "order": 3082431459,
+        "volume": 0.01,
+        "price": 160.54999999999998,
+        "bid": 160.54,
+        "ask": 160.54999999999998,
+        "comment": "ok",
+        "request_id": 1037127451,
+        "request": {
+          "action": 1,
+          "symbol": "USDJPYm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 160.55,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 160.54,
+          "ask": 160.55,
+          "quote_side": "ask",
+          "quote_px": 160.55,
+          "time_utc": "2026-12-08T11:01:45.461390+00:00"
+        },
+        "elapsed_ms": 46.05030000038823,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 160.55,
+          "fill_px": 160.54999999999998,
+          "slippage_price": -2.842170943040401e-14,
+          "adverse_price": -2.842170943040401e-14,
+          "adverse_points": -2.8421709430404007e-11
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082430874,
+      "symbol": "USDJPYm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163353,
+        "order": 3082431469,
+        "volume": 0.01,
+        "price": 160.552,
+        "bid": 160.542,
+        "ask": 160.552,
+        "comment": "ok",
+        "request_id": 1037127452,
+        "request": {
+          "action": 1,
+          "symbol": "USDJPYm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 160.552,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 160.542,
+          "ask": 160.552,
+          "quote_side": "ask",
+          "quote_px": 160.552,
+          "time_utc": "2026-12-08T11:01:45.858101+00:00"
+        },
+        "elapsed_ms": 45.26410000016767,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 160.552,
+          "fill_px": 160.552,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082430939,
+      "symbol": "EURUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163406,
+        "order": 3082431522,
+        "volume": 0.01,
+        "price": 1.08559,
+        "bid": 1.08553,
+        "ask": 1.08559,
+        "comment": "ok",
+        "request_id": 1037127453,
+        "request": {
+          "action": 1,
+          "symbol": "EURUSDm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 1.08559,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.0855299999999999,
+          "ask": 1.08559,
+          "quote_side": "ask",
+          "quote_px": 1.08559,
+          "time_utc": "2026-12-08T11:01:46.254399+00:00"
+        },
+        "elapsed_ms": 45.30669999985548,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 1.08559,
+          "fill_px": 1.08559,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082430985,
+      "symbol": "EURUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163430,
+        "order": 3082431538,
+        "volume": 0.01,
+        "price": 1.08553,
+        "bid": 1.08553,
+        "ask": 1.08559,
+        "comment": "ok",
+        "request_id": 1037127454,
+        "request": {
+          "action": 1,
+          "symbol": "EURUSDm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 1.0855299999999999,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.0855299999999999,
+          "ask": 1.08559,
+          "quote_side": "bid",
+          "quote_px": 1.0855299999999999,
+          "time_utc": "2026-12-08T11:01:46.650300+00:00"
+        },
+        "elapsed_ms": 45.911700000033306,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 1.0855299999999999,
+          "fill_px": 1.08553,
+          "slippage_price": 2.220446049250313e-16,
+          "adverse_price": -2.220446049250313e-16,
+          "adverse_points": -2.2204460492503128e-11
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082431007,
+      "symbol": "EURUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163452,
+        "order": 3082431571,
+        "volume": 0.01,
+        "price": 1.08552,
+        "bid": 1.08552,
+        "ask": 1.08558,
+        "comment": "ok",
+        "request_id": 1037127455,
+        "request": {
+          "action": 1,
+          "symbol": "EURUSDm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 1.08552,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.08552,
+          "ask": 1.08558,
+          "quote_side": "bid",
+          "quote_px": 1.08552,
+          "time_utc": "2026-12-08T11:01:47.046724+00:00"
+        },
+        "elapsed_ms": 45.91139999956795,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 1.08552,
+          "fill_px": 1.08552,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082431028,
+      "symbol": "EURUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163472,
+        "order": 3082431593,
+        "volume": 0.01,
+        "price": 1.08552,
+        "bid": 1.08552,
+        "ask": 1.08558,
+        "comment": "ok",
+        "request_id": 1037127456,
+        "request": {
+          "action": 1,
+          "symbol": "EURUSDm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 1.08552,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.08552,
+          "ask": 1.08558,
+          "quote_side": "bid",
+          "quote_px": 1.08552,
+          "time_utc": "2026-12-08T11:01:47.443061+00:00"
+        },
+        "elapsed_ms": 46.84960000031424,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 1.08552,
+          "fill_px": 1.08552,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082431060,
+      "symbol": "GBPUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163481,
+        "order": 3082431606,
+        "volume": 0.01,
+        "price": 1.3008000000000002,
+        "bid": 1.30072,
+        "ask": 1.3008000000000002,
+        "comment": "ok",
+        "request_id": 1037127457,
+        "request": {
+          "action": 1,
+          "symbol": "GBPUSDm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 1.3008,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.30072,
+          "ask": 1.3008,
+          "quote_side": "ask",
+          "quote_px": 1.3008,
+          "time_utc": "2026-12-08T11:01:47.840249+00:00"
+        },
+        "elapsed_ms": 45.65539999930479,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 1.3008,
+          "fill_px": 1.3008000000000002,
+          "slippage_price": 2.220446049250313e-16,
+          "adverse_price": 2.220446049250313e-16,
+          "adverse_points": 2.2204460492503128e-11
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082431094,
+      "symbol": "GBPUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163495,
+        "order": 3082431622,
+        "volume": 0.01,
+        "price": 1.30071,
+        "bid": 1.30071,
+        "ask": 1.3007900000000001,
+        "comment": "ok",
+        "request_id": 1037127458,
+        "request": {
+          "action": 1,
+          "symbol": "GBPUSDm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 1.30071,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.30071,
+          "ask": 1.3007900000000001,
+          "quote_side": "bid",
+          "quote_px": 1.30071,
+          "time_utc": "2026-12-08T11:01:48.236611+00:00"
+        },
+        "elapsed_ms": 46.21520000000601,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 1.30071,
+          "fill_px": 1.30071,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082431128,
+      "symbol": "GBPUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163510,
+        "order": 3082431642,
+        "volume": 0.01,
+        "price": 1.30071,
+        "bid": 1.30071,
+        "ask": 1.3007900000000001,
+        "comment": "ok",
+        "request_id": 1037127459,
+        "request": {
+          "action": 1,
+          "symbol": "GBPUSDm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 1.30071,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.30071,
+          "ask": 1.3007900000000001,
+          "quote_side": "bid",
+          "quote_px": 1.30071,
+          "time_utc": "2026-12-08T11:01:48.633797+00:00"
+        },
+        "elapsed_ms": 45.47470000034082,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 1.30071,
+          "fill_px": 1.30071,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082431148,
+      "symbol": "GBPUSDm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163515,
+        "order": 3082431651,
+        "volume": 0.01,
+        "price": 1.30071,
+        "bid": 1.30071,
+        "ask": 1.3007900000000001,
+        "comment": "ok",
+        "request_id": 1037127460,
+        "request": {
+          "action": 1,
+          "symbol": "GBPUSDm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 1.30071,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 1.30071,
+          "ask": 1.3007900000000001,
+          "quote_side": "bid",
+          "quote_px": 1.30071,
+          "time_utc": "2026-12-08T11:01:49.029968+00:00"
+        },
+        "elapsed_ms": 45.02699999920878,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 1.30071,
+          "fill_px": 1.30071,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082431206,
+      "symbol": "USDJPYm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163536,
+        "order": 3082431673,
+        "volume": 0.01,
+        "price": 160.553,
+        "bid": 160.543,
+        "ask": 160.553,
+        "comment": "ok",
+        "request_id": 1037127461,
+        "request": {
+          "action": 1,
+          "symbol": "USDJPYm",
+          "volume": 0.01,
+          "type": 0,
+          "price": 160.553,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 160.543,
+          "ask": 160.553,
+          "quote_side": "ask",
+          "quote_px": 160.553,
+          "time_utc": "2026-12-08T11:01:49.425363+00:00"
+        },
+        "elapsed_ms": 45.153299999583396,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "ask",
+          "quote_px": 160.553,
+          "fill_px": 160.553,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082431217,
+      "symbol": "USDJPYm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163555,
+        "order": 3082431695,
+        "volume": 0.01,
+        "price": 160.543,
+        "bid": 160.543,
+        "ask": 160.553,
+        "comment": "ok",
+        "request_id": 1037127462,
+        "request": {
+          "action": 1,
+          "symbol": "USDJPYm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 160.543,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 160.543,
+          "ask": 160.553,
+          "quote_side": "bid",
+          "quote_px": 160.543,
+          "time_utc": "2026-12-08T11:01:49.821548+00:00"
+        },
+        "elapsed_ms": 45.03089999980148,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 160.543,
+          "fill_px": 160.543,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082431227,
+      "symbol": "USDJPYm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163564,
+        "order": 3082431715,
+        "volume": 0.01,
+        "price": 160.543,
+        "bid": 160.543,
+        "ask": 160.553,
+        "comment": "ok",
+        "request_id": 1037127463,
+        "request": {
+          "action": 1,
+          "symbol": "USDJPYm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 160.543,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 160.543,
+          "ask": 160.553,
+          "quote_side": "bid",
+          "quote_px": 160.543,
+          "time_utc": "2026-12-08T11:01:50.217395+00:00"
+        },
+        "elapsed_ms": 45.14589999962482,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 160.543,
+          "fill_px": 160.543,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    },
+    {
+      "action": "close",
+      "ticket": 3082431242,
+      "symbol": "USDJPYm",
+      "result": {
+        "ok": true,
+        "retcode": 10009,
+        "retcode_name": "ok",
+        "deal": 2473163581,
+        "order": 3082431732,
+        "volume": 0.01,
+        "price": 160.543,
+        "bid": 160.543,
+        "ask": 160.553,
+        "comment": "ok",
+        "request_id": 1037127464,
+        "request": {
+          "action": 1,
+          "symbol": "USDJPYm",
+          "volume": 0.01,
+          "type": 1,
+          "price": 160.543,
+          "deviation": 50,
+          "magic": 260120808,
+          "comment": "a6cost_demo_slip_v1",
+          "type_time": 0,
+          "type_filling": 1
+        },
+        "quoted": {
+          "bid": 160.543,
+          "ask": 160.553,
+          "quote_side": "bid",
+          "quote_px": 160.543,
+          "time_utc": "2026-12-08T11:01:50.612929+00:00"
+        },
+        "elapsed_ms": 45.65380000076402,
+        "slippage": {
+          "method": "deal_vs_quote_at_send",
+          "quote_side": "bid",
+          "quote_px": 160.543,
+          "fill_px": 160.543,
+          "slippage_price": 0.0,
+          "adverse_price": 0.0,
+          "adverse_points": 0.0
+        }
+      }
+    }
+  ],
+  "positions_before": {
+    "positions_total": 0,
+    "orders_total": 0
+  },
+  "positions_after": {
+    "positions_total": 48,
+    "orders_total": 0,
+    "probe_positions_remaining": [
+      {
+        "ticket": 3082428995,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082429028,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082429085,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082429118,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082429148,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082429164,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082430177,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082430450,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082430595,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082430667,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082430824,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082430874,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082430939,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082430985,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431007,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431028,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431060,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431094,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431128,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431148,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431206,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431217,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431227,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431242,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431298,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431307,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431325,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431349,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431363,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431383,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431399,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431409,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431428,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431449,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431459,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431469,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431522,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431538,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431571,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431593,
+        "symbol": "EURUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431606,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431622,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431642,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431651,
+        "symbol": "GBPUSDm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431673,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431695,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431715,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      },
+      {
+        "ticket": 3082431732,
+        "symbol": "USDJPYm",
+        "volume": 0.01,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1"
+      }
+    ]
+  },
+  "cycles": [
+    {
+      "key": "EURUSD",
+      "broker": "EURUSDm",
+      "volume": 0.01,
+      "point": 1e-05,
+      "digits": 5,
+      "volume_min": 0.01,
+      "ok": true,
+      "legs": {
+        "buy_open": {
+          "ok": true,
+          "retcode": 10009,
+          "retcode_name": "ok",
+          "deal": 2473160989,
+          "order": 3082428995,
+          "volume": 0.01,
+          "price": 1.08561,
+          "bid": 1.08555,
+          "ask": 1.08561,
+          "comment": "ok",
+          "request_id": 1037127417,
+          "request": {
+            "action": 1,
+            "symbol": "EURUSDm",
+            "volume": 0.01,
+            "type": 0,
+            "price": 1.08561,
+            "deviation": 50,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "type_time": 0,
+            "type_filling": 1
+          },
+          "quoted": {
+            "bid": 1.08555,
+            "ask": 1.08561,
+            "quote_side": "ask",
+            "quote_px": 1.08561,
+            "time_utc": "2026-12-08T11:01:30.739719+00:00"
+          },
+          "elapsed_ms": 46.33259999991424,
+          "slippage": {
+            "method": "deal_vs_quote_at_send",
+            "quote_side": "ask",
+            "quote_px": 1.08561,
+            "fill_px": 1.08561,
+            "slippage_price": 0.0,
+            "adverse_price": 0.0,
+            "adverse_points": 0.0
+          },
+          "history_deal": {
+            "ticket": 2473160989,
+            "order": 3082428995,
+            "symbol": "EURUSDm",
+            "type": 0,
+            "entry": 0,
+            "volume": 0.01,
+            "price": 1.08561,
+            "commission": 0.0,
+            "swap": 0.0,
+            "profit": 0.0,
+            "fee": 0.0,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "time_utc": "2026-12-08T11:01:30+00:00"
+          }
+        },
+        "buy_close": {
+          "ok": true,
+          "retcode": 10009,
+          "retcode_name": "ok",
+          "deal": 2473161023,
+          "order": 3082429028,
+          "volume": 0.01,
+          "price": 1.08555,
+          "bid": 1.08555,
+          "ask": 1.08561,
+          "comment": "ok",
+          "request_id": 1037127418,
+          "request": {
+            "action": 1,
+            "symbol": "EURUSDm",
+            "volume": 0.01,
+            "type": 1,
+            "price": 1.08555,
+            "deviation": 50,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "type_time": 0,
+            "type_filling": 1
+          },
+          "quoted": {
+            "bid": 1.08555,
+            "ask": 1.08561,
+            "quote_side": "bid",
+            "quote_px": 1.08555,
+            "time_utc": "2026-12-08T11:01:31.136817+00:00"
+          },
+          "elapsed_ms": 45.89589999977761,
+          "slippage": {
+            "method": "deal_vs_quote_at_send",
+            "quote_side": "bid",
+            "quote_px": 1.08555,
+            "fill_px": 1.08555,
+            "slippage_price": 0.0,
+            "adverse_price": 0.0,
+            "adverse_points": 0.0
+          },
+          "history_deal": {
+            "ticket": 2473161023,
+            "order": 3082429028,
+            "symbol": "EURUSDm",
+            "type": 1,
+            "entry": 0,
+            "volume": 0.01,
+            "price": 1.08555,
+            "commission": 0.0,
+            "swap": 0.0,
+            "profit": 0.0,
+            "fee": 0.0,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "time_utc": "2026-12-08T11:01:30+00:00"
+          }
+        },
+        "sell_open": {
+          "ok": true,
+          "retcode": 10009,
+          "retcode_name": "ok",
+          "deal": 2473161073,
+          "order": 3082429085,
+          "volume": 0.01,
+          "price": 1.0855400000000002,
+          "bid": 1.0855400000000002,
+          "ask": 1.0856000000000001,
+          "comment": "ok",
+          "request_id": 1037127419,
+          "request": {
+            "action": 1,
+            "symbol": "EURUSDm",
+            "volume": 0.01,
+            "type": 1,
+            "price": 1.08554,
+            "deviation": 50,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "type_time": 0,
+            "type_filling": 1
+          },
+          "quoted": {
+            "bid": 1.08554,
+            "ask": 1.0856,
+            "quote_side": "bid",
+            "quote_px": 1.08554,
+            "time_utc": "2026-12-08T11:01:31.783648+00:00"
+          },
+          "elapsed_ms": 45.191199999862874,
+          "slippage": {
+            "method": "deal_vs_quote_at_send",
+            "quote_side": "bid",
+            "quote_px": 1.08554,
+            "fill_px": 1.0855400000000002,
+            "slippage_price": 2.220446049250313e-16,
+            "adverse_price": -2.220446049250313e-16,
+            "adverse_points": -2.2204460492503128e-11
+          },
+          "history_deal": {
+            "ticket": 2473161073,
+            "order": 3082429085,
+            "symbol": "EURUSDm",
+            "type": 1,
+            "entry": 0,
+            "volume": 0.01,
+            "price": 1.0855400000000002,
+            "commission": 0.0,
+            "swap": 0.0,
+            "profit": 0.0,
+            "fee": 0.0,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "time_utc": "2026-12-08T11:01:31+00:00"
+          }
+        },
+        "sell_close": {
+          "ok": true,
+          "retcode": 10009,
+          "retcode_name": "ok",
+          "deal": 2473161093,
+          "order": 3082429118,
+          "volume": 0.01,
+          "price": 1.0855400000000002,
+          "bid": 1.0855400000000002,
+          "ask": 1.0856000000000001,
+          "comment": "ok",
+          "request_id": 1037127420,
+          "request": {
+            "action": 1,
+            "symbol": "EURUSDm",
+            "volume": 0.01,
+            "type": 1,
+            "price": 1.08554,
+            "deviation": 50,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "type_time": 0,
+            "type_filling": 1
+          },
+          "quoted": {
+            "bid": 1.08554,
+            "ask": 1.0856,
+            "quote_side": "bid",
+            "quote_px": 1.08554,
+            "time_utc": "2026-12-08T11:01:32.180207+00:00"
+          },
+          "elapsed_ms": 45.54759999973612,
+          "slippage": {
+            "method": "deal_vs_quote_at_send",
+            "quote_side": "bid",
+            "quote_px": 1.08554,
+            "fill_px": 1.0855400000000002,
+            "slippage_price": 2.220446049250313e-16,
+            "adverse_price": -2.220446049250313e-16,
+            "adverse_points": -2.2204460492503128e-11
+          },
+          "history_deal": {
+            "ticket": 2473161093,
+            "order": 3082429118,
+            "symbol": "EURUSDm",
+            "type": 1,
+            "entry": 0,
+            "volume": 0.01,
+            "price": 1.0855400000000002,
+            "commission": 0.0,
+            "swap": 0.0,
+            "profit": 0.0,
+            "fee": 0.0,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "time_utc": "2026-12-08T11:01:31+00:00"
+          }
+        }
+      }
+    },
+    {
+      "key": "GBPUSD",
+      "broker": "GBPUSDm",
+      "volume": 0.01,
+      "point": 1e-05,
+      "digits": 5,
+      "volume_min": 0.01,
+      "ok": true,
+      "legs": {
+        "buy_open": {
+          "ok": true,
+          "retcode": 10009,
+          "retcode_name": "ok",
+          "deal": 2473161122,
+          "order": 3082429148,
+          "volume": 0.01,
+          "price": 1.3008500000000003,
+          "bid": 1.3007700000000002,
+          "ask": 1.3008500000000003,
+          "comment": "ok",
+          "request_id": 1037127421,
+          "request": {
+            "action": 1,
+            "symbol": "GBPUSDm",
+            "volume": 0.01,
+            "type": 0,
+            "price": 1.30085,
+            "deviation": 50,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "type_time": 0,
+            "type_filling": 1
+          },
+          "quoted": {
+            "bid": 1.30077,
+            "ask": 1.30085,
+            "quote_side": "ask",
+            "quote_px": 1.30085,
+            "time_utc": "2026-12-08T11:01:32.576326+00:00"
+          },
+          "elapsed_ms": 46.405599999161495,
+          "slippage": {
+            "method": "deal_vs_quote_at_send",
+            "quote_side": "ask",
+            "quote_px": 1.30085,
+            "fill_px": 1.3008500000000003,
+            "slippage_price": 2.220446049250313e-16,
+            "adverse_price": 2.220446049250313e-16,
+            "adverse_points": 2.2204460492503128e-11
+          },
+          "history_deal": {
+            "ticket": 2473161122,
+            "order": 3082429148,
+            "symbol": "GBPUSDm",
+            "type": 0,
+            "entry": 0,
+            "volume": 0.01,
+            "price": 1.3008500000000003,
+            "commission": 0.0,
+            "swap": 0.0,
+            "profit": 0.0,
+            "fee": 0.0,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "time_utc": "2026-12-08T11:01:31+00:00"
+          }
+        },
+        "buy_close": {
+          "ok": true,
+          "retcode": 10009,
+          "retcode_name": "ok",
+          "deal": 2473161134,
+          "order": 3082429164,
+          "volume": 0.01,
+          "price": 1.3007600000000001,
+          "bid": 1.3007600000000001,
+          "ask": 1.3008400000000002,
+          "comment": "ok",
+          "request_id": 1037127422,
+          "request": {
+            "action": 1,
+            "symbol": "GBPUSDm",
+            "volume": 0.01,
+            "type": 1,
+            "price": 1.30076,
+            "deviation": 50,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "type_time": 0,
+            "type_filling": 1
+          },
+          "quoted": {
+            "bid": 1.30076,
+            "ask": 1.30084,
+            "quote_side": "bid",
+            "quote_px": 1.30076,
+            "time_utc": "2026-12-08T11:01:32.973661+00:00"
+          },
+          "elapsed_ms": 45.048099999803526,
+          "slippage": {
+            "method": "deal_vs_quote_at_send",
+            "quote_side": "bid",
+            "quote_px": 1.30076,
+            "fill_px": 1.3007600000000001,
+            "slippage_price": 2.220446049250313e-16,
+            "adverse_price": -2.220446049250313e-16,
+            "adverse_points": -2.2204460492503128e-11
+          },
+          "history_deal": {
+            "ticket": 2473161134,
+            "order": 3082429164,
+            "symbol": "GBPUSDm",
+            "type": 1,
+            "entry": 0,
+            "volume": 0.01,
+            "price": 1.3007600000000001,
+            "commission": 0.0,
+            "swap": 0.0,
+            "profit": 0.0,
+            "fee": 0.0,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "time_utc": "2026-12-08T11:01:32+00:00"
+          }
+        },
+        "sell_open": {
+          "ok": true,
+          "retcode": 10009,
+          "retcode_name": "ok",
+          "deal": 2473162119,
+          "order": 3082430177,
+          "volume": 0.01,
+          "price": 1.3007600000000001,
+          "bid": 1.3007600000000001,
+          "ask": 1.3008400000000002,
+          "comment": "ok",
+          "request_id": 1037127423,
+          "request": {
+            "action": 1,
+            "symbol": "GBPUSDm",
+            "volume": 0.01,
+            "type": 1,
+            "price": 1.30076,
+            "deviation": 50,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "type_time": 0,
+            "type_filling": 1
+          },
+          "quoted": {
+            "bid": 1.30076,
+            "ask": 1.30084,
+            "quote_side": "bid",
+            "quote_px": 1.30076,
+            "time_utc": "2026-12-08T11:01:33.619570+00:00"
+          },
+          "elapsed_ms": 45.591100000820006,
+          "slippage": {
+            "method": "deal_vs_quote_at_send",
+            "quote_side": "bid",
+            "quote_px": 1.30076,
+            "fill_px": 1.3007600000000001,
+            "slippage_price": 2.220446049250313e-16,
+            "adverse_price": -2.220446049250313e-16,
+            "adverse_points": -2.2204460492503128e-11
+          },
+          "history_deal": {
+            "ticket": 2473162119,
+            "order": 3082430177,
+            "symbol": "GBPUSDm",
+            "type": 1,
+            "entry": 0,
+            "volume": 0.01,
+            "price": 1.3007600000000001,
+            "commission": 0.0,
+            "swap": 0.0,
+            "profit": 0.0,
+            "fee": 0.0,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "time_utc": "2026-12-08T11:01:32+00:00"
+          }
+        },
+        "sell_close": {
+          "ok": true,
+          "retcode": 10009,
+          "retcode_name": "ok",
+          "deal": 2473162451,
+          "order": 3082430450,
+          "volume": 0.01,
+          "price": 1.3007700000000002,
+          "bid": 1.3007700000000002,
+          "ask": 1.3008500000000003,
+          "comment": "ok",
+          "request_id": 1037127424,
+          "request": {
+            "action": 1,
+            "symbol": "GBPUSDm",
+            "volume": 0.01,
+            "type": 1,
+            "price": 1.30077,
+            "deviation": 50,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "type_time": 0,
+            "type_filling": 1
+          },
+          "quoted": {
+            "bid": 1.30077,
+            "ask": 1.30085,
+            "quote_side": "bid",
+            "quote_px": 1.30077,
+            "time_utc": "2026-12-08T11:01:34.016255+00:00"
+          },
+          "elapsed_ms": 45.090699999491335,
+          "slippage": {
+            "method": "deal_vs_quote_at_send",
+            "quote_side": "bid",
+            "quote_px": 1.30077,
+            "fill_px": 1.3007700000000002,
+            "slippage_price": 2.220446049250313e-16,
+            "adverse_price": -2.220446049250313e-16,
+            "adverse_points": -2.2204460492503128e-11
+          },
+          "history_deal": {
+            "ticket": 2473162451,
+            "order": 3082430450,
+            "symbol": "GBPUSDm",
+            "type": 1,
+            "entry": 0,
+            "volume": 0.01,
+            "price": 1.3007700000000002,
+            "commission": 0.0,
+            "swap": 0.0,
+            "profit": 0.0,
+            "fee": 0.0,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "time_utc": "2026-12-08T11:01:33+00:00"
+          }
+        }
+      }
+    },
+    {
+      "key": "USDJPY",
+      "broker": "USDJPYm",
+      "volume": 0.01,
+      "point": 0.001,
+      "digits": 3,
+      "volume_min": 0.01,
+      "ok": true,
+      "legs": {
+        "buy_open": {
+          "ok": true,
+          "retcode": 10009,
+          "retcode_name": "ok",
+          "deal": 2473162590,
+          "order": 3082430595,
+          "volume": 0.01,
+          "price": 160.552,
+          "bid": 160.542,
+          "ask": 160.552,
+          "comment": "ok",
+          "request_id": 1037127425,
+          "request": {
+            "action": 1,
+            "symbol": "USDJPYm",
+            "volume": 0.01,
+            "type": 0,
+            "price": 160.553,
+            "deviation": 50,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "type_time": 0,
+            "type_filling": 1
+          },
+          "quoted": {
+            "bid": 160.543,
+            "ask": 160.553,
+            "quote_side": "ask",
+            "quote_px": 160.553,
+            "time_utc": "2026-12-08T11:01:34.411933+00:00"
+          },
+          "elapsed_ms": 45.46660000050906,
+          "slippage": {
+            "method": "deal_vs_quote_at_send",
+            "quote_side": "ask",
+            "quote_px": 160.553,
+            "fill_px": 160.552,
+            "slippage_price": -0.0010000000000047748,
+            "adverse_price": -0.0010000000000047748,
+            "adverse_points": -1.0000000000047748
+          },
+          "history_deal": {
+            "ticket": 2473162590,
+            "order": 3082430595,
+            "symbol": "USDJPYm",
+            "type": 0,
+            "entry": 0,
+            "volume": 0.01,
+            "price": 160.552,
+            "commission": 0.0,
+            "swap": 0.0,
+            "profit": 0.0,
+            "fee": 0.0,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "time_utc": "2026-12-08T11:01:33+00:00"
+          }
+        },
+        "buy_close": {
+          "ok": true,
+          "retcode": 10009,
+          "retcode_name": "ok",
+          "deal": 2473162656,
+          "order": 3082430667,
+          "volume": 0.01,
+          "price": 160.542,
+          "bid": 160.542,
+          "ask": 160.552,
+          "comment": "ok",
+          "request_id": 1037127426,
+          "request": {
+            "action": 1,
+            "symbol": "USDJPYm",
+            "volume": 0.01,
+            "type": 1,
+            "price": 160.542,
+            "deviation": 50,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "type_time": 0,
+            "type_filling": 1
+          },
+          "quoted": {
+            "bid": 160.542,
+            "ask": 160.552,
+            "quote_side": "bid",
+            "quote_px": 160.542,
+            "time_utc": "2026-12-08T11:01:34.807833+00:00"
+          },
+          "elapsed_ms": 45.16370000055758,
+          "slippage": {
+            "method": "deal_vs_quote_at_send",
+            "quote_side": "bid",
+            "quote_px": 160.542,
+            "fill_px": 160.542,
+            "slippage_price": 0.0,
+            "adverse_price": 0.0,
+            "adverse_points": 0.0
+          },
+          "history_deal": {
+            "ticket": 2473162656,
+            "order": 3082430667,
+            "symbol": "USDJPYm",
+            "type": 1,
+            "entry": 0,
+            "volume": 0.01,
+            "price": 160.542,
+            "commission": 0.0,
+            "swap": 0.0,
+            "profit": 0.0,
+            "fee": 0.0,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "time_utc": "2026-12-08T11:01:34+00:00"
+          }
+        },
+        "sell_open": {
+          "ok": true,
+          "retcode": 10009,
+          "retcode_name": "ok",
+          "deal": 2473162808,
+          "order": 3082430824,
+          "volume": 0.01,
+          "price": 160.542,
+          "bid": 160.542,
+          "ask": 160.552,
+          "comment": "ok",
+          "request_id": 1037127427,
+          "request": {
+            "action": 1,
+            "symbol": "USDJPYm",
+            "volume": 0.01,
+            "type": 1,
+            "price": 160.542,
+            "deviation": 50,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "type_time": 0,
+            "type_filling": 1
+          },
+          "quoted": {
+            "bid": 160.542,
+            "ask": 160.552,
+            "quote_side": "bid",
+            "quote_px": 160.542,
+            "time_utc": "2026-12-08T11:01:35.453888+00:00"
+          },
+          "elapsed_ms": 45.29739999998128,
+          "slippage": {
+            "method": "deal_vs_quote_at_send",
+            "quote_side": "bid",
+            "quote_px": 160.542,
+            "fill_px": 160.542,
+            "slippage_price": 0.0,
+            "adverse_price": 0.0,
+            "adverse_points": 0.0
+          },
+          "history_deal": {
+            "ticket": 2473162808,
+            "order": 3082430824,
+            "symbol": "USDJPYm",
+            "type": 1,
+            "entry": 0,
+            "volume": 0.01,
+            "price": 160.542,
+            "commission": 0.0,
+            "swap": 0.0,
+            "profit": 0.0,
+            "fee": 0.0,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "time_utc": "2026-12-08T11:01:34+00:00"
+          }
+        },
+        "sell_close": {
+          "ok": true,
+          "retcode": 10009,
+          "retcode_name": "ok",
+          "deal": 2473162850,
+          "order": 3082430874,
+          "volume": 0.01,
+          "price": 160.542,
+          "bid": 160.542,
+          "ask": 160.552,
+          "comment": "ok",
+          "request_id": 1037127428,
+          "request": {
+            "action": 1,
+            "symbol": "USDJPYm",
+            "volume": 0.01,
+            "type": 1,
+            "price": 160.542,
+            "deviation": 50,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "type_time": 0,
+            "type_filling": 1
+          },
+          "quoted": {
+            "bid": 160.542,
+            "ask": 160.552,
+            "quote_side": "bid",
+            "quote_px": 160.542,
+            "time_utc": "2026-12-08T11:01:35.849617+00:00"
+          },
+          "elapsed_ms": 46.114099999613245,
+          "slippage": {
+            "method": "deal_vs_quote_at_send",
+            "quote_side": "bid",
+            "quote_px": 160.542,
+            "fill_px": 160.542,
+            "slippage_price": 0.0,
+            "adverse_price": 0.0,
+            "adverse_points": 0.0
+          },
+          "history_deal": {
+            "ticket": 2473162850,
+            "order": 3082430874,
+            "symbol": "USDJPYm",
+            "type": 1,
+            "entry": 0,
+            "volume": 0.01,
+            "price": 160.542,
+            "commission": 0.0,
+            "swap": 0.0,
+            "profit": 0.0,
+            "fee": 0.0,
+            "magic": 260120808,
+            "comment": "a6cost_demo_slip_v1",
+            "time_utc": "2026-12-08T11:01:35+00:00"
+          }
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "n_symbols": 3,
+    "n_symbols_ok": 3,
+    "n_fills": 12,
+    "commission_sum_on_probe_deals": 0.0,
+    "fee_sum_on_probe_deals": 0.0,
+    "adverse_price_med_all": -2.220446049250313e-16,
+    "adverse_price_p90_all": 0.0,
+    "adverse_points_med_all": -2.2204460492503128e-11,
+    "adverse_points_p90_all": 0.0,
+    "by_symbol": {
+      "EURUSD": {
+        "broker": "EURUSDm",
+        "ok": true,
+        "n_legs_measured": 4,
+        "adverse_price_med": -2.220446049250313e-16,
+        "adverse_price_p90": 0.0,
+        "adverse_points_med": -2.2204460492503128e-11,
+        "adverse_points_p90": 0.0,
+        "volume": 0.01,
+        "point": 1e-05
+      },
+      "GBPUSD": {
+        "broker": "GBPUSDm",
+        "ok": true,
+        "n_legs_measured": 4,
+        "adverse_price_med": -2.220446049250313e-16,
+        "adverse_price_p90": -2.220446049250313e-16,
+        "adverse_points_med": -2.2204460492503128e-11,
+        "adverse_points_p90": -2.2204460492503128e-11,
+        "volume": 0.01,
+        "point": 1e-05
+      },
+      "USDJPY": {
+        "broker": "USDJPYm",
+        "ok": true,
+        "n_legs_measured": 4,
+        "adverse_price_med": 0.0,
+        "adverse_price_p90": 0.0,
+        "adverse_points_med": 0.0,
+        "adverse_points_p90": 0.0,
+        "volume": 0.01,
+        "point": 0.001
+      }
+    },
+    "deals": [
+      {
+        "leg": "buy_open",
+        "ticket": 2473160989,
+        "order": 3082428995,
+        "symbol": "EURUSDm",
+        "type": 0,
+        "entry": 0,
+        "volume": 0.01,
+        "price": 1.08561,
+        "commission": 0.0,
+        "swap": 0.0,
+        "profit": 0.0,
+        "fee": 0.0,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1",
+        "time_utc": "2026-12-08T11:01:30+00:00"
+      },
+      {
+        "leg": "buy_close",
+        "ticket": 2473161023,
+        "order": 3082429028,
+        "symbol": "EURUSDm",
+        "type": 1,
+        "entry": 0,
+        "volume": 0.01,
+        "price": 1.08555,
+        "commission": 0.0,
+        "swap": 0.0,
+        "profit": 0.0,
+        "fee": 0.0,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1",
+        "time_utc": "2026-12-08T11:01:30+00:00"
+      },
+      {
+        "leg": "sell_open",
+        "ticket": 2473161073,
+        "order": 3082429085,
+        "symbol": "EURUSDm",
+        "type": 1,
+        "entry": 0,
+        "volume": 0.01,
+        "price": 1.0855400000000002,
+        "commission": 0.0,
+        "swap": 0.0,
+        "profit": 0.0,
+        "fee": 0.0,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1",
+        "time_utc": "2026-12-08T11:01:31+00:00"
+      },
+      {
+        "leg": "sell_close",
+        "ticket": 2473161093,
+        "order": 3082429118,
+        "symbol": "EURUSDm",
+        "type": 1,
+        "entry": 0,
+        "volume": 0.01,
+        "price": 1.0855400000000002,
+        "commission": 0.0,
+        "swap": 0.0,
+        "profit": 0.0,
+        "fee": 0.0,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1",
+        "time_utc": "2026-12-08T11:01:31+00:00"
+      },
+      {
+        "leg": "buy_open",
+        "ticket": 2473161122,
+        "order": 3082429148,
+        "symbol": "GBPUSDm",
+        "type": 0,
+        "entry": 0,
+        "volume": 0.01,
+        "price": 1.3008500000000003,
+        "commission": 0.0,
+        "swap": 0.0,
+        "profit": 0.0,
+        "fee": 0.0,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1",
+        "time_utc": "2026-12-08T11:01:31+00:00"
+      },
+      {
+        "leg": "buy_close",
+        "ticket": 2473161134,
+        "order": 3082429164,
+        "symbol": "GBPUSDm",
+        "type": 1,
+        "entry": 0,
+        "volume": 0.01,
+        "price": 1.3007600000000001,
+        "commission": 0.0,
+        "swap": 0.0,
+        "profit": 0.0,
+        "fee": 0.0,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1",
+        "time_utc": "2026-12-08T11:01:32+00:00"
+      },
+      {
+        "leg": "sell_open",
+        "ticket": 2473162119,
+        "order": 3082430177,
+        "symbol": "GBPUSDm",
+        "type": 1,
+        "entry": 0,
+        "volume": 0.01,
+        "price": 1.3007600000000001,
+        "commission": 0.0,
+        "swap": 0.0,
+        "profit": 0.0,
+        "fee": 0.0,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1",
+        "time_utc": "2026-12-08T11:01:32+00:00"
+      },
+      {
+        "leg": "sell_close",
+        "ticket": 2473162451,
+        "order": 3082430450,
+        "symbol": "GBPUSDm",
+        "type": 1,
+        "entry": 0,
+        "volume": 0.01,
+        "price": 1.3007700000000002,
+        "commission": 0.0,
+        "swap": 0.0,
+        "profit": 0.0,
+        "fee": 0.0,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1",
+        "time_utc": "2026-12-08T11:01:33+00:00"
+      },
+      {
+        "leg": "buy_open",
+        "ticket": 2473162590,
+        "order": 3082430595,
+        "symbol": "USDJPYm",
+        "type": 0,
+        "entry": 0,
+        "volume": 0.01,
+        "price": 160.552,
+        "commission": 0.0,
+        "swap": 0.0,
+        "profit": 0.0,
+        "fee": 0.0,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1",
+        "time_utc": "2026-12-08T11:01:33+00:00"
+      },
+      {
+        "leg": "buy_close",
+        "ticket": 2473162656,
+        "order": 3082430667,
+        "symbol": "USDJPYm",
+        "type": 1,
+        "entry": 0,
+        "volume": 0.01,
+        "price": 160.542,
+        "commission": 0.0,
+        "swap": 0.0,
+        "profit": 0.0,
+        "fee": 0.0,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1",
+        "time_utc": "2026-12-08T11:01:34+00:00"
+      },
+      {
+        "leg": "sell_open",
+        "ticket": 2473162808,
+        "order": 3082430824,
+        "symbol": "USDJPYm",
+        "type": 1,
+        "entry": 0,
+        "volume": 0.01,
+        "price": 160.542,
+        "commission": 0.0,
+        "swap": 0.0,
+        "profit": 0.0,
+        "fee": 0.0,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1",
+        "time_utc": "2026-12-08T11:01:34+00:00"
+      },
+      {
+        "leg": "sell_close",
+        "ticket": 2473162850,
+        "order": 3082430874,
+        "symbol": "USDJPYm",
+        "type": 1,
+        "entry": 0,
+        "volume": 0.01,
+        "price": 160.542,
+        "commission": 0.0,
+        "swap": 0.0,
+        "profit": 0.0,
+        "fee": 0.0,
+        "magic": 260120808,
+        "comment": "a6cost_demo_slip_v1",
+        "time_utc": "2026-12-08T11:01:35+00:00"
+      }
+    ]
+  },
+  "errors": [],
+  "gate": {
+    "G6": "OPEN",
+    "ENABLE": false,
+    "closable": false,
+    "reason": "demo fills measured for slippage subset + Standard commission=0 on fills; spread/swap/Review/raw-zero still block auto-close"
+  },
+  "pack_path": "C:\\workspace\\a6cow\\lib\\a6cost\\provenance\\demo_slip_commission_fill_20261208T110130Z.json",
+  "pack_sha256": "cb551e15863328ac1b5f3cfe8f687cf2ee051565e7c2dfda870b141ab29ea02f"
+}

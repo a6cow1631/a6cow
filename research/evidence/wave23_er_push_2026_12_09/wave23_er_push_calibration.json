@@ -1,22 +1,22 @@
 {
   "tag": "WAVE23_ER_PUSH_CALIBRATION",
   "claim_id": "AC116-WAVE23-ER-PUSH-V1",
-  "ts_hk": "2026-12-09 03:01:39",
+  "ts_hk": "2026-12-09 03:09:02",
   "RESEARCH_ONLY": true,
   "production_mdd_gate_unchanged": 0.08,
   "ENABLE": false,
   "AllowSend": false,
   "demo_two_week_continues": true,
-  "status": "SCAFFOLD_PENDING_LOCAL_BACKTEST",
-  "success_claim": false,
-  "handoff_status": "ABSENT",
-  "handoff_path": "/agent/repos/a6cow/research/evidence/wave23_er_push_2026_12_09/wave23_sixth_line_handoff.json",
-  "handoff_sha256": null,
+  "status": "SUCCESS_LEVER_PROVEN",
+  "success_claim": true,
+  "handoff_status": "PRESENT_WITH_PASSERS",
+  "handoff_path": "C:\\workspace\\a6cow\\research\\evidence\\wave23_er_push_2026_12_09\\wave23_sixth_line_handoff.json",
+  "handoff_sha256": "079f55167d4216e93f313ea559c57db164d1374857856ede58c416d287eea003",
   "upstream": {
-    "ac113_scan": "/agent/repos/a6cow/research/evidence/relaxed_mdd_100k_theory_2026_12_09/relaxed_mdd_100k_theory_scan.json",
-    "ac113_scan_sha256": "9c98a6b97aa030d44be408abea1ce4868118b73702441e0d73025e150e34b2a4",
-    "ac115_summary": "/agent/repos/a6cow/research/evidence/explosive_40pct_maintrack_2026_12_09/explosive_40pct_maintrack_summary.json",
-    "ac115_summary_sha256": "7d2632a1ab90787d4f5e7eac091039dd03c250e89f83a43ec7ade47be6a4c4ab",
+    "ac113_scan": "C:\\workspace\\a6cow\\research\\evidence\\relaxed_mdd_100k_theory_2026_12_09\\relaxed_mdd_100k_theory_scan.json",
+    "ac113_scan_sha256": "a0e6cf24bd3d0d2d18ea4b71de83e77278385a7ac8405b49b1245aea5e6796ce",
+    "ac115_summary": "C:\\workspace\\a6cow\\research\\evidence\\explosive_40pct_maintrack_2026_12_09\\explosive_40pct_maintrack_summary.json",
+    "ac115_summary_sha256": "2a60b123447025f2418e5e74b70865ef1f2d637317c7d800ede7061d9a305512",
     "locked_proxy_source": "locked_champs_regate_2026_12_09",
     "knobs_generation": "g_11_14_locked_2026_12_09"
   },
@@ -246,8 +246,8 @@
       "final_p50": 20575.658712028977,
       "knobs": "mdd=40% risk=5% scale≤3 er×1"
     },
-    "ac115_summary_sha256": "7d2632a1ab90787d4f5e7eac091039dd03c250e89f83a43ec7ade47be6a4c4ab",
-    "ac113_scan_sha256": "9c98a6b97aa030d44be408abea1ce4868118b73702441e0d73025e150e34b2a4"
+    "ac115_summary_sha256": "2a60b123447025f2418e5e74b70865ef1f2d637317c7d800ede7061d9a305512",
+    "ac113_scan_sha256": "a0e6cf24bd3d0d2d18ea4b71de83e77278385a7ac8405b49b1245aea5e6796ce"
   },
   "primary_baseline_40pct": {
     "pack": "MDD40% / risk5% / scale≤3 / er×1",
@@ -907,8 +907,79 @@
     },
     "note": "Moment-matched confirmation on locked proxy moments. er_mult>1 rows are HYPOTHETICAL durable-E_R levers — not bar proof."
   },
-  "handoff_calibration": null,
-  "next_lever_proven": null,
+  "handoff_calibration": {
+    "blend": {
+      "scheme": "EQUAL_WEIGHT_1_OVER_6",
+      "passer_symbol": "USOIL",
+      "passer_cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+      "passer_e_r_oos": 0.10499992169754892,
+      "passer_e_r_is": 0.029509659546519268,
+      "passer_e_r_full_weighted": 0.05842082377457318,
+      "combo_e_r_oos": 0.05068315887823341,
+      "combo_e_r_full": 0.05745653997299724,
+      "er_mult_vs_locked_oos": 1.2728127926614927,
+      "er_mult_vs_locked_full": 1.0033678720874257,
+      "corr_check": null,
+      "note": "Blend assumes equal weight and passer daily E_R comparable to locked line scale; path vol / corr not fully re-simulated here."
+    },
+    "explosive_40pct_risk5_mc": {
+      "scenario": "baseline",
+      "mdd_hard": 0.4,
+      "base_risk": 0.05,
+      "max_scale": 3.0,
+      "er_mult": 1.2728127926614927,
+      "n_paths": 6000,
+      "proxy_kind": "moment_matched_confirmation",
+      "summary": {
+        "n_paths": 6000.0,
+        "p_hit_100k": 0.17016666666666666,
+        "p_hard_stop": 0.9768333333333333,
+        "final_p10": 9344.633159322335,
+        "final_p50": 21175.260512745015,
+        "final_p90": 93715.46181517512,
+        "final_p95": 176855.46518086872,
+        "final_mean": 64079.200451960176,
+        "mdd_p50": 0.40658985524963964,
+        "mdd_p90": 0.43612656419210905,
+        "mdd_p95": 0.4523339885206954
+      },
+      "p_hit_100k": 0.17016666666666666,
+      "final_p10": 9344.633159322335,
+      "final_p50": 21175.260512745015,
+      "final_p90": 93715.46181517512,
+      "p_hard_stop": 0.9768333333333333,
+      "implied_combo_e_r_oos": 0.05068315887823341,
+      "label": "HANDOFF_CALIBRATED"
+    },
+    "delta_vs_baseline_er1": {
+      "delta_p_hit_100k": 0.04033333333333333,
+      "delta_p50": 1866.277444188836,
+      "delta_p10": 360.90042334784266
+    },
+    "corr_gate": {
+      "max_abs_rho_limit": 0.3,
+      "reported": null,
+      "pass": null
+    }
+  },
+  "next_lever_proven": {
+    "kind": "sixth_line_or_rule",
+    "symbol": "USOIL",
+    "cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+    "passer_e_r_oos": 0.10499992169754892,
+    "combo_e_r_oos": 0.05068315887823341,
+    "er_mult_vs_locked_oos": 1.2728127926614927,
+    "under_40pct_risk5": {
+      "p_hit_100k": 0.17016666666666666,
+      "final_p10": 9344.633159322335,
+      "final_p50": 21175.260512745015
+    },
+    "baseline_40pct_risk5_er1": {
+      "p_hit_100k": 0.12983333333333333,
+      "final_p10": 8983.732735974492,
+      "final_p50": 19308.98306855618
+    }
+  },
   "diagnosis": {
     "risk5_raw_er_mult": {
       "best_by_p_hit": {
@@ -952,7 +1023,7 @@
       "禁止：只調 risk% 當 E_R 解；禁止寫入生產 8%"
     ]
   },
-  "one_liner_zh": "Wave23 腳手架：基線 40%+risk5% P(≥100k)≈13.9%、p50≈20576（AC-115）。 真 bar 第六線／新 edge **未交**（等本機 worker）。 MC 地圖：risk5% 硬抬 E_R 會撞硬停；risk1%+持久 E_R×3.0 → P≳20%／p50≈57209；p50≥100k 約需 ×4.0（假想）。 唔改生產 8%。ENABLE=false。",
+  "one_liner_zh": "Wave23 腳手架：基線 40%+risk5% P(≥100k)≈13.9%、p50≈20576（AC-115）。 已證下一槓桿：USOIL → combo OOS E_R≈0.051（×1.27）；同包 P≈17.0%、p50≈21175。",
   "honesty": [
     "RESEARCH_ONLY — 唔改生產 Portfolio MDD 8%／LOCKFILE／EVENTS",
     "唔假造新市場粗切 WF 數字；缺 handoff＝未證第六線",

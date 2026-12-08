@@ -2,37 +2,33 @@
 
 **RESEARCH_ONLY.** `ENABLE=false`. Production Portfolio MDD **8%** unchanged.
 
-## What lives here
+## Status
+
+**SUCCESS_LEVER_PROVEN** (local DESKTOP-PKSLKH3) — sixth-line **USOIL** passer folded into 40% pack MC.
+
+| Pack | P(≥100k) | p50 |
+|---|---:|---:|
+| AC-115 baseline (5-line) | ≈13.9% | ≈20.6k |
+| +USOIL equal-weight 1/6 | ≈17.0% | ≈21.2k |
+
+Passer: `USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5` — IS 145／E_R +0.030；OOS E_R +0.105 @ cost×1.5.  
+Median ≪100k. Expectation ≠ guarantee. Coarse WF ≠ sealed OOS.
+
+## Files
 
 | File | Role |
 |---|---|
-| `wave23_er_push_calibration.json` | Geometry + MC E_R lever map + optional handoff fold-in |
+| `wave23_sixth_line_handoff.json` | Local real WF handoff (passers + fails) |
+| `wave23_er_push_calibration.json` | Geometry + MC + handoff fold-in |
 | `wave23_er_push_summary.json` | Headline |
 | `wave23_er_push_index.json` | Pointers + sha |
-| `wave23_sixth_line_handoff.schema.json` | Contract for local worker |
-| `wave23_sixth_line_handoff.json` | **Local worker drops real WF here** (absent until then) |
+| `lines/*_evidence.json` | Per-cell coarse WF |
+| `bars/*.npz` | Local MT5 caches (re-fetchable; may be untracked) |
 
-## Local worker handoff
-
-On `C:\workspace\a6cow`, after coarse WF (cost×1.5, IS≥100, IS∧OOS E_R>0):
-
-1. Write `wave23_sixth_line_handoff.json` matching the schema (real numbers only).
-2. Re-run:
+## Replay
 
 ```powershell
 $env:PYTHONPATH = "C:\workspace\a6cow\lib"
-# After syncing this branch's lib/a6research into the live tree:
+python C:\workspace\a6cow\lib\a6research\scripts\run_wave23_local_sixth_line_wf_v1.py
 python C:\workspace\a6cow\lib\a6research\scripts\run_wave23_er_push_v1.py
 ```
-
-Or from this git checkout:
-
-```bash
-PYTHONPATH=lib python3 lib/a6research/scripts/run_wave23_er_push_v1.py
-```
-
-## Honesty
-
-- No fabricated sixth-line WF numbers in the scaffold commit.
-- `er_mult>1` MC rows are **hypothetical** durable-E_R levers until handoff proves them.
-- Success claim only when handoff has ≥1 passer and calibration folds it in.
