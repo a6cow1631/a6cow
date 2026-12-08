@@ -1,0 +1,121 @@
+{
+  "hypothesis_id": "H-W23-JP225-ASIA-LONG-HANDOFF-SHORT-K0-TS72-RR2p5-20261209-DRAFT",
+  "symbol": "JP225",
+  "cell_id": "JP225-ASIA-LONG-HANDOFF-SHORT-K0-TS72-RR2p5",
+  "runner": "jpy_asia_long_handoff_short_k0",
+  "n_is": 138,
+  "n_oos": 55,
+  "e_r_is": -0.09473714860295021,
+  "e_r_oos": -0.17040511079964085,
+  "pf_stress_is": 0.765542819080263,
+  "pf_stress_oos": 0.7213476366733943,
+  "bars_n": 100000,
+  "bars_sha256": "f7955bebf8372dd2a54e82f139e3d22c7a845f84011923bbf8a9407aef0a937b",
+  "cost_stress_mult": 1.5,
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_AND_OOS_E_R_STRESS_LE_0",
+    "candidate_pass": false
+  },
+  "params_used": {
+    "k_beyond_atr": 0.0,
+    "atr_len": 14,
+    "stop_distance_price": 332.15346534690286,
+    "take_distance_price": 830.3836633672572,
+    "time_stop_bars": 72,
+    "rr_overlay": 2.5,
+    "asia_side_mode": "long",
+    "handoff_side_mode": "short",
+    "asia_geometries": [
+      [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      [
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ]
+    ],
+    "handoff_geometries": [
+      [
+        [
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ]
+      ],
+      [
+        [
+          14,
+          15,
+          16
+        ],
+        [
+          17
+        ],
+        [
+          18
+        ]
+      ]
+    ],
+    "stop_rule": "ATR_MATCHED_THEN_RR_2p5",
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.0002885714285712889,
+      "local_atr_med": 63.90000000003992,
+      "stop_over_atr_eurusd": 5.1980198019827135,
+      "take_over_atr_eurusd": 8.663366336637857,
+      "stop_atr_raw": 332.15346534690286,
+      "stop_floor_cost": 48.825,
+      "stop_distance_price": 332.15346534690286,
+      "take_distance_price": 553.5891089115049,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.5,
+      "take_after_rr": 830.3836633672572
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "JP225",
+      "cost_rt_med": 6.82,
+      "cost_rt_stress_1x": 13.02,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 19.53,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "is_oos_formal_gate_opened": false,
+  "g_11_14_pass": false,
+  "kind": "COARSE_WF_IS_OOS_ROUGH_CUT_NOT_SEALED"
+}

@@ -1,0 +1,204 @@
+{
+  "tag": "WAVE23_ER_PUSH_SUMMARY",
+  "claim_id": "AC116-WAVE23-ER-PUSH-V1",
+  "ts_hk": "2026-12-09 03:09:02",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "demo_two_week_continues": true,
+  "status": "SUCCESS_LEVER_PROVEN",
+  "success_claim": true,
+  "handoff_status": "PRESENT_WITH_PASSERS",
+  "headline": {
+    "baseline_40pct_risk5_er1": {
+      "pack": "MDD40% / risk5% / scale≤3 / er×1",
+      "p_hit_100k": 0.139,
+      "final_p10": 9161.506317121995,
+      "final_p50": 20575.658712028977,
+      "source": "AC-115 primary (AC-113 locked-bootstrap)"
+    },
+    "mc_confirm_40pct_risk5_er1": {
+      "p_hit_100k": 0.12983333333333333,
+      "final_p10": 8983.732735974492,
+      "final_p50": 19308.98306855618
+    },
+    "lever_map_explosive_risk5": {
+      "vs_pack_baseline_er1": {
+        "p_hit_100k": 0.12983333333333333,
+        "final_p50": 19308.98306855618,
+        "final_p10": 8983.732735974492
+      },
+      "best_er_mult_by_p_hit": {
+        "er_mult": 1.25,
+        "implied_oos_e_r": 0.04977475789296289,
+        "p_hit_100k": 0.16833333333333333,
+        "final_p10": 9242.137283130258,
+        "final_p50": 20956.63757876729,
+        "p_hard_stop": 0.973
+      },
+      "best_er_mult_by_p50": {
+        "er_mult": 1.25,
+        "implied_oos_e_r": 0.04977475789296289,
+        "p_hit_100k": 0.16833333333333333,
+        "final_p10": 9242.137283130258,
+        "final_p50": 20956.63757876729,
+        "p_hard_stop": 0.973
+      },
+      "first_er_mult_p_hit_ge_20pct": null,
+      "first_er_mult_p_hit_ge_30pct": null,
+      "first_er_mult_p50_ge_40k": null,
+      "first_er_mult_p50_ge_100k": null,
+      "first_er_mult_p50_ge_2x_baseline": null,
+      "note": "er_mult is applied to locked five-line daily-R moments. It is a HYPOTHETICAL durable-E_R lever until handoff proves it."
+    },
+    "lever_map_explosive_risk1": {
+      "vs_pack_baseline_er1": {
+        "p_hit_100k": 0.0,
+        "final_p50": 12706.99713711656,
+        "final_p10": 10975.025811215148
+      },
+      "best_er_mult_by_p_hit": {
+        "er_mult": 4.0,
+        "implied_oos_e_r": 0.15927922525748123,
+        "p_hit_100k": 0.5926666666666667,
+        "final_p10": 25269.66693861791,
+        "final_p50": 103019.52273111623,
+        "p_hard_stop": 0.334
+      },
+      "best_er_mult_by_p50": {
+        "er_mult": 4.0,
+        "implied_oos_e_r": 0.15927922525748123,
+        "p_hit_100k": 0.5926666666666667,
+        "final_p10": 25269.66693861791,
+        "final_p50": 103019.52273111623,
+        "p_hard_stop": 0.334
+      },
+      "first_er_mult_p_hit_ge_20pct": {
+        "er_mult": 3.0,
+        "implied_oos_e_r": 0.11945941894311092,
+        "p_hit_100k": 0.32133333333333336,
+        "final_p10": 21264.45399677374,
+        "final_p50": 57208.84603892522,
+        "p_hard_stop": 0.057666666666666665
+      },
+      "first_er_mult_p_hit_ge_30pct": {
+        "er_mult": 3.0,
+        "implied_oos_e_r": 0.11945941894311092,
+        "p_hit_100k": 0.32133333333333336,
+        "final_p10": 21264.45399677374,
+        "final_p50": 57208.84603892522,
+        "p_hard_stop": 0.057666666666666665
+      },
+      "first_er_mult_p50_ge_40k": {
+        "er_mult": 3.0,
+        "implied_oos_e_r": 0.11945941894311092,
+        "p_hit_100k": 0.32133333333333336,
+        "final_p10": 21264.45399677374,
+        "final_p50": 57208.84603892522,
+        "p_hard_stop": 0.057666666666666665
+      },
+      "first_er_mult_p50_ge_100k": {
+        "er_mult": 4.0,
+        "implied_oos_e_r": 0.15927922525748123,
+        "p_hit_100k": 0.5926666666666667,
+        "final_p10": 25269.66693861791,
+        "final_p50": 103019.52273111623,
+        "p_hard_stop": 0.334
+      },
+      "first_er_mult_p50_ge_2x_baseline": {
+        "er_mult": 2.5,
+        "implied_oos_e_r": 0.09954951578592577,
+        "p_hit_100k": 0.10266666666666667,
+        "final_p10": 17577.02532230911,
+        "final_p50": 35519.09108169934,
+        "p_hard_stop": 0.0105
+      },
+      "note": "er_mult is applied to locked five-line daily-R moments. It is a HYPOTHETICAL durable-E_R lever until handoff proves it."
+    },
+    "diagnosis": {
+      "risk5_raw_er_mult": {
+        "best_by_p_hit": {
+          "er_mult": 1.25,
+          "implied_oos_e_r": 0.04977475789296289,
+          "p_hit_100k": 0.16833333333333333,
+          "final_p10": 9242.137283130258,
+          "final_p50": 20956.63757876729,
+          "p_hard_stop": 0.973
+        },
+        "read_zh": "爆發 risk5% 下只抬 er_mult、唔降路徑波動 → p_hard_stop→1，P／p50 唔升反跌；唔係下一槓桿。"
+      },
+      "risk1_durable_er": {
+        "first_p_ge_20pct": {
+          "er_mult": 3.0,
+          "implied_oos_e_r": 0.11945941894311092,
+          "p_hit_100k": 0.32133333333333336,
+          "final_p10": 21264.45399677374,
+          "final_p50": 57208.84603892522,
+          "p_hard_stop": 0.057666666666666665
+        },
+        "first_p50_ge_100k": {
+          "er_mult": 4.0,
+          "implied_oos_e_r": 0.15927922525748123,
+          "p_hit_100k": 0.5926666666666667,
+          "final_p10": 25269.66693861791,
+          "final_p50": 103019.52273111623,
+          "p_hard_stop": 0.334
+        },
+        "read_zh": "同 MDD40% 但 risk1%/scale≤3：要 P(≥100k)≳20% 約需持久日 E_R×3（OOS≈0.119）；p50≥100k 約需 ×4（假想，未證）。"
+      },
+      "sixth_line_accounting": {
+        "required_e6_oos_for_combo_x2": 0.27873864420059213,
+        "required_e6_oos_for_combo_x3": 0.5176574820868141,
+        "read_zh": "五線等權 OOS E_R≈0.040。若加第六線仍等權 1/6，要 combo OOS×2（≈0.080）需第六線 OOS E_R≈0.279；×3 需≈0.518。呢啲係會計下限，唔係已證回測。"
+      },
+      "recommended_research_order": [
+        "Local WF：AUDUSD／NZDUSD／USDCAD／DE40／UK100／BTCUSD FAILFADE 書冊（GBP/JPY 唔重開除非新微結構）",
+        "若第六線 passer：交 handoff → 本腳本重校 40% 包 P／p50／p10",
+        "並行：高 E_R 線再權重（toy 僅示意）＋路徑波動下降（唔只抬 mean）",
+        "禁止：只調 risk% 當 E_R 解；禁止寫入生產 8%"
+      ]
+    },
+    "next_lever_proven": {
+      "kind": "sixth_line_or_rule",
+      "symbol": "USOIL",
+      "cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+      "passer_e_r_oos": 0.10499992169754892,
+      "combo_e_r_oos": 0.05068315887823341,
+      "er_mult_vs_locked_oos": 1.2728127926614927,
+      "under_40pct_risk5": {
+        "p_hit_100k": 0.17016666666666666,
+        "final_p10": 9344.633159322335,
+        "final_p50": 21175.260512745015
+      },
+      "baseline_40pct_risk5_er1": {
+        "p_hit_100k": 0.12983333333333333,
+        "final_p10": 8983.732735974492,
+        "final_p50": 19308.98306855618
+      }
+    },
+    "geometry_read_zh": "五線等權 OOS E_R≈0.040。若加第六線仍等權 1/6，要 combo OOS×2（≈0.080）需第六線 OOS E_R≈0.279；×3 需≈0.518。呢啲係會計下限，唔係已證回測。",
+    "one_liner_zh": "Wave23 腳手架：基線 40%+risk5% P(≥100k)≈13.9%、p50≈20576（AC-115）。 已證下一槓桿：USOIL → combo OOS E_R≈0.051（×1.27）；同包 P≈17.0%、p50≈21175。"
+  },
+  "candidate_symbols_pending": [
+    "AUDUSD",
+    "NZDUSD",
+    "USDCAD",
+    "DE40",
+    "UK100",
+    "BTCUSD"
+  ],
+  "prior_fail": [
+    "GBPUSD",
+    "USDJPY"
+  ],
+  "calibration_sha256": "a646e339593f0278bbe760c0e019d923e374927b113672775c33b543e1f95c36",
+  "honesty": [
+    "RESEARCH_ONLY — 唔改生產 Portfolio MDD 8%／LOCKFILE／EVENTS",
+    "唔假造新市場粗切 WF 數字；缺 handoff＝未證第六線",
+    "MC er_mult 掃＝槓桿地圖，唔等於已有密封 E_R",
+    "ENABLE=false；AllowSend=false；Demo 兩週繼續",
+    "expectation ≠ guarantee",
+    "達標先報：至少證明下一槓桿（市場／規則／E_R）同數字"
+  ]
+}

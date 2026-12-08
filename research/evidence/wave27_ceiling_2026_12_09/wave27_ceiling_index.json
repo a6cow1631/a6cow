@@ -1,0 +1,23 @@
+{
+  "tag": "WAVE27_CEILING_INDEX",
+  "ts_hk": "2026-12-09 03:29:46",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "SUCCESS_LEVER_PROVEN",
+  "success_claim": true,
+  "headline_one_liner_zh": "Wave27：對照 W26 針 `EQ7_FAILFADE_PLUS_MEANREV__STACK_DEG0p35_TAP0p50` P≈33.3%/p50≈35761（5-seed mean P≈32.2%）。 更大槓桿：risk_curve_down `EQ7_FAILFADE_PLUS_MEANREV__MICRO_DEG0p32_TAP0p40_FL0p25__R0p05_S2p0` → P≈42.7%、p50≈54162（ΔP +9.4%／Δp50 +18401）。 中位仍遠未 100k。唔改生產 8%。ENABLE=false。期望≠保證。",
+  "files": {
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave27_ceiling_2026_12_09\\wave27_ceiling_calibration.json",
+    "calibration_sha256": "e94d46bce84f20f22d354a9b9c3728c5c7e5c861c54ec59e3536a099b2c1ba5c",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave27_ceiling_2026_12_09\\wave27_ceiling_summary.json",
+    "summary_sha256": "3daac232fc9f9e9c688942338dded2448b852533ef087b8d417c0d1469bb28a8"
+  },
+  "contrast": {
+    "wave26_p": 0.33266666666666667,
+    "wave26_p50": 35761.410413410515,
+    "wave27_p": 0.4266666666666667,
+    "wave27_p50": 54162.422270974435,
+    "wave27_success": true
+  }
+}
