@@ -1,0 +1,129 @@
+{
+  "handoff_id": "WAVE32-NONOIL-FOLD-DESKTOP",
+  "ts_hk": "2026-12-09 05:32:40",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "NONOIL_FOLD_FAIL_GATES",
+  "success_claim": false,
+  "sealed_success_claim": false,
+  "six_digit_claim": false,
+  "upgrade_shiwan_claim": false,
+  "gaps": {
+    "n_passers": 1,
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "best_c15": 86683.59902124069,
+    "best_gap": 13316.40097875931,
+    "w31_nearest_c15": 91960.60066732686,
+    "distance_summary_zh": "有非油 passer 但摺入後抗壓＋密封皆未過；最佳 c1.5≈86684"
+  },
+  "gates": {
+    "non_oil_measured": true,
+    "stress_joint_any": false,
+    "seal_core_any": false,
+    "both_any": false,
+    "gport_spirit_pass": true,
+    "success_claim": false,
+    "upgrade_shiwan_claim": false
+  },
+  "best": {
+    "id": "US500-MEANREV-NY-Z2-M48-TS96-RR2p5__tilt_full_plus_nonoil",
+    "passer": {
+      "cell_id": "US500-MEANREV-NY-Z2-M48-TS96-RR2p5",
+      "symbol": "US500",
+      "family": "atr-band-meanrev",
+      "e_r_oos": 0.07831475979232362,
+      "e_r_is": 0.008472253432271648,
+      "n_is": 242,
+      "evidence_sha256": "2858b3b417eb882620b1575bb5021605b8a88c3c8fb41a674793cb0b10d87bbe"
+    },
+    "mode": "tilt_full_plus_nonoil",
+    "combo_meta": {
+      "mode": "tilt_full_plus_nonoil",
+      "nonoil_cell": "US500-MEANREV-NY-Z2-M48-TS96-RR2p5",
+      "nonoil_symbol": "US500",
+      "nonoil_family": "atr-band-meanrev",
+      "nonoil_e_r_oos": 0.07831475979232362,
+      "nonoil_e_r_is": 0.008472253432271648,
+      "oil_mass_full": 8.954918108283648,
+      "kind": "TILT_FULL_OIL_PLUS_NONOIL",
+      "weights": {
+        "locked5_total": 5.0,
+        "ts96": 4.889413082880041,
+        "meanrev": 4.065505025403607,
+        "nonoil": 1.9667287975748171
+      },
+      "oil_mass": 8.954918108283648
+    },
+    "combo_e_r": 0.12330536638148595,
+    "stress": {
+      "combo_e_r": 0.12330536638148595,
+      "baseline": {
+        "p_hit_100k": 0.6938333333333333,
+        "final_p50": 175100.9452385738,
+        "final_p10": 17899.920456491644,
+        "p_hard_stop": 0.22816666666666666,
+        "er_mult": 3.0965837806445355,
+        "base_risk": 0.05,
+        "max_scale": 0.87,
+        "mdd_degrade_frac": 0.33,
+        "risk_taper_start_frac": 0.3,
+        "risk_taper_floor": 0.28,
+        "combo_e_r": 0.12330536638148595,
+        "vol_shrink": 1.0,
+        "beats_w27": true,
+        "p50_ge_100k": true,
+        "hard_ok": true
+      },
+      "cost_x1p5": {
+        "p_hit_100k": 0.5036666666666667,
+        "final_p50": 86683.59902124069,
+        "final_p10": 24537.99075192309,
+        "p_hard_stop": 0.03233333333333333,
+        "er_mult": 2.064389187096357,
+        "base_risk": 0.05,
+        "max_scale": 0.87,
+        "mdd_degrade_frac": 0.33,
+        "risk_taper_start_frac": 0.3,
+        "risk_taper_floor": 0.28,
+        "combo_e_r": 0.0822035775876573,
+        "vol_shrink": 1.0,
+        "beats_w27": true,
+        "p50_ge_100k": false,
+        "hard_ok": true
+      },
+      "joint_pass": false,
+      "gap_c15": 13316.40097875931
+    },
+    "seal": {
+      "calendar_core_ok": false,
+      "alt_seed_pass": false,
+      "oos_window_pass": false,
+      "thirds_pass_n": 2,
+      "thirds_ok": true,
+      "discovery_joint": false,
+      "discovery_c15_p50": 88395.66543978316,
+      "discovery_gap": 11604.334560216841
+    },
+    "nonoil_is_ratio": 0.10818207774292496,
+    "stress_joint_pass": false,
+    "seal_core_pass": false,
+    "stress_improved_vs_w31": false,
+    "seal_improved_vs_w31": false,
+    "both_gates_pass": false,
+    "claim_eligible": false
+  },
+  "wf_passers": [
+    {
+      "cell_id": "US500-MEANREV-NY-Z2-M48-TS96-RR2p5",
+      "symbol": "US500",
+      "family": "atr-band-meanrev",
+      "e_r_oos": 0.07831475979232362,
+      "e_r_is": 0.008472253432271648,
+      "n_is": 242
+    }
+  ]
+}

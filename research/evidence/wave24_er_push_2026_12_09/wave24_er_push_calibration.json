@@ -1,0 +1,659 @@
+{
+  "tag": "WAVE24_ER_PUSH_CALIBRATION",
+  "claim_id": "AC117-WAVE24-ER-PUSH-V1",
+  "ts_hk": "2026-12-09 03:14:22",
+  "RESEARCH_ONLY": true,
+  "production_mdd_gate_unchanged": 0.08,
+  "ENABLE": false,
+  "AllowSend": false,
+  "demo_two_week_continues": true,
+  "status": "NO_LARGER_LEVER_VS_WAVE23",
+  "success_claim": false,
+  "handoff_status": "PRESENT_WITH_PASSERS",
+  "handoff_path": "C:\\workspace\\a6cow\\research\\evidence\\wave24_er_push_2026_12_09\\wave24_edge_handoff.json",
+  "handoff_sha256": "729fadd461085a577de5edfbf4867e2a4f978dd0ec2272eff2c08407a219d3c1",
+  "upstream": {
+    "ac113_scan": "C:\\workspace\\a6cow\\research\\evidence\\relaxed_mdd_100k_theory_2026_12_09\\relaxed_mdd_100k_theory_scan.json",
+    "ac113_scan_sha256": "a0e6cf24bd3d0d2d18ea4b71de83e77278385a7ac8405b49b1245aea5e6796ce",
+    "ac115_summary_sha256": "2a60b123447025f2418e5e74b70865ef1f2d637317c7d800ede7061d9a305512",
+    "wave23_summary_sha256": "07a6544ce30942ea349487a972c73e9094177e1917d169134859749dc6c8acff"
+  },
+  "proxy": {
+    "e_r_combo_daily_oos": 0.03981980631437031,
+    "e_r_combo_daily_full": 0.057263683212682055,
+    "lines": [
+      {
+        "symbol": "EURUSD",
+        "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+        "n_is": 100,
+        "n_oos": 46,
+        "e_r_oos": 0.14330434782608242,
+        "e_r_is": 0.13394666666665256,
+        "trades_per_day_oos": 0.37398373983739835,
+        "trades_per_day_is": 0.4065040650406504
+      },
+      {
+        "symbol": "USTEC",
+        "cell_id": "USTEC-K0p15-TS120-SS1p25-RR1p800-AFNA",
+        "n_is": 108,
+        "n_oos": 37,
+        "e_r_oos": 0.04486062209757592,
+        "e_r_is": 0.16561980581790617,
+        "trades_per_day_oos": 0.3008130081300813,
+        "trades_per_day_is": 0.43902439024390244
+      },
+      {
+        "symbol": "XAUUSD",
+        "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+        "n_is": 127,
+        "n_oos": 57,
+        "e_r_oos": 0.10735535706669698,
+        "e_r_is": 0.10633517349454549,
+        "trades_per_day_oos": 0.4634146341463415,
+        "trades_per_day_is": 0.516260162601626
+      },
+      {
+        "symbol": "US30",
+        "cell_id": "US30-FRANK-LONG-N12-N14-SHORT-K0-ATRSTOP",
+        "n_is": 118,
+        "n_oos": 67,
+        "e_r_oos": 0.06635024935224397,
+        "e_r_is": 0.1650217003975145,
+        "trades_per_day_oos": 0.5447154471544715,
+        "trades_per_day_is": 0.4796747967479675
+      },
+      {
+        "symbol": "XAGUSD",
+        "cell_id": "XAGUSD-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+        "n_is": 141,
+        "n_oos": 63,
+        "e_r_oos": 0.05490951525595981,
+        "e_r_is": 0.13558083413863573,
+        "trades_per_day_oos": 0.5121951219512195,
+        "trades_per_day_is": 0.573170731707317
+      }
+    ],
+    "scheme": "EQUAL_WEIGHT_1_OVER_5"
+  },
+  "first_principles": {
+    "start": 10000.0,
+    "target": 100000.0,
+    "multiple": 10.0,
+    "trading_days": 756,
+    "required_cagr_approx": 1.1544346900318838,
+    "required_daily_log_return": 0.003045747477505352,
+    "required_daily_arith_return": 0.0030503904789602743,
+    "locked_e_r_daily_oos": 0.03981980631437031,
+    "locked_e_r_daily_full": 0.057263683212682055,
+    "required_base_risk_x_scale_at_oos_er": 0.07660485475187856,
+    "required_base_risk_x_scale_at_full_er": 0.053269197994667436,
+    "interpretation": "At locked OOS E_R, need ~base_risk×scale ≈ 0.077 every day with no hard-stop drag to hit 10× in expectation; MDD budget must absorb the path vol of that leverage."
+  },
+  "wave23_pin": {
+    "combo_e_r_oos": 0.050683158878230425,
+    "usoil_e_r_oos": 0.10499992169753103,
+    "usoil_cell": "USOIL-CONTROL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+    "under_40pct_risk5": {
+      "p_hit_100k": 0.17016666666666666,
+      "final_p10": 9344.633159322335,
+      "final_p50": 21175.260512745015
+    },
+    "mc_confirm": {
+      "scenario": "baseline",
+      "mdd_hard": 0.4,
+      "base_risk": 0.05,
+      "max_scale": 3.0,
+      "er_mult": 1.2728127926614177,
+      "n_paths": 6000,
+      "proxy_kind": "moment_matched_confirmation",
+      "summary": {
+        "n_paths": 6000.0,
+        "p_hit_100k": 0.16066666666666668,
+        "p_hard_stop": 0.9763333333333334,
+        "final_p10": 9455.621553285875,
+        "final_p50": 20853.94343953816,
+        "final_p90": 95168.9461483025,
+        "final_p95": 171382.7627436042,
+        "final_mean": 87168.71606891225,
+        "mdd_p50": 0.40628023392385015,
+        "mdd_p90": 0.42888411937074267,
+        "mdd_p95": 0.44800947308255273
+      },
+      "p_hit_100k": 0.16066666666666668,
+      "final_p10": 9455.621553285875,
+      "final_p50": 20853.94343953816,
+      "final_p90": 95168.9461483025,
+      "p_hard_stop": 0.9763333333333334,
+      "implied_combo_e_r_oos": 0.050683158878230425,
+      "label": "WAVE23_USOIL_EQUAL_1_6"
+    }
+  },
+  "schemes": [
+    {
+      "id": "EQUAL_LOCKED_5",
+      "n_lines": 1,
+      "weights": [
+        1.0
+      ],
+      "combo_e_r_oos": 0.03981980631437031,
+      "label": "AC115_BASE"
+    },
+    {
+      "id": "EQUAL_1_OVER_6_W23_USOIL",
+      "n_parts": 6,
+      "locked_slots": 5,
+      "passer_slots": 1,
+      "parts_e_r_oos": [
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.10499992169753103
+      ],
+      "combo_e_r_oos": 0.05068315887823043,
+      "accounting": "(5*e5 + sum(passers))/6",
+      "label": "WAVE23_PIN",
+      "usoil_cell": "USOIL-CONTROL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5"
+    },
+    {
+      "id": "EDGE_REWEIGHT_5",
+      "ok": true,
+      "weights": {
+        "EURUSD": 0.3,
+        "XAUUSD": 0.25,
+        "US30": 0.18,
+        "XAGUSD": 0.17,
+        "USTEC": 0.1
+      },
+      "combo_e_r_oos": 0.09559386830117364,
+      "label": "DISCRETE_BOOK_NOT_OPTIMIZED"
+    },
+    {
+      "id": "EDGE_REWEIGHT_5_PLUS_USOIL",
+      "ok": true,
+      "weights": {
+        "EURUSD": 0.26,
+        "XAUUSD": 0.22,
+        "US30": 0.14,
+        "XAGUSD": 0.14,
+        "USTEC": 0.08,
+        "USOIL": 0.16
+      },
+      "combo_e_r_oos": 0.09824251327401434,
+      "usoil_e_r_oos": 0.10499992169753103,
+      "label": "DISCRETE_BOOK_NOT_OPTIMIZED"
+    },
+    {
+      "id": "EQUAL_1_OVER_6_USOIL_VARIANT",
+      "n_parts": 6,
+      "locked_slots": 5,
+      "passer_slots": 1,
+      "parts_e_r_oos": [
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.19469548195123143
+      ],
+      "combo_e_r_oos": 0.06563241892051383,
+      "accounting": "(5*e5 + sum(passers))/6",
+      "label": "USOIL_RULE_VARIANT",
+      "cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5",
+      "variant": {
+        "symbol": "USOIL",
+        "cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5",
+        "role": "passer",
+        "n_is": 145,
+        "n_oos": 90,
+        "e_r_is": 0.03574843867702107,
+        "e_r_oos": 0.19469548195123143,
+        "pf_stress": 1.0858061114259812,
+        "pass": true,
+        "bars_sha256": "c6ee2555c2c75a7f853a602bc05a6ada1842fede8b9283a2e3e336824a113758",
+        "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave24_er_push_2026_12_09\\lines\\USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5_evidence.json",
+        "evidence_sha256": "a9d33c9c60d415800e181c79f8e4bc86a73f8d578e220d6427724fd855a2c683",
+        "fail_reason": null,
+        "hypothesis": "USOIL UKFIX discrete TS96 (longer hold)",
+        "runner": "xag_ukfix_both_n12_long_nyshort_k0",
+        "material_lift_vs_w23": true,
+        "lift_note": "OOS 0.1947 vs W23 0.1050 (×1.854)"
+      }
+    },
+    {
+      "id": "EDGE_REWEIGHT_5_PLUS_USOIL_VARIANT",
+      "ok": true,
+      "weights": {
+        "EURUSD": 0.26,
+        "XAUUSD": 0.22,
+        "US30": 0.14,
+        "XAGUSD": 0.14,
+        "USTEC": 0.08,
+        "USOIL": 0.16
+      },
+      "combo_e_r_oos": 0.11259380291460641,
+      "usoil_e_r_oos": 0.19469548195123143,
+      "label": "DISCRETE_BOOK_NOT_OPTIMIZED",
+      "cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5"
+    }
+  ],
+  "best_scheme": {
+    "id": "EQUAL_1_OVER_6_USOIL_VARIANT",
+    "n_parts": 6,
+    "locked_slots": 5,
+    "passer_slots": 1,
+    "parts_e_r_oos": [
+      0.03981980631437031,
+      0.03981980631437031,
+      0.03981980631437031,
+      0.03981980631437031,
+      0.03981980631437031,
+      0.19469548195123143
+    ],
+    "combo_e_r_oos": 0.06563241892051383,
+    "accounting": "(5*e5 + sum(passers))/6",
+    "label": "USOIL_RULE_VARIANT",
+    "cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5",
+    "variant": {
+      "symbol": "USOIL",
+      "cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5",
+      "role": "passer",
+      "n_is": 145,
+      "n_oos": 90,
+      "e_r_is": 0.03574843867702107,
+      "e_r_oos": 0.19469548195123143,
+      "pf_stress": 1.0858061114259812,
+      "pass": true,
+      "bars_sha256": "c6ee2555c2c75a7f853a602bc05a6ada1842fede8b9283a2e3e336824a113758",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave24_er_push_2026_12_09\\lines\\USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5_evidence.json",
+      "evidence_sha256": "a9d33c9c60d415800e181c79f8e4bc86a73f8d578e220d6427724fd855a2c683",
+      "fail_reason": null,
+      "hypothesis": "USOIL UKFIX discrete TS96 (longer hold)",
+      "runner": "xag_ukfix_both_n12_long_nyshort_k0",
+      "material_lift_vs_w23": true,
+      "lift_note": "OOS 0.1947 vs W23 0.1050 (×1.854)"
+    }
+  },
+  "usoil_variant": {
+    "symbol": "USOIL",
+    "cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5",
+    "role": "passer",
+    "n_is": 145,
+    "n_oos": 90,
+    "e_r_is": 0.03574843867702107,
+    "e_r_oos": 0.19469548195123143,
+    "pf_stress": 1.0858061114259812,
+    "pass": true,
+    "bars_sha256": "c6ee2555c2c75a7f853a602bc05a6ada1842fede8b9283a2e3e336824a113758",
+    "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave24_er_push_2026_12_09\\lines\\USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5_evidence.json",
+    "evidence_sha256": "a9d33c9c60d415800e181c79f8e4bc86a73f8d578e220d6427724fd855a2c683",
+    "fail_reason": null,
+    "hypothesis": "USOIL UKFIX discrete TS96 (longer hold)",
+    "runner": "xag_ukfix_both_n12_long_nyshort_k0",
+    "material_lift_vs_w23": true,
+    "lift_note": "OOS 0.1947 vs W23 0.1050 (×1.854)"
+  },
+  "new_market_passers": [],
+  "fail_table": [
+    {
+      "cell_id": "UKOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+      "symbol": "UKOIL",
+      "n_is": 170,
+      "e_r_is": -0.0972289650738319,
+      "e_r_oos": 0.18643258956265907,
+      "fail_reason": "e_r_is<=0 (-0.0972)"
+    },
+    {
+      "cell_id": "XNGUSD-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+      "symbol": "XNGUSD",
+      "n_is": 179,
+      "e_r_is": -0.30936149376761435,
+      "e_r_oos": -0.4575714648941195,
+      "fail_reason": "e_r_is<=0 (-0.3094)"
+    },
+    {
+      "cell_id": "EURJPY-ASIA-LONG-HANDOFF-SHORT-K0-TS72-RR2p5",
+      "symbol": "EURJPY",
+      "n_is": 129,
+      "e_r_is": -0.023660184052154507,
+      "e_r_oos": -0.36455129593541186,
+      "fail_reason": "e_r_is<=0 (-0.0237)"
+    },
+    {
+      "cell_id": "EURJPY-FRANK-LOND-LONG-NYSHORT-K0-TS72-RR2p5",
+      "symbol": "EURJPY",
+      "n_is": 159,
+      "e_r_is": -0.006005124621717053,
+      "e_r_oos": -0.36750208855483557,
+      "fail_reason": "e_r_is<=0 (-0.0060)"
+    },
+    {
+      "cell_id": "AUDJPY-ASIA-LONG-HANDOFF-SHORT-K0-TS72-RR2p5",
+      "symbol": "AUDJPY",
+      "n_is": 118,
+      "e_r_is": -0.0997556574077238,
+      "e_r_oos": -0.3411281473600601,
+      "fail_reason": "e_r_is<=0 (-0.0998)"
+    },
+    {
+      "cell_id": "AUS200-ASIA-LONG-HANDOFF-SHORT-K0-TS72-RR2p5",
+      "symbol": "AUS200",
+      "n_is": 137,
+      "e_r_is": -0.12678753063327255,
+      "e_r_oos": -0.4046008426571744,
+      "fail_reason": "e_r_is<=0 (-0.1268)"
+    },
+    {
+      "cell_id": "AUS200-FRANK-LONG-N12-N14-SHORT-K0-TS36",
+      "symbol": "AUS200",
+      "n_is": 106,
+      "e_r_is": -0.10176097135831924,
+      "e_r_oos": -0.10531936414967318,
+      "fail_reason": "e_r_is<=0 (-0.1018)"
+    },
+    {
+      "cell_id": "EURGBP-FRANK-LOND-LONG-NYSHORT-K0-TS72-RR2p5",
+      "symbol": "EURGBP",
+      "n_is": 174,
+      "e_r_is": -0.2615489874109981,
+      "e_r_oos": -0.39281135531131867,
+      "fail_reason": "e_r_is<=0 (-0.2615)"
+    },
+    {
+      "cell_id": "USDCHF-FRANK-LOND-LONG-NYSHORT-K0-TS72-RR2p5",
+      "symbol": "USDCHF",
+      "n_is": 163,
+      "e_r_is": -0.23478785590680937,
+      "e_r_oos": -0.26861620512811213,
+      "fail_reason": "e_r_is<=0 (-0.2348)"
+    },
+    {
+      "cell_id": "EURCHF-FRANK-LOND-LONG-NYSHORT-K0-TS72-RR2p5",
+      "symbol": "EURCHF",
+      "n_is": 157,
+      "e_r_is": 0.10571041823122422,
+      "e_r_oos": -0.01835537835158203,
+      "fail_reason": "e_r_oos<=0 (-0.0184)"
+    },
+    {
+      "cell_id": "ETHUSD-ASIA-LONG-HANDOFF-SHORT-K0-TS72-RR2p5",
+      "symbol": "ETHUSD",
+      "n_is": 97,
+      "e_r_is": -0.1497818823978045,
+      "e_r_oos": 0.020438303099074358,
+      "fail_reason": "n_is<100 (97)"
+    }
+  ],
+  "primary_baseline_40pct": {
+    "pack": "MDD40% / risk5% / scale≤3 / er×1",
+    "p_hit_100k": 0.139,
+    "final_p10": 9161.506317121995,
+    "final_p50": 20575.658712028977,
+    "source": "AC-115 primary"
+  },
+  "mc": {
+    "n_paths": 6000,
+    "rng_seed": 2026120924,
+    "baseline_er1": {
+      "scenario": "baseline",
+      "mdd_hard": 0.4,
+      "base_risk": 0.05,
+      "max_scale": 3.0,
+      "er_mult": 1.0,
+      "n_paths": 6000,
+      "proxy_kind": "moment_matched_confirmation",
+      "summary": {
+        "n_paths": 6000.0,
+        "p_hit_100k": 0.1285,
+        "p_hard_stop": 0.872,
+        "final_p10": 8906.293497907975,
+        "final_p50": 19423.073947533365,
+        "final_p90": 76335.32172756559,
+        "final_p95": 136236.97295102337,
+        "final_mean": 44877.08958560653,
+        "mdd_p50": 0.40434801318512487,
+        "mdd_p90": 0.4266381606998436,
+        "mdd_p95": 0.44265491501095544
+      },
+      "p_hit_100k": 0.1285,
+      "final_p10": 8906.293497907975,
+      "final_p50": 19423.073947533365,
+      "final_p90": 76335.32172756559,
+      "p_hard_stop": 0.872
+    },
+    "wave23_foldin": {
+      "scenario": "baseline",
+      "mdd_hard": 0.4,
+      "base_risk": 0.05,
+      "max_scale": 3.0,
+      "er_mult": 1.2728127926614177,
+      "n_paths": 6000,
+      "proxy_kind": "moment_matched_confirmation",
+      "summary": {
+        "n_paths": 6000.0,
+        "p_hit_100k": 0.16066666666666668,
+        "p_hard_stop": 0.9763333333333334,
+        "final_p10": 9455.621553285875,
+        "final_p50": 20853.94343953816,
+        "final_p90": 95168.9461483025,
+        "final_p95": 171382.7627436042,
+        "final_mean": 87168.71606891225,
+        "mdd_p50": 0.40628023392385015,
+        "mdd_p90": 0.42888411937074267,
+        "mdd_p95": 0.44800947308255273
+      },
+      "p_hit_100k": 0.16066666666666668,
+      "final_p10": 9455.621553285875,
+      "final_p50": 20853.94343953816,
+      "final_p90": 95168.9461483025,
+      "p_hard_stop": 0.9763333333333334,
+      "implied_combo_e_r_oos": 0.050683158878230425,
+      "label": "WAVE23_USOIL_EQUAL_1_6"
+    },
+    "wave24_best_risk5": {
+      "scenario": "baseline",
+      "mdd_hard": 0.4,
+      "base_risk": 0.05,
+      "max_scale": 3.0,
+      "er_mult": 1.6482355138133402,
+      "n_paths": 6000,
+      "proxy_kind": "moment_matched_confirmation",
+      "summary": {
+        "n_paths": 6000.0,
+        "p_hit_100k": 0.16433333333333333,
+        "p_hard_stop": 0.9988333333333334,
+        "final_p10": 8900.168293434856,
+        "final_p50": 20600.272139483437,
+        "final_p90": 89317.44781011311,
+        "final_p95": 163673.10969869737,
+        "final_mean": 68088.74630697731,
+        "mdd_p50": 0.40859403827958496,
+        "mdd_p90": 0.43455331203974384,
+        "mdd_p95": 0.4512273276894973
+      },
+      "p_hit_100k": 0.16433333333333333,
+      "final_p10": 8900.168293434856,
+      "final_p50": 20600.272139483437,
+      "final_p90": 89317.44781011311,
+      "p_hard_stop": 0.9988333333333334,
+      "implied_combo_e_r_oos": 0.06563241892051383,
+      "scheme_id": "EQUAL_1_OVER_6_USOIL_VARIANT",
+      "label": "WAVE24_EQUAL_1_OVER_6_USOIL_VARIANT"
+    },
+    "scheme_mcs_risk5": [
+      {
+        "scheme_id": "EQUAL_LOCKED_5",
+        "combo_e_r_oos": 0.03981980631437031,
+        "er_mult": 1.0,
+        "p_hit_100k": 0.13133333333333333,
+        "final_p50": 19394.162331999392,
+        "p_hard_stop": 0.875
+      },
+      {
+        "scheme_id": "EQUAL_1_OVER_6_W23_USOIL",
+        "combo_e_r_oos": 0.05068315887823043,
+        "er_mult": 1.272812792661418,
+        "p_hit_100k": 0.1555,
+        "final_p50": 20993.031391924567,
+        "p_hard_stop": 0.9748333333333333
+      },
+      {
+        "scheme_id": "EDGE_REWEIGHT_5",
+        "combo_e_r_oos": 0.09559386830117364,
+        "er_mult": 2.4006613077541616,
+        "p_hit_100k": 0.1165,
+        "final_p50": 16256.47813947815,
+        "p_hard_stop": 1.0
+      },
+      {
+        "scheme_id": "EDGE_REWEIGHT_5_PLUS_USOIL",
+        "combo_e_r_oos": 0.09824251327401434,
+        "er_mult": 2.467177075106974,
+        "p_hit_100k": 0.11116666666666666,
+        "final_p50": 16100.253488300357,
+        "p_hard_stop": 1.0
+      },
+      {
+        "scheme_id": "EQUAL_1_OVER_6_USOIL_VARIANT",
+        "combo_e_r_oos": 0.06563241892051383,
+        "er_mult": 1.6482355138133402,
+        "p_hit_100k": 0.16433333333333333,
+        "final_p50": 20600.272139483437,
+        "p_hard_stop": 0.9988333333333334
+      },
+      {
+        "scheme_id": "EDGE_REWEIGHT_5_PLUS_USOIL_VARIANT",
+        "combo_e_r_oos": 0.11259380291460641,
+        "er_mult": 2.8275828874128193,
+        "p_hit_100k": 0.1015,
+        "final_p50": 15106.369683606825,
+        "p_hard_stop": 1.0
+      }
+    ],
+    "top_combo_risk1": {
+      "scenario": "baseline",
+      "mdd_hard": 0.4,
+      "base_risk": 0.01,
+      "max_scale": 3.0,
+      "er_mult": 2.8275828874128193,
+      "n_paths": 6000,
+      "proxy_kind": "moment_matched_confirmation",
+      "summary": {
+        "n_paths": 6000.0,
+        "p_hit_100k": 0.2395,
+        "p_hard_stop": 0.033166666666666664,
+        "final_p10": 19624.617173193292,
+        "final_p50": 48420.38081997214,
+        "final_p90": 152367.78399024624,
+        "final_p95": 209638.1048289672,
+        "final_mean": 72666.23208562608,
+        "mdd_p50": 0.25162505796270784,
+        "mdd_p90": 0.3678296799114663,
+        "mdd_p95": 0.39213337122350644
+      },
+      "p_hit_100k": 0.2395,
+      "final_p10": 19624.617173193292,
+      "final_p50": 48420.38081997214,
+      "final_p90": 152367.78399024624,
+      "p_hard_stop": 0.033166666666666664,
+      "implied_combo_e_r_oos": 0.11259380291460641,
+      "scheme_id": "EDGE_REWEIGHT_5_PLUS_USOIL_VARIANT"
+    },
+    "wave23_risk1": {
+      "scenario": "baseline",
+      "mdd_hard": 0.4,
+      "base_risk": 0.01,
+      "max_scale": 3.0,
+      "er_mult": 1.2728127926614177,
+      "n_paths": 6000,
+      "proxy_kind": "moment_matched_confirmation",
+      "summary": {
+        "n_paths": 6000.0,
+        "p_hit_100k": 0.0,
+        "p_hard_stop": 0.0,
+        "final_p10": 11863.583997173924,
+        "final_p50": 14561.080924405047,
+        "final_p90": 19016.524098447517,
+        "final_p95": 20810.84039631293,
+        "final_mean": 15118.487056353266,
+        "mdd_p50": 0.09024643428768307,
+        "mdd_p90": 0.13493795388377225,
+        "mdd_p95": 0.15096985621660358
+      },
+      "p_hit_100k": 0.0,
+      "final_p10": 11863.583997173924,
+      "final_p50": 14561.080924405047,
+      "final_p90": 19016.524098447517,
+      "p_hard_stop": 0.0,
+      "implied_combo_e_r_oos": 0.050683158878230425
+    },
+    "lever_map_explosive_risk5": {
+      "vs_pack_baseline_er1": {
+        "p_hit_100k": 0.1285,
+        "final_p50": 19423.073947533365,
+        "final_p10": 8906.293497907975
+      },
+      "best_er_mult_by_p_hit": {
+        "er_mult": 1.5,
+        "implied_oos_e_r": 0.05972970947155546,
+        "p_hit_100k": 0.15966666666666668,
+        "final_p10": 8858.771143509624,
+        "final_p50": 20557.125202514388,
+        "p_hard_stop": 0.9946666666666667
+      },
+      "best_er_mult_by_p50": {
+        "er_mult": 1.25,
+        "implied_oos_e_r": 0.04977475789296289,
+        "p_hit_100k": 0.15916666666666668,
+        "final_p10": 9271.845861769483,
+        "final_p50": 20938.13341752103,
+        "p_hard_stop": 0.9715
+      },
+      "first_er_mult_p_hit_ge_20pct": null,
+      "first_er_mult_p_hit_ge_30pct": null,
+      "first_er_mult_p50_ge_40k": null,
+      "first_er_mult_p50_ge_100k": null,
+      "first_er_mult_p50_ge_2x_baseline": null,
+      "note": "er_mult is applied to locked five-line daily-R moments. It is a HYPOTHETICAL durable-E_R lever until handoff proves it."
+    }
+  },
+  "deltas_vs_wave23": {
+    "delta_combo_e_r_best_pack": 0.014949260042283405,
+    "delta_p_hit_100k_risk5_vs_mc": 0.0036666666666666514,
+    "delta_p50_risk5_vs_mc": -253.67130005472427,
+    "delta_p_hit_100k_risk5_vs_pin": -0.005833333333333329,
+    "delta_p50_risk5_vs_pin": -574.9883732615781,
+    "wave23_pin_p": 0.17016666666666666,
+    "wave23_pin_p50": 21175.260512745015,
+    "pack_lift": false,
+    "risk1_lift": false,
+    "delta_p_risk1_equal_variant": 0.0,
+    "delta_p50_risk1_equal_variant": 3354.176820279099,
+    "equal_variant_risk1": {
+      "p_hit_100k": 0.0,
+      "final_p50": 17915.257744684146
+    },
+    "has_new_edge": true,
+    "line_er_proof": true,
+    "top_combo_e_r_oos": 0.11259380291460641,
+    "note": "pack_lift judged vs Wave23 headline pin under MDD40%/risk5%. risk1_lift only for EQUAL_1_OVER_6 variant vs W23 equal — EDGE_REWEIGHT toys excluded from success_claim."
+  },
+  "next_lever_proven": null,
+  "one_liner_zh": "Wave24：基線 AC-115 P≈13.9%/p50≈20576；Wave23+USOIL P≈17.0%/p50≈21175。 USOIL變體線證 USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5 OOS≈0.195（vs W23≈0.105）； risk5最佳包 P≈16.4%/p50≈20600（ΔP vs W23針 -0.6%／Δp50 -575）；等權變體 risk1% P≈0.0%。 線 E_R 有升但爆發包 P／p50 未明顯拉高 → 唔報成功。 新市 passer=0／FAIL=11。 中位仍遠未 100k。唔改生產 8%。ENABLE=false。",
+  "honesty": [
+    "RESEARCH_ONLY — 唔改生產 Portfolio MDD 8%／LOCKFILE／EVENTS",
+    "唔假造新市場粗切 WF 數字",
+    "MC er_mult／reweight＝會計＋moment-matched；≠密封 OOS／G-PORT",
+    "ENABLE=false；AllowSend=false；Demo 兩週繼續",
+    "expectation ≠ guarantee",
+    "達標先報：要有比 Wave23 更大嘅可重播槓桿先 success_claim",
+    "中位未到 100k 唔報中位達標"
+  ],
+  "gaps_remaining": [
+    "p50≥100k 未達",
+    "密封 E_R／G-11-14／G-PORT 未因本波重裁",
+    "corr 矩陣對新 passer 未完整針",
+    "reweight 未過正式閘、未寫入生產"
+  ]
+}
