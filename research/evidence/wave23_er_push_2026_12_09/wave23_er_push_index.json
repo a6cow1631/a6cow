@@ -1,0 +1,26 @@
+{
+  "tag": "WAVE23_ER_PUSH_INDEX",
+  "ts_hk": "2026-12-09 03:01:39",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "SCAFFOLD_PENDING_LOCAL_BACKTEST",
+  "success_claim": false,
+  "headline_one_liner_zh": "Wave23 腳手架：基線 40%+risk5% P(≥100k)≈13.9%、p50≈20576（AC-115）。 真 bar 第六線／新 edge **未交**（等本機 worker）。 MC 地圖：risk5% 硬抬 E_R 會撞硬停；risk1%+持久 E_R×3.0 → P≳20%／p50≈57209；p50≥100k 約需 ×4.0（假想）。 唔改生產 8%。ENABLE=false。",
+  "files": {
+    "calibration": "/agent/repos/a6cow/research/evidence/wave23_er_push_2026_12_09/wave23_er_push_calibration.json",
+    "calibration_sha256": "ea41c80668d9103dbbf5b02f85b997ecebc210d317b8901d19782647af73aa28",
+    "summary": "/agent/repos/a6cow/research/evidence/wave23_er_push_2026_12_09/wave23_er_push_summary.json",
+    "summary_sha256": "19f1a39276abb66cfc613832a00f0d02cf915f6316ea7727d2179da9050ec114",
+    "handoff_schema": "/agent/repos/a6cow/research/evidence/wave23_er_push_2026_12_09/wave23_sixth_line_handoff.schema.json",
+    "handoff": null,
+    "handoff_status": "ABSENT"
+  },
+  "contrast_vs_ac115": {
+    "ac115_p_hit_100k": 0.139,
+    "ac115_p50": 20575.658712028977,
+    "ac115_p10": 9161.506317121995,
+    "wave23_success": false,
+    "wave23_next_lever": null
+  }
+}
