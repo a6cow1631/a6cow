@@ -1,0 +1,198 @@
+{
+  "stamp": "20261208T110706Z",
+  "contaminants": [
+    {
+      "source": "window_pin_84905f7d",
+      "status": "CLEARED_AS_GATE_SOURCE",
+      "evidence": "live JSON rebuilt from MT5 CopyRates M1 on this terminal; not_copied_from.window_pin declared; sha != window pin"
+    },
+    {
+      "source": "marketing_mean_pages",
+      "status": "NOT_USED",
+      "evidence": "spread_source = mt5_copy_rates M1; no marketing scrape in export scripts"
+    },
+    {
+      "source": "lost_written_live_12830b85",
+      "status": "NOT_INVENTED",
+      "evidence": "new live sha used; lost pin remains MISSING"
+    }
+  ],
+  "remaining_risks": [
+    {
+      "key": "XAUUSD",
+      "risk": "prior_imputed_hours_in_live_json",
+      "hours": [
+        22
+      ],
+      "note": "imputation is disclosed; not marketing; still a Review item for gate purity"
+    },
+    {
+      "key": "US30",
+      "risk": "prior_imputed_hours_in_live_json",
+      "hours": [
+        22
+      ],
+      "note": "imputation is disclosed; not marketing; still a Review item for gate purity"
+    },
+    {
+      "key": "USTEC",
+      "risk": "prior_imputed_hours_in_live_json",
+      "hours": [
+        22
+      ],
+      "note": "imputation is disclosed; not marketing; still a Review item for gate purity"
+    }
+  ],
+  "burn_table": [
+    {
+      "key": "EURUSD",
+      "broker_symbol": "EURUSDm",
+      "m1_days_requested": 30,
+      "m1_bars": 43200,
+      "burn_day_count": 37,
+      "span": {
+        "first": "2026-10-27",
+        "last": "2026-12-08",
+        "n_calendar_days": 37
+      },
+      "m1_med_pts": 8.0,
+      "m1_p90_pts": 8.0,
+      "tick_n": 21663,
+      "tick_med_pts": 5.999999999994897,
+      "live_tick_med_pts": 5.999999999994897,
+      "live_tick_n": 60
+    },
+    {
+      "key": "GBPUSD",
+      "broker_symbol": "GBPUSDm",
+      "m1_days_requested": 30,
+      "m1_bars": 43200,
+      "burn_day_count": 37,
+      "span": {
+        "first": "2026-10-27",
+        "last": "2026-12-08",
+        "n_calendar_days": 37
+      },
+      "m1_med_pts": 10.0,
+      "m1_p90_pts": 10.0,
+      "tick_n": 28909,
+      "tick_med_pts": 8.000000000008,
+      "live_tick_med_pts": 8.000000000008,
+      "live_tick_n": 60
+    },
+    {
+      "key": "USDJPY",
+      "broker_symbol": "USDJPYm",
+      "m1_days_requested": 30,
+      "m1_bars": 43200,
+      "burn_day_count": 37,
+      "span": {
+        "first": "2026-10-27",
+        "last": "2026-12-08",
+        "n_calendar_days": 37
+      },
+      "m1_med_pts": 10.0,
+      "m1_p90_pts": 10.0,
+      "tick_n": 25758,
+      "tick_med_pts": 9.999999999990905,
+      "live_tick_med_pts": 10.000000000019327,
+      "live_tick_n": 60
+    },
+    {
+      "key": "XAUUSD",
+      "broker_symbol": "XAUUSDm",
+      "m1_days_requested": 30,
+      "m1_bars": 43200,
+      "burn_day_count": 33,
+      "span": {
+        "first": "2026-10-23",
+        "last": "2026-12-08",
+        "n_calendar_days": 40
+      },
+      "m1_med_pts": 240.0,
+      "m1_p90_pts": 240.0,
+      "tick_n": 172589,
+      "tick_med_pts": 199.9999999998181,
+      "live_tick_med_pts": 199.9999999998181,
+      "live_tick_n": 60
+    },
+    {
+      "key": "XAGUSD",
+      "broker_symbol": "XAGUSDm",
+      "m1_days_requested": 30,
+      "m1_bars": 43200,
+      "burn_day_count": 34,
+      "span": {
+        "first": "2026-10-23",
+        "last": "2026-12-08",
+        "n_calendar_days": 40
+      },
+      "m1_med_pts": 25.0,
+      "m1_p90_pts": 25.0,
+      "tick_n": 69221,
+      "tick_med_pts": 17.000000000003013,
+      "live_tick_med_pts": 17.000000000003013,
+      "live_tick_n": 60
+    },
+    {
+      "key": "US30",
+      "broker_symbol": "US30m",
+      "m1_days_requested": 30,
+      "m1_bars": 43200,
+      "burn_day_count": 40,
+      "span": {
+        "first": "2026-10-23",
+        "last": "2026-12-08",
+        "n_calendar_days": 40
+      },
+      "m1_med_pts": 13.0,
+      "m1_p90_pts": 13.0,
+      "tick_n": 65518,
+      "tick_med_pts": 12.999999999956344,
+      "live_tick_med_pts": 12.999999999956344,
+      "live_tick_n": 60
+    },
+    {
+      "key": "USTEC",
+      "broker_symbol": "USTECm",
+      "m1_days_requested": 30,
+      "m1_bars": 43200,
+      "burn_day_count": 40,
+      "span": {
+        "first": "2026-10-23",
+        "last": "2026-12-08",
+        "n_calendar_days": 40
+      },
+      "m1_med_pts": 112.0,
+      "m1_p90_pts": 112.0,
+      "tick_n": 277017,
+      "tick_med_pts": 90.00000000014552,
+      "live_tick_med_pts": 89.99999999978172,
+      "live_tick_n": 60
+    }
+  ],
+  "extension": {
+    "prior_spread_days": 20,
+    "now_spread_days": 30,
+    "prior_live_tick_rounds": 20,
+    "now_live_tick_rounds": 60,
+    "tick_window_h": 12
+  },
+  "review_package": {
+    "id": "SPREAD-REVIEW-DECONTAM-2026-12-08",
+    "status": "WRITTEN_FOR_REVIEW",
+    "verdict_by_worker": "EVIDENCE_READY_NOT_SELF_PASS",
+    "findings": [
+      "M1 burn extended to 30d request; min burn_day_count across symbols = 33",
+      "Live tick continuation extended to 60s window; read-only; no orders",
+      "Window pin / marketing / lost-pin invent = cleared as gate sources",
+      "Imputed/thin/missing UTC hours remain disclosed risks — not hidden",
+      "NY-hour tables remain assumption (ny_hour_tables_are_assumption) — UTC hour tables are the enforceable axis"
+    ],
+    "gate_recommendation": "PASS_ONLY_AFTER_INDEPENDENT_REVIEW",
+    "still_blocks_auto_closable_until_review_pass": true
+  },
+  "worker_self_pass": false,
+  "sample_extended_ok": true,
+  "min_burn_day_count": 33
+}
