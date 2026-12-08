@@ -1,0 +1,14 @@
+{
+  "sha256": "73180a6058924c66083ac282dc97b732729807d6d626bd5e33339d14e6f0987c",
+  "bytes": 39798,
+  "path": "C:\\workspace\\a6cow\\lib\\a6cost\\exness_cost_params_v1.json",
+  "updated_utc": "2026-12-08T10:56:10Z",
+  "stamp": "20261208T105547Z",
+  "source": "apply_quadrant_fill_to_a6cost.py",
+  "prior_note": "base was live rebuild 2294b1cd\u2026; this revision appends swap snapshot #2 + quadrant provenance",
+  "G6": "OPEN",
+  "closable": false,
+  "ENABLE": false,
+  "quadrant_pack": "C:\\workspace\\a6cow\\lib\\a6cost\\provenance\\quadrant_fill_20261208T105547Z.json",
+  "quadrant_pack_sha256": "3d33afb751855a4dff9b133b1f4685db12f472665b89fc858f1dec23e015fcd2"
+}

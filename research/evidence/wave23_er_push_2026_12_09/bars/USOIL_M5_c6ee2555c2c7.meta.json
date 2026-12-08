@@ -1,0 +1,17 @@
+{
+  "symbol_key": "USOIL",
+  "broker_symbol": "USOILm",
+  "timeframe": "M5",
+  "n_bars": 100000,
+  "time_first_utc": "2025-07-09T00:20:00Z",
+  "time_last_utc": "2026-12-08T19:05:00Z",
+  "bars_sha256": "c6ee2555c2c75a7f853a602bc05a6ada1842fede8b9283a2e3e336824a113758",
+  "cache_path": "C:\\workspace\\a6cow\\research\\evidence\\wave23_er_push_2026_12_09\\bars\\USOIL_M5_c6ee2555c2c7.npz",
+  "source": "MT5_LIVE_COPY_RATES_CHUNKED",
+  "fetched_at_utc": "2026-12-08T19:07:04Z",
+  "terminal_path": "C:\\Program Files\\MetaTrader 5 EXNESS\\terminal64.exe",
+  "account_login_masked": "27*****18",
+  "account_server": "Exness-MT5Trial5",
+  "ENABLE": false,
+  "AllowSend": false
+}
