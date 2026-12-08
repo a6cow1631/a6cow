@@ -1,0 +1,17 @@
+{
+  "symbol_key": "UK100",
+  "broker_symbol": "UK100m",
+  "timeframe": "M5",
+  "n_bars": 100000,
+  "time_first_utc": "2025-06-29T22:30:00Z",
+  "time_last_utc": "2026-12-08T19:05:00Z",
+  "bars_sha256": "49c99733ff079a25c09545315d53b8eb964a60289f5fe49448df96d475a9456e",
+  "cache_path": "C:\\workspace\\a6cow\\research\\evidence\\wave23_er_push_2026_12_09\\bars\\UK100_M5_49c99733ff07.npz",
+  "source": "MT5_LIVE_COPY_RATES_CHUNKED",
+  "fetched_at_utc": "2026-12-08T19:07:01Z",
+  "terminal_path": "C:\\Program Files\\MetaTrader 5 EXNESS\\terminal64.exe",
+  "account_login_masked": "27*****18",
+  "account_server": "Exness-MT5Trial5",
+  "ENABLE": false,
+  "AllowSend": false
+}

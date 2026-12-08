@@ -1,0 +1,24 @@
+{
+  "tag": "EXPLOSIVE_40PCT_MAINTRACK_INDEX",
+  "ts_hk": "2026-12-09 02:54:33",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "headline_one_liner_zh": "對照 8%：P(≥100k)=0.000、p50≈12350、p10≈9745；爆發 40%＋risk5%：P≈0.139、p50≈20576、p10≈9162。達「有機會」門檻（P≥10%）；中位仍未到 100k。期望≠保證。唔改生產閘。",
+  "opportunity_met": true,
+  "median_hit_100k": false,
+  "files": {
+    "calibration": "/workspace/research/evidence/explosive_40pct_maintrack_2026_12_09/explosive_40pct_maintrack_calibration.json",
+    "calibration_sha256": "922c43b7602f5cc6575b08a0f8855cd962f6569d72ebce4d912b9b0a7a97a80e",
+    "summary": "/workspace/research/evidence/explosive_40pct_maintrack_2026_12_09/explosive_40pct_maintrack_summary.json",
+    "summary_sha256": "7d2632a1ab90787d4f5e7eac091039dd03c250e89f83a43ec7ade47be6a4c4ab"
+  },
+  "contrast": {
+    "control_p_hit_100k": 0.0,
+    "control_p10": 9744.743810327604,
+    "control_p50": 12350.181314644677,
+    "explosive_p_hit_100k": 0.139,
+    "explosive_p10": 9161.506317121995,
+    "explosive_p50": 20575.658712028977
+  }
+}
