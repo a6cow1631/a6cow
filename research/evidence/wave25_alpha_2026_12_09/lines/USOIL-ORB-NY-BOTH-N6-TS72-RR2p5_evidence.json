@@ -1,0 +1,74 @@
+{
+  "hypothesis_id": "H-W25-USOIL-ORB-NY-BOTH-N6-TS72-RR2p5-20261209-DRAFT",
+  "symbol": "USOIL",
+  "cell_id": "USOIL-ORB-NY-BOTH-N6-TS72-RR2p5",
+  "family": "session-orb-continuation",
+  "runner": "session_orb_continuation",
+  "n_is": 243,
+  "n_oos": 123,
+  "e_r_is": -0.1962663289904874,
+  "e_r_oos": -0.13888953636681448,
+  "pf_stress_is": 0.6372877218139787,
+  "pf_stress_oos": 0.7840761266213985,
+  "bars_n": 100000,
+  "bars_sha256": "c6ee2555c2c75a7f853a602bc05a6ada1842fede8b9283a2e3e336824a113758",
+  "cost_stress_mult": 1.5,
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_AND_OOS_E_R_STRESS_LE_0",
+    "candidate_pass": false
+  },
+  "params_used": {
+    "k_beyond_atr": 0.0,
+    "atr_len": 14,
+    "stop_distance_price": 0.7024752475250275,
+    "take_distance_price": 1.756188118812569,
+    "time_stop_bars": 72,
+    "rr_overlay": 2.5,
+    "side_mode": "both",
+    "orb_hours": [
+      13,
+      14
+    ],
+    "entry_hours": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "orb_bars": 6,
+    "stop_rule": "ATR_MATCHED_EURUSD_WAVE10_THEN_RR_2p5",
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.0002885714285712889,
+      "local_atr_med": 0.13514285714284466,
+      "stop_over_atr_eurusd": 5.1980198019827135,
+      "take_over_atr_eurusd": 8.663366336637857,
+      "stop_atr_raw": 0.7024752475250275,
+      "stop_floor_cost": 0.11249999999996846,
+      "stop_distance_price": 0.7024752475250275,
+      "take_distance_price": 1.1707920792083795,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.5,
+      "take_after_rr": 1.756188118812569
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "USOIL",
+      "cost_rt_med": 0.015999999999995795,
+      "cost_rt_stress_1x": 0.02999999999999159,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 0.04499999999998738,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "is_oos_formal_gate_opened": false,
+  "g_11_14_pass": false,
+  "kind": "COARSE_WF_IS_OOS_ROUGH_CUT_NOT_SEALED",
+  "wave": 25
+}

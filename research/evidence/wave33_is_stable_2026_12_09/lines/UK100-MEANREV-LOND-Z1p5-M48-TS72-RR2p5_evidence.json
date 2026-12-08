@@ -1,0 +1,85 @@
+{
+  "hypothesis_id": "H-W33-UK100-MEANREV-LOND-Z1p5-M48-TS72-RR2p5-20261209-DRAFT",
+  "symbol": "UK100",
+  "cell_id": "UK100-MEANREV-LOND-Z1p5-M48-TS72-RR2p5",
+  "family": "atr-band-meanrev",
+  "runner": "atr_band_meanrev",
+  "n_is": 243,
+  "n_oos": 125,
+  "e_r_is": -0.46395417196451016,
+  "e_r_oos": -0.38580140273163643,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": -0.46395417196451016,
+    "e_r_oos": -0.38580140273163643,
+    "n_is": 243,
+    "is_ratio": null,
+    "oos_keep": null,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "e_is<=0 (-0.4640)",
+      "e_oos<=0 (-0.3858)"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "coarse_old_pass": false,
+  "bars_n": 100000,
+  "bars_sha256": "aa1dbf7904fa2483ce84b96fe3b314609d3548ce8130cf5d4574787c20939c27",
+  "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave23_er_push_2026_12_09\\bars",
+  "cost_stress_mult": 1.5,
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_AND_OOS_E_R_STRESS_LE_0"
+  },
+  "params_used": {
+    "atr_len": 14,
+    "mid_len": 48,
+    "z_k": 1.5,
+    "stop_atr_mult": 1.0,
+    "side_mode": "both",
+    "signal_hours": [
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "stop_distance_price": 67.72499999999998,
+    "take_distance_price": 169.31249999999994,
+    "time_stop_bars": 72,
+    "rr_overlay": 2.5,
+    "stop_rule": "ATR_MATCHED_EURUSD_WAVE10_THEN_RR_2p5",
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.0002885714285712889,
+      "local_atr_med": 5.252857142859804,
+      "stop_over_atr_eurusd": 5.1980198019827135,
+      "take_over_atr_eurusd": 8.663366336637857,
+      "stop_atr_raw": 27.304455445571598,
+      "stop_floor_cost": 67.72499999999998,
+      "stop_distance_price": 67.72499999999998,
+      "take_distance_price": 112.87499999999999,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.5,
+      "take_after_rr": 169.31249999999994
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "UK100",
+      "cost_rt_med": 9.459999999999999,
+      "cost_rt_stress_1x": 18.06,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 27.089999999999996,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 33
+}

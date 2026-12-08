@@ -1,0 +1,106 @@
+{
+  "hypothesis_id": "H-W23-USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5-20261209-DRAFT",
+  "symbol": "USOIL",
+  "cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+  "runner": "xag_ukfix_both_n12_long_nyshort_k0",
+  "n_is": 145,
+  "n_oos": 90,
+  "e_r_is": 0.029509659546519268,
+  "e_r_oos": 0.10499992169754892,
+  "pf_stress_is": 1.0762155428613234,
+  "pf_stress_oos": 1.192515001180036,
+  "bars_n": 100000,
+  "bars_sha256": "c6ee2555c2c75a7f853a602bc05a6ada1842fede8b9283a2e3e336824a113758",
+  "cost_stress_mult": 1.5,
+  "verdict": {
+    "metric_pass_is100_both_pos": true,
+    "fail_reason": null,
+    "candidate_pass": false
+  },
+  "params_used": {
+    "k_beyond_atr": 0.0,
+    "atr_len": 14,
+    "fix_side_mode": "both",
+    "comex_side_mode": "long",
+    "ny_side_mode": "short",
+    "stop_distance_price": 0.7024752475250275,
+    "take_distance_price": 1.756188118812569,
+    "time_stop_bars": 72,
+    "rr_overlay": 2.5,
+    "fix_geometry": [
+      [
+        13,
+        14
+      ],
+      [
+        15
+      ],
+      [
+        16
+      ]
+    ],
+    "comex_geometries": [
+      [
+        [
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ]
+      ]
+    ],
+    "ny_geometries": [
+      [
+        [
+          14,
+          15,
+          16
+        ],
+        [
+          17
+        ],
+        [
+          18
+        ]
+      ]
+    ],
+    "stop_rule": "ATR_MATCHED_EURUSD_WAVE10_THEN_RR_2p5",
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.0002885714285712889,
+      "local_atr_med": 0.13514285714284466,
+      "stop_over_atr_eurusd": 5.1980198019827135,
+      "take_over_atr_eurusd": 8.663366336637857,
+      "stop_atr_raw": 0.7024752475250275,
+      "stop_floor_cost": 0.11249999999996846,
+      "stop_distance_price": 0.7024752475250275,
+      "take_distance_price": 1.1707920792083795,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.5,
+      "take_after_rr": 1.756188118812569
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "USOIL",
+      "cost_rt_med": 0.015999999999995795,
+      "cost_rt_stress_1x": 0.02999999999999159,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 0.04499999999998738,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "is_oos_formal_gate_opened": false,
+  "g_11_14_pass": false,
+  "kind": "COARSE_WF_IS_OOS_ROUGH_CUT_NOT_SEALED"
+}
