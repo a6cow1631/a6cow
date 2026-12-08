@@ -1,0 +1,26 @@
+{
+  "tag": "WAVE22_INDEX",
+  "ts_hk": "2026-12-09 02:43:36",
+  "ENABLE": false,
+  "mdd_8pct_binding_unchanged": 0.08,
+  "separate_from_ac113": true,
+  "headline": {
+    "baseline_p50": 11958.296497206382,
+    "baseline_p90": 14856.352467432527,
+    "baseline_p_hit_50k": 0.0,
+    "baseline_p_hit_100k": 0.0,
+    "baseline_p_hit_400k": 0.0,
+    "optimized_p50": 11892.86617034237,
+    "optimized_p90": 14725.678221760185,
+    "optimized_p_hit_50k": 0.0,
+    "optimized_p_hit_100k": 0.0,
+    "optimized_p_hit_400k": 0.0,
+    "delta_p50": -65.43032686401239,
+    "ceiling_read_hkd_usd_seed_10k": "Under MDD≤8% + current edge, optimized coarse p50≈11893 (was ≈11958); P(≥100k)≈0.000. Expectation≠guarantee."
+  },
+  "best_curve_name": "prod_scale_v1",
+  "fan_path": "C:\\workspace\\a6cow\\research\\evidence\\wave22\\wave22_ceiling_fan.json",
+  "fan_sha256": "502218576ad846421883a958cef2daf2528b11eebd116fc4075f5e883e74ac81",
+  "bottleneck_primary": "E_R",
+  "six_figure_under_8pct_with_current_edge": false
+}
