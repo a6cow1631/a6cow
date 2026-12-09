@@ -1,0 +1,44 @@
+{
+  "cell_id": "XAUUSD-U2-M5-SCALP-N20-TS4-RR0p8",
+  "symbol": "XAUUSD",
+  "family": "m5-break-scalp",
+  "n_is": 1592,
+  "n_oos": 795,
+  "e_r_is": -0.0275318564161477,
+  "e_r_oos": -0.05516589477443432,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "e_is<=0 (-0.0275)",
+      "e_oos<=0 (-0.0552)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 23.098514851464383,
+    "risk_per_min_lot_usd_approx": 23.098514851464383,
+    "margin_per_min_lot_usd_approx": 0.01,
+    "risk_le_2pct": false,
+    "margin_le_50pct": true,
+    "feasible_1000": false,
+    "symbol": "XAUUSD",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 4.63006902502157,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "8f732c95eb3a7b473acaa04aa0ad404760a2c44a158ef989a8b2effeb1fa1b66",
+    "n": 100000,
+    "tf": "M5"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 39,
+  "experiment": "U2_M5_BREAK_SCALP",
+  "oil_mass": 0.0
+}

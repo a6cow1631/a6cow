@@ -1,0 +1,75 @@
+{
+  "hypothesis_id": "H-W32-UKOIL-ORB-NY-BOTH-N6-TS72-RR2p5-20261209-DRAFT",
+  "symbol": "UKOIL",
+  "cell_id": "UKOIL-ORB-NY-BOTH-N6-TS72-RR2p5",
+  "family": "session-orb-continuation",
+  "runner": "session_orb_continuation",
+  "n_is": 266,
+  "n_oos": 137,
+  "e_r_is": -0.227599249921957,
+  "e_r_oos": -0.07448452494567562,
+  "pf_stress_is": 0.5880896809332975,
+  "pf_stress_oos": 0.8883714684246475,
+  "bars_n": 100000,
+  "bars_sha256": "83d5c60891e74e9ae9a05b50b851bf33d9e9d582dcc6dd4381f647c4ac0f7e68",
+  "cost_stress_mult": 1.5,
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_AND_OOS_E_R_STRESS_LE_0",
+    "candidate_pass": false
+  },
+  "params_used": {
+    "k_beyond_atr": 0.0,
+    "atr_len": 14,
+    "side_mode": "both",
+    "orb_hours": [
+      13,
+      14
+    ],
+    "entry_hours": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "orb_bars": 6,
+    "stop_distance_price": 0.6568069306925094,
+    "take_distance_price": 1.6420173267312734,
+    "time_stop_bars": 72,
+    "rr_overlay": 2.5,
+    "stop_rule": "ATR_MATCHED_EURUSD_WAVE10_THEN_RR_2p5",
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.0002885714285714158,
+      "local_atr_med": 0.12635714285702956,
+      "stop_over_atr_eurusd": 5.198019801980427,
+      "take_over_atr_eurusd": 8.663366336634047,
+      "stop_atr_raw": 0.6568069306925094,
+      "stop_floor_cost": 0.1349999999999693,
+      "stop_distance_price": 0.6568069306925094,
+      "take_distance_price": 1.0946782178208492,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.5,
+      "take_after_rr": 1.6420173267312734
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "UKOIL",
+      "cost_rt_med": 0.01899999999999591,
+      "cost_rt_stress_1x": 0.035999999999991816,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 0.053999999999987724,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "is_oos_formal_gate_opened": false,
+  "g_11_14_pass": false,
+  "kind": "COARSE_WF_IS_OOS_ROUGH_CUT_NOT_SEALED",
+  "wave": 32,
+  "non_usoil": true
+}

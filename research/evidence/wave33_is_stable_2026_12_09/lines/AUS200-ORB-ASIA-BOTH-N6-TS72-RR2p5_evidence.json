@@ -1,0 +1,87 @@
+{
+  "hypothesis_id": "H-W33-AUS200-ORB-ASIA-BOTH-N6-TS72-RR2p5-20261209-DRAFT",
+  "symbol": "AUS200",
+  "cell_id": "AUS200-ORB-ASIA-BOTH-N6-TS72-RR2p5",
+  "family": "session-orb-continuation",
+  "runner": "session_orb_continuation",
+  "n_is": 247,
+  "n_oos": 127,
+  "e_r_is": -0.4163288563288563,
+  "e_r_oos": -0.4137612798400203,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": -0.4163288563288563,
+    "e_r_oos": -0.4137612798400203,
+    "n_is": 247,
+    "is_ratio": null,
+    "oos_keep": null,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "e_is<=0 (-0.4163)",
+      "e_oos<=0 (-0.4138)"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "coarse_old_pass": false,
+  "bars_n": 100000,
+  "bars_sha256": "9cc62a450ff16c2afabc3f578d3cb85d4bf30f04551cdab9ef6e54b0d546146d",
+  "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave24_er_push_2026_12_09\\bars",
+  "cost_stress_mult": 1.5,
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_AND_OOS_E_R_STRESS_LE_0"
+  },
+  "params_used": {
+    "k_beyond_atr": 0.0,
+    "atr_len": 14,
+    "side_mode": "both",
+    "orb_hours": [
+      0,
+      1
+    ],
+    "entry_hours": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "orb_bars": 6,
+    "stop_distance_price": 118.125,
+    "take_distance_price": 295.3125,
+    "time_stop_bars": 72,
+    "rr_overlay": 2.5,
+    "stop_rule": "ATR_MATCHED_EURUSD_WAVE10_THEN_RR_2p5",
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.0002885714285712889,
+      "local_atr_med": 5.144285714287045,
+      "stop_over_atr_eurusd": 5.1980198019827135,
+      "take_over_atr_eurusd": 8.663366336637857,
+      "stop_atr_raw": 26.740099009920847,
+      "stop_floor_cost": 118.125,
+      "stop_distance_price": 118.125,
+      "take_distance_price": 196.87500000000003,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.5,
+      "take_after_rr": 295.3125
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "AUS200",
+      "cost_rt_med": 16.5,
+      "cost_rt_stress_1x": 31.5,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 47.25,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 33
+}

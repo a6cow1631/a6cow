@@ -1,0 +1,55 @@
+{
+  "hypothesis_id": "H-W38-J-EURUSD-K0p50-TS72-SS1p25-RR1p500-AF0p50-20261209-DRAFT",
+  "symbol": "EURUSD",
+  "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR1p500-AF0p50",
+  "family": "champ-sister",
+  "runner": "wave15_champion_knob_mutate",
+  "kind": "same_market_knob",
+  "anchor": "EURUSD",
+  "knobs": {
+    "k_beyond_atr": 0.5,
+    "time_stop_bars": 72,
+    "stop_scale": 1.25,
+    "rr_take_over_stop": 1.5,
+    "atr_floor_frac": 0.5,
+    "atr_len": 14
+  },
+  "meta": {
+    "method": "run_champion_line_knob_mutate",
+    "wave15_cell_id": "EURUSD-K0p50-TS72-SS1p25-RR1p500-AF0p50",
+    "n_trades_full": 158
+  },
+  "n_is": 106,
+  "n_oos": 52,
+  "e_r_is": 0.11534591194969086,
+  "e_r_oos": 0.1381025641025698,
+  "is_stable": {
+    "pass": true,
+    "e_r_is": 0.11534591194969086,
+    "e_r_oos": 0.1381025641025698,
+    "n_is": 106,
+    "is_ratio": 0.8352191916148827,
+    "oos_keep": 1.1972904957637722,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "span_days": 489.8125,
+  "tpd_oos_measured": 0.3184892178129386,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "72c380b70cce2b826130f11827afe3077942ccb5eb4f1633cf9c3c79513c5bf1",
+    "m5_n": 100000,
+    "m5_t0": 1754445600,
+    "m5_t1": 1796765400
+  },
+  "cost_stress_mult": 1.5,
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind_evidence": "COARSE_WF_CHAMP_SISTER_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 38,
+  "experiment": "J_champ_sister",
+  "oil_mass": 0.0
+}

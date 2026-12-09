@@ -1,0 +1,102 @@
+{
+  "hypothesis_id": "H-W38-K-USTEC-SLOW-W1-DON-N26-TS26-RR2p0-20261209-DRAFT",
+  "symbol": "USTEC",
+  "cell_id": "USTEC-SLOW-W1-DON-N26-TS26-RR2p0",
+  "family": "slow-trend-w1",
+  "runner": "w1_donchian",
+  "timeframe": "W1",
+  "spec": {
+    "variant": "w1_donchian",
+    "runner": "w1_donchian",
+    "tf": "W1",
+    "minutes": 10080,
+    "min_children": 100,
+    "donchian_n": 26,
+    "ma_len": null,
+    "pb_atr": null,
+    "atr_len": 14,
+    "time_stop_bars": 26,
+    "rr": 2.0
+  },
+  "n_is": 6,
+  "n_oos": 2,
+  "e_r_is": -0.19857932875486006,
+  "e_r_oos": -0.6460226279810669,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": -0.19857932875486006,
+    "e_r_oos": -0.6460226279810669,
+    "n_is": 6,
+    "is_ratio": null,
+    "oos_keep": null,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "n_is<100 (6)",
+      "e_is<=0 (-0.1986)",
+      "e_oos<=0 (-0.6460)"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "bars_n_resampled": 74,
+  "span_days": 511.0,
+  "is_frac": 0.6666666666666666,
+  "tpd_oos_measured": 0.011741682974559686,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "4f85929a664144b6aa3aec40617ece3ba283d53eeb10fa386a2cc3560e0add2f",
+    "m5_n": 100000,
+    "m5_t0": 1752217500,
+    "m5_t1": 1796765400
+  },
+  "cost_stress_mult": 1.5,
+  "stop_rule": "max(2*ATR, atr_matched_cost_floor)",
+  "take_rule": "precommitted_rr * stop",
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_AND_OOS_E_R_STRESS_LE_0"
+  },
+  "params_used": {
+    "donchian_n": 26,
+    "time_stop_bars": 26,
+    "rr_overlay": 2.0,
+    "atr_len": 14,
+    "stop_atr_mult": 2.0,
+    "side_mode": "both",
+    "stop_distance_price": 290.0612612612611,
+    "take_distance_price": 580.1225225225222,
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.005946428571428575,
+      "local_atr_med": 1149.8857142857144,
+      "stop_over_atr_eurusd": 0.2522522522522521,
+      "take_over_atr_eurusd": 0.4204204204204202,
+      "stop_atr_raw": 290.0612612612611,
+      "stop_floor_cost": 27.337500000000546,
+      "stop_distance_price": 290.0612612612611,
+      "take_distance_price": 483.4354354354352,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.0,
+      "take_after_rr": 580.1225225225222
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "USTEC",
+      "cost_rt_med": 2.4900000000001454,
+      "cost_rt_stress_1x": 7.290000000000146,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 10.935000000000219,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_SLOW_TREND_W1_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 38,
+  "experiment": "K_slow_trend_w1",
+  "oil_mass": 0.0
+}

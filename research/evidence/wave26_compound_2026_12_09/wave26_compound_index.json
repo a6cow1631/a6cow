@@ -1,0 +1,25 @@
+{
+  "tag": "WAVE26_COMPOUND_INDEX",
+  "ts_hk": "2026-12-09 03:26:32",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "SUCCESS_LEVER_PROVEN",
+  "success_claim": true,
+  "headline_one_liner_zh": "Wave26：對照 W25 針 P≈20.3%/p50≈23939（early_degrade frac=0.45）。 更大槓桿：compound_edge_x_early_degrade `EQ7_FAILFADE_PLUS_MEANREV__STACK_DEG0p35_TAP0p50` → P≈33.3%、p50≈35761（ΔP +12.9%／Δp50 +11823）。 中位仍遠未 100k。唔改生產 8%。ENABLE=false。期望≠保證。",
+  "files": {
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave26_compound_2026_12_09\\wave26_compound_calibration.json",
+    "calibration_sha256": "6505a0e35dfd7b56ceb0a1b8ac752b5f0a9f9242f3cbf3f1fe1b4362d3fcc7a2",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave26_compound_2026_12_09\\wave26_compound_summary.json",
+    "summary_sha256": "76d15694e352decd153b22b32414956af9c3635b6419e1c6e475984819ef2587"
+  },
+  "contrast": {
+    "wave23_p": 0.17016666666666666,
+    "wave23_p50": 21175.260512745015,
+    "wave25_p": 0.20333333333333334,
+    "wave25_p50": 23938.541765460803,
+    "wave26_p": 0.33266666666666667,
+    "wave26_p50": 35761.410413410515,
+    "wave26_success": true
+  }
+}

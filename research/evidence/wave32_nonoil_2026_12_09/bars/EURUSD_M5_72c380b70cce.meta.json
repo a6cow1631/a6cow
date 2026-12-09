@@ -1,0 +1,17 @@
+{
+  "symbol_key": "EURUSD",
+  "broker_symbol": "EURUSDm",
+  "timeframe": "M5",
+  "n_bars": 100000,
+  "time_first_utc": "2025-08-06T02:00:00Z",
+  "time_last_utc": "2026-12-08T21:30:00Z",
+  "bars_sha256": "72c380b70cce2b826130f11827afe3077942ccb5eb4f1633cf9c3c79513c5bf1",
+  "cache_path": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars\\EURUSD_M5_72c380b70cce.npz",
+  "source": "MT5_LIVE_COPY_RATES_CHUNKED",
+  "fetched_at_utc": "2026-12-08T21:31:49Z",
+  "terminal_path": "C:\\Program Files\\MetaTrader 5 EXNESS\\terminal64.exe",
+  "account_login_masked": "27*****18",
+  "account_server": "Exness-MT5Trial5",
+  "ENABLE": false,
+  "AllowSend": false
+}
