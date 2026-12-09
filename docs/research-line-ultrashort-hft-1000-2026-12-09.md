@@ -1,9 +1,10 @@
 # 研究線 · 超短／高頻／$1000 起家 — 2026-12-09
 
-整理時間：2026-12-09 20:42（香港時間 UTC+8）  
+整理時間：2026-12-09 20:50（香港時間 UTC+8）  
 性質：**RESEARCH_ONLY 新支線藍圖** — ≠ ENABLE、≠ 生產 8% 放寬、≠ 已測得十萬  
 用戶准：研究超短線高槓桿 EA；適合任何資金／約 **$1000 起**；**24h**；高頻方向。  
-追加（2026-12-09 香港）：成功口徑＝**$1000 起步、約 3 個交易日內大幅增值**（人話「三日可以將 1000 美金放入去／衝上去」）。期望≠保證；未過閘唔報已成。
+追加（2026-12-09 香港）：成功口徑＝**$1000 起步、約 3 個交易日內大幅增值**（人話「三日可以將 1000 美金放入去／衝上去」）。期望≠保證；未過閘唔報已成。  
+Wave41：離開放密 mean-rev，改掃稀疏爆發／急擴衰竭（G0 幾何地板＋U5／U6）。
 
 ---
 
@@ -77,10 +78,13 @@
 
 | 序 | 族 | 核心 | 時框 | 狀態 |
 |---:|---|---|---|---|
-| U1 | `m1-micro-meanrev` | M1 極短均值回歸＋點差／時段閘 | M1 | Wave39 無 cache；Wave40 補 M1 後重開 |
+| U1 | `m1-micro-meanrev` | M1 極短均值回歸＋點差／時段閘 | M1 | Wave40 耗盡（e_is 全負） |
 | U2 | `m5-break-scalp` | M5 突破後快速止盈／時間止 | M5 | Wave39 耗盡（e_is 全負） |
 | U3 | `session-spread-gate` | 只喺點差／成交量合格窗開超短 | M1／M5 | Wave39 耗盡 |
-| U4 | `spread-aware-scalp` | 點差≦倍數×a6cost 中位＋流動時段入場 | M1／M5 | Wave40 **新宣告**（唔改 U2／U3 舊格） |
+| U4 | `spread-aware-scalp` | 點差≦倍數×a6cost 中位＋流動時段入場 | M1／M5 | Wave40 耗盡 |
+| G0 | `geometry-floor` | 3 日 2×／5×／10× 公開算術地板 | — | Wave41；**唔當過閘** |
+| U5 | `m1-impulse-burst` | M1 ATR／range 分位躍遷後順勢短持 | M1 | Wave41 **耗盡**（best e_is −0.080） |
+| U6 | `m5-range-expansion-fade` | M5 急擴後衰竭回歸（≠常駐 mean-rev） | M5 | Wave41 **耗盡**（best e_is −0.044） |
 
 停損：每族 § 搜盡；禁事後加格改舊族。連續耗盡 → 寫超短成本缺口（對齊 3 日地平線）。
 
@@ -88,9 +92,9 @@
 
 ## 交付
 
-- `research/evidence/wave40_ultrashort_*`（M1 manifest／U1／U4／rollup／cost-gap）  
-- `docs/strategy-research-wave40-*-2026-12-09.md`  
-- 更新本藍圖 §3 日目標；缺口報告對齊 3 日地平線  
+- `research/evidence/wave41_ultrashort_*`（G0／U5／U6／rollup／cost-gap）  
+- `docs/strategy-research-wave41-*-2026-12-09.md`  
+- 更新本藍圖；缺口報告對齊 3 日地平線＋「未觀測邊」句  
 - PR → a6cow1631/a6cow  
 - **達標先報**；中途唔報成功
 
