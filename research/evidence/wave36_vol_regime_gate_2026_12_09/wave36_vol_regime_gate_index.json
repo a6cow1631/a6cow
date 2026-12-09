@@ -1,0 +1,23 @@
+{
+  "tag": "WAVE36_F_VOL_REGIME_GATE_INDEX",
+  "ts_hk": "2026-12-09 20:16:21",
+  "files": {
+    "declared_scope": "C:\\workspace\\a6cow\\research\\evidence\\wave36_vol_regime_gate_2026_12_09\\declared_scope.json",
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave36_vol_regime_gate_2026_12_09\\wave36_vol_regime_gate_calibration.json",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave36_vol_regime_gate_2026_12_09\\wave36_vol_regime_gate_summary.json",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave36_vol_regime_gate_2026_12_09\\wave36_vol_regime_gate_handoff.json"
+  },
+  "sha256": {
+    "declared_scope": "c196e8f21612779cf42b13a2736e74b4937bd484ca7fe87f476fbcc9eff7aa96",
+    "calibration": "fd7cd740217a46d30d267b061d7c0a77b77ba1ea31bf867edbf50423773f5322",
+    "summary": "b159a21b1cc7324feec2af435fec6e7a413af7ee2b2c4b6a90e689f4fab1f1f4",
+    "handoff": "5e6ad9c35ed85b884b2e0868be7997c35526391539ee01785506c1ad0f313cce"
+  },
+  "status": "F_VOL_REGIME_GATE_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "n_scanned": 24,
+  "n_pass": 0,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

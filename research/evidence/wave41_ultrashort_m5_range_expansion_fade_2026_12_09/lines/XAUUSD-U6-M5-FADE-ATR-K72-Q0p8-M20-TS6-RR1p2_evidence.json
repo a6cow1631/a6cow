@@ -1,0 +1,59 @@
+{
+  "cell_id": "XAUUSD-U6-M5-FADE-ATR-K72-Q0p8-M20-TS6-RR1p2",
+  "symbol": "XAUUSD",
+  "family": "m5-range-expansion-fade",
+  "n_is": 820,
+  "n_oos": 408,
+  "e_r_is": -0.09671378119452277,
+  "e_r_oos": -0.043040856712200135,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "e_is<=0 (-0.0967)",
+      "e_oos<=0 (-0.0430)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 23.098514851464383,
+    "risk_per_min_lot_usd_approx": 23.098514851464383,
+    "margin_per_min_lot_usd_approx": 0.01,
+    "risk_le_2pct": false,
+    "margin_le_50pct": true,
+    "feasible_1000": false,
+    "symbol": "XAUUSD",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 2.37618636755824,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "8f732c95eb3a7b473acaa04aa0ad404760a2c44a158ef989a8b2effeb1fa1b66",
+    "n": 100000,
+    "tf": "M5"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 41,
+  "experiment": "U6_M5_RANGE_EXPANSION_FADE",
+  "oil_mass": 0.0,
+  "params": {
+    "atr_len": 14,
+    "atr_pct_k": 72,
+    "atr_pct_q": 0.8,
+    "trigger": "atr",
+    "mid_len": 20,
+    "z_k": 0.5,
+    "time_stop_bars": 6,
+    "rr_overlay": 1.2,
+    "stop_atr_mult": 1.2,
+    "side_mode": "both",
+    "max_per_day": 3,
+    "stop_distance_price": null,
+    "take_distance_price": null
+  }
+}

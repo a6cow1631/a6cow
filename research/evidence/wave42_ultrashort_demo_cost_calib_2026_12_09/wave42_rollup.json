@@ -1,0 +1,229 @@
+{
+  "tag": "WAVE42_ULTRASHORT_DEMO_COST_CALIB_ROLLUP",
+  "ts_hk": "2026-12-09 20:52:58",
+  "tz": "Asia/Hong_Kong",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "success_claim": false,
+  "account": {
+    "login": 277892818,
+    "server": "Exness-MT5Trial5",
+    "trade_mode": 0,
+    "balance": 4992.44,
+    "equity": 4992.44,
+    "currency": "USD",
+    "leverage": 200,
+    "company": "Exness Technologies Ltd"
+  },
+  "n_ledger_deals": 10,
+  "n_mt5_history_deals": 138,
+  "new_orders_opened": false,
+  "cost_ratio_median_measured_over_a6_x1p5": 0.3777777777778447,
+  "comparisons": [
+    {
+      "key": "EURUSD",
+      "measured_rtc": 5.999999999994898e-05,
+      "a6_rtc": 8e-05,
+      "a6_rtc_x1p5": 0.00012000000000000002,
+      "ratio_measured_over_a6_x1p5": 0.4999999999995748,
+      "live_spread_now": 6.000000000017103e-05
+    },
+    {
+      "key": "USTEC",
+      "measured_rtc": 1.9000000000014552,
+      "a6_rtc": 2.4,
+      "a6_rtc_x1p5": 3.5999999999999996,
+      "ratio_measured_over_a6_x1p5": 0.527777777778182,
+      "live_spread_now": 0.9000000000014552
+    },
+    {
+      "key": "XAUUSD",
+      "measured_rtc": 0.1999999999998181,
+      "a6_rtc": 0.5,
+      "a6_rtc_x1p5": 0.75,
+      "ratio_measured_over_a6_x1p5": 0.26666666666642413,
+      "live_spread_now": 0.1999999999998181
+    },
+    {
+      "key": "US30",
+      "measured_rtc": 1.0,
+      "a6_rtc": 2.3,
+      "a6_rtc_x1p5": 3.4499999999999997,
+      "ratio_measured_over_a6_x1p5": 0.2898550724637681,
+      "live_spread_now": 1.2999999999956344
+    },
+    {
+      "key": "XAGUSD",
+      "measured_rtc": 0.017000000000003013,
+      "a6_rtc": 0.03,
+      "a6_rtc_x1p5": 0.045,
+      "ratio_measured_over_a6_x1p5": 0.3777777777778447,
+      "live_spread_now": 0.017000000000003013
+    }
+  ],
+  "calib_rows": {
+    "EURUSD": {
+      "spread_med_overall": 6.000000000017103e-05,
+      "slippage_floor_per_side": 0.0,
+      "commission_standard": 0.0,
+      "rtc": 6.000000000017103e-05,
+      "source": "demo_fill_spread_paid_max_live_tick_adverse0"
+    },
+    "USTEC": {
+      "spread_med_overall": 1.9000000000014552,
+      "slippage_floor_per_side": 0.0,
+      "commission_standard": 0.0,
+      "rtc": 1.9000000000014552,
+      "source": "demo_fill_spread_paid_max_live_tick_adverse0"
+    },
+    "XAUUSD": {
+      "spread_med_overall": 0.1999999999998181,
+      "slippage_floor_per_side": 0.0,
+      "commission_standard": 0.0,
+      "rtc": 0.1999999999998181,
+      "source": "demo_fill_spread_paid_max_live_tick_adverse0"
+    },
+    "US30": {
+      "spread_med_overall": 1.2999999999956344,
+      "slippage_floor_per_side": 0.0,
+      "commission_standard": 0.0,
+      "rtc": 1.2999999999956344,
+      "source": "demo_fill_spread_paid_max_live_tick_adverse0"
+    },
+    "XAGUSD": {
+      "spread_med_overall": 0.017000000000003013,
+      "slippage_floor_per_side": 0.0,
+      "commission_standard": 0.0,
+      "rtc": 0.017000000000003013,
+      "source": "demo_fill_spread_paid_max_live_tick_adverse0"
+    },
+    "JP225": {
+      "spread_med_overall": 6.19999999999709,
+      "slippage_floor_per_side": 0.0,
+      "commission_standard": 0.0,
+      "rtc": 6.19999999999709,
+      "source": "live_tick_only_no_fill"
+    },
+    "US500": {
+      "spread_med_overall": 0.4000000000005457,
+      "slippage_floor_per_side": 0.0,
+      "commission_standard": 0.0,
+      "rtc": 0.4000000000005457,
+      "source": "live_tick_only_no_fill"
+    },
+    "GBPUSD": {
+      "spread_med_overall": 8.000000000008001e-05,
+      "slippage_floor_per_side": 0.0,
+      "commission_standard": 0.0,
+      "rtc": 8.000000000008001e-05,
+      "source": "live_tick_only_no_fill"
+    },
+    "USDJPY": {
+      "spread_med_overall": 0.010000000000019327,
+      "slippage_floor_per_side": 0.0,
+      "commission_standard": 0.0,
+      "rtc": 0.010000000000019327,
+      "source": "live_tick_only_no_fill"
+    }
+  },
+  "reeval_best": [
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p2-H24",
+      "family": "U1",
+      "symbol": "JP225",
+      "e_is_baseline_a6x15": -0.010918370281861588,
+      "e_is_calib_stress1p0": 0.02732031284573463,
+      "e_oos_calib_stress1p0": 0.1499489830951066,
+      "e_is_ge_0p03": false,
+      "gate_pass": false,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0273)",
+        "IS≪OOS is_ratio=0.182<0.6"
+      ]
+    },
+    {
+      "cell_id": "XAUUSD-U4-M5-SAS-SM0p75-NY_OVERLAP-N12-TS8-RR1p0",
+      "family": "U4",
+      "symbol": "XAUUSD",
+      "e_is_baseline_a6x15": -0.02908345375050506,
+      "e_is_calib_stress1p0": 0.004252022792115506,
+      "e_oos_calib_stress1p0": 0.08968928824019487,
+      "e_is_ge_0p03": false,
+      "gate_pass": false,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0043)",
+        "IS≪OOS is_ratio=0.047<0.6"
+      ]
+    },
+    {
+      "cell_id": "US500-U5-M1-IMP-RANGE-K48-Q0p92-N3-TS6-RR1p5",
+      "family": "U5",
+      "symbol": "US500",
+      "e_is_baseline_a6x15": -0.07956416915565145,
+      "e_is_calib_stress1p0": -0.03130030731955751,
+      "e_oos_calib_stress1p0": -0.12718104413901687,
+      "e_is_ge_0p03": false,
+      "gate_pass": false,
+      "fail_reasons": [
+        "e_is<=0 (-0.0313)",
+        "e_oos<=0 (-0.1272)"
+      ]
+    },
+    {
+      "cell_id": "XAUUSD-U6-M5-FADE-ATR-K72-Q0p9-M20-TS12-RR1p8",
+      "family": "U6",
+      "symbol": "XAUUSD",
+      "e_is_baseline_a6x15": -0.04383773894968476,
+      "e_is_calib_stress1p0": -0.010502262407064191,
+      "e_oos_calib_stress1p0": -0.04289040146360786,
+      "e_is_ge_0p03": false,
+      "gate_pass": false,
+      "fail_reasons": [
+        "e_is<=0 (-0.0105)",
+        "e_oos<=0 (-0.0429)"
+      ]
+    },
+    {
+      "cell_id": "US30-U6-M5-FADE-ATR-K72-Q0p8-M20-TS6-RR1p2",
+      "family": "U6",
+      "symbol": "US30",
+      "e_is_baseline_a6x15": -0.05205381422508411,
+      "e_is_calib_stress1p0": 0.014030366904103022,
+      "e_oos_calib_stress1p0": -0.01956542309360805,
+      "e_is_ge_0p03": false,
+      "gate_pass": false,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0140)",
+        "e_oos<=0 (-0.0196)",
+        "OOS_decay oos_keep=-1.395<0.5"
+      ]
+    }
+  ],
+  "ULTRASHORT_3D_INFEASIBLE_UNDER_MEASURED_COST": true,
+  "ULTRASHORT_LINE_PAUSE": true,
+  "flag_detail": {
+    "ULTRASHORT_3D_INFEASIBLE_UNDER_MEASURED_COST": true,
+    "reason": "Demo-calibrated cost floor used; no W40/W41 best candidate reaches e_is>=0.03 even at stress=1.0 on calibrated rows",
+    "note": "research flag ≠ abandon product line; ≠ ENABLE",
+    "e_is_floor_unchanged": 0.03,
+    "measured_clearly_below_a6_x1p5": true,
+    "any_candidate_e_is_ge_0p03_any_stress": false,
+    "any_candidate_e_is_ge_0p03_stress1p0": false
+  },
+  "interpretation": "Demo fills + live ticks show measured round-trip clearly below archived a6cost×1.5 on the 5 G-DEMO symbols. Re-scoring W40/W41 best cells with calibrated cost floor (e_is gate unchanged) lifts e_is but none reach e_is≥0.03. Closest: JP225 U1 ≈0.0273 under calib×1.0. Therefore ULTRASHORT_3D_INFEASIBLE_UNDER_MEASURED_COST=true — research flag, not abandoning the product line; no fake 3-day terminals.",
+  "paths": {
+    "probe": "C:\\workspace\\a6cow\\research\\evidence\\wave42_ultrashort_demo_cost_calib_2026_12_09\\probe_summary.json",
+    "reeval": "C:\\workspace\\a6cow\\research\\evidence\\wave42_ultrashort_demo_cost_calib_2026_12_09\\reeval_summary.json",
+    "history": "C:\\workspace\\a6cow\\research\\evidence\\wave42_ultrashort_demo_cost_calib_2026_12_09\\mt5_history_deals.json"
+  },
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "prod_mdd_8pct_unchanged": true,
+    "oil_mass": 0.0,
+    "EVENTS_written": false,
+    "real_money": false
+  }
+}

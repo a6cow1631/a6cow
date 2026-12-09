@@ -1,0 +1,48 @@
+{
+  "hypothesis_id": "H-W38-L-USTEC-LAND-ATR_BAND_MEANREV-20261209-DRAFT",
+  "symbol": "USTEC",
+  "cell_id": "USTEC-LAND-ATR_BAND_MEANREV",
+  "family": "edge-landscape-diag",
+  "rule": "atr_band_meanrev",
+  "rule_label": "Wave25 ATR-band meanrev Z1.5 mid48",
+  "method": "runner",
+  "timeframe": "M15",
+  "n_is": 243,
+  "n_oos": 122,
+  "e_r_is": 0.04620012933851288,
+  "e_r_oos": -0.11875253784668263,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": 0.04620012933851288,
+    "e_r_oos": -0.11875253784668263,
+    "n_is": 243,
+    "is_ratio": null,
+    "oos_keep": -2.570394056184803,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "e_oos<=0 (-0.1188)",
+      "OOS_decay oos_keep=-2.570<0.5"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "death_tag": "oos_decay",
+  "bars_n": 33357,
+  "span_days": 515.6006944444445,
+  "tpd_oos_measured": 0.709851642838383,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "4f85929a664144b6aa3aec40617ece3ba283d53eeb10fa386a2cc3560e0add2f",
+    "m5_n": 100000
+  },
+  "cost_stress_mult": 1.5,
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_EDGE_LANDSCAPE_DIAG_NOT_SEALED",
+  "wave": 38,
+  "experiment": "L_edge_landscape_diag",
+  "oil_mass": 0.0,
+  "diagnostic_family": true,
+  "gates_not_relaxed": true
+}

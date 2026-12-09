@@ -1,0 +1,23 @@
+{
+  "tag": "WAVE35_E1_DONCHIAN_HTF_INDEX",
+  "ts_hk": "2026-12-09 17:12:10",
+  "files": {
+    "declared_scope": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e1_donchian_htf_2026_12_09\\declared_scope.json",
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e1_donchian_htf_2026_12_09\\wave35_e1_donchian_htf_calibration.json",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e1_donchian_htf_2026_12_09\\wave35_e1_donchian_htf_summary.json",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e1_donchian_htf_2026_12_09\\wave35_e1_donchian_htf_handoff.json"
+  },
+  "sha256": {
+    "declared_scope": "990d60c682bce90914f7fa1c914b8add5a198c2f16085cee60a1f640e9e82972",
+    "calibration": "48a0079d168c20f342f82ade520d400391cb4a878629a947132718cc49480475",
+    "summary": "fbe98a49a1fae7ed543b918842ce693201ab04e1075789bd1452b72e08ca37a2",
+    "handoff": "603e3353b8b19c46101e2e9b519f9f4805d8defec0617a85e59332166520bf98"
+  },
+  "status": "E1_DONCHIAN_HTF_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "n_scanned": 105,
+  "n_pass": 0,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

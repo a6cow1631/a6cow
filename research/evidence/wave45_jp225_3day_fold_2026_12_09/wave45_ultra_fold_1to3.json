@@ -1,0 +1,639 @@
+{
+  "process": {
+    "locked_before_run": true,
+    "horizon": "1000usd_x_3_trading_days",
+    "risk_frac_total": 0.02,
+    "mdd_hard": 0.4,
+    "n_paths": 500,
+    "primary_cost": "calib_demo_floor",
+    "contrast_cost": "a6cost_x1p5",
+    "surge_multiple_target": 2.0,
+    "surge_final_p50_min": 2000.0,
+    "calib_frac_hit_mdd_max": 0.05,
+    "a6_frac_hit_mdd_max": 0.1,
+    "seal_alt_seeds": 3,
+    "seal_require_oos_only_hard_ok": true,
+    "legacy_w33_pack_is_contrast_only": true,
+    "note_zh": "超短主 claim 用 $1000×3 日過程；W33 10k→100k pack 只作對照。組合風險總額鎖 2%，k 線均分——禁 per-line 滿倉疊加充當槓桿。"
+  },
+  "n_books": 7,
+  "n_stress_joint": 0,
+  "n_seal_core": 0,
+  "n_both": 0,
+  "rows": [
+    {
+      "id": "single_1_TS16",
+      "n_lines": 1,
+      "cells": [
+        "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8"
+      ],
+      "calib": {
+        "cost_column": "calib_demo_floor",
+        "n_lines": 1,
+        "risk_frac_total": 0.02,
+        "risk_frac_per_line": 0.02,
+        "line_specs": [
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+            "e_r": 0.0318191512899105,
+            "e_is": 0.0318191512899105,
+            "e_oos": 0.03787247223331512,
+            "tpd": 6.196822660264396
+          }
+        ],
+        "n_paths": 500,
+        "final_p50": 1006.730127697552,
+        "final_p10": 896.76811093365,
+        "final_p90": 1122.109091287753,
+        "mdd_p50": 0.0700326384554675,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "hard_ok": true,
+        "surge_ok": false,
+        "surge_final_p50_min": 2000.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; risk split across lines"
+      },
+      "a6cost_x1p5": {
+        "cost_column": "a6cost_x1p5",
+        "n_lines": 1,
+        "risk_frac_total": 0.02,
+        "risk_frac_per_line": 0.02,
+        "line_specs": [
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+            "e_r": -0.006419531837685714,
+            "e_is": -0.006419531837685714,
+            "e_oos": -0.0003662108942810606,
+            "tpd": 6.196822660264396
+          }
+        ],
+        "n_paths": 500,
+        "final_p50": 998.4946508080156,
+        "final_p10": 889.5550141815128,
+        "final_p90": 1109.4328991708833,
+        "mdd_p50": 0.07583103928773882,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "hard_ok": true,
+        "surge_ok": false,
+        "surge_final_p50_min": 2000.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; risk split across lines"
+      },
+      "stress_joint_pass": false,
+      "seal": {
+        "calendar_core_ok": false,
+        "alt_seed_pass": false,
+        "alt_seed_flags": [
+          false,
+          false,
+          false
+        ],
+        "oos_only_pass": false,
+        "oos_only_final_p50": 1015.9296201952101
+      },
+      "seal_core_pass": false,
+      "both_gates_pass": false,
+      "process": "ultra_3day_frozen",
+      "note": "single Wave44 passer"
+    },
+    {
+      "id": "single_2_RR1p5",
+      "n_lines": 1,
+      "cells": [
+        "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8"
+      ],
+      "calib": {
+        "cost_column": "calib_demo_floor",
+        "n_lines": 1,
+        "risk_frac_total": 0.02,
+        "risk_frac_per_line": 0.02,
+        "line_specs": [
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+            "e_r": 0.03296902704783372,
+            "e_is": 0.05787266029472204,
+            "e_oos": 0.03296902704783372,
+            "tpd": 6.196822660264396
+          }
+        ],
+        "n_paths": 500,
+        "final_p50": 1008.45655528068,
+        "final_p10": 910.7902718661145,
+        "final_p90": 1126.5945958746904,
+        "mdd_p50": 0.06945458791230263,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "hard_ok": true,
+        "surge_ok": false,
+        "surge_final_p50_min": 2000.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; risk split across lines"
+      },
+      "a6cost_x1p5": {
+        "cost_column": "a6cost_x1p5",
+        "n_lines": 1,
+        "risk_frac_total": 0.02,
+        "risk_frac_per_line": 0.02,
+        "line_specs": [
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+            "e_r": -0.00526965607976247,
+            "e_is": 0.01963397716712582,
+            "e_oos": -0.00526965607976247,
+            "tpd": 6.196822660264396
+          }
+        ],
+        "n_paths": 500,
+        "final_p50": 993.1207634580769,
+        "final_p10": 883.8064614542083,
+        "final_p90": 1109.6576443564736,
+        "mdd_p50": 0.07854273085599361,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "hard_ok": true,
+        "surge_ok": false,
+        "surge_final_p50_min": 2000.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; risk split across lines"
+      },
+      "stress_joint_pass": false,
+      "seal": {
+        "calendar_core_ok": false,
+        "alt_seed_pass": false,
+        "alt_seed_flags": [
+          false,
+          false,
+          false
+        ],
+        "oos_only_pass": false,
+        "oos_only_final_p50": 1007.4340175317044
+      },
+      "seal_core_pass": false,
+      "both_gates_pass": false,
+      "process": "ultra_3day_frozen",
+      "note": "single Wave44 passer"
+    },
+    {
+      "id": "single_3_RR1p5",
+      "n_lines": 1,
+      "cells": [
+        "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d"
+      ],
+      "calib": {
+        "cost_column": "calib_demo_floor",
+        "n_lines": 1,
+        "risk_frac_total": 0.02,
+        "risk_frac_per_line": 0.02,
+        "line_specs": [
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+            "e_r": 0.038834704510449146,
+            "e_is": 0.05229262745100086,
+            "e_oos": 0.038834704510449146,
+            "tpd": 6.793360747898697
+          }
+        ],
+        "n_paths": 500,
+        "final_p50": 1006.8711032968371,
+        "final_p10": 895.5247689978443,
+        "final_p90": 1129.766257540809,
+        "mdd_p50": 0.07564422343370927,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "hard_ok": true,
+        "surge_ok": false,
+        "surge_final_p50_min": 2000.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; risk split across lines"
+      },
+      "a6cost_x1p5": {
+        "cost_column": "a6cost_x1p5",
+        "n_lines": 1,
+        "risk_frac_total": 0.02,
+        "risk_frac_per_line": 0.02,
+        "line_specs": [
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+            "e_r": 0.00042777117708616536,
+            "e_is": 0.013885694117637883,
+            "e_oos": 0.00042777117708616536,
+            "tpd": 6.793360747898697
+          }
+        ],
+        "n_paths": 500,
+        "final_p50": 993.0639523989503,
+        "final_p10": 889.3221794202634,
+        "final_p90": 1125.882717149315,
+        "mdd_p50": 0.08236265691374825,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "hard_ok": true,
+        "surge_ok": false,
+        "surge_final_p50_min": 2000.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; risk split across lines"
+      },
+      "stress_joint_pass": false,
+      "seal": {
+        "calendar_core_ok": false,
+        "alt_seed_pass": false,
+        "alt_seed_flags": [
+          false,
+          false,
+          false
+        ],
+        "oos_only_pass": false,
+        "oos_only_final_p50": 1017.2662699136849
+      },
+      "seal_core_pass": false,
+      "both_gates_pass": false,
+      "process": "ultra_3day_frozen",
+      "note": "single Wave44 passer"
+    },
+    {
+      "id": "pair_1_2",
+      "n_lines": 2,
+      "cells": [
+        "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+        "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8"
+      ],
+      "calib": {
+        "cost_column": "calib_demo_floor",
+        "n_lines": 2,
+        "risk_frac_total": 0.02,
+        "risk_frac_per_line": 0.01,
+        "line_specs": [
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+            "e_r": 0.0318191512899105,
+            "e_is": 0.0318191512899105,
+            "e_oos": 0.03787247223331512,
+            "tpd": 6.196822660264396
+          },
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+            "e_r": 0.03296902704783372,
+            "e_is": 0.05787266029472204,
+            "e_oos": 0.03296902704783372,
+            "tpd": 6.196822660264396
+          }
+        ],
+        "n_paths": 500,
+        "final_p50": 1010.2624934893502,
+        "final_p10": 930.8764234023819,
+        "final_p90": 1090.5813163529567,
+        "mdd_p50": 0.052946356736433914,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "hard_ok": true,
+        "surge_ok": false,
+        "surge_final_p50_min": 2000.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; risk split across lines"
+      },
+      "a6cost_x1p5": {
+        "cost_column": "a6cost_x1p5",
+        "n_lines": 2,
+        "risk_frac_total": 0.02,
+        "risk_frac_per_line": 0.01,
+        "line_specs": [
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+            "e_r": -0.006419531837685714,
+            "e_is": -0.006419531837685714,
+            "e_oos": -0.0003662108942810606,
+            "tpd": 6.196822660264396
+          },
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+            "e_r": -0.00526965607976247,
+            "e_is": 0.01963397716712582,
+            "e_oos": -0.00526965607976247,
+            "tpd": 6.196822660264396
+          }
+        ],
+        "n_paths": 500,
+        "final_p50": 999.0665329799397,
+        "final_p10": 925.7167612957361,
+        "final_p90": 1082.8619018102795,
+        "mdd_p50": 0.056133035883108785,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "hard_ok": true,
+        "surge_ok": false,
+        "surge_final_p50_min": 2000.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; risk split across lines"
+      },
+      "stress_joint_pass": false,
+      "seal": {
+        "calendar_core_ok": false,
+        "alt_seed_pass": false,
+        "alt_seed_flags": [
+          false,
+          false,
+          false
+        ],
+        "oos_only_pass": false,
+        "oos_only_final_p50": 1006.95261064053
+      },
+      "seal_core_pass": false,
+      "both_gates_pass": false,
+      "process": "ultra_3day_frozen",
+      "note": "pair Wave44 passers; risk split 1/2"
+    },
+    {
+      "id": "pair_1_3",
+      "n_lines": 2,
+      "cells": [
+        "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+        "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d"
+      ],
+      "calib": {
+        "cost_column": "calib_demo_floor",
+        "n_lines": 2,
+        "risk_frac_total": 0.02,
+        "risk_frac_per_line": 0.01,
+        "line_specs": [
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+            "e_r": 0.0318191512899105,
+            "e_is": 0.0318191512899105,
+            "e_oos": 0.03787247223331512,
+            "tpd": 6.196822660264396
+          },
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+            "e_r": 0.038834704510449146,
+            "e_is": 0.05229262745100086,
+            "e_oos": 0.038834704510449146,
+            "tpd": 6.793360747898697
+          }
+        ],
+        "n_paths": 500,
+        "final_p50": 1019.7017949987705,
+        "final_p10": 935.713622014903,
+        "final_p90": 1102.6999630015607,
+        "mdd_p50": 0.05178544652209943,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "hard_ok": true,
+        "surge_ok": false,
+        "surge_final_p50_min": 2000.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; risk split across lines"
+      },
+      "a6cost_x1p5": {
+        "cost_column": "a6cost_x1p5",
+        "n_lines": 2,
+        "risk_frac_total": 0.02,
+        "risk_frac_per_line": 0.01,
+        "line_specs": [
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+            "e_r": -0.006419531837685714,
+            "e_is": -0.006419531837685714,
+            "e_oos": -0.0003662108942810606,
+            "tpd": 6.196822660264396
+          },
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+            "e_r": 0.00042777117708616536,
+            "e_is": 0.013885694117637883,
+            "e_oos": 0.00042777117708616536,
+            "tpd": 6.793360747898697
+          }
+        ],
+        "n_paths": 500,
+        "final_p50": 999.479389121127,
+        "final_p10": 916.7625793721446,
+        "final_p90": 1074.5332682565977,
+        "mdd_p50": 0.06067349861873865,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "hard_ok": true,
+        "surge_ok": false,
+        "surge_final_p50_min": 2000.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; risk split across lines"
+      },
+      "stress_joint_pass": false,
+      "seal": {
+        "calendar_core_ok": false,
+        "alt_seed_pass": false,
+        "alt_seed_flags": [
+          false,
+          false,
+          false
+        ],
+        "oos_only_pass": false,
+        "oos_only_final_p50": 1014.5188441298092
+      },
+      "seal_core_pass": false,
+      "both_gates_pass": false,
+      "process": "ultra_3day_frozen",
+      "note": "pair Wave44 passers; risk split 1/2"
+    },
+    {
+      "id": "pair_2_3",
+      "n_lines": 2,
+      "cells": [
+        "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+        "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d"
+      ],
+      "calib": {
+        "cost_column": "calib_demo_floor",
+        "n_lines": 2,
+        "risk_frac_total": 0.02,
+        "risk_frac_per_line": 0.01,
+        "line_specs": [
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+            "e_r": 0.03296902704783372,
+            "e_is": 0.05787266029472204,
+            "e_oos": 0.03296902704783372,
+            "tpd": 6.196822660264396
+          },
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+            "e_r": 0.038834704510449146,
+            "e_is": 0.05229262745100086,
+            "e_oos": 0.038834704510449146,
+            "tpd": 6.793360747898697
+          }
+        ],
+        "n_paths": 500,
+        "final_p50": 1010.1082549943161,
+        "final_p10": 931.9306056350368,
+        "final_p90": 1087.8292860610254,
+        "mdd_p50": 0.055496931577581954,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "hard_ok": true,
+        "surge_ok": false,
+        "surge_final_p50_min": 2000.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; risk split across lines"
+      },
+      "a6cost_x1p5": {
+        "cost_column": "a6cost_x1p5",
+        "n_lines": 2,
+        "risk_frac_total": 0.02,
+        "risk_frac_per_line": 0.01,
+        "line_specs": [
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+            "e_r": -0.00526965607976247,
+            "e_is": 0.01963397716712582,
+            "e_oos": -0.00526965607976247,
+            "tpd": 6.196822660264396
+          },
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+            "e_r": 0.00042777117708616536,
+            "e_is": 0.013885694117637883,
+            "e_oos": 0.00042777117708616536,
+            "tpd": 6.793360747898697
+          }
+        ],
+        "n_paths": 500,
+        "final_p50": 996.9969321778807,
+        "final_p10": 925.9139208226079,
+        "final_p90": 1077.3304297601267,
+        "mdd_p50": 0.06010019165451157,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "hard_ok": true,
+        "surge_ok": false,
+        "surge_final_p50_min": 2000.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; risk split across lines"
+      },
+      "stress_joint_pass": false,
+      "seal": {
+        "calendar_core_ok": false,
+        "alt_seed_pass": false,
+        "alt_seed_flags": [
+          false,
+          false,
+          false
+        ],
+        "oos_only_pass": false,
+        "oos_only_final_p50": 1012.5938825510909
+      },
+      "seal_core_pass": false,
+      "both_gates_pass": false,
+      "process": "ultra_3day_frozen",
+      "note": "pair Wave44 passers; risk split 1/2"
+    },
+    {
+      "id": "ultra_all3",
+      "n_lines": 3,
+      "cells": [
+        "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+        "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+        "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d"
+      ],
+      "calib": {
+        "cost_column": "calib_demo_floor",
+        "n_lines": 3,
+        "risk_frac_total": 0.02,
+        "risk_frac_per_line": 0.006666666666666667,
+        "line_specs": [
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+            "e_r": 0.0318191512899105,
+            "e_is": 0.0318191512899105,
+            "e_oos": 0.03787247223331512,
+            "tpd": 6.196822660264396
+          },
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+            "e_r": 0.03296902704783372,
+            "e_is": 0.05787266029472204,
+            "e_oos": 0.03296902704783372,
+            "tpd": 6.196822660264396
+          },
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+            "e_r": 0.038834704510449146,
+            "e_is": 0.05229262745100086,
+            "e_oos": 0.038834704510449146,
+            "tpd": 6.793360747898697
+          }
+        ],
+        "n_paths": 500,
+        "final_p50": 1015.8174222412702,
+        "final_p10": 944.9517939011502,
+        "final_p90": 1080.4168852185576,
+        "mdd_p50": 0.04409550769652046,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "hard_ok": true,
+        "surge_ok": false,
+        "surge_final_p50_min": 2000.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; risk split across lines"
+      },
+      "a6cost_x1p5": {
+        "cost_column": "a6cost_x1p5",
+        "n_lines": 3,
+        "risk_frac_total": 0.02,
+        "risk_frac_per_line": 0.006666666666666667,
+        "line_specs": [
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+            "e_r": -0.006419531837685714,
+            "e_is": -0.006419531837685714,
+            "e_oos": -0.0003662108942810606,
+            "tpd": 6.196822660264396
+          },
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+            "e_r": -0.00526965607976247,
+            "e_is": 0.01963397716712582,
+            "e_oos": -0.00526965607976247,
+            "tpd": 6.196822660264396
+          },
+          {
+            "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+            "e_r": 0.00042777117708616536,
+            "e_is": 0.013885694117637883,
+            "e_oos": 0.00042777117708616536,
+            "tpd": 6.793360747898697
+          }
+        ],
+        "n_paths": 500,
+        "final_p50": 998.5367501470787,
+        "final_p10": 932.9312625143561,
+        "final_p90": 1063.7484959561884,
+        "mdd_p50": 0.04970431442799886,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "hard_ok": true,
+        "surge_ok": false,
+        "surge_final_p50_min": 2000.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; risk split across lines"
+      },
+      "stress_joint_pass": false,
+      "seal": {
+        "calendar_core_ok": false,
+        "alt_seed_pass": false,
+        "alt_seed_flags": [
+          false,
+          false,
+          false
+        ],
+        "oos_only_pass": false,
+        "oos_only_final_p50": 1014.345572758182
+      },
+      "seal_core_pass": false,
+      "both_gates_pass": false,
+      "process": "ultra_3day_frozen",
+      "note": "all 3 Wave44 passers; risk split 1/3"
+    }
+  ]
+}

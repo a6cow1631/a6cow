@@ -1,0 +1,97 @@
+{
+  "hypothesis_id": "H-W35-E1-EURJPY-DONCHIAN-D1-N100-TS40-RR2p0-20261209-DRAFT",
+  "symbol": "EURJPY",
+  "cell_id": "EURJPY-DONCHIAN-D1-N100-TS40-RR2p0",
+  "family": "donchian-trend-htf",
+  "runner": "donchian_trend",
+  "timeframe": "D1",
+  "spec": {
+    "tf": "D1",
+    "minutes": 1440,
+    "min_children": 48,
+    "donchian_n": 100,
+    "time_stop_bars": 40,
+    "rr": 2.0
+  },
+  "n_is": 3,
+  "n_oos": 7,
+  "e_r_is": -1.399999999999996,
+  "e_r_oos": -1.2363135873486975,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": -1.399999999999996,
+    "e_r_oos": -1.2363135873486975,
+    "n_is": 3,
+    "is_ratio": null,
+    "oos_keep": null,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "n_is<100 (3)",
+      "e_is<=0 (-1.4000)",
+      "e_oos<=0 (-1.2363)"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "bars_n_resampled": 348,
+  "span_days": 489.0,
+  "is_frac": 0.6666666666666666,
+  "tpd_oos_measured": 0.042944785276073615,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "9cabf9f0fb016c3676be2b41b0f514caf8e22bfc6b111c4cfba2169aedcdf308",
+    "m5_n": 100000,
+    "m5_t0": 1754442300,
+    "m5_t1": 1796765400
+  },
+  "cost_stress_mult": 1.5,
+  "stop_rule": "max(2*ATR, atr_matched_cost_floor)",
+  "take_rule": "precommitted_rr * stop",
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_AND_OOS_E_R_STRESS_LE_0"
+  },
+  "params_used": {
+    "donchian_n": 100,
+    "time_stop_bars": 40,
+    "rr_overlay": 2.0,
+    "atr_len": 14,
+    "stop_atr_mult": 2.0,
+    "side_mode": "both",
+    "stop_distance_price": 0.378,
+    "take_distance_price": 0.756,
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.005946428571428575,
+      "local_atr_med": 1.0298571428571413,
+      "stop_over_atr_eurusd": 0.2522522522522521,
+      "take_over_atr_eurusd": 0.4204204204204202,
+      "stop_atr_raw": 0.25978378378378325,
+      "stop_floor_cost": 0.378,
+      "stop_distance_price": 0.378,
+      "take_distance_price": 0.63,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.0,
+      "take_after_rr": 0.756
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "EURJPY",
+      "cost_rt_med": 0.0528,
+      "cost_rt_stress_1x": 0.1008,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 0.1512,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_DONCHIAN_HTF_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 35,
+  "experiment": "E1_donchian_htf",
+  "oil_mass": 0.0
+}

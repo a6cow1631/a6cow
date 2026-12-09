@@ -1,0 +1,102 @@
+{
+  "hypothesis_id": "H-W38-K-HK50-SLOW-W1-DON-N8-TS8-RR2p0-20261209-DRAFT",
+  "symbol": "HK50",
+  "cell_id": "HK50-SLOW-W1-DON-N8-TS8-RR2p0",
+  "family": "slow-trend-w1",
+  "runner": "w1_donchian",
+  "timeframe": "W1",
+  "spec": {
+    "variant": "w1_donchian",
+    "runner": "w1_donchian",
+    "tf": "W1",
+    "minutes": 10080,
+    "min_children": 100,
+    "donchian_n": 8,
+    "ma_len": null,
+    "pb_atr": null,
+    "atr_len": 14,
+    "time_stop_bars": 8,
+    "rr": 2.0
+  },
+  "n_is": 5,
+  "n_oos": 8,
+  "e_r_is": -0.9863192604474389,
+  "e_r_oos": -0.7362114881166647,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": -0.9863192604474389,
+    "e_r_oos": -0.7362114881166647,
+    "n_is": 5,
+    "is_ratio": null,
+    "oos_keep": null,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "n_is<100 (5)",
+      "e_is<=0 (-0.9863)",
+      "e_oos<=0 (-0.7362)"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "bars_n_resampled": 85,
+  "span_days": 588.0,
+  "is_frac": 0.6666666666666666,
+  "tpd_oos_measured": 0.04081632653061224,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "60060a233aa3d3a6733956598911853273290bc27e9c32224ad31f217f657986",
+    "m5_n": 100000,
+    "m5_t0": 1745426700,
+    "m5_t1": 1796765400
+  },
+  "cost_stress_mult": 1.5,
+  "stop_rule": "max(2*ATR, atr_matched_cost_floor)",
+  "take_rule": "precommitted_rr * stop",
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_AND_OOS_E_R_STRESS_LE_0"
+  },
+  "params_used": {
+    "donchian_n": 8,
+    "time_stop_bars": 8,
+    "rr_overlay": 2.0,
+    "atr_len": 14,
+    "stop_atr_mult": 2.0,
+    "side_mode": "both",
+    "stop_distance_price": 262.91711711711736,
+    "take_distance_price": 525.8342342342347,
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.005946428571428575,
+      "local_atr_med": 1042.2785714285728,
+      "stop_over_atr_eurusd": 0.2522522522522521,
+      "take_over_atr_eurusd": 0.4204204204204202,
+      "stop_atr_raw": 262.91711711711736,
+      "stop_floor_cost": 247.27499999999998,
+      "stop_distance_price": 262.91711711711736,
+      "take_distance_price": 438.1951951951956,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.0,
+      "take_after_rr": 525.8342342342347
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "HK50",
+      "cost_rt_med": 34.540000000000006,
+      "cost_rt_stress_1x": 65.94,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 98.91,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_SLOW_TREND_W1_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 38,
+  "experiment": "K_slow_trend_w1",
+  "oil_mass": 0.0
+}

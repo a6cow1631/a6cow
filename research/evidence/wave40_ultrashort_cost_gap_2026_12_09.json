@@ -1,0 +1,55 @@
+{
+  "tag": "WAVE40_ULTRASHORT_COST_GAP",
+  "ts_hk": "2026-12-09 20:42:05",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "ULTRASHORT_LINE_PAUSE": true,
+  "success_claim": false,
+  "m1_cache": {
+    "n_ok": 12,
+    "broker": "Exness-MT5Trial5",
+    "force_fetch_seed_only": true
+  },
+  "families": {
+    "U1": {
+      "best_e_is": -0.010918370281861588,
+      "median_e_is": -0.37858251742700927,
+      "n_positive": 0,
+      "n_ge_floor": 0,
+      "e_is_floor": 0.03,
+      "gap_best_to_floor": 0.040918370281861585,
+      "n_scanned": 384,
+      "n_pass": 0
+    },
+    "U4": {
+      "best_e_is": 0.0,
+      "median_e_is": -0.15008527250414055,
+      "n_positive": 0,
+      "n_ge_floor": 0,
+      "e_is_floor": 0.03,
+      "gap_best_to_floor": 0.03,
+      "n_scanned": 288,
+      "n_pass": 0
+    }
+  },
+  "success_horizon": {
+    "base_usd": 1000.0,
+    "trading_days": 3,
+    "clock_hours_alt": 72,
+    "primary_eval": "cost_x1p5_path_median_mdd",
+    "leverage_is_not_edge": true,
+    "note": "Do not fabricate 3-day terminal via all-in leverage / VS<1"
+  },
+  "interpretation": "Aligned to $1000 × ≈3 trading days (alt 72h clock). If best_e_is still negative after cost×1.5, the gap is edge < round-trip cost, not insufficient leverage — no 3-day terminal story without positive edge. Spread ceiling (U4) tests liquid/narrow-spread windows; if still negative, need larger per-trade edge or lower effective cost — never VS<1 / all-in leverage.",
+  "spread_ceiling_note": "U4 locked spread_mults=[0.75, 1.0, 1.25] × a6cost spread_med_overall; sessions=['london_ny', 'ny_overlap']",
+  "three_day_geometry_note": "Without e_is≥0.03 after cost×1.5 there is no honest path from $1000 to a materially larger 3-day terminal under fixed-risk sizing.",
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "prod_mdd_8pct_unchanged": true,
+    "leverage_is_not_edge": true,
+    "force_fetch_on_scan": false
+  }
+}

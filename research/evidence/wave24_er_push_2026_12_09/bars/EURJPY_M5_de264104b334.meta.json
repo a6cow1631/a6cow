@@ -1,0 +1,17 @@
+{
+  "symbol_key": "EURJPY",
+  "broker_symbol": "EURJPYm",
+  "timeframe": "M5",
+  "n_bars": 100000,
+  "time_first_utc": "2025-08-05T22:45:00Z",
+  "time_last_utc": "2026-12-08T19:10:00Z",
+  "bars_sha256": "de264104b3349e9ab90e334c7ed8278dcc343c01521a8bfc15e34a3f5226116d",
+  "cache_path": "C:\\workspace\\a6cow\\research\\evidence\\wave24_er_push_2026_12_09\\bars\\EURJPY_M5_de264104b334.npz",
+  "source": "MT5_LIVE_COPY_RATES_CHUNKED",
+  "fetched_at_utc": "2026-12-08T19:12:38Z",
+  "terminal_path": "C:\\Program Files\\MetaTrader 5 EXNESS\\terminal64.exe",
+  "account_login_masked": "27*****18",
+  "account_server": "Exness-MT5Trial5",
+  "ENABLE": false,
+  "AllowSend": false
+}

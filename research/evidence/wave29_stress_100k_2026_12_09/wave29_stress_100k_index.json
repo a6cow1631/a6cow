@@ -1,0 +1,17 @@
+{
+  "tag": "WAVE29_STRESS_100K_INDEX",
+  "ts_hk": "2026-12-09 04:25:21",
+  "out_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave29_stress_100k_2026_12_09",
+  "files": {
+    "calibration": "wave29_stress_100k_calibration.json",
+    "calibration_sha256": "ee3560580ea3dcc2c8deda55e0b938bfd1b9862ef940672441096fd59c2047a8",
+    "summary": "wave29_stress_100k_summary.json",
+    "summary_sha256": "77724f2f8af810785014cd923b34c6371eae2a0e34502f98e72098d2e36573c3",
+    "handoff": "wave29_stress_100k_handoff.json",
+    "handoff_sha256": "5740aa27f4a81c158060ff27fe0985e931036bd7ed37fb885e8963a572c4c66d"
+  },
+  "status": "STRESS_NEIGH_HOLD_PRIMARY_GAP",
+  "success_claim": false,
+  "six_digit_claim": false,
+  "ENABLE": false
+}

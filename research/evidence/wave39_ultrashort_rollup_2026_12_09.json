@@ -1,0 +1,56 @@
+{
+  "tag": "WAVE39_ULTRASHORT_ROLLUP",
+  "ts_hk": "2026-12-09 20:36:50",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "account_usd_target": 1000.0,
+  "families": {
+    "U1": {
+      "status": "U1_M1_MICRO_MEANREV_FAMILY_EXHAUSTED_ZERO",
+      "success_claim": false,
+      "FAMILY_EXHAUSTED": true,
+      "n_pass": 0,
+      "n_scanned": 0,
+      "n_declared": 32,
+      "best_x15": null,
+      "structural_blocker": "no_m1_cache_force_fetch_false"
+    },
+    "U2": {
+      "status": "U2_M5_BREAK_SCALP_FAMILY_EXHAUSTED_ZERO",
+      "success_claim": false,
+      "FAMILY_EXHAUSTED": true,
+      "n_pass": 0,
+      "n_scanned": 144,
+      "n_declared": 144,
+      "best_x15": null,
+      "structural_blocker": null
+    },
+    "U3": {
+      "status": "U3_SESSION_SPREAD_GATE_FAMILY_EXHAUSTED_ZERO",
+      "success_claim": false,
+      "FAMILY_EXHAUSTED": true,
+      "n_pass": 0,
+      "n_scanned": 48,
+      "n_declared": 48,
+      "best_x15": null,
+      "structural_blocker": null
+    }
+  },
+  "ULTRASHORT_LINE_PAUSE": true,
+  "success_claim_any": false,
+  "cost_overlay": {
+    "n_symbols": 24,
+    "archived_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4",
+    "pinned_72ec1d04_present": false,
+    "note": "archived7_sha84905 overlay + wave32 live rows; pin 72ec1d04 ABSENT_ON_DISK"
+  },
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "prod_mdd_8pct_unchanged": true,
+    "leverage_is_not_edge": true,
+    "force_fetch": false
+  }
+}

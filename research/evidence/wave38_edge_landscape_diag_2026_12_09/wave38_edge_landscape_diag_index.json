@@ -1,0 +1,23 @@
+{
+  "tag": "WAVE38_L_EDGE_LANDSCAPE_DIAG_INDEX",
+  "ts_hk": "2026-12-09 20:34:43",
+  "files": {
+    "declared_scope": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\declared_scope.json",
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\wave38_edge_landscape_diag_calibration.json",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\wave38_edge_landscape_diag_summary.json",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\wave38_edge_landscape_diag_handoff.json"
+  },
+  "sha256": {
+    "declared_scope": "9beecfa223dc65e7de45470ea9c6013829d6e00fe71fb6a4bf5edbe861e8713a",
+    "calibration": "9f7324367b5b532f17cd2127d2ae10d8158cd47db36eb1bc69064e296a5459f1",
+    "summary": "53e3abbe95d0737a4531db9bcb4b6a64de97925beb2d6a9f1964740d26936219",
+    "handoff": "fff15c3d5bcfa20e3181d724e1fa423cc3bcbe5df4c3b371346ee7a9145437e4"
+  },
+  "status": "L_EDGE_LANDSCAPE_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "n_scanned": 40,
+  "n_pass_new": 0,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

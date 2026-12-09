@@ -1,0 +1,12 @@
+{
+  "status": "WAVE44_JP225_RATIO_STABILIZE_GATE_PASS_FOLD_FAIL",
+  "success_claim": false,
+  "ULTRASHORT_3D_INFEASIBLE_UNDER_MEASURED_COST": false,
+  "n_pass": 3,
+  "n_scanned": 43,
+  "declared_n": 43,
+  "declared_scope": "C:\\workspace\\a6cow\\research\\evidence\\wave44_jp225_u1_ratio_stabilize_2026_12_09\\declared_scope.json",
+  "sha256_scope": "abc4f0a0cf8c72b62430035615036a1b61765fd7254efd42cc2a768a1d9add3d",
+  "verdict_zh": "≥1 本線閘過但 fold/seal 未齊；success_claim=false",
+  "gap_verdict_zh": "樣本內（IS）可出現 e_is≥0.03，但跨段（IS vs OOS）比值不穩：is_ratio 持續 <0.60；閘不放寬。"
+}
