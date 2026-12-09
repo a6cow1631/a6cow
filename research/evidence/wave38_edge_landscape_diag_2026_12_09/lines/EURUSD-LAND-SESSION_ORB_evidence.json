@@ -1,0 +1,48 @@
+{
+  "hypothesis_id": "H-W38-L-EURUSD-LAND-SESSION_ORB-20261209-DRAFT",
+  "symbol": "EURUSD",
+  "cell_id": "EURUSD-LAND-SESSION_ORB",
+  "family": "edge-landscape-diag",
+  "rule": "session_orb",
+  "rule_label": "Wave25 session ORB continuation N6",
+  "method": "runner",
+  "timeframe": "M15",
+  "n_is": 218,
+  "n_oos": 110,
+  "e_r_is": -0.11919103857272041,
+  "e_r_oos": -0.08043864054920254,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": -0.11919103857272041,
+    "e_r_oos": -0.08043864054920254,
+    "n_is": 218,
+    "is_ratio": null,
+    "oos_keep": null,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "e_is<=0 (-0.1192)",
+      "e_oos<=0 (-0.0804)"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "death_tag": "cost_or_no_edge",
+  "bars_n": 33368,
+  "span_days": 489.8125,
+  "tpd_oos_measured": 0.6737271915273703,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "72c380b70cce2b826130f11827afe3077942ccb5eb4f1633cf9c3c79513c5bf1",
+    "m5_n": 100000
+  },
+  "cost_stress_mult": 1.5,
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_EDGE_LANDSCAPE_DIAG_NOT_SEALED",
+  "wave": 38,
+  "experiment": "L_edge_landscape_diag",
+  "oil_mass": 0.0,
+  "diagnostic_family": true,
+  "gates_not_relaxed": true
+}

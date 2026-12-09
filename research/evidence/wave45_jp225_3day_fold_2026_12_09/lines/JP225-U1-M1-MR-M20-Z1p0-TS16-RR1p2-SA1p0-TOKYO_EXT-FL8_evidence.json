@@ -1,0 +1,145 @@
+{
+  "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-TOKYO_EXT-FL8",
+  "symbol": "JP225",
+  "family": "m1-micro-meanrev",
+  "axis": "session",
+  "center_key": "TS16",
+  "parent_cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+  "is_frac": 0.6666666666666666,
+  "trim_mode": "none",
+  "wave": 45,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "params": {
+    "mid_len": 20,
+    "z_k": 1.0,
+    "time_stop_bars": 16,
+    "rr_overlay": 1.2,
+    "atr_len": 14,
+    "stop_atr_mult": 1.0,
+    "side_mode": "long",
+    "allow_hours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "max_per_day": 8,
+    "stop_distance_price": null,
+    "take_distance_price": null,
+    "session_tag": "TOKYO_EXT"
+  },
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "937d5eff5ce1332f0a791b1a19e761a06a7d22ab20fd8dc68614de118dabd106",
+    "n": 100000,
+    "tf": "M1"
+  },
+  "cost_columns": {
+    "calib_demo_floor": {
+      "cost_label": "calib_demo_floor",
+      "cost_stress_mult": 1.0,
+      "n_is": 400,
+      "n_oos": 192,
+      "e_r_is": 0.016911416434392056,
+      "e_r_oos": -0.01380661201819848,
+      "gate_pass": false,
+      "is_ratio": null,
+      "oos_keep": -0.8164077841593764,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0169)",
+        "e_oos<=0 (-0.0138)",
+        "OOS_decay oos_keep=-0.816<0.5"
+      ],
+      "e_is_ge_0p03": false,
+      "is_ratio_ge_0p60": false,
+      "tpd_oos_measured": 5.585868313477766,
+      "feasibility_1000": {
+        "account_usd": 1000.0,
+        "min_lot": 0.01,
+        "assumed_leverage": 100.0,
+        "stop_price": 186.4603960396381,
+        "risk_per_min_lot_usd_approx": 1.864603960396381,
+        "margin_per_min_lot_usd_approx": 0.01,
+        "risk_le_2pct": true,
+        "margin_le_50pct": true,
+        "feasible_1000": true,
+        "symbol": "JP225",
+        "note": "approx; leverage is sizing tool not edge"
+      },
+      "is_frac": 0.6666666666666666,
+      "trim_meta": {
+        "trim_mode": "none",
+        "trim_days": 10,
+        "bars_before": 100000,
+        "bars_after": 100000
+      },
+      "bars_n": 100000,
+      "bars_sha256": "937d5eff5ce1332f0a791b1a19e761a06a7d22ab20fd8dc68614de118dabd106",
+      "bars_used_n": 100000
+    },
+    "a6cost_x1p5": {
+      "cost_label": "a6cost_x1p5",
+      "cost_stress_mult": 1.5,
+      "n_is": 400,
+      "n_oos": 192,
+      "e_r_is": -0.021327266693204155,
+      "e_r_oos": -0.052045295145794666,
+      "gate_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.0213)",
+        "e_oos<=0 (-0.0520)"
+      ],
+      "e_is_ge_0p03": false,
+      "is_ratio_ge_0p60": false,
+      "tpd_oos_measured": 5.585868313477766,
+      "feasibility_1000": {
+        "account_usd": 1000.0,
+        "min_lot": 0.01,
+        "assumed_leverage": 100.0,
+        "stop_price": 186.4603960396381,
+        "risk_per_min_lot_usd_approx": 1.864603960396381,
+        "margin_per_min_lot_usd_approx": 0.01,
+        "risk_le_2pct": true,
+        "margin_le_50pct": true,
+        "feasible_1000": true,
+        "symbol": "JP225",
+        "note": "approx; leverage is sizing tool not edge"
+      },
+      "is_frac": 0.6666666666666666,
+      "trim_meta": {
+        "trim_mode": "none",
+        "trim_days": 10,
+        "bars_before": 100000,
+        "bars_after": 100000
+      },
+      "bars_n": 100000,
+      "bars_sha256": "937d5eff5ce1332f0a791b1a19e761a06a7d22ab20fd8dc68614de118dabd106",
+      "bars_used_n": 100000
+    }
+  },
+  "primary_cost": "calib_demo_floor",
+  "gate_primary": {
+    "pass": false,
+    "fail_reasons": [
+      "e_is_knife<0.03 (0.0169)",
+      "e_oos<=0 (-0.0138)",
+      "OOS_decay oos_keep=-0.816<0.5"
+    ],
+    "n_is": 400,
+    "e_r_is": 0.016911416434392056,
+    "e_r_oos": -0.01380661201819848,
+    "is_ratio": null,
+    "oos_keep": -0.8164077841593764
+  }
+}

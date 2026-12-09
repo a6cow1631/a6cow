@@ -1,0 +1,126 @@
+{
+  "experiment": "U5_M1_IMPULSE_BURST",
+  "family": "m1-impulse-burst",
+  "wave": 41,
+  "ts_hk_declared": "2026-12-09 20:46:56",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "account_usd_target": 1000.0,
+  "gate_line": {
+    "n_is_min": 300,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5
+  },
+  "declared_n": 64,
+  "cell_ids": [
+    "US30-U5-M1-IMP-ATR-K48-Q0p85-N3-TS6-RR1p5",
+    "US30-U5-M1-IMP-ATR-K48-Q0p85-N3-TS12-RR2p5",
+    "US30-U5-M1-IMP-ATR-K48-Q0p92-N3-TS6-RR1p5",
+    "US30-U5-M1-IMP-ATR-K48-Q0p92-N3-TS12-RR2p5",
+    "US30-U5-M1-IMP-ATR-K96-Q0p85-N3-TS6-RR1p5",
+    "US30-U5-M1-IMP-ATR-K96-Q0p85-N3-TS12-RR2p5",
+    "US30-U5-M1-IMP-ATR-K96-Q0p92-N3-TS6-RR1p5",
+    "US30-U5-M1-IMP-ATR-K96-Q0p92-N3-TS12-RR2p5",
+    "US30-U5-M1-IMP-RANGE-K48-Q0p85-N3-TS6-RR1p5",
+    "US30-U5-M1-IMP-RANGE-K48-Q0p85-N3-TS12-RR2p5",
+    "US30-U5-M1-IMP-RANGE-K48-Q0p92-N3-TS6-RR1p5",
+    "US30-U5-M1-IMP-RANGE-K48-Q0p92-N3-TS12-RR2p5",
+    "US30-U5-M1-IMP-RANGE-K96-Q0p85-N3-TS6-RR1p5",
+    "US30-U5-M1-IMP-RANGE-K96-Q0p85-N3-TS12-RR2p5",
+    "US30-U5-M1-IMP-RANGE-K96-Q0p92-N3-TS6-RR1p5",
+    "US30-U5-M1-IMP-RANGE-K96-Q0p92-N3-TS12-RR2p5",
+    "JP225-U5-M1-IMP-ATR-K48-Q0p85-N3-TS6-RR1p5",
+    "JP225-U5-M1-IMP-ATR-K48-Q0p85-N3-TS12-RR2p5",
+    "JP225-U5-M1-IMP-ATR-K48-Q0p92-N3-TS6-RR1p5",
+    "JP225-U5-M1-IMP-ATR-K48-Q0p92-N3-TS12-RR2p5",
+    "JP225-U5-M1-IMP-ATR-K96-Q0p85-N3-TS6-RR1p5",
+    "JP225-U5-M1-IMP-ATR-K96-Q0p85-N3-TS12-RR2p5",
+    "JP225-U5-M1-IMP-ATR-K96-Q0p92-N3-TS6-RR1p5",
+    "JP225-U5-M1-IMP-ATR-K96-Q0p92-N3-TS12-RR2p5",
+    "JP225-U5-M1-IMP-RANGE-K48-Q0p85-N3-TS6-RR1p5",
+    "JP225-U5-M1-IMP-RANGE-K48-Q0p85-N3-TS12-RR2p5",
+    "JP225-U5-M1-IMP-RANGE-K48-Q0p92-N3-TS6-RR1p5",
+    "JP225-U5-M1-IMP-RANGE-K48-Q0p92-N3-TS12-RR2p5",
+    "JP225-U5-M1-IMP-RANGE-K96-Q0p85-N3-TS6-RR1p5",
+    "JP225-U5-M1-IMP-RANGE-K96-Q0p85-N3-TS12-RR2p5",
+    "JP225-U5-M1-IMP-RANGE-K96-Q0p92-N3-TS6-RR1p5",
+    "JP225-U5-M1-IMP-RANGE-K96-Q0p92-N3-TS12-RR2p5",
+    "USTEC-U5-M1-IMP-ATR-K48-Q0p85-N3-TS6-RR1p5",
+    "USTEC-U5-M1-IMP-ATR-K48-Q0p85-N3-TS12-RR2p5",
+    "USTEC-U5-M1-IMP-ATR-K48-Q0p92-N3-TS6-RR1p5",
+    "USTEC-U5-M1-IMP-ATR-K48-Q0p92-N3-TS12-RR2p5",
+    "USTEC-U5-M1-IMP-ATR-K96-Q0p85-N3-TS6-RR1p5",
+    "USTEC-U5-M1-IMP-ATR-K96-Q0p85-N3-TS12-RR2p5",
+    "USTEC-U5-M1-IMP-ATR-K96-Q0p92-N3-TS6-RR1p5",
+    "USTEC-U5-M1-IMP-ATR-K96-Q0p92-N3-TS12-RR2p5",
+    "USTEC-U5-M1-IMP-RANGE-K48-Q0p85-N3-TS6-RR1p5",
+    "USTEC-U5-M1-IMP-RANGE-K48-Q0p85-N3-TS12-RR2p5",
+    "USTEC-U5-M1-IMP-RANGE-K48-Q0p92-N3-TS6-RR1p5",
+    "USTEC-U5-M1-IMP-RANGE-K48-Q0p92-N3-TS12-RR2p5",
+    "USTEC-U5-M1-IMP-RANGE-K96-Q0p85-N3-TS6-RR1p5",
+    "USTEC-U5-M1-IMP-RANGE-K96-Q0p85-N3-TS12-RR2p5",
+    "USTEC-U5-M1-IMP-RANGE-K96-Q0p92-N3-TS6-RR1p5",
+    "USTEC-U5-M1-IMP-RANGE-K96-Q0p92-N3-TS12-RR2p5",
+    "US500-U5-M1-IMP-ATR-K48-Q0p85-N3-TS6-RR1p5",
+    "US500-U5-M1-IMP-ATR-K48-Q0p85-N3-TS12-RR2p5",
+    "US500-U5-M1-IMP-ATR-K48-Q0p92-N3-TS6-RR1p5",
+    "US500-U5-M1-IMP-ATR-K48-Q0p92-N3-TS12-RR2p5",
+    "US500-U5-M1-IMP-ATR-K96-Q0p85-N3-TS6-RR1p5",
+    "US500-U5-M1-IMP-ATR-K96-Q0p85-N3-TS12-RR2p5",
+    "US500-U5-M1-IMP-ATR-K96-Q0p92-N3-TS6-RR1p5",
+    "US500-U5-M1-IMP-ATR-K96-Q0p92-N3-TS12-RR2p5",
+    "US500-U5-M1-IMP-RANGE-K48-Q0p85-N3-TS6-RR1p5",
+    "US500-U5-M1-IMP-RANGE-K48-Q0p85-N3-TS12-RR2p5",
+    "US500-U5-M1-IMP-RANGE-K48-Q0p92-N3-TS6-RR1p5",
+    "US500-U5-M1-IMP-RANGE-K48-Q0p92-N3-TS12-RR2p5",
+    "US500-U5-M1-IMP-RANGE-K96-Q0p85-N3-TS6-RR1p5",
+    "US500-U5-M1-IMP-RANGE-K96-Q0p85-N3-TS12-RR2p5",
+    "US500-U5-M1-IMP-RANGE-K96-Q0p92-N3-TS6-RR1p5",
+    "US500-U5-M1-IMP-RANGE-K96-Q0p92-N3-TS12-RR2p5"
+  ],
+  "structural_blocker": null,
+  "force_fetch": false,
+  "locked_grid": {
+    "triggers": [
+      "atr",
+      "range"
+    ],
+    "atr_k": [
+      48,
+      96
+    ],
+    "atr_q": [
+      0.85,
+      0.92
+    ],
+    "ts_rr": [
+      [
+        6,
+        1.5
+      ],
+      [
+        12,
+        2.5
+      ]
+    ],
+    "max_per_day": 5,
+    "top_symbols": [
+      "US30",
+      "JP225",
+      "USTEC",
+      "US500"
+    ]
+  },
+  "success_horizon": {
+    "base_usd": 1000.0,
+    "trading_days": 3,
+    "clock_hours_alt": 72,
+    "primary_eval": "cost_x1p5_path_median_mdd",
+    "leverage_is_not_edge": true,
+    "mdd_research_hard_approx": 0.4,
+    "note": "Do not fabricate 3-day terminal via all-in leverage / VS<1"
+  }
+}

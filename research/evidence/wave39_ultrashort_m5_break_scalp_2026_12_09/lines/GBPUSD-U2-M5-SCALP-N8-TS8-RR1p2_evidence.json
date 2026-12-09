@@ -1,0 +1,44 @@
+{
+  "cell_id": "GBPUSD-U2-M5-SCALP-N8-TS8-RR1p2",
+  "symbol": "GBPUSD",
+  "family": "m5-break-scalp",
+  "n_is": 1598,
+  "n_oos": 810,
+  "e_r_is": -0.18330402565089482,
+  "e_r_oos": -0.17709565988954015,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "e_is<=0 (-0.1833)",
+      "e_oos<=0 (-0.1771)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 0.0019975247524753135,
+    "risk_per_min_lot_usd_approx": 1.9975247524753135,
+    "margin_per_min_lot_usd_approx": 10.0,
+    "risk_le_2pct": true,
+    "margin_le_50pct": true,
+    "feasible_1000": true,
+    "symbol": "GBPUSD",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 4.958902556544414,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "117f030564889047b89adc7790a5590dee5ad0b08f979db1e74df9abe7c43317",
+    "n": 100000,
+    "tf": "M5"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 39,
+  "experiment": "U2_M5_BREAK_SCALP",
+  "oil_mass": 0.0
+}

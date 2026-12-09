@@ -1,0 +1,110 @@
+{
+  "tag": "WAVE43_JP225_U1_NEAR_MISS_DECLARED_SCOPE",
+  "ts_hk_declared": "2026-12-09 20:56:29",
+  "tz": "Asia/Hong_Kong",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "symbol": "JP225",
+  "tf": "M1",
+  "family": "m1-micro-meanrev",
+  "center_cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p2-H24",
+  "center_params": {
+    "mid_len": 20,
+    "z_k": 1.0,
+    "time_stop_bars": 12,
+    "rr_overlay": 1.2,
+    "atr_len": 14,
+    "stop_atr_mult": 1.0,
+    "side_mode": "both",
+    "allow_hours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "max_per_day": 8,
+    "stop_distance_price": null,
+    "take_distance_price": null,
+    "session_tag": "H24"
+  },
+  "wave42_knife_e_is_calib": 0.0273,
+  "declared_n": 14,
+  "cell_ids": [
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p2-H24",
+    "JP225-U1-M1-MR-M15-Z1p0-TS12-RR1p2-SA1p0-H24",
+    "JP225-U1-M1-MR-M25-Z1p0-TS12-RR1p2-SA1p0-H24",
+    "JP225-U1-M1-MR-M20-Z0p8-TS12-RR1p2-SA1p0-H24",
+    "JP225-U1-M1-MR-M20-Z1p2-TS12-RR1p2-SA1p0-H24",
+    "JP225-U1-M1-MR-M20-Z1p0-TS8-RR1p2-SA1p0-H24",
+    "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p0-SA1p0-H24",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p2-SA0p75-H24",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p2-SA1p25-H24",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p2-SA1p0-ASIA",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p2-SA1p0-TOKYO_EXT",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p2-SA1p0-LONDON_NY"
+  ],
+  "axes": [
+    "center",
+    "mid_len",
+    "rr_overlay",
+    "session",
+    "stop_atr_mult",
+    "time_stop_bars",
+    "z_k"
+  ],
+  "method": "one-factor-at-a-time ± around Wave42 JP225 U1 knife; sessions ASIA/TOKYO_EXT/LONDON_NY; no city-wide expand; e_is floor 0.03 unchanged; forbid_post_hoc_grid_expand",
+  "cost_columns": [
+    {
+      "label": "calib_demo_floor",
+      "primary": true,
+      "description": "Wave42 Demo-calibrated a6cost rows; stress_mult=1.0"
+    },
+    {
+      "label": "a6cost_x1p5",
+      "primary": false,
+      "description": "archived a6cost install; stress_mult=1.5 (Wave40 baseline)"
+    }
+  ],
+  "gate_line": {
+    "n_is_min": 300,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5
+  },
+  "force_fetch": false,
+  "forbid_post_hoc_grid_expand": true,
+  "success_horizon": {
+    "base_usd": 1000.0,
+    "trading_days": 3,
+    "clock_hours_alt": 72,
+    "primary_eval": "calib_demo_floor_path_median_mdd",
+    "contrast_eval": "a6cost_x1p5_path_median_mdd",
+    "leverage_is_not_edge": true,
+    "note": "Do not fabricate 3-day terminal via all-in leverage / VS<1"
+  },
+  "account_usd_target": 1000.0
+}

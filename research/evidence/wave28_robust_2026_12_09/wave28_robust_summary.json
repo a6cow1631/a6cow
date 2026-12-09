@@ -1,0 +1,184 @@
+{
+  "tag": "WAVE28_ROBUST_SUMMARY",
+  "claim_id": "WAVE28-ROBUST-V1",
+  "ts_hk": "2026-12-09 03:58:00",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "demo_two_week_continues": true,
+  "status": "DOWNGRADE_SIX_DIGIT_KEEP_W27_BEAT",
+  "success_claim": true,
+  "six_digit_claim": false,
+  "downgrade": true,
+  "headline": {
+    "needle": "W7_OOS_TILT_TS96_MR__MICRO_DEG0p31_TAP0p30_FL0p30__R0p05_S0p75",
+    "baseline": {
+      "p_hit_100k": 0.7255,
+      "final_p50": 196263.43865596206,
+      "final_p10": 22713.587935179454,
+      "p_hard_stop": 0.18016666666666667,
+      "er_mult": 3.255819278484367,
+      "base_risk": 0.05,
+      "max_scale": 0.75,
+      "mdd_degrade_frac": 0.31,
+      "risk_taper_start_frac": 0.3,
+      "risk_taper_floor": 0.3,
+      "combo_e_r": 0.12964609306384037,
+      "beats_w27": true,
+      "p50_ge_100k": true
+    },
+    "repro_ok": true,
+    "cost_x1p5": {
+      "p": 0.4975,
+      "p50": 88012.30910773535,
+      "hard": 0.021666666666666667
+    },
+    "cost_x2p0": {
+      "p": 0.1765,
+      "p50": 47522.07372577708,
+      "hard": 0.005833333333333334
+    },
+    "half_tilt": {
+      "p": 0.6571666666666667,
+      "p50": 131571.6785533163,
+      "hard": 0.0655
+    },
+    "equal7": {
+      "p": 0.41083333333333333,
+      "p50": 73049.05965733087,
+      "hard": 0.015
+    },
+    "oil_collapse": {
+      "p": 0.6795,
+      "p50": 141210.23035758286,
+      "hard": 0.07416666666666667
+    },
+    "neighbourhood": {
+      "n": 89,
+      "frac_beat_w27": 1.0,
+      "frac_p50_ge_100k": 1.0
+    },
+    "gates": {
+      "primary_cells": {
+        "cost_x1p5": {
+          "p_hit_100k": 0.4975,
+          "final_p50": 88012.30910773535,
+          "p_hard_stop": 0.021666666666666667,
+          "beats_w27": true,
+          "p50_ge_100k": false
+        },
+        "half_tilt": {
+          "p_hit_100k": 0.6571666666666667,
+          "final_p50": 131571.6785533163,
+          "p_hard_stop": 0.0655,
+          "beats_w27": true,
+          "p50_ge_100k": true
+        },
+        "oil_collapse": {
+          "p_hit_100k": 0.6795,
+          "final_p50": 141210.23035758286,
+          "p_hard_stop": 0.07416666666666667,
+          "beats_w27": true,
+          "p50_ge_100k": true
+        }
+      },
+      "primary_all_six": false,
+      "primary_all_beat_w27": true,
+      "neigh_ok": true,
+      "equal7_beat": false,
+      "equal7_six": false,
+      "collapse_beat": true,
+      "collapse_six": true,
+      "time_ok": true,
+      "severe_cost_beats_w27": false,
+      "stacked_collapse_cost_beats_w27": false,
+      "severe_stacked": {
+        "oil_collapse_cost_x1p5": {
+          "p_hit_100k": 0.3006666666666667,
+          "final_p50": 60188.69117546774,
+          "beats_w27": false,
+          "p50_ge_100k": false
+        },
+        "cost_x2p0": {
+          "p_hit_100k": 0.1765,
+          "final_p50": 47522.07372577708,
+          "beats_w27": false,
+          "p50_ge_100k": false
+        }
+      },
+      "robust_beats_w27": true,
+      "robust_six_digit": false
+    },
+    "recommended_needle": {
+      "keep_research_lever": "W7_OOS_TILT_TS96_MR__MICRO_DEG0p31_TAP0p30_FL0p30__R0p05_S0p75",
+      "action": "downgrade_six_digit_claim",
+      "six_digit_language_allowed": false,
+      "why_zh": "基線／鄰域／半傾斜／單槽崩潰仍超 W27，但成本×1.5 額外後中位<100k，且等權 EQ7 唔再 pack_beats 超針 → 六位數降級；保留披露傾斜研究槓桿",
+      "alternate_cleaner": {
+        "id": "EQ7_TS96_PLUS_MEANREV × same micro × R5%/S0.75",
+        "p": 0.41083333333333333,
+        "p50": 73049.05965733087,
+        "hard": 0.015,
+        "note": "等權、無額外 OOS 傾斜；p50<100k 且未必超 W27 → 唔當六位數針"
+      },
+      "half_tilt": {
+        "p": 0.6571666666666667,
+        "p50": 131571.6785533163
+      },
+      "cost_x1p5": {
+        "p": 0.4975,
+        "p50": 88012.30910773535
+      }
+    }
+  },
+  "stands": [
+    "Wave28 針喺本輪 daily_r 池可重現（組合層 MC）",
+    "成本×1.5 額外／半傾斜／油槽單槽崩潰 仍超 W27 針",
+    "參數鄰域 100% 格超 W27、100% 格 p50≥100k（門檻 beat≥70%）",
+    "油槽同市崩潰（單槽、無額外成本）仍超 W27",
+    "半傾斜仍超 W27 且中位≥100k（傾斜有緩衝）"
+  ],
+  "overfit_risks": [
+    "去掉傾斜後 EQ7 P≈41.1%／p50≈73049 唔再 pack_beats 超 W27 → 結果依賴 OOS 傾斜",
+    "等權 EQ7 中位跌穿 100k → 六位數依賴油傾斜質量",
+    "成本×1.5 額外仍超 W27 但 p50≈88012<100k → 唔報穩健六位數",
+    "主壓力包中位唔齊過 100k → 唔報研究線六位數已成",
+    "油線 IS E_R 遠低於 OOS（IS combo≈0.060 vs OOS≈0.130）→ 過擬合／樣本選擇風險",
+    "成本×2.0 額外壓力下唔再超 W27 → 成本敏感",
+    "油崩潰×成本×1.5 疊加：P≈30.1%／p50≈60189 → 雙壓脆弱（資訊項）",
+    "純 locked5 唔超 W27（預期；爆發靠油邊）",
+    "密封 OOS／G-11-14／G-PORT 對 W28 書冊：未做（本波只有組合層 MC）",
+    "組合層 MC ≠ 密封 OOS ≠ 生產 ≠ 保證"
+  ],
+  "condition_pack": {
+    "required_for_any_six_digit_language": [
+      "RESEARCH_ONLY 組合層 MC",
+      "WF 成本×1.5 已嵌入測得 edge；額外成本壓力另計",
+      "披露 OOS 傾斜 TS96+MEANREV（油槽質量高過 locked5；同市 USOIL）",
+      "deg0.31/tap0.30/floor0.30 × R5% × max_scale=0.75",
+      "硬停帽相對 W27／本輪針可接受",
+      "ENABLE=false；AllowSend=false；生產 8% 不改",
+      "期望≠保證；≠密封 OOS；≠生產結果"
+    ],
+    "robust_six_digit_gate": {
+      "passed": false,
+      "need": [
+        "baseline reproduce",
+        "cost_extra×1.5 p50≥100k & beats W27",
+        "half_tilt p50≥100k & beats W27",
+        "oil_collapse (no extra cost) p50≥100k & beats W27",
+        "neighbourhood beat_w27≥70%",
+        "neighbourhood p50≥100k ≥60%",
+        "equal7 still beats W27",
+        "time chunk OOS + half-pool ok"
+      ]
+    },
+    "severe_stacked_informational": {
+      "oil_collapse_cost_x1p5_beats_w27": false,
+      "cost_x2p0_beats_w27": false
+    }
+  },
+  "one_liner_zh": "Wave28 穩健：針 `W7_OOS_TILT_TS96_MR__MICRO_DEG0p31_TAP0p30_FL0p30__R0p05_S0p75` 基線 P≈72.5%／p50≈196263。狀態 `DOWNGRADE_SIX_DIGIT_KEEP_W27_BEAT`。 主壓力六位數門=False；仍超 W27 門=True。 密封 OOS 未做。唔改生產 8%。ENABLE=false。期望≠保證。",
+  "calibration_sha256": "57b490dd8f1bfa24c17346b39d923a01fdb5dc2b6fe8f1e1adf7b72574b7e435"
+}

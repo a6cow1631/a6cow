@@ -1,0 +1,100 @@
+{
+  "handoff_id": "WAVE28-MEDIAN-DESKTOP",
+  "ts_hk": "2026-12-09 03:52:05",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "SUCCESS_LEVER_PROVEN",
+  "success_claim": true,
+  "six_digit_target_reached": true,
+  "wave27_pin": {
+    "id": "EQ7_FAILFADE_PLUS_MEANREV__MICRO_DEG0p32_TAP0p40_FL0p25__R0p05_S2p0",
+    "p": 0.4266666666666667,
+    "p50": 54162.422270974435
+  },
+  "this_run_reconfirm": {
+    "id": "EQ7_FAILFADE_PLUS_MEANREV__MICRO_DEG0p32_TAP0p40_FL0p25__R0p05_S2p0",
+    "p": 0.43383333333333335,
+    "p50": 57514.484626125166,
+    "p_hard_stop": 0.18966666666666668,
+    "hard_cap": 0.2396666666666667
+  },
+  "best": {
+    "id": "W7_OOS_TILT_TS96_MR__MICRO_DEG0p31_TAP0p30_FL0p30__R0p05_S0p75",
+    "kind": "risk_curve",
+    "claimed": true,
+    "p_hit_100k": 0.7296666666666667,
+    "final_p50": 192459.92540741918,
+    "final_p10": 22848.121966682556,
+    "p_hard_stop": 0.17583333333333334,
+    "mdd_degrade_frac": 0.31,
+    "risk_taper_start_frac": 0.3,
+    "risk_taper_floor": 0.3,
+    "base_risk": 0.05,
+    "max_scale": 0.75,
+    "scheme_id": "W7_OOS_TILT_TS96_MR",
+    "combo_e_r_oos": 0.12964609306384037,
+    "risk_kind": "scale_down",
+    "delta_p_vs_w27": 0.303,
+    "delta_p50_vs_w27": 138297.50313644475
+  },
+  "seed_stability": {
+    "n_seeds": 5,
+    "rows": [
+      {
+        "seed": 2026211929,
+        "p_hit_100k": 0.7258333333333333,
+        "final_p50": 189525.16703781916,
+        "p_hard_stop": 0.175
+      },
+      {
+        "seed": 2026212929,
+        "p_hit_100k": 0.7326666666666667,
+        "final_p50": 190782.899107971,
+        "p_hard_stop": 0.16733333333333333
+      },
+      {
+        "seed": 2026213929,
+        "p_hit_100k": 0.7253333333333334,
+        "final_p50": 184329.18818522926,
+        "p_hard_stop": 0.18716666666666668
+      },
+      {
+        "seed": 2026214929,
+        "p_hit_100k": 0.7288333333333333,
+        "final_p50": 187634.85541893617,
+        "p_hard_stop": 0.17783333333333334
+      },
+      {
+        "seed": 2026215929,
+        "p_hit_100k": 0.7218333333333333,
+        "final_p50": 188796.68115020607,
+        "p_hard_stop": 0.18433333333333332
+      }
+    ],
+    "p_mean": 0.7269,
+    "p_std": 0.003640207564289589,
+    "p50_mean": 188213.75818003234,
+    "p50_std": 2194.770600330549,
+    "hard_mean": 0.17833333333333334,
+    "mean_beats_w27_headline": true,
+    "all_seeds_beat_w27_headline": true
+  },
+  "holdout_second_draw": {
+    "daily_r_seed": 2026121705,
+    "pin": {
+      "p_hit_100k": 0.45,
+      "final_p50": 60884.261361544166,
+      "p_hard_stop": 0.1825
+    },
+    "winner": {
+      "id": "W7_OOS_TILT_TS96_MR__MICRO_DEG0p31_TAP0p30_FL0p30__R0p05_S0p75",
+      "p_hit_100k": 0.7218333333333333,
+      "final_p50": 182777.17532689404,
+      "p_hard_stop": 0.17466666666666666
+    },
+    "ok": true
+  },
+  "one_liner_zh": "Wave28：對照 W27 針 `EQ7_FAILFADE_PLUS_MEANREV__MICRO_DEG0p32_TAP0p40_FL0p25__R0p05_S2p0` P≈42.7%/p50≈54162（5-seed mean P≈43.2%）。 更大槓桿：`W7_OOS_TILT_TS96_MR__MICRO_DEG0p31_TAP0p30_FL0p30__R0p05_S0p75` → P≈73.0%、p50≈192460（ΔP +30.3%／Δp50 +138298；5-seed mean P≈72.7%；第二抽樣亦超針）。 本波 MC 中位過 100k（研究線）；≠ 密封 OOS、≠ 生產結果、≠ 保證。 唔改生產 8%。ENABLE=false。期望≠保證。"
+}

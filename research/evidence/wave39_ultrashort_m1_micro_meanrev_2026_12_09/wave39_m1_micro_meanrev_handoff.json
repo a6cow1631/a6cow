@@ -1,0 +1,24 @@
+{
+  "handoff_id": "WAVE39-U1_M1_MICRO_MEANREV-DESKTOP",
+  "ts_hk": "2026-12-09 20:36:29",
+  "status": "U1_M1_MICRO_MEANREV_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "n_declared": 32,
+  "n_scanned": 0,
+  "n_pass": 0,
+  "best_x15": null,
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "reasons": [
+      "declared_scope_complete",
+      "no_m1_cache_force_fetch_false"
+    ],
+    "next": "open_U2_m5_break_scalp",
+    "forbid_post_hoc_grid_expand": true,
+    "best_x15": null
+  },
+  "structural_blocker": "no_m1_cache_force_fetch_false",
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

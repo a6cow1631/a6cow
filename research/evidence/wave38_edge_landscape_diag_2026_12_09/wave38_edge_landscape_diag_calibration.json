@@ -1,0 +1,1468 @@
+{
+  "tag": "WAVE38_L_EDGE_LANDSCAPE_DIAG_CALIBRATION",
+  "ts_hk": "2026-12-09 20:34:43",
+  "rows": [
+    {
+      "symbol": "EURUSD",
+      "cell_id": "EURUSD-LAND-CHAMP_FAILFADE",
+      "family": "edge-landscape-diag",
+      "rule": "champ_failfade",
+      "timeframe": "M5",
+      "n_is": 106,
+      "n_oos": 52,
+      "e_r_is": 0.15695597484275253,
+      "e_r_oos": 0.13902564102563228,
+      "is_stable_pass": true,
+      "is_ratio": 1.1289714162426658,
+      "oos_keep": 0.8857620180749163,
+      "fail_reasons": [],
+      "reason_tags": [],
+      "death_tag": "pass",
+      "span_days": 489.8125,
+      "tpd_oos_measured": 0.31848921781293865,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\EURUSD-LAND-CHAMP_FAILFADE_evidence.json",
+      "evidence_sha256": "5904aed21e8147cc503e34283911255d711da053287f6684fcef411222b484fa",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "EURUSD",
+      "cell_id": "EURUSD-LAND-ATR_BAND_MEANREV",
+      "family": "edge-landscape-diag",
+      "rule": "atr_band_meanrev",
+      "timeframe": "M15",
+      "n_is": 231,
+      "n_oos": 117,
+      "e_r_is": -0.10181834126590908,
+      "e_r_oos": -0.16825612693021236,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1018)",
+        "e_oos<=0 (-0.1683)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 489.8125,
+      "tpd_oos_measured": 0.716600740079112,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\EURUSD-LAND-ATR_BAND_MEANREV_evidence.json",
+      "evidence_sha256": "06de77286fc64b7d60b3e5bcaa302be2bba640bf4c0f39d0f18e05f2cf9aa83f",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "EURUSD",
+      "cell_id": "EURUSD-LAND-SESSION_ORB",
+      "family": "edge-landscape-diag",
+      "rule": "session_orb",
+      "timeframe": "M15",
+      "n_is": 218,
+      "n_oos": 110,
+      "e_r_is": -0.11919103857272041,
+      "e_r_oos": -0.08043864054920254,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1192)",
+        "e_oos<=0 (-0.0804)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 489.8125,
+      "tpd_oos_measured": 0.6737271915273703,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\EURUSD-LAND-SESSION_ORB_evidence.json",
+      "evidence_sha256": "0b09ef6a576d33a05e90c9a2fcc4551a904f40563dc933133fcb7135784e5e5c",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "EURUSD",
+      "cell_id": "EURUSD-LAND-DONCHIAN_M15_N24",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_m15_n24",
+      "timeframe": "M15",
+      "n_is": 261,
+      "n_oos": 128,
+      "e_r_is": -0.14323151499753775,
+      "e_r_oos": -0.03547508057089273,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1432)",
+        "e_oos<=0 (-0.0355)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 489.8125,
+      "tpd_oos_measured": 0.783973459231849,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\EURUSD-LAND-DONCHIAN_M15_N24_evidence.json",
+      "evidence_sha256": "42f16645557cb638943e7dabd847c912590507ac2e9d4a7ca1acfb9a7bd4ba39",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "EURUSD",
+      "cell_id": "EURUSD-LAND-DONCHIAN_H1_N55",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_h1_n55",
+      "timeframe": "H1",
+      "n_is": 140,
+      "n_oos": 65,
+      "e_r_is": -0.019259224835023868,
+      "e_r_oos": -0.10540079742421668,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.0193)",
+        "e_oos<=0 (-0.1054)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 489.8125,
+      "tpd_oos_measured": 0.3981115222661733,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\EURUSD-LAND-DONCHIAN_H1_N55_evidence.json",
+      "evidence_sha256": "efa077afe6884c672da8d6313549016115085786f745997b8ce9ea9770c898fd",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "XAUUSD",
+      "cell_id": "XAUUSD-LAND-CHAMP_FAILFADE",
+      "family": "edge-landscape-diag",
+      "rule": "champ_failfade",
+      "timeframe": "M5",
+      "n_is": 126,
+      "n_oos": 58,
+      "e_r_is": 0.10716126152706414,
+      "e_r_oos": 0.11858254792122597,
+      "is_stable_pass": true,
+      "is_ratio": 0.9036849300813729,
+      "oos_keep": 1.1065803652495947,
+      "fail_reasons": [],
+      "reason_tags": [],
+      "death_tag": "pass",
+      "span_days": 515.1111111111111,
+      "tpd_oos_measured": 0.3377911993097498,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\XAUUSD-LAND-CHAMP_FAILFADE_evidence.json",
+      "evidence_sha256": "3024e1a4f2a23a0b52510087afba2c098927c2deec63a5c9f2af960965cdaeb2",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "XAUUSD",
+      "cell_id": "XAUUSD-LAND-ATR_BAND_MEANREV",
+      "family": "edge-landscape-diag",
+      "rule": "atr_band_meanrev",
+      "timeframe": "M15",
+      "n_is": 242,
+      "n_oos": 121,
+      "e_r_is": -0.08951206089739253,
+      "e_r_oos": -0.15487651441659722,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.0895)",
+        "e_oos<=0 (-0.1549)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 515.1111111111111,
+      "tpd_oos_measured": 0.704702329594478,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\XAUUSD-LAND-ATR_BAND_MEANREV_evidence.json",
+      "evidence_sha256": "a5fddfa99e0b6cddba6f4991dea470b80f695fce87f1dcbc502be7716c95d770",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "XAUUSD",
+      "cell_id": "XAUUSD-LAND-SESSION_ORB",
+      "family": "edge-landscape-diag",
+      "rule": "session_orb",
+      "timeframe": "M15",
+      "n_is": 232,
+      "n_oos": 116,
+      "e_r_is": -0.1267414652573374,
+      "e_r_oos": 0.02248551447055535,
+      "is_stable_pass": false,
+      "is_ratio": -5.636582850852918,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1267)",
+        "IS≪OOS is_ratio=-5.637<0.6"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "is_ratio"
+      ],
+      "death_tag": "is_nonpos_cost",
+      "span_days": 515.1111111111111,
+      "tpd_oos_measured": 0.6755823986194996,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\XAUUSD-LAND-SESSION_ORB_evidence.json",
+      "evidence_sha256": "37298c4caa2dfa1eba3163090d8df268f47cddab87b238d20389d4ea321a9c5c",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "XAUUSD",
+      "cell_id": "XAUUSD-LAND-DONCHIAN_M15_N24",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_m15_n24",
+      "timeframe": "M15",
+      "n_is": 270,
+      "n_oos": 137,
+      "e_r_is": 0.04615086568823041,
+      "e_r_oos": -0.08577269831833614,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": -1.858528481302362,
+      "fail_reasons": [
+        "e_oos<=0 (-0.0858)",
+        "OOS_decay oos_keep=-1.859<0.5"
+      ],
+      "reason_tags": [
+        "e_oos_nonpos",
+        "oos_keep"
+      ],
+      "death_tag": "oos_decay",
+      "span_days": 515.1111111111111,
+      "tpd_oos_measured": 0.797886108714409,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\XAUUSD-LAND-DONCHIAN_M15_N24_evidence.json",
+      "evidence_sha256": "4edef2e0c6229c3f73f095a6916f9cf241bf31d1570bb6f92f670496b3c494a4",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "XAUUSD",
+      "cell_id": "XAUUSD-LAND-DONCHIAN_H1_N55",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_h1_n55",
+      "timeframe": "H1",
+      "n_is": 140,
+      "n_oos": 79,
+      "e_r_is": 0.16394142705001435,
+      "e_r_oos": -0.021035097390046522,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": -0.12830861465924198,
+      "fail_reasons": [
+        "e_oos<=0 (-0.0210)",
+        "OOS_decay oos_keep=-0.128<0.5"
+      ],
+      "reason_tags": [
+        "e_oos_nonpos",
+        "oos_keep"
+      ],
+      "death_tag": "oos_decay",
+      "span_days": 515.1111111111111,
+      "tpd_oos_measured": 0.4600949094046592,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\XAUUSD-LAND-DONCHIAN_H1_N55_evidence.json",
+      "evidence_sha256": "8a65dc091175e6dd75112db247a24e7e86d517669e87692bc31a19766dab45d6",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "XAGUSD",
+      "cell_id": "XAGUSD-LAND-CHAMP_FAILFADE",
+      "family": "edge-landscape-diag",
+      "rule": "champ_failfade",
+      "timeframe": "M5",
+      "n_is": 141,
+      "n_oos": 63,
+      "e_r_is": 0.1659041597737359,
+      "e_r_oos": 0.08523284089096433,
+      "is_stable_pass": true,
+      "is_ratio": 1.9464816382921206,
+      "oos_keep": 0.5137474612282593,
+      "fail_reasons": [],
+      "reason_tags": [],
+      "death_tag": "pass",
+      "span_days": 515.7465277777778,
+      "tpd_oos_measured": 0.3664590837176423,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\XAGUSD-LAND-CHAMP_FAILFADE_evidence.json",
+      "evidence_sha256": "5cf425e2ba91c36d4cb3ce6748c2cef198ebe054b2aa5cbf5945b82b3e8926d7",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "XAGUSD",
+      "cell_id": "XAGUSD-LAND-ATR_BAND_MEANREV",
+      "family": "edge-landscape-diag",
+      "rule": "atr_band_meanrev",
+      "timeframe": "M15",
+      "n_is": 243,
+      "n_oos": 121,
+      "e_r_is": -0.2425220495975151,
+      "e_r_oos": -0.18136636312783425,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.2425)",
+        "e_oos<=0 (-0.1814)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 515.7465277777778,
+      "tpd_oos_measured": 0.7038341131719796,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\XAGUSD-LAND-ATR_BAND_MEANREV_evidence.json",
+      "evidence_sha256": "f3b876a9fd32f333bf30e9e459ac17ca19a24ea2f344b9e6c1d9d823c8744cc8",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "XAGUSD",
+      "cell_id": "XAGUSD-LAND-SESSION_ORB",
+      "family": "edge-landscape-diag",
+      "rule": "session_orb",
+      "timeframe": "M15",
+      "n_is": 231,
+      "n_oos": 111,
+      "e_r_is": -0.12814530328925164,
+      "e_r_oos": 0.011655780541841992,
+      "is_stable_pass": false,
+      "is_ratio": -10.994141733300044,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1281)",
+        "IS≪OOS is_ratio=-10.994<0.6"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "is_ratio"
+      ],
+      "death_tag": "is_nonpos_cost",
+      "span_days": 515.7465277777778,
+      "tpd_oos_measured": 0.6456660046453697,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\XAGUSD-LAND-SESSION_ORB_evidence.json",
+      "evidence_sha256": "07acada32e8cfdb2f52b455158c70a75307e390bfc8ca594fb0ac8900ddc5a4d",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "XAGUSD",
+      "cell_id": "XAGUSD-LAND-DONCHIAN_M15_N24",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_m15_n24",
+      "timeframe": "M15",
+      "n_is": 269,
+      "n_oos": 136,
+      "e_r_is": -0.006131413670949036,
+      "e_r_oos": -0.06319678985534338,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.0061)",
+        "e_oos<=0 (-0.0632)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 515.7465277777778,
+      "tpd_oos_measured": 0.7910862759618945,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\XAGUSD-LAND-DONCHIAN_M15_N24_evidence.json",
+      "evidence_sha256": "5caa5a79db720596f1e1d38ebf408b6499792a62924e947612643791e69d9564",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "XAGUSD",
+      "cell_id": "XAGUSD-LAND-DONCHIAN_H1_N55",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_h1_n55",
+      "timeframe": "H1",
+      "n_is": 159,
+      "n_oos": 67,
+      "e_r_is": 0.09079644129019473,
+      "e_r_oos": -0.004652743607969298,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": -0.05124367807653003,
+      "fail_reasons": [
+        "e_oos<=0 (-0.0047)",
+        "OOS_decay oos_keep=-0.051<0.5"
+      ],
+      "reason_tags": [
+        "e_oos_nonpos",
+        "oos_keep"
+      ],
+      "death_tag": "oos_decay",
+      "span_days": 515.7465277777778,
+      "tpd_oos_measured": 0.38972632712828625,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\XAGUSD-LAND-DONCHIAN_H1_N55_evidence.json",
+      "evidence_sha256": "0b01c28b6e7b0b830f4c492d7a1d7b72b25fd07c8bf8b9874e30aeb84c055356",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "GBPUSD",
+      "cell_id": "GBPUSD-LAND-CHAMP_FAILFADE",
+      "family": "edge-landscape-diag",
+      "rule": "champ_failfade",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "is_stable_pass": false,
+      "fail_reasons": [
+        "RuntimeError: no champ/locked candidate for GBPUSD"
+      ],
+      "reason_tags": [
+        "exception"
+      ],
+      "death_tag": "no_champ_on_neighbor",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\workspace\\a6cow\\lib\\a6research\\wave38_edge_landscape_diag_v1.py\", line 343, in run_book\n    n_is, n_oos, e_is, e_oos, method = run_champ_card(w19, m5, sym, eur_atr)\n                                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\workspace\\a6cow\\lib\\a6research\\wave38_edge_landscape_diag_v1.py\", line 307, in run_champ_card\n    raise RuntimeError(f\"no champ/locked candidate for {symbol}\")\nRuntimeError: no champ/locked candidate for GBPUSD\n"
+    },
+    {
+      "symbol": "GBPUSD",
+      "cell_id": "GBPUSD-LAND-ATR_BAND_MEANREV",
+      "family": "edge-landscape-diag",
+      "rule": "atr_band_meanrev",
+      "timeframe": "M15",
+      "n_is": 231,
+      "n_oos": 116,
+      "e_r_is": -0.1780099932781531,
+      "e_r_oos": -0.2538800657505222,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1780)",
+        "e_oos<=0 (-0.2539)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 490.02777777777777,
+      "tpd_oos_measured": 0.7101638229125333,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\GBPUSD-LAND-ATR_BAND_MEANREV_evidence.json",
+      "evidence_sha256": "7afd08c6a8048d70b4b4decfd264031ca6c296fe23604989d8ae3c3cc35b25a1",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "GBPUSD",
+      "cell_id": "GBPUSD-LAND-SESSION_ORB",
+      "family": "edge-landscape-diag",
+      "rule": "session_orb",
+      "timeframe": "M15",
+      "n_is": 222,
+      "n_oos": 112,
+      "e_r_is": -0.25547405567307035,
+      "e_r_oos": -0.20336512943770005,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.2555)",
+        "e_oos<=0 (-0.2034)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 490.02777777777777,
+      "tpd_oos_measured": 0.6856754152258943,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\GBPUSD-LAND-SESSION_ORB_evidence.json",
+      "evidence_sha256": "c6b305e0fe080c4f4ac3b8cfd0f9530e1ec163493eabec75b9e64253fcfa9af9",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "GBPUSD",
+      "cell_id": "GBPUSD-LAND-DONCHIAN_M15_N24",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_m15_n24",
+      "timeframe": "M15",
+      "n_is": 258,
+      "n_oos": 129,
+      "e_r_is": -0.19582607801628485,
+      "e_r_oos": -0.06783339718560774,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1958)",
+        "e_oos<=0 (-0.0678)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 490.02777777777777,
+      "tpd_oos_measured": 0.7897511478941104,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\GBPUSD-LAND-DONCHIAN_M15_N24_evidence.json",
+      "evidence_sha256": "95bb30dcfa3bcffcdba9dc6c84649850c753042b589ec192bbb66a185d361405",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "GBPUSD",
+      "cell_id": "GBPUSD-LAND-DONCHIAN_H1_N55",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_h1_n55",
+      "timeframe": "H1",
+      "n_is": 129,
+      "n_oos": 69,
+      "e_r_is": -0.022947492223218076,
+      "e_r_oos": -0.02489514506632395,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.0229)",
+        "e_oos<=0 (-0.0249)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 490.02777777777777,
+      "tpd_oos_measured": 0.42242503259452413,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\GBPUSD-LAND-DONCHIAN_H1_N55_evidence.json",
+      "evidence_sha256": "d8091567b75f7b1084d3ae9051a43281679ac41d8f3b98a2feca858d36df988f",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "AUDUSD",
+      "cell_id": "AUDUSD-LAND-CHAMP_FAILFADE",
+      "family": "edge-landscape-diag",
+      "rule": "champ_failfade",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "is_stable_pass": false,
+      "fail_reasons": [
+        "RuntimeError: no champ/locked candidate for AUDUSD"
+      ],
+      "reason_tags": [
+        "exception"
+      ],
+      "death_tag": "no_champ_on_neighbor",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\workspace\\a6cow\\lib\\a6research\\wave38_edge_landscape_diag_v1.py\", line 343, in run_book\n    n_is, n_oos, e_is, e_oos, method = run_champ_card(w19, m5, sym, eur_atr)\n                                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\workspace\\a6cow\\lib\\a6research\\wave38_edge_landscape_diag_v1.py\", line 307, in run_champ_card\n    raise RuntimeError(f\"no champ/locked candidate for {symbol}\")\nRuntimeError: no champ/locked candidate for AUDUSD\n"
+    },
+    {
+      "symbol": "AUDUSD",
+      "cell_id": "AUDUSD-LAND-ATR_BAND_MEANREV",
+      "family": "edge-landscape-diag",
+      "rule": "atr_band_meanrev",
+      "timeframe": "M15",
+      "n_is": 230,
+      "n_oos": 117,
+      "e_r_is": -0.10631884057970394,
+      "e_r_oos": -0.15728395061727848,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1063)",
+        "e_oos<=0 (-0.1573)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 489.7916666666667,
+      "tpd_oos_measured": 0.7166312207571246,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\AUDUSD-LAND-ATR_BAND_MEANREV_evidence.json",
+      "evidence_sha256": "686d91507fe836aba32f5472758549715f5a4701db58d4d7b298d42686afffc7",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "AUDUSD",
+      "cell_id": "AUDUSD-LAND-SESSION_ORB",
+      "family": "edge-landscape-diag",
+      "rule": "session_orb",
+      "timeframe": "M15",
+      "n_is": 219,
+      "n_oos": 111,
+      "e_r_is": -0.1474074074074021,
+      "e_r_oos": -0.18912912912912483,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1474)",
+        "e_oos<=0 (-0.1891)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 489.7916666666667,
+      "tpd_oos_measured": 0.6798809017439388,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\AUDUSD-LAND-SESSION_ORB_evidence.json",
+      "evidence_sha256": "eabd24172a45f9a69d9fb1f2810f901b2790c653fb4a1726b0b820eef0e8af71",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "AUDUSD",
+      "cell_id": "AUDUSD-LAND-DONCHIAN_M15_N24",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_m15_n24",
+      "timeframe": "M15",
+      "n_is": 261,
+      "n_oos": 139,
+      "e_r_is": -0.19596424010217028,
+      "e_r_oos": -0.10324540367705685,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1960)",
+        "e_oos<=0 (-0.1032)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 489.7916666666667,
+      "tpd_oos_measured": 0.8513823904721395,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\AUDUSD-LAND-DONCHIAN_M15_N24_evidence.json",
+      "evidence_sha256": "3304a2af16d98839228ca127f1963ce19c97d672bd741066c5054a1be5ffd9c5",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "AUDUSD",
+      "cell_id": "AUDUSD-LAND-DONCHIAN_H1_N55",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_h1_n55",
+      "timeframe": "H1",
+      "n_is": 150,
+      "n_oos": 67,
+      "e_r_is": -0.06507587219046972,
+      "e_r_oos": -0.12221793241991975,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.0651)",
+        "e_oos<=0 (-0.1222)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 489.7916666666667,
+      "tpd_oos_measured": 0.41037856231390896,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\AUDUSD-LAND-DONCHIAN_H1_N55_evidence.json",
+      "evidence_sha256": "8598e54be342c0d995100b2a89cab41c11336802863d5205e184e0667e3aaf97",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-LAND-CHAMP_FAILFADE",
+      "family": "edge-landscape-diag",
+      "rule": "champ_failfade",
+      "timeframe": "M5",
+      "n_is": 118,
+      "n_oos": 68,
+      "e_r_is": 0.12509286025823366,
+      "e_r_oos": 0.04928843829568661,
+      "is_stable_pass": false,
+      "is_ratio": 2.537975731910762,
+      "oos_keep": 0.39401479983700693,
+      "fail_reasons": [
+        "OOS_decay oos_keep=0.394<0.5"
+      ],
+      "reason_tags": [
+        "oos_keep"
+      ],
+      "death_tag": "oos_decay",
+      "span_days": 515.6006944444445,
+      "tpd_oos_measured": 0.3956550140410659,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\US30-LAND-CHAMP_FAILFADE_evidence.json",
+      "evidence_sha256": "867e25c6317ad9a15bb798b87ffe7422ad68e2149d28e5a9c3635fa86af5348d",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-LAND-ATR_BAND_MEANREV",
+      "family": "edge-landscape-diag",
+      "rule": "atr_band_meanrev",
+      "timeframe": "M15",
+      "n_is": 242,
+      "n_oos": 122,
+      "e_r_is": -0.08960055880250356,
+      "e_r_oos": 0.07500371598912303,
+      "is_stable_pass": false,
+      "is_ratio": -1.1946149283523146,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.0896)",
+        "IS≪OOS is_ratio=-1.195<0.6"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "is_ratio"
+      ],
+      "death_tag": "is_nonpos_cost",
+      "span_days": 515.6006944444445,
+      "tpd_oos_measured": 0.709851642838383,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\US30-LAND-ATR_BAND_MEANREV_evidence.json",
+      "evidence_sha256": "e73c683625a4e79bab4c0097a058a9c8db9161a33d2e17872a86f9be2cb252a1",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-LAND-SESSION_ORB",
+      "family": "edge-landscape-diag",
+      "rule": "session_orb",
+      "timeframe": "M15",
+      "n_is": 233,
+      "n_oos": 120,
+      "e_r_is": -0.005438798548463086,
+      "e_r_oos": -0.19793608469051704,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.0054)",
+        "e_oos<=0 (-0.1979)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 515.6006944444445,
+      "tpd_oos_measured": 0.6982147306607045,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\US30-LAND-SESSION_ORB_evidence.json",
+      "evidence_sha256": "abd2069765522df84545baaa72cde676a606c38399b76ae83ae1ea0afcc58310",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-LAND-DONCHIAN_M15_N24",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_m15_n24",
+      "timeframe": "M15",
+      "n_is": 266,
+      "n_oos": 137,
+      "e_r_is": -0.10255201009569916,
+      "e_r_oos": -0.018730915075773378,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1026)",
+        "e_oos<=0 (-0.0187)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 515.6006944444445,
+      "tpd_oos_measured": 0.797128484170971,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\US30-LAND-DONCHIAN_M15_N24_evidence.json",
+      "evidence_sha256": "2c9a951ad9af1658b747675d1656b27daeaf2cd29d231aca9598328f55a34cbf",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-LAND-DONCHIAN_H1_N55",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_h1_n55",
+      "timeframe": "H1",
+      "n_is": 142,
+      "n_oos": 74,
+      "e_r_is": -0.14861867486971406,
+      "e_r_oos": -0.12972794467445192,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1486)",
+        "e_oos<=0 (-0.1297)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 515.6006944444445,
+      "tpd_oos_measured": 0.4305657505741011,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\US30-LAND-DONCHIAN_H1_N55_evidence.json",
+      "evidence_sha256": "984622eabfe84788d46d114e7595b61e9f3110e0dafb0dee55f178138760e8b4",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-LAND-CHAMP_FAILFADE",
+      "family": "edge-landscape-diag",
+      "rule": "champ_failfade",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "is_stable_pass": false,
+      "fail_reasons": [
+        "RuntimeError: no champ/locked candidate for USTEC"
+      ],
+      "reason_tags": [
+        "exception"
+      ],
+      "death_tag": "no_champ_on_neighbor",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\workspace\\a6cow\\lib\\a6research\\wave38_edge_landscape_diag_v1.py\", line 343, in run_book\n    n_is, n_oos, e_is, e_oos, method = run_champ_card(w19, m5, sym, eur_atr)\n                                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\workspace\\a6cow\\lib\\a6research\\wave38_edge_landscape_diag_v1.py\", line 307, in run_champ_card\n    raise RuntimeError(f\"no champ/locked candidate for {symbol}\")\nRuntimeError: no champ/locked candidate for USTEC\n"
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-LAND-ATR_BAND_MEANREV",
+      "family": "edge-landscape-diag",
+      "rule": "atr_band_meanrev",
+      "timeframe": "M15",
+      "n_is": 243,
+      "n_oos": 122,
+      "e_r_is": 0.04620012933851288,
+      "e_r_oos": -0.11875253784668263,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": -2.570394056184803,
+      "fail_reasons": [
+        "e_oos<=0 (-0.1188)",
+        "OOS_decay oos_keep=-2.570<0.5"
+      ],
+      "reason_tags": [
+        "e_oos_nonpos",
+        "oos_keep"
+      ],
+      "death_tag": "oos_decay",
+      "span_days": 515.6006944444445,
+      "tpd_oos_measured": 0.709851642838383,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\USTEC-LAND-ATR_BAND_MEANREV_evidence.json",
+      "evidence_sha256": "3537c7e33fdd95c2d20c08781e9dfe48b11e0ab7810c183712324abc5910c0cf",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-LAND-SESSION_ORB",
+      "family": "edge-landscape-diag",
+      "rule": "session_orb",
+      "timeframe": "M15",
+      "n_is": 230,
+      "n_oos": 120,
+      "e_r_is": 0.004814038935170758,
+      "e_r_oos": -0.23790930561322243,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": -49.41989643562855,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0048)",
+        "e_oos<=0 (-0.2379)",
+        "OOS_decay oos_keep=-49.420<0.5"
+      ],
+      "reason_tags": [
+        "e_is_knife",
+        "e_oos_nonpos",
+        "oos_keep"
+      ],
+      "death_tag": "knife_is",
+      "span_days": 515.6006944444445,
+      "tpd_oos_measured": 0.6982147306607045,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\USTEC-LAND-SESSION_ORB_evidence.json",
+      "evidence_sha256": "b7dc6220aac5e1352190545eea794e1d7a110705a4d367829e0c899fc3ed692c",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-LAND-DONCHIAN_M15_N24",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_m15_n24",
+      "timeframe": "M15",
+      "n_is": 273,
+      "n_oos": 136,
+      "e_r_is": -0.061013739892739074,
+      "e_r_oos": 0.04649325177210436,
+      "is_stable_pass": false,
+      "is_ratio": -1.3123138857185057,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.0610)",
+        "IS≪OOS is_ratio=-1.312<0.6"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "is_ratio"
+      ],
+      "death_tag": "is_nonpos_cost",
+      "span_days": 515.6006944444445,
+      "tpd_oos_measured": 0.7913100280821318,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\USTEC-LAND-DONCHIAN_M15_N24_evidence.json",
+      "evidence_sha256": "841d8875b730cd1ee4052bc8c0200a979896dcf933da2ab81bc27b04b7832238",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-LAND-DONCHIAN_H1_N55",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_h1_n55",
+      "timeframe": "H1",
+      "n_is": 158,
+      "n_oos": 79,
+      "e_r_is": -0.05810257619834446,
+      "e_r_oos": 0.03285708669817352,
+      "is_stable_pass": false,
+      "is_ratio": -1.7683422980277281,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.0581)",
+        "IS≪OOS is_ratio=-1.768<0.6"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "is_ratio"
+      ],
+      "death_tag": "is_nonpos_cost",
+      "span_days": 515.6006944444445,
+      "tpd_oos_measured": 0.45965803101829716,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\USTEC-LAND-DONCHIAN_H1_N55_evidence.json",
+      "evidence_sha256": "7c26a869cbd497408d0798f615a70c9c4bd7a8ed48195946f63a9948508a3875",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "JP225",
+      "cell_id": "JP225-LAND-CHAMP_FAILFADE",
+      "family": "edge-landscape-diag",
+      "rule": "champ_failfade",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "is_stable_pass": false,
+      "fail_reasons": [
+        "RuntimeError: no champ/locked candidate for JP225"
+      ],
+      "reason_tags": [
+        "exception"
+      ],
+      "death_tag": "no_champ_on_neighbor",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\workspace\\a6cow\\lib\\a6research\\wave38_edge_landscape_diag_v1.py\", line 343, in run_book\n    n_is, n_oos, e_is, e_oos, method = run_champ_card(w19, m5, sym, eur_atr)\n                                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\workspace\\a6cow\\lib\\a6research\\wave38_edge_landscape_diag_v1.py\", line 307, in run_champ_card\n    raise RuntimeError(f\"no champ/locked candidate for {symbol}\")\nRuntimeError: no champ/locked candidate for JP225\n"
+    },
+    {
+      "symbol": "JP225",
+      "cell_id": "JP225-LAND-ATR_BAND_MEANREV",
+      "family": "edge-landscape-diag",
+      "rule": "atr_band_meanrev",
+      "timeframe": "M15",
+      "n_is": 244,
+      "n_oos": 122,
+      "e_r_is": -0.1041385420805808,
+      "e_r_oos": -0.1485004351963476,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1041)",
+        "e_oos<=0 (-0.1485)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "death_tag": "cost_or_no_edge",
+      "span_days": 516.4861111111111,
+      "tpd_oos_measured": 0.7086347379460566,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\JP225-LAND-ATR_BAND_MEANREV_evidence.json",
+      "evidence_sha256": "4fbe696a46ba789fb0d356e970f80620037ac7e3794b3817319e10cd6ebd4fd9",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "JP225",
+      "cell_id": "JP225-LAND-SESSION_ORB",
+      "family": "edge-landscape-diag",
+      "rule": "session_orb",
+      "timeframe": "M15",
+      "n_is": 229,
+      "n_oos": 118,
+      "e_r_is": 0.0011116355849702716,
+      "e_r_oos": -0.20025819922808274,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": -180.1473449893548,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0011)",
+        "e_oos<=0 (-0.2003)",
+        "OOS_decay oos_keep=-180.147<0.5"
+      ],
+      "reason_tags": [
+        "e_is_knife",
+        "e_oos_nonpos",
+        "oos_keep"
+      ],
+      "death_tag": "knife_is",
+      "span_days": 516.4861111111111,
+      "tpd_oos_measured": 0.6854008121117596,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\JP225-LAND-SESSION_ORB_evidence.json",
+      "evidence_sha256": "8ae83d1e2a15d1205ba20dac9f84481c007e43d0463e4a2ebdb72f46264a5ba4",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "JP225",
+      "cell_id": "JP225-LAND-DONCHIAN_M15_N24",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_m15_n24",
+      "timeframe": "M15",
+      "n_is": 280,
+      "n_oos": 138,
+      "e_r_is": -0.017056248755687457,
+      "e_r_oos": 0.01479218712546587,
+      "is_stable_pass": false,
+      "is_ratio": -1.1530579359913473,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.0171)",
+        "IS≪OOS is_ratio=-1.153<0.6"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "is_ratio"
+      ],
+      "death_tag": "is_nonpos_cost",
+      "span_days": 516.4861111111111,
+      "tpd_oos_measured": 0.8015704412832443,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\JP225-LAND-DONCHIAN_M15_N24_evidence.json",
+      "evidence_sha256": "181e6bdf2735a884ff764560059eed39058b150aa7791d3c1e69fe1873da0589",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    },
+    {
+      "symbol": "JP225",
+      "cell_id": "JP225-LAND-DONCHIAN_H1_N55",
+      "family": "edge-landscape-diag",
+      "rule": "donchian_h1_n55",
+      "timeframe": "H1",
+      "n_is": 143,
+      "n_oos": 73,
+      "e_r_is": 0.01277361718488838,
+      "e_r_oos": 0.15120498366920596,
+      "is_stable_pass": false,
+      "is_ratio": 0.08447881065106602,
+      "oos_keep": 11.83728786299362,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0128)",
+        "IS≪OOS is_ratio=0.084<0.6"
+      ],
+      "reason_tags": [
+        "e_is_knife",
+        "is_ratio"
+      ],
+      "death_tag": "knife_is",
+      "span_days": 516.4861111111111,
+      "tpd_oos_measured": 0.4240191464759191,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_edge_landscape_diag_2026_12_09\\lines\\JP225-LAND-DONCHIAN_H1_N55_evidence.json",
+      "evidence_sha256": "a2e0b017d5be51c4c5fbfda48bc337c95e2086d25b2cd673720db913f5da0ce5",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "source": "wave38_edge_landscape_diag"
+    }
+  ],
+  "landscape": {
+    "n_scanned": 40,
+    "n_pass": 3,
+    "death_tag_counts": {
+      "pass": 3,
+      "cost_or_no_edge": 19,
+      "is_nonpos_cost": 6,
+      "oos_decay": 5,
+      "no_champ_on_neighbor": 4,
+      "knife_is": 3
+    },
+    "top_death_tags": [
+      [
+        "cost_or_no_edge",
+        19
+      ],
+      [
+        "is_nonpos_cost",
+        6
+      ],
+      [
+        "oos_decay",
+        5
+      ],
+      [
+        "no_champ_on_neighbor",
+        4
+      ],
+      [
+        "knife_is",
+        3
+      ]
+    ],
+    "by_rule": {
+      "champ_failfade": {
+        "scanned": 8,
+        "pass": 3
+      },
+      "atr_band_meanrev": {
+        "scanned": 8,
+        "pass": 0
+      },
+      "session_orb": {
+        "scanned": 8,
+        "pass": 0
+      },
+      "donchian_m15_n24": {
+        "scanned": 8,
+        "pass": 0
+      },
+      "donchian_h1_n55": {
+        "scanned": 8,
+        "pass": 0
+      }
+    },
+    "by_symbol": {
+      "EURUSD": {
+        "scanned": 5,
+        "pass": 1
+      },
+      "XAUUSD": {
+        "scanned": 5,
+        "pass": 1
+      },
+      "XAGUSD": {
+        "scanned": 5,
+        "pass": 1
+      },
+      "GBPUSD": {
+        "scanned": 5,
+        "pass": 0
+      },
+      "AUDUSD": {
+        "scanned": 5,
+        "pass": 0
+      },
+      "US30": {
+        "scanned": 5,
+        "pass": 0
+      },
+      "USTEC": {
+        "scanned": 5,
+        "pass": 0
+      },
+      "JP225": {
+        "scanned": 5,
+        "pass": 0
+      }
+    },
+    "conclusion_zh": "邊景觀：喺宣告市×規則卡上，IS 穩過閘＝3／40。有過閘線，按 §3.1 正式摺入（閘唔放寬）。",
+    "gates_relaxed": false
+  },
+  "fold_rows": [
+    {
+      "id": "landscape_passers_eq3",
+      "note": "IS-capped landscape passers only",
+      "combo_e_r": 0.03723688249750772,
+      "combo_meta": {
+        "kind": "new_passers_only_iscap_daily",
+        "oil_mass": 0.0,
+        "cells": [
+          "EURUSD-LAND-CHAMP_FAILFADE",
+          "XAUUSD-LAND-CHAMP_FAILFADE",
+          "XAGUSD-LAND-CHAMP_FAILFADE"
+        ],
+        "daily_ers": [
+          0.04427816766619602,
+          0.03619813105077275,
+          0.031234348775554383
+        ]
+      },
+      "oil_mass": 0.0,
+      "stress": {
+        "combo_e_r": 0.03723688249750772,
+        "baseline": {
+          "p_hit_100k": 0.0011666666666666668,
+          "final_p50": 21476.340343625216,
+          "final_p10": 10965.612221531583,
+          "p_hard_stop": 0.0015,
+          "er_mult": 0.9351346966263256,
+          "base_risk": 0.05,
+          "max_scale": 0.87,
+          "mdd_degrade_frac": 0.33,
+          "risk_taper_start_frac": 0.3,
+          "risk_taper_floor": 0.28,
+          "combo_e_r": 0.03723688249750772,
+          "vol_shrink": 1.0,
+          "beats_w27": false,
+          "p50_ge_100k": false,
+          "hard_ok": true
+        },
+        "cost_x1p5": {
+          "p_hit_100k": 0.0,
+          "final_p50": 12991.79993321962,
+          "final_p10": 8249.375092105112,
+          "p_hard_stop": 0.0026666666666666666,
+          "er_mult": 0.623423131084217,
+          "base_risk": 0.05,
+          "max_scale": 0.87,
+          "mdd_degrade_frac": 0.33,
+          "risk_taper_start_frac": 0.3,
+          "risk_taper_floor": 0.28,
+          "combo_e_r": 0.024824588331671813,
+          "vol_shrink": 1.0,
+          "beats_w27": false,
+          "p50_ge_100k": false,
+          "hard_ok": true
+        },
+        "joint_pass": false,
+        "gap_c15": 87008.20006678038
+      },
+      "seal": {
+        "calendar_core_ok": false,
+        "alt_seed_pass": false,
+        "oos_window_pass": false,
+        "thirds_pass_n": 0,
+        "thirds_ok": false,
+        "discovery_joint": false,
+        "discovery_c15_p50": 12917.23264700716,
+        "discovery_gap": 87082.76735299284
+      },
+      "stress_joint_pass": false,
+      "seal_core_pass": false,
+      "both_gates_pass": false,
+      "process_layer": "frozen_w30_no_micro"
+    },
+    {
+      "id": "stable3_plus_landscape_eq3",
+      "note": "Wave33 stable3 IS-cap plus landscape passers; oil mass 0",
+      "combo_e_r": 0.04283665313269444,
+      "combo_meta": {
+        "kind": "stable3_plus_landscape_iscap_daily",
+        "oil_mass": 0.0,
+        "stable_symbols": [
+          "EURUSD",
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "stable_daily_ers": [
+          0.0519933291640576,
+          0.049660096805205445,
+          0.043655845334380446
+        ],
+        "cells": [
+          "EURUSD-LAND-CHAMP_FAILFADE",
+          "XAUUSD-LAND-CHAMP_FAILFADE",
+          "XAGUSD-LAND-CHAMP_FAILFADE"
+        ],
+        "new_daily_ers": [
+          0.04427816766619602,
+          0.03619813105077275,
+          0.031234348775554383
+        ]
+      },
+      "oil_mass": 0.0,
+      "stress": {
+        "combo_e_r": 0.04283665313269444,
+        "baseline": {
+          "p_hit_100k": 0.013333333333333334,
+          "final_p50": 26545.558555266573,
+          "final_p10": 12618.319691880535,
+          "p_hard_stop": 0.002,
+          "er_mult": 1.0757624684185219,
+          "base_risk": 0.05,
+          "max_scale": 0.87,
+          "mdd_degrade_frac": 0.33,
+          "risk_taper_start_frac": 0.3,
+          "risk_taper_floor": 0.28,
+          "combo_e_r": 0.04283665313269444,
+          "vol_shrink": 1.0,
+          "beats_w27": false,
+          "p50_ge_100k": false,
+          "hard_ok": true
+        },
+        "cost_x1p5": {
+          "p_hit_100k": 0.0,
+          "final_p50": 15055.970885778228,
+          "final_p10": 9006.891303236162,
+          "p_hard_stop": 0.002,
+          "er_mult": 0.7171749789456812,
+          "base_risk": 0.05,
+          "max_scale": 0.87,
+          "mdd_degrade_frac": 0.33,
+          "risk_taper_start_frac": 0.3,
+          "risk_taper_floor": 0.28,
+          "combo_e_r": 0.028557768755129626,
+          "vol_shrink": 1.0,
+          "beats_w27": false,
+          "p50_ge_100k": false,
+          "hard_ok": true
+        },
+        "joint_pass": false,
+        "gap_c15": 84944.02911422178
+      },
+      "seal": {
+        "calendar_core_ok": false,
+        "alt_seed_pass": false,
+        "oos_window_pass": false,
+        "thirds_pass_n": 0,
+        "thirds_ok": false,
+        "discovery_joint": false,
+        "discovery_c15_p50": 15218.55339847209,
+        "discovery_gap": 84781.44660152792
+      },
+      "stress_joint_pass": false,
+      "seal_core_pass": false,
+      "both_gates_pass": false,
+      "process_layer": "frozen_w30_no_micro"
+    }
+  ],
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "reasons": [
+      "declared_scope_complete",
+      "zero_is_stable_passers"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": 15055.970885778228,
+    "n_seal": 0,
+    "next": "write_geometric_gap_update_jkl",
+    "forbid_post_hoc_grid_expand": true,
+    "forbid_gate_relaxation": true
+  },
+  "cost_overlay": {
+    "n_symbols": 24,
+    "archived_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4",
+    "pinned_72ec1d04_present": false,
+    "note": "archived7_sha84905 overlay + wave32 live rows; pin 72ec1d04 ABSENT_ON_DISK"
+  },
+  "rng_seed": 202612093840
+}

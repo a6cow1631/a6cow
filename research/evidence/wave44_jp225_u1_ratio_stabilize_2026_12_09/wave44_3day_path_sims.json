@@ -1,0 +1,116 @@
+{
+  "tag": "WAVE44_3DAY_PATH_SIMS",
+  "ts_hk": "2026-12-09 21:01:24",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "primary_cost": "calib_demo_floor",
+  "contrast_cost": "a6cost_x1p5",
+  "sims": [
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+      "calib_demo_floor": {
+        "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+        "e_r_used": 0.0318191512899105,
+        "risk_frac": 0.02,
+        "tpd": 6.196822660264396,
+        "n_paths": 500,
+        "final_p50": 1009.4108607020232,
+        "final_p10": 904.6632871036003,
+        "final_p90": 1113.1569226416025,
+        "mdd_p50": 0.06943714583657451,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; research path only",
+        "cost_column": "calib_demo_floor"
+      },
+      "a6cost_x1p5": {
+        "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+        "e_r_used": -0.006419531837685714,
+        "risk_frac": 0.02,
+        "tpd": 6.196822660264396,
+        "n_paths": 500,
+        "final_p50": 995.4114805434845,
+        "final_p10": 885.3794479967474,
+        "final_p90": 1097.619416667104,
+        "mdd_p50": 0.0746523917662469,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; research path only",
+        "cost_column": "a6cost_x1p5"
+      }
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+      "calib_demo_floor": {
+        "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+        "e_r_used": 0.03296902704783372,
+        "risk_frac": 0.02,
+        "tpd": 6.196822660264396,
+        "n_paths": 500,
+        "final_p50": 1009.8286620146728,
+        "final_p10": 905.040018682144,
+        "final_p90": 1113.615144443901,
+        "mdd_p50": 0.06931652338598279,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; research path only",
+        "cost_column": "calib_demo_floor"
+      },
+      "a6cost_x1p5": {
+        "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+        "e_r_used": -0.00526965607976247,
+        "risk_frac": 0.02,
+        "tpd": 6.196822660264396,
+        "n_paths": 500,
+        "final_p50": 995.8238008057665,
+        "final_p10": 885.7485739380966,
+        "final_p90": 1098.0716210001224,
+        "mdd_p50": 0.07447343042532803,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; research path only",
+        "cost_column": "a6cost_x1p5"
+      }
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+      "calib_demo_floor": {
+        "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+        "e_r_used": 0.038834704510449146,
+        "risk_frac": 0.02,
+        "tpd": 6.793360747898697,
+        "n_paths": 500,
+        "final_p50": 1006.0735899741555,
+        "final_p10": 904.0678714361287,
+        "final_p90": 1133.908198496793,
+        "mdd_p50": 0.0755590076789365,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; research path only",
+        "cost_column": "calib_demo_floor"
+      },
+      "a6cost_x1p5": {
+        "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+        "e_r_used": 0.00042777117708616536,
+        "risk_frac": 0.02,
+        "tpd": 6.793360747898697,
+        "n_paths": 500,
+        "final_p50": 996.0265795942976,
+        "final_p10": 883.8910568258442,
+        "final_p90": 1105.8055873625372,
+        "mdd_p50": 0.08424690935652676,
+        "mdd_hard": 0.4,
+        "frac_hit_mdd_hard": 0.0,
+        "leverage_is_not_edge": true,
+        "note": "expectation≠guarantee; research path only",
+        "cost_column": "a6cost_x1p5"
+      }
+    }
+  ],
+  "note": "expectation≠guarantee; sealed passers only"
+}

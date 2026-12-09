@@ -1,0 +1,36 @@
+{
+  "experiment": "U7",
+  "family": "multi-symbol-24h-harvest",
+  "declared_n": 27,
+  "n_scanned": 27,
+  "n_pass_line_gate": 0,
+  "n_regime_robust_sustainable": 0,
+  "n_single_regime_only_passers": 0,
+  "e_is_distribution": {
+    "n": 27,
+    "max": 0.10514909906616728,
+    "median": -0.15347498751033162,
+    "n_ge_floor_0p03": 3,
+    "n_positive": 3
+  },
+  "best_cell": {
+    "cell_id": "JP225-U7-M20-Z1p0-TS16-RR1p8-SA1p0-ASIA-MP6-REL",
+    "symbol": "JP225",
+    "e_r_is": 0.10514909906616728,
+    "e_r_oos": 0.026566367243395148,
+    "tpd": 4.189401235108325,
+    "line_pass": false,
+    "regime_robust": true,
+    "sustainable_24h": false
+  },
+  "passers": [],
+  "one_day_path_calib": null,
+  "one_day_path_a6x1p5": null,
+  "daily_profit_p50_calib": null,
+  "daily_profit_target_hit": false,
+  "success_claim": false,
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\wave46_1k_per_day_2026_12_09\\u7_declared_scope.json",
+  "sha256_scope": "8b151af83c4d116b3f324057907000a51af58f72d716c6a0ffe69152abeda3a4",
+  "forbid_post_hoc_grid_expand": true,
+  "note_zh": "線閘過但唔 regime_robust → 唔算可持續 24h 收割；日 PnL 中位近 $1000 先談 success_claim。"
+}

@@ -1,0 +1,15 @@
+{
+    "AllowSend":  false,
+    "claim_id":  "PAPER-SOAK-REARM-2026-12-10-V1",
+    "scheduler_start_hk":  "2026-12-10 02:54:15",
+    "restored_at_hk":  "2026-12-10 02:52:55",
+    "session_start_hk":  "2026-12-10 02:52:46",
+    "planned_end_hk":  "2026-12-11 02:52:46",
+    "source":  "local git bootstrap 9ab157b + surviving __pycache__/state; scripts were missing on live wave46 tree",
+    "retired_evidence":  "paper_soak_2026_12_09 (absent at check time; not reconstructed as PASS)",
+    "tz":  "Asia/Hong_Kong",
+    "new_evidence":  "C:\\workspace\\a6cow\\research\\evidence\\paper_soak_2026_12_10",
+    "note":  "New window only — prior wall-clock soak NOT claimed PASS",
+    "scheduler_duration_h":  25,
+    "ENABLE":  false
+}

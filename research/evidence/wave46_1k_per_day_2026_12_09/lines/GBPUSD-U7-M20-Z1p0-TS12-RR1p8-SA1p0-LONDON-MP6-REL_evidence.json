@@ -1,0 +1,378 @@
+{
+  "symbol": "GBPUSD",
+  "cell_id": "GBPUSD-U7-M20-Z1p0-TS12-RR1p8-SA1p0-LONDON-MP6-REL",
+  "experiment": "U7",
+  "family": "multi-symbol-24h-harvest",
+  "session": "LONDON",
+  "params": {
+    "mid_len": 20,
+    "z_k": 1.0,
+    "time_stop_bars": 12,
+    "rr_overlay": 1.8,
+    "atr_len": 14,
+    "stop_atr_mult": 1.0,
+    "side_mode": "long",
+    "stop_distance_price": null,
+    "take_distance_price": null,
+    "allow_hours": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "session_tag": "LONDON",
+    "max_per_day": 6
+  },
+  "hypothesis": "U7 session-relay LONDON GBPUSD; RR=1.8 TS=12 mpd=6; oil_mass=0; no fake leverage",
+  "a6cost_x1p5": {
+    "cost_label": "a6cost_x1p5",
+    "cost_stress_mult": 1.5,
+    "n_is": 282,
+    "n_oos": 138,
+    "e_r_is": -0.35087040618956833,
+    "e_r_oos": -0.2389986824769613,
+    "gate_pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "n_is<300 (282)",
+      "e_is<=0 (-0.3509)",
+      "e_oos<=0 (-0.2390)"
+    ],
+    "e_is_ge_0p03": false,
+    "tpd_oos_measured": 4.236317382715348,
+    "feasibility_1000": {
+      "account_usd": 1000.0,
+      "min_lot": 0.01,
+      "assumed_leverage": 100.0,
+      "stop_price": 0.000825,
+      "risk_per_min_lot_usd_approx": 0.8250000000000001,
+      "margin_per_min_lot_usd_approx": 10.0,
+      "risk_le_2pct": true,
+      "margin_le_50pct": true,
+      "feasible_1000": true,
+      "symbol": "GBPUSD",
+      "note": "approx; leverage is sizing tool not edge"
+    },
+    "bars_n": 100000,
+    "bars_sha256": "9a731e3aff3d62994c9f5fc44f9f126ba9283c8f9a2b383caa3ba6cb3230b306",
+    "regime_robustness": {
+      "n_trades_full": 420,
+      "cost_px_rt_stress": 0.00015000000000000001,
+      "min_trades_per_slice": 30,
+      "slices": {
+        "calendar_thirds": {
+          "T1_early": {
+            "n": 138,
+            "e_net_stress": -0.13671497584541942,
+            "qualified": true,
+            "e_gt_0": false
+          },
+          "T2_mid": {
+            "n": 144,
+            "e_net_stress": -0.1288299663299837,
+            "qualified": true,
+            "e_gt_0": false
+          },
+          "T3_late": {
+            "n": 138,
+            "e_net_stress": -0.02081686429514309,
+            "qualified": true,
+            "e_gt_0": false
+          }
+        },
+        "vol_terciles": {
+          "V1_low": {
+            "n": 6,
+            "e_net_stress": 0.7212121212121607,
+            "qualified": false,
+            "e_gt_0": null
+          },
+          "V2_mid": {
+            "n": 172,
+            "e_net_stress": -0.1850246652572397,
+            "qualified": true,
+            "e_gt_0": false
+          },
+          "V3_high": {
+            "n": 242,
+            "e_net_stress": -0.0528675181567893,
+            "qualified": true,
+            "e_gt_0": false
+          }
+        },
+        "sessions": {
+          "ASIA": {
+            "n": 416,
+            "e_net_stress": -0.09796037296038776,
+            "qualified": true,
+            "e_gt_0": false
+          },
+          "LONDON": {
+            "n": 420,
+            "e_net_stress": -0.09593073593075066,
+            "qualified": true,
+            "e_gt_0": false
+          },
+          "NY": {
+            "n": 0,
+            "e_net_stress": null,
+            "qualified": false,
+            "e_gt_0": null
+          }
+        }
+      },
+      "qualified_positive": [],
+      "qualified_negative_or_zero": [
+        "calendar_thirds:T1_early",
+        "calendar_thirds:T2_mid",
+        "calendar_thirds:T3_late",
+        "vol_terciles:V2_mid",
+        "vol_terciles:V3_high",
+        "sessions:ASIA",
+        "sessions:LONDON"
+      ],
+      "regime_robust": false,
+      "single_regime_only": false,
+      "sustainable_24h_harvest_ok": false,
+      "note_zh": "預先宣告切法；只喺單一 regime 過線閘 ≠ 可持續 24h 收割。regime_robust 要所有達 min_n 嘅切片成本後 e>0。"
+    },
+    "sustainable_24h_harvest_ok": false
+  },
+  "calib_demo_floor": {
+    "cost_label": "calib_demo_floor",
+    "cost_stress_mult": 1.0,
+    "n_is": 282,
+    "n_oos": 138,
+    "e_r_is": -0.15958283846329338,
+    "e_r_oos": -0.03712779973667266,
+    "gate_pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "n_is<300 (282)",
+      "e_is<=0 (-0.1596)",
+      "e_oos<=0 (-0.0371)"
+    ],
+    "e_is_ge_0p03": false,
+    "tpd_oos_measured": 4.236317382715348,
+    "feasibility_1000": {
+      "account_usd": 1000.0,
+      "min_lot": 0.01,
+      "assumed_leverage": 100.0,
+      "stop_price": 0.000775990099009248,
+      "risk_per_min_lot_usd_approx": 0.775990099009248,
+      "margin_per_min_lot_usd_approx": 10.0,
+      "risk_le_2pct": true,
+      "margin_le_50pct": true,
+      "feasible_1000": true,
+      "symbol": "GBPUSD",
+      "note": "approx; leverage is sizing tool not edge"
+    },
+    "bars_n": 100000,
+    "bars_sha256": "9a731e3aff3d62994c9f5fc44f9f126ba9283c8f9a2b383caa3ba6cb3230b306",
+    "regime_robustness": {
+      "n_trades_full": 420,
+      "cost_px_rt_stress": 8.000000000008001e-05,
+      "min_trades_per_slice": 30,
+      "slices": {
+        "calendar_thirds": {
+          "T1_early": {
+            "n": 138,
+            "e_net_stress": -0.05193860804855283,
+            "qualified": true,
+            "e_gt_0": false
+          },
+          "T2_mid": {
+            "n": 144,
+            "e_net_stress": -0.06084928229671834,
+            "qualified": true,
+            "e_gt_0": false
+          },
+          "T3_late": {
+            "n": 138,
+            "e_net_stress": 0.06596629914708972,
+            "qualified": true,
+            "e_gt_0": true
+          }
+        },
+        "vol_terciles": {
+          "V1_low": {
+            "n": 6,
+            "e_net_stress": 0.8569696969703572,
+            "qualified": false,
+            "e_gt_0": null
+          },
+          "V2_mid": {
+            "n": 172,
+            "e_net_stress": -0.10844256518688229,
+            "qualified": true,
+            "e_gt_0": false
+          },
+          "V3_high": {
+            "n": 242,
+            "e_net_stress": 0.027619122938811004,
+            "qualified": true,
+            "e_gt_0": true
+          }
+        },
+        "sessions": {
+          "ASIA": {
+            "n": 416,
+            "e_net_stress": -0.018454330757017065,
+            "qualified": true,
+            "e_gt_0": false
+          },
+          "LONDON": {
+            "n": 420,
+            "e_net_stress": -0.016253512569355588,
+            "qualified": true,
+            "e_gt_0": false
+          },
+          "NY": {
+            "n": 0,
+            "e_net_stress": null,
+            "qualified": false,
+            "e_gt_0": null
+          }
+        }
+      },
+      "qualified_positive": [
+        "calendar_thirds:T3_late",
+        "vol_terciles:V3_high"
+      ],
+      "qualified_negative_or_zero": [
+        "calendar_thirds:T1_early",
+        "calendar_thirds:T2_mid",
+        "vol_terciles:V2_mid",
+        "sessions:ASIA",
+        "sessions:LONDON"
+      ],
+      "regime_robust": false,
+      "single_regime_only": true,
+      "sustainable_24h_harvest_ok": false,
+      "note_zh": "預先宣告切法；只喺單一 regime 過線閘 ≠ 可持續 24h 收割。regime_robust 要所有達 min_n 嘅切片成本後 e>0。"
+    },
+    "sustainable_24h_harvest_ok": false
+  },
+  "scanned": true,
+  "oil_mass": 0.0,
+  "n_is": 282,
+  "n_oos": 138,
+  "e_r_is": -0.15958283846329338,
+  "e_r_oos": -0.03712779973667266,
+  "is_stable_pass": false,
+  "is_ratio": null,
+  "oos_keep": null,
+  "fail_reasons": [
+    "n_is<300 (282)",
+    "e_is<=0 (-0.1596)",
+    "e_oos<=0 (-0.0371)"
+  ],
+  "tpd_oos_measured": 4.236317382715348,
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 0.000775990099009248,
+    "risk_per_min_lot_usd_approx": 0.775990099009248,
+    "margin_per_min_lot_usd_approx": 10.0,
+    "risk_le_2pct": true,
+    "margin_le_50pct": true,
+    "feasible_1000": true,
+    "symbol": "GBPUSD",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "e_is_ge_0p03": false,
+  "regime_robustness": {
+    "n_trades_full": 420,
+    "cost_px_rt_stress": 8.000000000008001e-05,
+    "min_trades_per_slice": 30,
+    "slices": {
+      "calendar_thirds": {
+        "T1_early": {
+          "n": 138,
+          "e_net_stress": -0.05193860804855283,
+          "qualified": true,
+          "e_gt_0": false
+        },
+        "T2_mid": {
+          "n": 144,
+          "e_net_stress": -0.06084928229671834,
+          "qualified": true,
+          "e_gt_0": false
+        },
+        "T3_late": {
+          "n": 138,
+          "e_net_stress": 0.06596629914708972,
+          "qualified": true,
+          "e_gt_0": true
+        }
+      },
+      "vol_terciles": {
+        "V1_low": {
+          "n": 6,
+          "e_net_stress": 0.8569696969703572,
+          "qualified": false,
+          "e_gt_0": null
+        },
+        "V2_mid": {
+          "n": 172,
+          "e_net_stress": -0.10844256518688229,
+          "qualified": true,
+          "e_gt_0": false
+        },
+        "V3_high": {
+          "n": 242,
+          "e_net_stress": 0.027619122938811004,
+          "qualified": true,
+          "e_gt_0": true
+        }
+      },
+      "sessions": {
+        "ASIA": {
+          "n": 416,
+          "e_net_stress": -0.018454330757017065,
+          "qualified": true,
+          "e_gt_0": false
+        },
+        "LONDON": {
+          "n": 420,
+          "e_net_stress": -0.016253512569355588,
+          "qualified": true,
+          "e_gt_0": false
+        },
+        "NY": {
+          "n": 0,
+          "e_net_stress": null,
+          "qualified": false,
+          "e_gt_0": null
+        }
+      }
+    },
+    "qualified_positive": [
+      "calendar_thirds:T3_late",
+      "vol_terciles:V3_high"
+    ],
+    "qualified_negative_or_zero": [
+      "calendar_thirds:T1_early",
+      "calendar_thirds:T2_mid",
+      "vol_terciles:V2_mid",
+      "sessions:ASIA",
+      "sessions:LONDON"
+    ],
+    "regime_robust": false,
+    "single_regime_only": true,
+    "sustainable_24h_harvest_ok": false,
+    "note_zh": "預先宣告切法；只喺單一 regime 過線閘 ≠ 可持續 24h 收割。regime_robust 要所有達 min_n 嘅切片成本後 e>0。"
+  },
+  "regime_robust": false,
+  "sustainable_24h_harvest_ok": false,
+  "single_regime_only": true
+}

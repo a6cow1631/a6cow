@@ -1,0 +1,19 @@
+{
+  "tag": "WAVE34_STABLE_FAMILY_INDEX",
+  "ts_hk": "2026-12-09 05:54:28",
+  "files": {
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave34_stable_family_2026_12_09\\wave34_stable_family_calibration.json",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave34_stable_family_2026_12_09\\wave34_stable_family_summary.json",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave34_stable_family_2026_12_09\\wave34_stable_family_handoff.json"
+  },
+  "sha256": {
+    "calibration": "08f31ca27e1ba972753b9615a07a84fe1033f870d33585838cee669b6f6caf10",
+    "summary": "4a5bd659619fb78e41194fbc36770acd76556ecf212734379bcc2ca02d6c7881",
+    "handoff": "e39a79124ca30d09afb0ddcca775192b50c953e175201840855540971eaf4d63"
+  },
+  "status": "STABLE_FAMILY_FOLD_FAIL",
+  "success_claim": false,
+  "n_scanned": 84,
+  "n_pass": 3,
+  "ENABLE": false
+}

@@ -1,0 +1,298 @@
+{
+  "tag": "WAVE45_GEOMETRY_VS_MEASURED",
+  "ts_hk": "2026-12-09 21:08:22",
+  "NOT_A_GATE_PASS": true,
+  "assumptions": {
+    "model": "(1+f*e_r)^(tpd*days); fixed fractional; no fake leverage",
+    "risk_frac": 0.02,
+    "days": 3,
+    "base_usd": 1000.0
+  },
+  "measured_passers": [
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+      "e_r_min": 0.0318191512899105,
+      "tpd": 6.196822660264396,
+      "risk_frac": 0.02,
+      "implied_median_multiple_approx": 1.0118971097063716,
+      "implied_final_usd_approx": 1011.8971097063716
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+      "e_r_min": 0.03296902704783372,
+      "tpd": 6.196822660264396,
+      "risk_frac": 0.02,
+      "implied_median_multiple_approx": 1.0123295429691226,
+      "implied_final_usd_approx": 1012.3295429691226
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+      "e_r_min": 0.038834704510449146,
+      "tpd": 6.793360747898697,
+      "risk_frac": 0.02,
+      "implied_median_multiple_approx": 1.0159487911124567,
+      "implied_final_usd_approx": 1015.9487911124568
+    }
+  ],
+  "required_table": [
+    {
+      "target_multiple": 1.2,
+      "tpd_assumed": 6.2,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.4925216746158423,
+      "tpd_needed_at_e_is_floor_0p03": 101.32013766278136
+    },
+    {
+      "target_multiple": 1.2,
+      "tpd_assumed": 10.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.30479449999732955,
+      "tpd_needed_at_e_is_floor_0p03": 101.32013766278136
+    },
+    {
+      "target_multiple": 1.2,
+      "tpd_assumed": 20.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.15216570597791357,
+      "tpd_needed_at_e_is_floor_0p03": 101.32013766278136
+    },
+    {
+      "target_multiple": 1.2,
+      "tpd_assumed": 40.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.07602505489923139,
+      "tpd_needed_at_e_is_floor_0p03": 101.32013766278136
+    },
+    {
+      "target_multiple": 1.2,
+      "tpd_assumed": 80.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.03799808890201373,
+      "tpd_needed_at_e_is_floor_0p03": 101.32013766278136
+    },
+    {
+      "target_multiple": 1.2,
+      "tpd_assumed": 120.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.025328851785122453,
+      "tpd_needed_at_e_is_floor_0p03": 101.32013766278136
+    },
+    {
+      "target_multiple": 1.5,
+      "tpd_assumed": 6.2,
+      "risk_frac": 0.02,
+      "e_r_needed": 1.1019268936231397,
+      "tpd_needed_at_e_is_floor_0p03": 225.32596415574227
+    },
+    {
+      "target_multiple": 1.5,
+      "tpd_assumed": 10.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.6803625446709982,
+      "tpd_needed_at_e_is_floor_0p03": 225.32596415574227
+    },
+    {
+      "target_multiple": 1.5,
+      "tpd_assumed": 20.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.33903184640672324,
+      "tpd_needed_at_e_is_floor_0p03": 225.32596415574227
+    },
+    {
+      "target_multiple": 1.5,
+      "tpd_assumed": 40.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.16922953684196385,
+      "tpd_needed_at_e_is_floor_0p03": 225.32596415574227
+    },
+    {
+      "target_multiple": 1.5,
+      "tpd_assumed": 80.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.0845432927375156,
+      "tpd_needed_at_e_is_floor_0p03": 225.32596415574227
+    },
+    {
+      "target_multiple": 1.5,
+      "tpd_assumed": 120.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.05634632359774461,
+      "tpd_needed_at_e_is_floor_0p03": 225.32596415574227
+    },
+    {
+      "target_multiple": 2.0,
+      "tpd_assumed": 6.2,
+      "risk_frac": 0.02,
+      "e_r_needed": 1.8984530244847697,
+      "tpd_needed_at_e_is_floor_0p03": 385.19727995889457
+    },
+    {
+      "target_multiple": 2.0,
+      "tpd_assumed": 10.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 1.1686945998387488,
+      "tpd_needed_at_e_is_floor_0p03": 385.19727995889457
+    },
+    {
+      "target_multiple": 2.0,
+      "tpd_assumed": 20.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.5809720150961262,
+      "tpd_needed_at_e_is_floor_0p03": 385.19727995889457
+    },
+    {
+      "target_multiple": 2.0,
+      "tpd_assumed": 40.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.28964705339267205,
+      "tpd_needed_at_e_is_floor_0p03": 385.19727995889457
+    },
+    {
+      "target_multiple": 2.0,
+      "tpd_assumed": 80.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.14461439346835636,
+      "tpd_needed_at_e_is_floor_0p03": 385.19727995889457
+    },
+    {
+      "target_multiple": 2.0,
+      "tpd_assumed": 120.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.09636318123490417,
+      "tpd_needed_at_e_is_floor_0p03": 385.19727995889457
+    },
+    {
+      "target_multiple": 3.0,
+      "tpd_assumed": 6.2,
+      "risk_frac": 0.02,
+      "e_r_needed": 3.0422190469871047,
+      "tpd_needed_at_e_is_floor_0p03": 610.5232441146369
+    },
+    {
+      "target_multiple": 3.0,
+      "tpd_assumed": 10.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 1.8649598651475308,
+      "tpd_needed_at_e_is_floor_0p03": 610.5232441146369
+    },
+    {
+      "target_multiple": 3.0,
+      "tpd_assumed": 20.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.9239432218026145,
+      "tpd_needed_at_e_is_floor_0p03": 610.5232441146369
+    },
+    {
+      "target_multiple": 3.0,
+      "tpd_assumed": 40.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.4598569269685049,
+      "tpd_needed_at_e_is_floor_0p03": 610.5232441146369
+    },
+    {
+      "target_multiple": 3.0,
+      "tpd_assumed": 80.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.2294022097458881,
+      "tpd_needed_at_e_is_floor_0p03": 610.5232441146369
+    },
+    {
+      "target_multiple": 3.0,
+      "tpd_assumed": 120.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.15281809905249855,
+      "tpd_needed_at_e_is_floor_0p03": 610.5232441146369
+    }
+  ],
+  "verdict_zh": "W44 passer 幾何≈1.016×；誠實放大後最佳線閘 e_min≈0.0834 tpd≈6.2 →≈1.0315×（≈$1031）。要 2×＠f=2%/tpd≈6.2 仍需 e_r≈1.90/筆 （vs 測得最佳≈0.083）；＠e=0.03 約需 385 單/日。幾何上喺測得邊＋誠實小網下唔可能到 2×；禁改風險％充當假槓桿。",
+  "amp_line_pass_measured": [
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+      "axis": "parent_replay",
+      "e_r_min": 0.0318191512899105,
+      "tpd": 6.196822660264396,
+      "implied_median_multiple_approx": 1.0118971097063716,
+      "implied_final_usd_approx": 1011.8971097063716
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p5-SA1p0-H24-FL8",
+      "axis": "rr",
+      "e_r_min": 0.05658451148282761,
+      "tpd": 6.196822660264396,
+      "implied_median_multiple_approx": 1.0212493751408167,
+      "implied_final_usd_approx": 1021.2493751408167
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p8-SA1p0-H24-FL8",
+      "axis": "rr",
+      "e_r_min": 0.08342522899244263,
+      "tpd": 6.196822660264396,
+      "implied_median_multiple_approx": 1.0314776982976233,
+      "implied_final_usd_approx": 1031.4776982976232
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS20-RR1p2-SA1p0-H24-FL8",
+      "axis": "holding",
+      "e_r_min": 0.03898192397896262,
+      "tpd": 6.196822660264396,
+      "implied_median_multiple_approx": 1.0145936597807046,
+      "implied_final_usd_approx": 1014.5936597807046
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+      "axis": "parent_replay",
+      "e_r_min": 0.03296902704783372,
+      "tpd": 6.196822660264396,
+      "implied_median_multiple_approx": 1.0123295429691226,
+      "implied_final_usd_approx": 1012.3295429691226
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p8-SA1p0-H24-FL8",
+      "axis": "rr",
+      "e_r_min": 0.06102266771121817,
+      "tpd": 6.196822660264396,
+      "implied_median_multiple_approx": 1.0229339961014654,
+      "implied_final_usd_approx": 1022.9339961014654
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR2p1-SA1p0-H24-FL8",
+      "axis": "rr",
+      "e_r_min": 0.06275008296826998,
+      "tpd": 6.196822660264396,
+      "implied_median_multiple_approx": 1.0235903933888202,
+      "implied_final_usd_approx": 1023.5903933888202
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS8-RR1p5-SA1p0-H24-FL8",
+      "axis": "holding",
+      "e_r_min": 0.03143336144129213,
+      "tpd": 6.196822660264396,
+      "implied_median_multiple_approx": 1.011752065052361,
+      "implied_final_usd_approx": 1011.752065052361
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+      "axis": "parent_replay",
+      "e_r_min": 0.038834704510449146,
+      "tpd": 6.793360747898697,
+      "implied_median_multiple_approx": 1.0159487911124567,
+      "implied_final_usd_approx": 1015.9487911124568
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p5-SA1p0-H24-TRtail10d",
+      "axis": "holding",
+      "e_r_min": 0.04338808000001875,
+      "tpd": 6.793360747898697,
+      "implied_median_multiple_approx": 1.0178345537103899,
+      "implied_final_usd_approx": 1017.8345537103899
+    }
+  ],
+  "amp_best": {
+    "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p8-SA1p0-H24-FL8",
+    "axis": "rr",
+    "e_r_min": 0.08342522899244263,
+    "tpd": 6.196822660264396,
+    "implied_median_multiple_approx": 1.0314776982976233,
+    "implied_final_usd_approx": 1031.4776982976232
+  }
+}

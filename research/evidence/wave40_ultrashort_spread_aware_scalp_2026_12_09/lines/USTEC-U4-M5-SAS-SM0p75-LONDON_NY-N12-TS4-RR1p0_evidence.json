@@ -1,0 +1,72 @@
+{
+  "cell_id": "USTEC-U4-M5-SAS-SM0p75-LONDON_NY-N12-TS4-RR1p0",
+  "symbol": "USTEC",
+  "family": "spread-aware-scalp",
+  "n_is": 282,
+  "n_oos": 549,
+  "e_r_is": -0.10661243394038875,
+  "e_r_oos": -0.12077670556891995,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "n_is<300 (282)",
+      "e_is<=0 (-0.1066)",
+      "e_oos<=0 (-0.1208)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 107.22772277228438,
+    "risk_per_min_lot_usd_approx": 1.0722772277228438,
+    "margin_per_min_lot_usd_approx": 0.01,
+    "risk_le_2pct": true,
+    "margin_le_50pct": true,
+    "feasible_1000": true,
+    "symbol": "USTEC",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 3.1943323927727234,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "4f85929a664144b6aa3aec40617ece3ba283d53eeb10fa386a2cc3560e0add2f",
+    "n": 100000,
+    "tf": "M5"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 40,
+  "experiment": "U4_SPREAD_AWARE_SCALP",
+  "oil_mass": 0.0,
+  "params": {
+    "donchian_n": 12,
+    "time_stop_bars": 4,
+    "rr_overlay": 1.0,
+    "atr_len": 14,
+    "stop_atr_mult": 1.5,
+    "side_mode": "both",
+    "max_per_day": 6,
+    "allow_hours": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "session_name": "london_ny",
+    "spread_mult": 0.75,
+    "spread_med_overall": 2.4,
+    "point": 0.01,
+    "stop_distance_price": null,
+    "take_distance_price": null
+  }
+}

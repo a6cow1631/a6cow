@@ -1,0 +1,155 @@
+{
+  "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-IS0p75",
+  "symbol": "JP225",
+  "family": "m1-micro-meanrev",
+  "axis": "split_frac",
+  "center_key": "RR1p5",
+  "is_frac": 0.75,
+  "trim_mode": "none",
+  "wave": 44,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "params": {
+    "mid_len": 20,
+    "z_k": 1.0,
+    "time_stop_bars": 12,
+    "rr_overlay": 1.5,
+    "atr_len": 14,
+    "stop_atr_mult": 1.0,
+    "side_mode": "both",
+    "allow_hours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "max_per_day": 8,
+    "stop_distance_price": null,
+    "take_distance_price": null,
+    "session_tag": "H24"
+  },
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "937d5eff5ce1332f0a791b1a19e761a06a7d22ab20fd8dc68614de118dabd106",
+    "n": 100000,
+    "tf": "M1"
+  },
+  "cost_columns": {
+    "calib_demo_floor": {
+      "cost_label": "calib_demo_floor",
+      "cost_stress_mult": 1.0,
+      "n_is": 536,
+      "n_oos": 176,
+      "e_r_is": 0.024547016139806387,
+      "e_r_oos": 0.27077189155597164,
+      "gate_pass": false,
+      "is_ratio": 0.09065570284547884,
+      "oos_keep": 11.030745652090786,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0245)",
+        "IS≪OOS is_ratio=0.091<0.6"
+      ],
+      "e_is_ge_0p03": false,
+      "is_ratio_ge_0p60": false,
+      "tpd_oos_measured": 6.827172383139492,
+      "feasibility_1000": {
+        "account_usd": 1000.0,
+        "min_lot": 0.01,
+        "assumed_leverage": 100.0,
+        "stop_price": 186.4603960396381,
+        "risk_per_min_lot_usd_approx": 1.864603960396381,
+        "margin_per_min_lot_usd_approx": 0.01,
+        "risk_le_2pct": true,
+        "margin_le_50pct": true,
+        "feasible_1000": true,
+        "symbol": "JP225",
+        "note": "approx; leverage is sizing tool not edge"
+      },
+      "is_frac": 0.75,
+      "trim_meta": {
+        "trim_mode": "none",
+        "trim_days": 10,
+        "bars_before": 100000,
+        "bars_after": 100000
+      },
+      "bars_n": 100000,
+      "bars_sha256": "937d5eff5ce1332f0a791b1a19e761a06a7d22ab20fd8dc68614de118dabd106",
+      "bars_used_n": 100000
+    },
+    "a6cost_x1p5": {
+      "cost_label": "a6cost_x1p5",
+      "cost_stress_mult": 1.5,
+      "n_is": 536,
+      "n_oos": 176,
+      "e_r_is": -0.01369166698778982,
+      "e_r_oos": 0.23253320842837544,
+      "gate_pass": false,
+      "is_ratio": -0.05888048025625169,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.0137)",
+        "IS≪OOS is_ratio=-0.059<0.6"
+      ],
+      "e_is_ge_0p03": false,
+      "is_ratio_ge_0p60": false,
+      "tpd_oos_measured": 6.827172383139492,
+      "feasibility_1000": {
+        "account_usd": 1000.0,
+        "min_lot": 0.01,
+        "assumed_leverage": 100.0,
+        "stop_price": 186.4603960396381,
+        "risk_per_min_lot_usd_approx": 1.864603960396381,
+        "margin_per_min_lot_usd_approx": 0.01,
+        "risk_le_2pct": true,
+        "margin_le_50pct": true,
+        "feasible_1000": true,
+        "symbol": "JP225",
+        "note": "approx; leverage is sizing tool not edge"
+      },
+      "is_frac": 0.75,
+      "trim_meta": {
+        "trim_mode": "none",
+        "trim_days": 10,
+        "bars_before": 100000,
+        "bars_after": 100000
+      },
+      "bars_n": 100000,
+      "bars_sha256": "937d5eff5ce1332f0a791b1a19e761a06a7d22ab20fd8dc68614de118dabd106",
+      "bars_used_n": 100000
+    }
+  },
+  "primary_cost": "calib_demo_floor",
+  "gate_primary": {
+    "pass": false,
+    "fail_reasons": [
+      "e_is_knife<0.03 (0.0245)",
+      "IS≪OOS is_ratio=0.091<0.6"
+    ],
+    "n_is": 536,
+    "e_r_is": 0.024547016139806387,
+    "e_r_oos": 0.27077189155597164,
+    "is_ratio": 0.09065570284547884,
+    "oos_keep": 11.030745652090786
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "handoff_id": "WAVE41-U5_M1_IMPULSE_BURST-DESKTOP",
+  "ts_hk": "2026-12-09 20:47:05",
+  "status": "U5_M1_IMPULSE_BURST_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "n_declared": 64,
+  "n_scanned": 64,
+  "n_pass": 0,
+  "best_x15": null,
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "reasons": [
+      "declared_scope_complete",
+      "zero_is_stable_passers"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": null,
+    "next": "open_U6_m5_range_expansion_fade",
+    "forbid_post_hoc_grid_expand": true
+  },
+  "structural_blocker": null,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

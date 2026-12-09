@@ -1,0 +1,58 @@
+{
+  "cell_id": "US30-U5-M1-IMP-ATR-K48-Q0p92-N3-TS12-RR2p5",
+  "symbol": "US30",
+  "family": "m1-impulse-burst",
+  "n_is": 300,
+  "n_oos": 140,
+  "e_r_is": -0.12563622739017943,
+  "e_r_oos": -0.1666220613140832,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "e_is<=0 (-0.1256)",
+      "e_oos<=0 (-0.1666)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 63.86138613861668,
+    "risk_per_min_lot_usd_approx": 0.6386138613861668,
+    "margin_per_min_lot_usd_approx": 0.01,
+    "risk_le_2pct": true,
+    "margin_le_50pct": true,
+    "feasible_1000": true,
+    "symbol": "US30",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 4.073138700878878,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "bd46ac722b69e8f26efb28d9ef9ac28bb02a84c210706044773b30b3b68b989f",
+    "n": 100000,
+    "tf": "M1"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 41,
+  "experiment": "U5_M1_IMPULSE_BURST",
+  "oil_mass": 0.0,
+  "params": {
+    "atr_len": 14,
+    "atr_pct_k": 48,
+    "atr_pct_q": 0.92,
+    "trigger": "atr",
+    "impulse_n": 3,
+    "time_stop_bars": 12,
+    "rr_overlay": 2.5,
+    "stop_atr_mult": 1.5,
+    "side_mode": "both",
+    "max_per_day": 5,
+    "stop_distance_price": null,
+    "take_distance_price": null
+  }
+}

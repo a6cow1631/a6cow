@@ -1,0 +1,139 @@
+{
+  "tag": "WAVE45_JP225_3DAY_FOLD_DECLARED_SCOPE",
+  "ts_hk_declared": "2026-12-09 21:08:22",
+  "tz": "Asia/Hong_Kong",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "symbol": "JP225",
+  "tf": "M1",
+  "family": "m1-micro-meanrev",
+  "wave44_passers_frozen": [
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+      "center_key": "TS16",
+      "axis": "filter",
+      "e_r_is": 0.0318191512899105,
+      "e_r_oos": 0.03787247223331512,
+      "is_ratio": 0.840165677431543,
+      "trim_mode": "none"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+      "center_key": "RR1p5",
+      "axis": "filter",
+      "e_r_is": 0.05787266029472204,
+      "e_r_oos": 0.03296902704783372,
+      "is_ratio": 1.7553645186664568,
+      "trim_mode": "none"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+      "center_key": "RR1p5",
+      "axis": "split_trim",
+      "e_r_is": 0.05229262745100086,
+      "e_r_oos": 0.038834704510449146,
+      "is_ratio": 1.346543719340793,
+      "trim_mode": "trim_tail_10d"
+    }
+  ],
+  "ultra_fold_process_locked": {
+    "locked_before_run": true,
+    "horizon": "1000usd_x_3_trading_days",
+    "risk_frac_total": 0.02,
+    "mdd_hard": 0.4,
+    "n_paths": 500,
+    "primary_cost": "calib_demo_floor",
+    "contrast_cost": "a6cost_x1p5",
+    "surge_multiple_target": 2.0,
+    "surge_final_p50_min": 2000.0,
+    "calib_frac_hit_mdd_max": 0.05,
+    "a6_frac_hit_mdd_max": 0.1,
+    "seal_alt_seeds": 3,
+    "seal_require_oos_only_hard_ok": true,
+    "legacy_w33_pack_is_contrast_only": true,
+    "note_zh": "超短主 claim 用 $1000×3 日過程；W33 10k→100k pack 只作對照。組合風險總額鎖 2%，k 線均分——禁 per-line 滿倉疊加充當槓桿。"
+  },
+  "amp_axes_locked": {
+    "fills_max_per_day": [
+      10,
+      12,
+      16
+    ],
+    "rr_delta": [
+      0.3,
+      0.6
+    ],
+    "sessions": [
+      "ASIA",
+      "TOKYO_EXT"
+    ],
+    "holding_delta": [
+      -4,
+      4
+    ],
+    "risk_frac_frozen": 0.02,
+    "forbid_fake_leverage": true
+  },
+  "declared_n": 29,
+  "cell_ids": [
+    "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+    "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL10",
+    "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL12",
+    "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL16",
+    "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p5-SA1p0-H24-FL8",
+    "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p8-SA1p0-H24-FL8",
+    "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-ASIA-FL8",
+    "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-TOKYO_EXT-FL8",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p2-SA1p0-H24-FL8",
+    "JP225-U1-M1-MR-M20-Z1p0-TS20-RR1p2-SA1p0-H24-FL8",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL10",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL12",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL16",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p8-SA1p0-H24-FL8",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR2p1-SA1p0-H24-FL8",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-ASIA-FL8",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-TOKYO_EXT-FL8",
+    "JP225-U1-M1-MR-M20-Z1p0-TS8-RR1p5-SA1p0-H24-FL8",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FB10-TRtail10d",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FB12-TRtail10d",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FB16-TRtail10d",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p8-SA1p0-H24-TRtail10d",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR2p1-SA1p0-H24-TRtail10d",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-ASIA-TRtail10d",
+    "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-TOKYO_EXT-TRtail10d",
+    "JP225-U1-M1-MR-M20-Z1p0-TS8-RR1p5-SA1p0-H24-TRtail10d",
+    "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p5-SA1p0-H24-TRtail10d"
+  ],
+  "axes": [
+    "fills",
+    "holding",
+    "parent_replay",
+    "rr",
+    "session"
+  ],
+  "method": "Fold-diagnose Wave44 3 passers; process-freeze ultrashort 3-day fold (1–3 lines + W33 pack contrast); honest amp small net (fills/RR/session/holding); line gate UNCHANGED",
+  "gate_line": {
+    "n_is_min": 300,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "note": "gates NOT relaxed vs Wave44"
+  },
+  "forbid_post_hoc_grid_expand": true,
+  "success_horizon": {
+    "base_usd": 1000.0,
+    "trading_days": 3,
+    "clock_hours_alt": 72,
+    "primary_eval": "calib_demo_floor_path_median_mdd",
+    "contrast_eval": "a6cost_x1p5_path_median_mdd",
+    "leverage_is_not_edge": true,
+    "mdd_research_hard_approx": 0.4,
+    "note": "Do not fabricate 3-day terminal via all-in leverage / VS<1"
+  },
+  "account_usd_target": 1000.0,
+  "wave44_summary": "C:\\workspace\\a6cow\\research\\evidence\\wave44_jp225_u1_ratio_stabilize_2026_12_09\\wave44_jp225_ratio_stabilize_summary.json"
+}

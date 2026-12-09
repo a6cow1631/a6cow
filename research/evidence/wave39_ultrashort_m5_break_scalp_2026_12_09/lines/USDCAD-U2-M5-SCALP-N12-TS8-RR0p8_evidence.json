@@ -1,0 +1,44 @@
+{
+  "cell_id": "USDCAD-U2-M5-SCALP-N12-TS8-RR0p8",
+  "symbol": "USDCAD",
+  "family": "m5-break-scalp",
+  "n_is": 1560,
+  "n_oos": 782,
+  "e_r_is": -0.40646767885898266,
+  "e_r_oos": -0.4090957870230627,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "e_is<=0 (-0.4065)",
+      "e_oos<=0 (-0.4091)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 0.0018112500000000001,
+    "risk_per_min_lot_usd_approx": 1.8112500000000002,
+    "margin_per_min_lot_usd_approx": 10.0,
+    "risk_le_2pct": true,
+    "margin_le_50pct": true,
+    "feasible_1000": true,
+    "symbol": "USDCAD",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 4.790199081163859,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "61d62b792b002b4dcd0f5747dca31883e7b143c95731c428c5fd1d612beb09e8",
+    "n": 100000,
+    "tf": "M5"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 39,
+  "experiment": "U2_M5_BREAK_SCALP",
+  "oil_mass": 0.0
+}
