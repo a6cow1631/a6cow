@@ -1,0 +1,180 @@
+{
+  "handoff_id": "WAVE37-I-BASKET-RESID-MOM-DESKTOP",
+  "ts_hk": "2026-12-09 20:25:49",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "I_BASKET_RESID_MOM_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "upgrade_shiwan_claim": false,
+  "oil_mass": 0.0,
+  "search_scope": {
+    "experiment": "I_basket_resid_mom",
+    "family": "basket-resid-mom",
+    "not_families": [
+      "atr-band-meanrev",
+      "session-orb-continuation",
+      "oil-tilt",
+      "donchian-trend-htf",
+      "atr-expansion-breakout"
+    ],
+    "timeframes": [
+      "D1"
+    ],
+    "source_bars": "cached M5 resample D1; force_fetch=false",
+    "symbols_valid": [
+      "EURUSD",
+      "GBPUSD",
+      "AUDUSD",
+      "USDCHF",
+      "USDCAD",
+      "EURJPY",
+      "US30",
+      "USTEC",
+      "US500",
+      "JP225",
+      "XAUUSD",
+      "XAGUSD"
+    ],
+    "symbols_skipped": [],
+    "oil_excluded": [
+      "USOIL",
+      "UKOIL",
+      "XNGUSD"
+    ],
+    "specs": [
+      {
+        "lookback": 5,
+        "top_k": 1,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 5,
+        "top_k": 2,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 10,
+        "top_k": 1,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 10,
+        "top_k": 2,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 20,
+        "top_k": 1,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 20,
+        "top_k": 2,
+        "tf": "D1",
+        "hold_days": 1
+      }
+    ],
+    "n_books_declared": 6,
+    "declared_scope_path": "C:\\workspace\\a6cow\\research\\evidence\\wave37_basket_resid_mom_2026_12_09\\declared_scope.json",
+    "locked_constants_not_searched": {
+      "atr_len": 14,
+      "hold_days": 1,
+      "is_frac": 0.6666666666666666,
+      "cost_stress_mult": 1.5,
+      "equal_risk": true,
+      "risk_unit": "D1_ATR(14)"
+    },
+    "gate": {
+      "n_is_min": 100,
+      "e_is_floor": 0.03,
+      "is_ratio_min": 0.6,
+      "oos_keep_min": 0.5,
+      "n_is_definition": "IS portfolio day count"
+    },
+    "oil_mass": 0.0,
+    "oil_tilt_scale_search": false,
+    "process_micro_search": false,
+    "fold_only_if_gate_pass": true,
+    "fold_rank": "min(e_is,e_oos) then n_is; top 3",
+    "forbid_post_hoc_e1_e2_grid_expand": true
+  },
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "RESEARCH_LINE_PAUSE": true,
+    "reasons": [
+      "declared_scope_complete",
+      "zero_is_stable_passers",
+      "consecutive_3_families_exhausted_g_h_i"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": null,
+    "n_seal": 0,
+    "next": "RESEARCH_LINE_PAUSE_write_geometric_gap_update_ghi",
+    "forbid_post_hoc_grid_expand": true,
+    "forbid_post_hoc_def_e1e2e3_grid_expand": true
+  },
+  "n_scanned": 6,
+  "n_pass": 0,
+  "n_skipped": 0,
+  "reason_tag_counts": {
+    "e_is_nonpos": 5,
+    "e_oos_nonpos": 6,
+    "e_is_knife": 1,
+    "oos_keep": 1
+  },
+  "passers": [],
+  "closest_nonpassers_not_admitted": [],
+  "fold": {
+    "executed": false,
+    "note": "skipped: zero IS-stable new books",
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "best_id": null,
+    "best_x15": null
+  },
+  "first_three_experiments": {
+    "E1_donchian_htf": {
+      "status": "E1_DONCHIAN_HTF_FAMILY_EXHAUSTED_ZERO",
+      "declared_n": 105,
+      "n_scanned": 105,
+      "n_pass": 0,
+      "FAMILY_EXHAUSTED": true
+    },
+    "E2_atr_expansion": {
+      "status": "E2_ATR_EXPANSION_FAMILY_EXHAUSTED_ZERO",
+      "declared_n": 336,
+      "n_scanned": 336,
+      "n_pass": 0,
+      "FAMILY_EXHAUSTED": true
+    },
+    "I_basket_resid_mom": {
+      "status": "I_BASKET_RESID_MOM_FAMILY_EXHAUSTED_ZERO",
+      "declared_n": 6,
+      "n_scanned": 6,
+      "n_pass": 0,
+      "FAMILY_EXHAUSTED": true
+    },
+    "RESEARCH_LINE_PAUSE": true,
+    "suggested_next_family": null,
+    "note_zh": "藍圖前三實驗完結：三族皆 FAMILY_EXHAUSTED（IS穩=0）；去油穩態地板未抬；觸發 RESEARCH_LINE_PAUSE。Wave37 G/H/I 連續耗盡；寫幾何缺口更新；需用戶／協調員新票先恢復。"
+  },
+  "distance_summary_zh": "宣告範圍掃完：已掃 6／宣告 6；跑時跳過 0；IS 穩態新書=0。冇穩態 passer，所以冇摺入、冇聯合抗壓、冇日曆密封。success_claim=false。唔報十萬。唔造槓桿數字。 前三實驗（E1 Donchian HTF／E2 ATR-expansion／E3 xs-mom-fx）連續 G/H/I 族停 → RESEARCH_LINE_PAUSE。寫幾何缺口更新；唔造假槓桿。",
+  "gates": {
+    "line_pass": false,
+    "joint_stress_pass": false,
+    "seal_core_pass": false,
+    "oil_mass_zero": true,
+    "success_claim": false,
+    "upgrade_shiwan_claim": false
+  },
+  "next_experiment": "RESEARCH_LINE_PAUSE_write_geometric_gap_update_ghi",
+  "suggested_next_family": null
+}
