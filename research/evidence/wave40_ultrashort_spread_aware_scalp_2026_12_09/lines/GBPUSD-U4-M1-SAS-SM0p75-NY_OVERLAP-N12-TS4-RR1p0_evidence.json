@@ -1,0 +1,67 @@
+{
+  "cell_id": "GBPUSD-U4-M1-SAS-SM0p75-NY_OVERLAP-N12-TS4-RR1p0",
+  "symbol": "GBPUSD",
+  "family": "spread-aware-scalp",
+  "n_is": 0,
+  "n_oos": 1,
+  "e_r_is": 0.0,
+  "e_r_oos": -1.151515151514961,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "n_is<300 (0)",
+      "e_is<=0 (0.0000)",
+      "e_oos<=0 (-1.1515)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 0.000825,
+    "risk_per_min_lot_usd_approx": 0.8250000000000001,
+    "margin_per_min_lot_usd_approx": 10.0,
+    "risk_le_2pct": true,
+    "margin_le_50pct": true,
+    "feasible_1000": true,
+    "symbol": "GBPUSD",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 0.030697952048661943,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "9a731e3aff3d62994c9f5fc44f9f126ba9283c8f9a2b383caa3ba6cb3230b306",
+    "n": 100000,
+    "tf": "M1"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 40,
+  "experiment": "U4_SPREAD_AWARE_SCALP",
+  "oil_mass": 0.0,
+  "params": {
+    "donchian_n": 12,
+    "time_stop_bars": 4,
+    "rr_overlay": 1.0,
+    "atr_len": 14,
+    "stop_atr_mult": 1.5,
+    "side_mode": "both",
+    "max_per_day": 6,
+    "allow_hours": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "session_name": "ny_overlap",
+    "spread_mult": 0.75,
+    "spread_med_overall": 0.0001,
+    "point": 1e-05,
+    "stop_distance_price": null,
+    "take_distance_price": null
+  }
+}
