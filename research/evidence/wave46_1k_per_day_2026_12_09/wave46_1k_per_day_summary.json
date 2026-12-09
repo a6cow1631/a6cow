@@ -1,0 +1,210 @@
+{
+  "tag": "WAVE46_1K_PER_DAY_SUMMARY",
+  "ts_hk": "2026-12-09 21:25:12",
+  "tz": "Asia/Hong_Kong",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "status": "WAVE46_1K_PER_DAY_INFEASIBLE_UNDER_MEASURED_EDGE",
+  "success_claim": false,
+  "ULTRASHORT_1K_PER_DAY_INFEASIBLE_UNDER_MEASURED_EDGE": true,
+  "success_horizon": {
+    "base_usd": 1000.0,
+    "profit_per_day_usd_target": 1000.0,
+    "daily_multiple_target": 2.0,
+    "trading_days": 1,
+    "clock_hours": 24,
+    "primary_eval": "calib_demo_floor_1day_path_median_mdd",
+    "contrast_eval": "a6cost_x1p5_1day_path_median_mdd",
+    "leverage_is_not_edge": true,
+    "mdd_research_hard_approx": 0.4,
+    "regime_robust_required_for_sustainable_claim": true,
+    "legacy_3day_horizon": "contrast_only_historical_pin",
+    "note": "Do not fabricate $1000/day via all-in leverage / VS<1 / concurrent full-f multi-symbol stacking. Expectation≠guarantee."
+  },
+  "process_lock": {
+    "locked_before_run": true,
+    "horizon": "1000usd_x_1_calendar_day_24h_harvest",
+    "risk_frac_total": 0.02,
+    "risk_mode_u7": "session_relay_sequential",
+    "mdd_hard": 0.4,
+    "n_paths": 500,
+    "primary_cost": "calib_demo_floor",
+    "contrast_cost": "a6cost_x1p5",
+    "daily_profit_p50_target_usd": 1000.0,
+    "daily_final_p50_min_usd": 2000.0,
+    "calib_frac_hit_mdd_max": 0.05,
+    "a6_frac_hit_mdd_max": 0.1,
+    "note_zh": "U7 session 接力＝時段順序用同一風險預算 f=2%，唔係多市同時各開滿倉。U8 抬每筆 e，唔靠加密度殺邊。跨 thirds／vol／session 要 e>0 先談可持續。"
+  },
+  "regime_lock": {
+    "locked_before_run": true,
+    "min_trades_per_slice": 30,
+    "require_e_gt_0_all_qualified_slices": true,
+    "single_regime_pass_is_not_sustainable_24h": true,
+    "cuts": {
+      "calendar_thirds": {
+        "method": "equal_bar_count_contiguous_thirds",
+        "labels": [
+          "T1_early",
+          "T2_mid",
+          "T3_late"
+        ]
+      },
+      "vol_terciles": {
+        "method": "atr14_bar_membership_terciles_on_trades",
+        "labels": [
+          "V1_low",
+          "V2_mid",
+          "V3_high"
+        ]
+      },
+      "sessions": {
+        "method": "entry_hour_utc_buckets",
+        "labels": [
+          "ASIA",
+          "LONDON",
+          "NY"
+        ],
+        "hours": {
+          "ASIA": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "LONDON": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "NY": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        }
+      }
+    },
+    "note_zh": "預先宣告切法；只喺單一 regime 過線閘 ≠ 可持續 24h 收割。regime_robust 要所有達 min_n 嘅切片成本後 e>0。"
+  },
+  "g1": {
+    "path": "C:\\workspace\\a6cow\\research\\evidence\\wave46_1k_per_day_2026_12_09\\g1_geometry_1k_per_day.json",
+    "sha256": "05bee7766b91d58944dab291920b4b93ffddafc65c2fa5adfee40e166f53f91d",
+    "measured_daily_profit_usd": 10.384357943934885,
+    "gap_factor_profit": 96.29868359690572,
+    "gap_factor_e": 70.93236359960747,
+    "optimistic_3session_profit_usd": 31.477698297623256
+  },
+  "u7": {
+    "experiment": "U7",
+    "family": "multi-symbol-24h-harvest",
+    "declared_n": 27,
+    "n_scanned": 27,
+    "n_pass_line_gate": 0,
+    "n_regime_robust_sustainable": 0,
+    "n_single_regime_only_passers": 0,
+    "e_is_distribution": {
+      "n": 27,
+      "max": 0.10514909906616728,
+      "median": -0.15347498751033162,
+      "n_ge_floor_0p03": 3,
+      "n_positive": 3
+    },
+    "best_cell": {
+      "cell_id": "JP225-U7-M20-Z1p0-TS16-RR1p8-SA1p0-ASIA-MP6-REL",
+      "symbol": "JP225",
+      "e_r_is": 0.10514909906616728,
+      "e_r_oos": 0.026566367243395148,
+      "tpd": 4.189401235108325,
+      "line_pass": false,
+      "regime_robust": true,
+      "sustainable_24h": false
+    },
+    "passers": [],
+    "one_day_path_calib": null,
+    "one_day_path_a6x1p5": null,
+    "daily_profit_p50_calib": null,
+    "daily_profit_target_hit": false,
+    "success_claim": false,
+    "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\wave46_1k_per_day_2026_12_09\\u7_declared_scope.json",
+    "sha256_scope": "8b151af83c4d116b3f324057907000a51af58f72d716c6a0ffe69152abeda3a4",
+    "forbid_post_hoc_grid_expand": true,
+    "note_zh": "線閘過但唔 regime_robust → 唔算可持續 24h 收割；日 PnL 中位近 $1000 先談 success_claim。"
+  },
+  "u8": {
+    "experiment": "U8",
+    "family": "thick-edge-asymmetric",
+    "declared_n": 32,
+    "n_scanned": 32,
+    "n_pass_line_gate": 0,
+    "n_regime_robust_sustainable": 0,
+    "n_single_regime_only_passers": 0,
+    "e_is_distribution": {
+      "n": 32,
+      "max": 0.06716871167014295,
+      "median": -0.028272733306800017,
+      "n_ge_floor_0p03": 4,
+      "n_positive": 6
+    },
+    "best_cell": {
+      "cell_id": "XAUUSD-U8-M20-Z1p2-TS12-RR2p5-SA1p25-H24-MP2-THK",
+      "symbol": "XAUUSD",
+      "e_r_is": 0.06716871167014295,
+      "e_r_oos": -0.15191601076781316,
+      "tpd": 1.6900610434723955,
+      "line_pass": false,
+      "regime_robust": false,
+      "sustainable_24h": false
+    },
+    "passers": [],
+    "one_day_path_calib": null,
+    "one_day_path_a6x1p5": null,
+    "daily_profit_p50_calib": null,
+    "daily_profit_target_hit": false,
+    "success_claim": false,
+    "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\wave46_1k_per_day_2026_12_09\\u8_declared_scope.json",
+    "sha256_scope": "4e193373218a6404b8b22ec86b879c413b8b33297b7080e97ff2c63aae3b75f8",
+    "forbid_post_hoc_grid_expand": true,
+    "note_zh": "線閘過但唔 regime_robust → 唔算可持續 24h 收割；日 PnL 中位近 $1000 先談 success_claim。"
+  },
+  "best_daily_profit_p50_calib": null,
+  "gap_factor_vs_1000_day_profit": Infinity,
+  "wave45_contrast_3day_best_usd": 1031.3,
+  "account_usd_target": 1000.0,
+  "cost_meta_a6": {
+    "n_symbols": 24,
+    "archived_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4",
+    "pinned_72ec1d04_present": false,
+    "note": "archived7_sha84905 overlay + wave32 live rows; pin 72ec1d04 ABSENT_ON_DISK"
+  },
+  "verdict_zh": "G1 寫死日賺 $1000 幾何：測得世界日利潤≈$10.4，差目標≈96×。U7 線閘0/27；regime 可持續0；日利潤p50=None。U8 線閘0/32；regime 可持續0；日利潤p50=None。旗=WAVE46_1K_PER_DAY_INFEASIBLE_UNDER_MEASURED_EDGE；success_claim=False。",
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "prod_mdd_8pct_unchanged": true,
+    "oil_mass": 0.0,
+    "no_fake_leverage": true,
+    "gate_unrelaxed": true,
+    "regime_robust_required": true
+  }
+}

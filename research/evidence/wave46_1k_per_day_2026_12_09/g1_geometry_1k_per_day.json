@@ -1,0 +1,667 @@
+{
+  "tag": "WAVE46_G1_GEOMETRY_1K_PER_DAY",
+  "ts_hk": "2026-12-09 21:24:53",
+  "tz": "Asia/Hong_Kong",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "NOT_A_GATE_PASS": true,
+  "success_claim": false,
+  "assumptions": {
+    "model": "(1+f*e_r)^(tpd*days); days=1; fixed fractional; no fake leverage",
+    "base_usd": 1000.0,
+    "target_profit_usd_per_day": 1000.0,
+    "target_multiple": 2.0,
+    "risk_frac": 0.02,
+    "mdd_hard_research": 0.4,
+    "prod_mdd_8pct_unchanged": true,
+    "measured_best_e_wave45": 0.08342522899244263,
+    "measured_best_tpd_wave45": 6.196822660264396
+  },
+  "required_table": [
+    {
+      "target_multiple": 2.0,
+      "target_profit_usd": 1000.0,
+      "tpd_assumed": 6.2,
+      "risk_frac": 0.02,
+      "e_r_needed": 5.914343410581757,
+      "tpd_needed_at_e_is_floor_0p03": 1155.5918398766837,
+      "tpd_needed_at_measured_best_e": 415.7766708525636,
+      "max_consec_full_loss_before_mdd40": 20
+    },
+    {
+      "target_multiple": 2.0,
+      "target_profit_usd": 1000.0,
+      "tpd_assumed": 10.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 3.5886731268146566,
+      "tpd_needed_at_e_is_floor_0p03": 1155.5918398766837,
+      "tpd_needed_at_measured_best_e": 415.7766708525636,
+      "max_consec_full_loss_before_mdd40": 20
+    },
+    {
+      "target_multiple": 2.0,
+      "target_profit_usd": 1000.0,
+      "tpd_assumed": 20.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 1.7632461920688791,
+      "tpd_needed_at_e_is_floor_0p03": 1155.5918398766837,
+      "tpd_needed_at_measured_best_e": 415.7766708525636,
+      "max_consec_full_loss_before_mdd40": 20
+    },
+    {
+      "target_multiple": 2.0,
+      "target_profit_usd": 1000.0,
+      "tpd_assumed": 40.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.8739846051343148,
+      "tpd_needed_at_e_is_floor_0p03": 1155.5918398766837,
+      "tpd_needed_at_measured_best_e": 415.7766708525636,
+      "max_consec_full_loss_before_mdd40": 20
+    },
+    {
+      "target_multiple": 2.0,
+      "target_profit_usd": 1000.0,
+      "tpd_assumed": 80.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.43509918951994964,
+      "tpd_needed_at_e_is_floor_0p03": 1155.5918398766837,
+      "tpd_needed_at_measured_best_e": 415.7766708525636,
+      "max_consec_full_loss_before_mdd40": 20
+    },
+    {
+      "target_multiple": 2.0,
+      "target_profit_usd": 1000.0,
+      "tpd_assumed": 120.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.28964705339267205,
+      "tpd_needed_at_e_is_floor_0p03": 1155.5918398766837,
+      "tpd_needed_at_measured_best_e": 415.7766708525636,
+      "max_consec_full_loss_before_mdd40": 20
+    },
+    {
+      "target_multiple": 2.0,
+      "target_profit_usd": 1000.0,
+      "tpd_assumed": 200.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.17358742547514128,
+      "tpd_needed_at_e_is_floor_0p03": 1155.5918398766837,
+      "tpd_needed_at_measured_best_e": 415.7766708525636,
+      "max_consec_full_loss_before_mdd40": 20
+    },
+    {
+      "target_multiple": 2.0,
+      "target_profit_usd": 1000.0,
+      "tpd_assumed": 400.0,
+      "risk_frac": 0.02,
+      "e_r_needed": 0.08671851173479572,
+      "tpd_needed_at_e_is_floor_0p03": 1155.5918398766837,
+      "tpd_needed_at_measured_best_e": 415.7766708525636,
+      "max_consec_full_loss_before_mdd40": 20
+    }
+  ],
+  "implied_surface": [
+    {
+      "e_r": 0.03,
+      "tpd": 6.2,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0037258080770282,
+      "implied_daily_profit_usd": 3.7258080770281587,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.03,
+      "tpd": 10.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.006016225947235,
+      "implied_daily_profit_usd": 6.016225947234943,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.03,
+      "tpd": 20.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.012068646869118,
+      "implied_daily_profit_usd": 12.068646869118016,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.03,
+      "tpd": 40.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0242829459754876,
+      "implied_daily_profit_usd": 24.282945975487635,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.03,
+      "tpd": 80.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0491555534162236,
+      "implied_daily_profit_usd": 49.155553416223576,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.03,
+      "tpd": 120.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0746321410397126,
+      "implied_daily_profit_usd": 74.63214103971261,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.03,
+      "tpd": 200.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.127456278651381,
+      "implied_daily_profit_usd": 127.4562786513811,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.03,
+      "tpd": 400.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.2711576602704204,
+      "implied_daily_profit_usd": 271.1576602704204,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.05,
+      "tpd": 6.2,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0062161425860616,
+      "implied_daily_profit_usd": 6.216142586061624,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.05,
+      "tpd": 10.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0100451202102512,
+      "implied_daily_profit_usd": 10.045120210251168,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.05,
+      "tpd": 20.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0201911448605405,
+      "implied_daily_profit_usd": 20.191144860540522,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.05,
+      "tpd": 40.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0407899720518605,
+      "implied_daily_profit_usd": 40.78997205186052,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.05,
+      "tpd": 80.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0832437659237126,
+      "implied_daily_profit_usd": 83.24376592371263,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.05,
+      "tpd": 120.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.127429248861093,
+      "implied_daily_profit_usd": 127.42924886109309,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.05,
+      "tpd": 200.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.2212807053488328,
+      "implied_daily_profit_usd": 221.2807053488328,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.05,
+      "tpd": 400.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.491526561257343,
+      "implied_daily_profit_usd": 491.52656125734296,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.08,
+      "tpd": 6.2,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.009961359756933,
+      "implied_daily_profit_usd": 9.96135975693302,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.08,
+      "tpd": 10.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0161156928989024,
+      "implied_daily_profit_usd": 16.115692898902356,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.08,
+      "tpd": 20.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0324911013554166,
+      "implied_daily_profit_usd": 32.49110135541655,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.08,
+      "tpd": 40.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.066037874378121,
+      "implied_daily_profit_usd": 66.03787437812092,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.08,
+      "tpd": 80.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.1364367496086225,
+      "implied_daily_profit_usd": 136.4367496086225,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.08,
+      "tpd": 120.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.211484616917957,
+      "implied_daily_profit_usd": 211.48461691795694,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.08,
+      "tpd": 200.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.3767756402510902,
+      "implied_daily_profit_usd": 376.77564025109024,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.08,
+      "tpd": 400.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.8955111635887996,
+      "implied_daily_profit_usd": 895.5111635887996,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.1,
+      "tpd": 6.2,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0124646608331247,
+      "implied_daily_profit_usd": 12.464660833124697,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.1,
+      "tpd": 10.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0201809633680774,
+      "implied_daily_profit_usd": 20.1809633680774,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.1,
+      "tpd": 20.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0407691980186187,
+      "implied_daily_profit_usd": 40.76919801861867,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.1,
+      "tpd": 40.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0832005235443185,
+      "implied_daily_profit_usd": 83.2005235443185,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.1,
+      "tpd": 80.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.173323374206686,
+      "implied_daily_profit_usd": 173.32337420668597,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.1,
+      "tpd": 120.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.2709444932274687,
+      "implied_daily_profit_usd": 270.94449322746874,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.1,
+      "tpd": 200.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.49122888122306,
+      "implied_daily_profit_usd": 491.22888122306006,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.1,
+      "tpd": 400.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 2.2237635761937793,
+      "implied_daily_profit_usd": 1223.7635761937793,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 0.2,
+      "tpd": 6.2,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0250593689820675,
+      "implied_daily_profit_usd": 25.05936898206751,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.2,
+      "tpd": 10.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.04072773401891,
+      "implied_daily_profit_usd": 40.727734018910056,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.2,
+      "tpd": 20.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.0831142163561354,
+      "implied_daily_profit_usd": 83.11421635613536,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.2,
+      "tpd": 40.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.1731364056727653,
+      "implied_daily_profit_usd": 173.13640567276533,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.2,
+      "tpd": 80.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.376249026314815,
+      "implied_daily_profit_usd": 376.24902631481507,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.2,
+      "tpd": 120.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.614527836041605,
+      "implied_daily_profit_usd": 614.5278360416052,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.2,
+      "tpd": 200.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 2.2219923623104245,
+      "implied_daily_profit_usd": 1221.9923623104246,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 0.2,
+      "tpd": 400.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 4.93725005816586,
+      "implied_daily_profit_usd": 3937.25005816586,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 0.5,
+      "tpd": 6.2,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.063634749339983,
+      "implied_daily_profit_usd": 63.63474933998292,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.5,
+      "tpd": 10.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.1046221254112045,
+      "implied_daily_profit_usd": 104.62212541120452,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.5,
+      "tpd": 20.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.220190039947967,
+      "implied_daily_profit_usd": 220.19003994796705,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.5,
+      "tpd": 40.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.4888637335882213,
+      "implied_daily_profit_usd": 488.86373358822135,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 0.5,
+      "tpd": 80.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 2.2167152171942583,
+      "implied_daily_profit_usd": 1216.7152171942585,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 0.5,
+      "tpd": 120.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 3.3003868945736685,
+      "implied_daily_profit_usd": 2300.3868945736685,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 0.5,
+      "tpd": 200.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 7.316017851829954,
+      "implied_daily_profit_usd": 6316.0178518299535,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 0.5,
+      "tpd": 400.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 53.52411720829456,
+      "implied_daily_profit_usd": 52524.11720829456,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 1.0,
+      "tpd": 6.2,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.1306314582263357,
+      "implied_daily_profit_usd": 130.6314582263357,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 1.0,
+      "tpd": 10.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.2189944199947573,
+      "implied_daily_profit_usd": 218.99441999475732,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 1.0,
+      "tpd": 20.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.485947395978355,
+      "implied_daily_profit_usd": 485.9473959783549,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 1.0,
+      "tpd": 40.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 2.2080396636148536,
+      "implied_daily_profit_usd": 1208.0396636148537,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 1.0,
+      "tpd": 80.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 4.875439156096396,
+      "implied_daily_profit_usd": 3875.4391560963963,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 1.0,
+      "tpd": 120.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 10.765163034201773,
+      "implied_daily_profit_usd": 9765.163034201772,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 1.0,
+      "tpd": 200.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 52.484897378708816,
+      "implied_daily_profit_usd": 51484.89737870882,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 1.0,
+      "tpd": 400.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 2754.664452853596,
+      "implied_daily_profit_usd": 2753664.452853596,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 2.0,
+      "tpd": 6.2,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.275283391238127,
+      "implied_daily_profit_usd": 275.28339123812697,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 2.0,
+      "tpd": 10.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 1.4802442849183444,
+      "implied_daily_profit_usd": 480.24428491834436,
+      "hits_1000_profit": false
+    },
+    {
+      "e_r": 2.0,
+      "tpd": 20.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 2.191123143033421,
+      "implied_daily_profit_usd": 1191.1231430334208,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 2.0,
+      "tpd": 40.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 4.801020627936657,
+      "implied_daily_profit_usd": 3801.0206279366566,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 2.0,
+      "tpd": 80.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 23.04979906987329,
+      "implied_daily_profit_usd": 22049.79906987329,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 2.0,
+      "tpd": 120.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 110.66256080425684,
+      "implied_daily_profit_usd": 109662.56080425683,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 2.0,
+      "tpd": 200.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 2550.749791095756,
+      "implied_daily_profit_usd": 2549749.791095756,
+      "hits_1000_profit": true
+    },
+    {
+      "e_r": 2.0,
+      "tpd": 400.0,
+      "risk_frac": 0.02,
+      "implied_daily_multiple": 6506324.496775041,
+      "implied_daily_profit_usd": 6506323496.775042,
+      "hits_1000_profit": true
+    }
+  ],
+  "measured_world": {
+    "e_r": 0.08342522899244263,
+    "tpd": 6.196822660264396,
+    "implied_daily_multiple": 1.0103843579439349,
+    "implied_daily_profit_usd": 10.384357943934885,
+    "e_needed_at_measured_tpd": 5.917548676272455,
+    "tpd_needed_at_measured_e": 415.7766708525636,
+    "gap_factor_e": 70.93236359960747,
+    "gap_factor_tpd": 67.0951378871352,
+    "gap_factor_profit": 96.29868359690572
+  },
+  "optimistic_3session_relay": {
+    "tpd_total": 18.59046798079319,
+    "e_r": 0.08342522899244263,
+    "implied_daily_profit_usd": 31.477698297623256,
+    "gap_factor_vs_1000": 31.768523560552254,
+    "note": "sequential f reuse across sessions; not concurrent stacking"
+  },
+  "ULTRASHORT_1K_PER_DAY_INFEASIBLE_UNDER_MEASURED_EDGE": true,
+  "verdict_zh": "日賺 $1000＠本金 $1000 ⇒ 要 2×／日。＠f=2%／測得最佳 e≈0.0834、tpd≈6.2 → 隱含日利潤≈$10.4（≈1.0104×）。要達標＠同樣 tpd 需 e≈5.92／筆（≈測得×71）；＠同樣 e 需 ≈416 單／日（≈測得×67）。樂觀 3 session 接力（tpd×3 順序用 f）日利潤≈$31.5——仍差目標約 32×。測得世界同目標差≥1 個數量級；禁改風險％充當假槓桿。唔報成功。",
+  "success_horizon": {
+    "base_usd": 1000.0,
+    "profit_per_day_usd_target": 1000.0,
+    "daily_multiple_target": 2.0,
+    "trading_days": 1,
+    "clock_hours": 24,
+    "primary_eval": "calib_demo_floor_1day_path_median_mdd",
+    "contrast_eval": "a6cost_x1p5_1day_path_median_mdd",
+    "leverage_is_not_edge": true,
+    "mdd_research_hard_approx": 0.4,
+    "regime_robust_required_for_sustainable_claim": true,
+    "legacy_3day_horizon": "contrast_only_historical_pin",
+    "note": "Do not fabricate $1000/day via all-in leverage / VS<1 / concurrent full-f multi-symbol stacking. Expectation≠guarantee."
+  },
+  "process_lock": {
+    "locked_before_run": true,
+    "horizon": "1000usd_x_1_calendar_day_24h_harvest",
+    "risk_frac_total": 0.02,
+    "risk_mode_u7": "session_relay_sequential",
+    "mdd_hard": 0.4,
+    "n_paths": 500,
+    "primary_cost": "calib_demo_floor",
+    "contrast_cost": "a6cost_x1p5",
+    "daily_profit_p50_target_usd": 1000.0,
+    "daily_final_p50_min_usd": 2000.0,
+    "calib_frac_hit_mdd_max": 0.05,
+    "a6_frac_hit_mdd_max": 0.1,
+    "note_zh": "U7 session 接力＝時段順序用同一風險預算 f=2%，唔係多市同時各開滿倉。U8 抬每筆 e，唔靠加密度殺邊。跨 thirds／vol／session 要 e>0 先談可持續。"
+  }
+}
