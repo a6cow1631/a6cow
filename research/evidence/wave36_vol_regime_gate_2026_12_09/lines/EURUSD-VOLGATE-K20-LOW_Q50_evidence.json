@@ -1,0 +1,63 @@
+{
+  "hypothesis_id": "H-W36-F-EURUSD-VOLGATE-K20-LOW_Q50-20261209-DRAFT",
+  "symbol": "EURUSD",
+  "cell_id": "EURUSD-VOLGATE-K20-LOW_Q50",
+  "family": "vol-regime-gate",
+  "runner": "vol_regime_gate_champion",
+  "timeframe": "M5",
+  "spec": {
+    "k_days": 20,
+    "mode": "low_q50",
+    "side": "low",
+    "q": 0.5,
+    "atr_len": 14
+  },
+  "champion_meta": {
+    "symbol": "EURUSD",
+    "method": "run_champion_line",
+    "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+    "ungated_n": 158,
+    "ungated_e_is": 0.15695597484275253,
+    "ungated_e_oos": 0.13902564102563228
+  },
+  "n_is": 54,
+  "n_oos": 30,
+  "e_r_is": -0.04543209876544206,
+  "e_r_oos": 0.4070222222222201,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": -0.04543209876544206,
+    "e_r_oos": 0.4070222222222201,
+    "n_is": 54,
+    "is_ratio": -0.11162068379804015,
+    "oos_keep": null,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "n_is<100 (54)",
+      "e_is<=0 (-0.0454)",
+      "IS≪OOS is_ratio=-0.112<0.6"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "ungated_n": 158,
+  "kept_n": 84,
+  "span_days": 489.8125,
+  "is_frac": 0.6666666666666666,
+  "tpd_oos_measured": 0.1837437795074646,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "72c380b70cce2b826130f11827afe3077942ccb5eb4f1633cf9c3c79513c5bf1",
+    "m5_n": 100000,
+    "m5_t0": 1754445600,
+    "m5_t1": 1796765400
+  },
+  "cost_stress_mult": 1.5,
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "VOL_REGIME_GATE_ON_W33_STABLE3_NOT_SEALED",
+  "wave": 36,
+  "experiment": "F_vol_regime_gate",
+  "oil_mass": 0.0
+}
