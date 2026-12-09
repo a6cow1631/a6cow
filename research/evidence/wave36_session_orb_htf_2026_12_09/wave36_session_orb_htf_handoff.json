@@ -1,0 +1,55 @@
+{
+  "handoff_id": "WAVE36-E-SESSION-ORB-HTF-DESKTOP",
+  "ts_hk": "2026-12-09 20:13:45",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "status": "E_SESSION_ORB_HTF_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "upgrade_shiwan_claim": false,
+  "oil_mass": 0.0,
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "reasons": [
+      "declared_scope_complete",
+      "zero_is_stable_passers"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": null,
+    "n_seal": 0,
+    "next": "open_F_vol_regime_gate",
+    "forbid_post_hoc_grid_expand": true
+  },
+  "n_scanned": 252,
+  "n_pass": 0,
+  "n_skipped": 0,
+  "reason_tag_counts": {
+    "e_is_nonpos": 250,
+    "e_oos_nonpos": 248,
+    "n_is": 4,
+    "is_ratio": 4,
+    "e_is_knife": 1,
+    "oos_keep": 2
+  },
+  "passers": [],
+  "closest_nonpassers_not_admitted": [],
+  "fold": {
+    "executed": false,
+    "note": "skipped: zero IS-stable new books",
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "best_id": null,
+    "best_x15": null
+  },
+  "distance_summary_zh": "宣告範圍掃完：已掃 252／宣告 252；跑時跳過 0；IS 穩態新書=0。冇穩態 passer，所以冇摺入、冇聯合抗壓、冇日曆密封。success_claim=false。唔報十萬。唔造槓桿數字。",
+  "gates": {
+    "line_pass": false,
+    "joint_stress_pass": false,
+    "seal_core_pass": false,
+    "oil_mass_zero": true,
+    "success_claim": false,
+    "upgrade_shiwan_claim": false
+  },
+  "next_experiment": "open_F_vol_regime_gate"
+}

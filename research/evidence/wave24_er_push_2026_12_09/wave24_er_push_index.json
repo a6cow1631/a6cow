@@ -1,0 +1,27 @@
+{
+  "tag": "WAVE24_ER_PUSH_INDEX",
+  "ts_hk": "2026-12-09 03:14:22",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "NO_LARGER_LEVER_VS_WAVE23",
+  "success_claim": false,
+  "headline_one_liner_zh": "Wave24：基線 AC-115 P≈13.9%/p50≈20576；Wave23+USOIL P≈17.0%/p50≈21175。 USOIL變體線證 USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5 OOS≈0.195（vs W23≈0.105）； risk5最佳包 P≈16.4%/p50≈20600（ΔP vs W23針 -0.6%／Δp50 -575）；等權變體 risk1% P≈0.0%。 線 E_R 有升但爆發包 P／p50 未明顯拉高 → 唔報成功。 新市 passer=0／FAIL=11。 中位仍遠未 100k。唔改生產 8%。ENABLE=false。",
+  "files": {
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave24_er_push_2026_12_09\\wave24_er_push_calibration.json",
+    "calibration_sha256": "b42cd774d70688eb81b8393b5a8488b44ef4c6aa961255c58a79fa22811b1cb0",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave24_er_push_2026_12_09\\wave24_er_push_summary.json",
+    "summary_sha256": "f62ce7bd13e2e5d477341f1c23354b882b3e25bb5a547c73a2b78d3b0ae4fd36",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave24_er_push_2026_12_09\\wave24_edge_handoff.json",
+    "handoff_status": "PRESENT_WITH_PASSERS"
+  },
+  "contrast": {
+    "ac115_p": 0.139,
+    "ac115_p50": 20575.658712028977,
+    "wave23_p": 0.17016666666666666,
+    "wave23_p50": 21175.260512745015,
+    "wave24_p": 0.16433333333333333,
+    "wave24_p50": 20600.272139483437,
+    "wave24_success": false
+  }
+}

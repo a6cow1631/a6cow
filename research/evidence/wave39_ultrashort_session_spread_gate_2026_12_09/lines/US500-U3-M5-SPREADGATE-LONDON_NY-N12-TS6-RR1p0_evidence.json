@@ -1,0 +1,44 @@
+{
+  "cell_id": "US500-U3-M5-SPREADGATE-LONDON_NY-N12-TS6-RR1p0",
+  "symbol": "US500",
+  "family": "session-spread-gate",
+  "n_is": 1464,
+  "n_oos": 732,
+  "e_r_is": -0.07113969319557935,
+  "e_r_oos": -0.06319612906023306,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "e_is<=0 (-0.0711)",
+      "e_oos<=0 (-0.0632)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 18.44183168314147,
+    "risk_per_min_lot_usd_approx": 0.18441831683141469,
+    "margin_per_min_lot_usd_approx": 0.01,
+    "risk_le_2pct": true,
+    "margin_le_50pct": true,
+    "feasible_1000": true,
+    "symbol": "US500",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 4.259109857030298,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "09c72a254569cca3f0c36e1f95227e776a4c9e06276b1628380bd85ae854c99f",
+    "n": 100000,
+    "tf": "M5"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 39,
+  "experiment": "U3_SESSION_SPREAD_GATE",
+  "oil_mass": 0.0
+}

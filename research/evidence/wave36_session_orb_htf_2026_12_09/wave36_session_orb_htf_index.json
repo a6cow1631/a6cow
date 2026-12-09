@@ -1,0 +1,23 @@
+{
+  "tag": "WAVE36_E_SESSION_ORB_HTF_INDEX",
+  "ts_hk": "2026-12-09 20:13:45",
+  "files": {
+    "declared_scope": "C:\\workspace\\a6cow\\research\\evidence\\wave36_session_orb_htf_2026_12_09\\declared_scope.json",
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave36_session_orb_htf_2026_12_09\\wave36_session_orb_htf_calibration.json",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave36_session_orb_htf_2026_12_09\\wave36_session_orb_htf_summary.json",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave36_session_orb_htf_2026_12_09\\wave36_session_orb_htf_handoff.json"
+  },
+  "sha256": {
+    "declared_scope": "4ca9f7ce59cc7c7f84630b3e449f14e1d3af72389def507788e151266b600ad3",
+    "calibration": "ea7b220fc130a3bcb9ea7283635b5313d5e237323a0b3882ee9d488d276464b8",
+    "summary": "90c6864de5715c31a410f3feaa1a101e7c05d7faeea8c60bcad855fa1708064d",
+    "handoff": "1904d44cd42241c61e8bd0245b3b02f396b18eab6a7d6270f5b0c513dee013ad"
+  },
+  "status": "E_SESSION_ORB_HTF_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "n_scanned": 252,
+  "n_pass": 0,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

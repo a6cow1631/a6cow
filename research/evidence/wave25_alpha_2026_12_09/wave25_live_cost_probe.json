@@ -1,0 +1,39 @@
+{
+  "ts_hk": "2026-12-09 03:19:53",
+  "ENABLE": false,
+  "AllowSend": false,
+  "pinned_a6cost_sha256": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6",
+  "note": "Locked-five from G6 pin; USOIL = wave23/live overlay (not inventing into pin)",
+  "symbols": [
+    "EURUSD",
+    "US30",
+    "USOIL",
+    "USTEC",
+    "XAGUSD",
+    "XAUUSD"
+  ],
+  "usoil_overlay": {
+    "ok": true,
+    "key": "USOIL",
+    "broker_symbol": "USOILm",
+    "point": 0.001,
+    "digits": 3,
+    "contract_size": 1000.0,
+    "spread_med_overall": 0.013999999999995794,
+    "spread_p90_overall": 0.013999999999995794,
+    "slippage_floor_per_side": 0.001,
+    "commission_standard": 0.0,
+    "slippage_measured": {
+      "adverse_price_med": 0.001
+    },
+    "swap_history": [
+      {
+        "long_points": null,
+        "short_points": null
+      }
+    ],
+    "tick_n": 1,
+    "source": "MT5_LIVE_TICK_SAMPLE_WAVE23",
+    "live_sha256": "LIVE_PROBE_NOT_PINNED_72ec1d04"
+  }
+}

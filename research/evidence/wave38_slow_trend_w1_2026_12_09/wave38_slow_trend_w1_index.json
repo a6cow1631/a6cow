@@ -1,0 +1,23 @@
+{
+  "tag": "WAVE38_K_SLOW_TREND_W1_INDEX",
+  "ts_hk": "2026-12-09 20:34:25",
+  "files": {
+    "declared_scope": "C:\\workspace\\a6cow\\research\\evidence\\wave38_slow_trend_w1_2026_12_09\\declared_scope.json",
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave38_slow_trend_w1_2026_12_09\\wave38_slow_trend_w1_calibration.json",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave38_slow_trend_w1_2026_12_09\\wave38_slow_trend_w1_summary.json",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave38_slow_trend_w1_2026_12_09\\wave38_slow_trend_w1_handoff.json"
+  },
+  "sha256": {
+    "declared_scope": "edfb082a5630185447df50c9539841cad84a6ec2b47df778e1036b0935373bc7",
+    "calibration": "9e771cf8b0ff44117445178f5a91f7c1bf045b3381572314f4a1366b8ca43063",
+    "summary": "474aa9f157077c40aa784d8441f6cfa13a17f23a0b0156749e9fe2b5943afca3",
+    "handoff": "c34f9b2d81aa85e13eefa6a81c6c3c0743026340ab5aceb0a83ef9f5c47bad31"
+  },
+  "status": "K_SLOW_TREND_W1_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "n_scanned": 210,
+  "n_pass": 0,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

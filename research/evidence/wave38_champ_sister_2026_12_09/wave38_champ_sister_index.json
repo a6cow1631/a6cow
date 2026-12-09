@@ -1,0 +1,23 @@
+{
+  "tag": "WAVE38_J_CHAMP_SISTER_INDEX",
+  "ts_hk": "2026-12-09 20:33:46",
+  "files": {
+    "declared_scope": "C:\\workspace\\a6cow\\research\\evidence\\wave38_champ_sister_2026_12_09\\declared_scope.json",
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave38_champ_sister_2026_12_09\\wave38_champ_sister_calibration.json",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave38_champ_sister_2026_12_09\\wave38_champ_sister_summary.json",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave38_champ_sister_2026_12_09\\wave38_champ_sister_handoff.json"
+  },
+  "sha256": {
+    "declared_scope": "ac6785d10e31d14307b48ea22d208a2ac3392bd3d62771432f22d153b43a571e",
+    "calibration": "00a385ab889ca213fa68a531a21af2d60f7627b7a6a2ba297c43f27ef659b733",
+    "summary": "643e32c56483e97c6c2ce3ec396935e1621800299d86c9318d1c2d653fe24905",
+    "handoff": "db40803d85d469a9309747aeb79b6835b3ab03fd986b38eaec418e41bdfc7964"
+  },
+  "status": "J_CHAMP_SISTER_FAMILY_EXHAUSTED_FOLD_FAIL",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "n_scanned": 26,
+  "n_pass": 11,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}
