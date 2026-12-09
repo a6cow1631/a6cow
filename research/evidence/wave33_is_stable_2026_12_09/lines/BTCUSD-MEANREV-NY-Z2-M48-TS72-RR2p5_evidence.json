@@ -1,0 +1,85 @@
+{
+  "hypothesis_id": "H-W33-BTCUSD-MEANREV-NY-Z2-M48-TS72-RR2p5-20261209-DRAFT",
+  "symbol": "BTCUSD",
+  "cell_id": "BTCUSD-MEANREV-NY-Z2-M48-TS72-RR2p5",
+  "family": "atr-band-meanrev",
+  "runner": "atr_band_meanrev",
+  "n_is": 230,
+  "n_oos": 116,
+  "e_r_is": 0.10440806161491827,
+  "e_r_oos": -0.1774873924144968,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": 0.10440806161491827,
+    "e_r_oos": -0.1774873924144968,
+    "n_is": 230,
+    "is_ratio": null,
+    "oos_keep": -1.6999395417291863,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "e_oos<=0 (-0.1775)",
+      "OOS_decay oos_keep=-1.700<0.5"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "coarse_old_pass": false,
+  "bars_n": 100000,
+  "bars_sha256": "e25e26440b7d2bede5fbe380c0d3fb93eabb25d43b361e4aaf599bc6c810f2d1",
+  "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+  "cost_stress_mult": 1.5,
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "OOS_E_R_STRESS_LE_0"
+  },
+  "params_used": {
+    "atr_len": 14,
+    "mid_len": 48,
+    "z_k": 2.0,
+    "stop_atr_mult": 1.0,
+    "side_mode": "both",
+    "signal_hours": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "stop_distance_price": 563.5433168321496,
+    "take_distance_price": 1408.858292080374,
+    "time_stop_bars": 72,
+    "rr_overlay": 2.5,
+    "stop_rule": "ATR_MATCHED_EURUSD_WAVE10_THEN_RR_2p5",
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.0002885714285712889,
+      "local_atr_med": 108.41500000003725,
+      "stop_over_atr_eurusd": 5.1980198019827135,
+      "take_over_atr_eurusd": 8.663366336637857,
+      "stop_atr_raw": 563.5433168321496,
+      "stop_floor_cost": 50.40000000001147,
+      "stop_distance_price": 563.5433168321496,
+      "take_distance_price": 939.2388613869161,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.5,
+      "take_after_rr": 1408.858292080374
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "BTCUSD",
+      "cost_rt_med": 7.0400000000016005,
+      "cost_rt_stress_1x": 13.440000000003057,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 20.160000000004587,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 33
+}

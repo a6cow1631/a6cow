@@ -1,0 +1,30 @@
+{
+  "kind": "LOCKED5_TRUE_BAR_RETEST",
+  "method": "active_candidate_simple_wf",
+  "symbol": "US30",
+  "cell_id": "H-IDX-US30-FAILFADE-FRANK-LONG-N12-N14-SHORT-K0-ATRSTOP-20261208-DRAFT",
+  "n_is": 118,
+  "n_oos": 68,
+  "e_r_is": 0.12509286025824823,
+  "e_r_oos": 0.04928843829572015,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": 0.12509286025824823,
+    "e_r_oos": 0.04928843829572015,
+    "n_is": 118,
+    "is_ratio": 2.537975731909331,
+    "oos_keep": 0.3940147998372291,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "OOS_decay oos_keep=0.394<0.5"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "bars_sha256": "b21eda153ecc542bfccdd3e39eb3d51a8fdf9dace8c84e17fe9a2285381f884d",
+  "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 33
+}

@@ -1,0 +1,97 @@
+{
+  "hypothesis_id": "H-W35-E1-XAUUSD-DONCHIAN-H4-N55-TS20-RR2p0-20261209-DRAFT",
+  "symbol": "XAUUSD",
+  "cell_id": "XAUUSD-DONCHIAN-H4-N55-TS20-RR2p0",
+  "family": "donchian-trend-htf",
+  "runner": "donchian_trend",
+  "timeframe": "H4",
+  "spec": {
+    "tf": "H4",
+    "minutes": 240,
+    "min_children": 12,
+    "donchian_n": 55,
+    "time_stop_bars": 20,
+    "rr": 2.0
+  },
+  "n_is": 75,
+  "n_oos": 23,
+  "e_r_is": 0.4049200587866346,
+  "e_r_oos": -0.05863513178776343,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": 0.4049200587866346,
+    "e_r_oos": -0.05863513178776343,
+    "n_is": 75,
+    "is_ratio": null,
+    "oos_keep": -0.1448066859504734,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "n_is<100 (75)",
+      "e_oos<=0 (-0.0586)",
+      "OOS_decay oos_keep=-0.145<0.5"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "bars_n_resampled": 2250,
+  "span_days": 515.1666666666666,
+  "is_frac": 0.6666666666666666,
+  "tpd_oos_measured": 0.1339372371400841,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "8f732c95eb3a7b473acaa04aa0ad404760a2c44a158ef989a8b2effeb1fa1b66",
+    "m5_n": 100000,
+    "m5_t0": 1752259800,
+    "m5_t1": 1796765400
+  },
+  "cost_stress_mult": 1.5,
+  "stop_rule": "max(2*ATR, atr_matched_cost_floor)",
+  "take_rule": "precommitted_rr * stop",
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "OOS_E_R_STRESS_LE_0"
+  },
+  "params_used": {
+    "donchian_n": 55,
+    "time_stop_bars": 20,
+    "rr_overlay": 2.0,
+    "atr_len": 14,
+    "stop_atr_mult": 2.0,
+    "side_mode": "both",
+    "stop_distance_price": 23.029715927226054,
+    "take_distance_price": 46.05943185445211,
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.0022378571428571803,
+      "local_atr_med": 34.35814285714306,
+      "stop_over_atr_eurusd": 0.6702840727736882,
+      "take_over_atr_eurusd": 1.1171401212894803,
+      "stop_atr_raw": 23.029715927226054,
+      "stop_floor_cost": 2.925,
+      "stop_distance_price": 23.029715927226054,
+      "take_distance_price": 38.382859878710086,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.0,
+      "take_after_rr": 46.05943185445211
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "XAUUSD",
+      "cost_rt_med": 0.5,
+      "cost_rt_stress_1x": 0.78,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 1.17,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_DONCHIAN_HTF_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 35,
+  "experiment": "E1_donchian_htf",
+  "oil_mass": 0.0
+}

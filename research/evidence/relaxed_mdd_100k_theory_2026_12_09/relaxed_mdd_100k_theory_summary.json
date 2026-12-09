@@ -1,0 +1,433 @@
+{
+  "tag": "RELAXED_MDD_100K_THEORY",
+  "ts_hk": "2026-12-09 02:38:32",
+  "RESEARCH_ONLY": true,
+  "production_mdd_gate_unchanged": 0.08,
+  "ENABLE": false,
+  "proxy": {
+    "source": "locked_champs_regate_2026_12_09",
+    "knobs_generation": "g_11_14_locked_2026_12_09",
+    "ledger_path": "C:\\workspace\\a6cow\\research\\evidence\\locked_champs_regate_2026_12_09\\g_port\\g_port_formal_ledger.json",
+    "ledger_sha256": "c8834c541f750d8d0ec4692a0743fcb4a5fa776ad1369fee71e811e7f4f90401",
+    "combo_path": "C:\\workspace\\a6cow\\research\\evidence\\locked_champs_regate_2026_12_09\\oos_combo\\equal_weight_5line_locked_regate_combo.json",
+    "combo_sha256": "1a62d3d9f1c04e850d6327c5ca2bf108cc53261d668bda81b4f09bcbeced5832",
+    "summary_sha256": "61135fcf86f45e8bf9add28f282a8313637b8696d3b2504292852e73401b87bf",
+    "n_days": 369,
+    "n_days_is": 246,
+    "n_days_oos": 123,
+    "e_r_combo_daily_full": 0.057263683212682055,
+    "e_r_combo_daily_is": 0.06598562166183793,
+    "e_r_combo_daily_oos": 0.03981980631437031,
+    "mdd_pct_formal_full": 0.03069069673527237,
+    "mdd_pct_formal_oos": 0.025808061293871094,
+    "corr_oos": {
+      "EURUSD|USTEC": 0.027519018046390085,
+      "EURUSD|XAUUSD": -0.01031175059649981,
+      "EURUSD|US30": 0.05264912648780763,
+      "EURUSD|XAGUSD": -0.06413058987296345,
+      "USTEC|XAUUSD": 0.04978176406573079,
+      "USTEC|US30": -0.0319529035944276,
+      "USTEC|XAGUSD": 0.02840135226067352,
+      "XAUUSD|US30": -0.1298972842299928,
+      "XAUUSD|XAGUSD": 0.0606465386044213,
+      "US30|XAGUSD": -0.010289253337241221
+    },
+    "corr_max_abs_oos": 0.1298972842299928,
+    "corr_max_pair_oos": "XAUUSD|US30",
+    "proxy_daily_r_n": 369,
+    "proxy_daily_r_mean": 0.057263683212682416,
+    "proxy_daily_r_std": 0.3714978338270149,
+    "lines": [
+      {
+        "symbol": "EURUSD",
+        "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+        "n_is": 100,
+        "n_oos": 46,
+        "e_r_oos": 0.14330434782608242,
+        "e_r_is": 0.13394666666665256,
+        "trades_per_day_oos": 0.37398373983739835,
+        "trades_per_day_is": 0.4065040650406504
+      },
+      {
+        "symbol": "USTEC",
+        "cell_id": "USTEC-K0p15-TS120-SS1p25-RR1p800-AFNA",
+        "n_is": 108,
+        "n_oos": 37,
+        "e_r_oos": 0.04486062209757592,
+        "e_r_is": 0.16561980581790617,
+        "trades_per_day_oos": 0.3008130081300813,
+        "trades_per_day_is": 0.43902439024390244
+      },
+      {
+        "symbol": "XAUUSD",
+        "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+        "n_is": 127,
+        "n_oos": 57,
+        "e_r_oos": 0.10735535706669698,
+        "e_r_is": 0.10633517349454549,
+        "trades_per_day_oos": 0.4634146341463415,
+        "trades_per_day_is": 0.516260162601626
+      },
+      {
+        "symbol": "US30",
+        "cell_id": "US30-FRANK-LONG-N12-N14-SHORT-K0-ATRSTOP",
+        "n_is": 118,
+        "n_oos": 67,
+        "e_r_oos": 0.06635024935224397,
+        "e_r_is": 0.1650217003975145,
+        "trades_per_day_oos": 0.5447154471544715,
+        "trades_per_day_is": 0.4796747967479675
+      },
+      {
+        "symbol": "XAGUSD",
+        "cell_id": "XAGUSD-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+        "n_is": 141,
+        "n_oos": 63,
+        "e_r_oos": 0.05490951525595981,
+        "e_r_is": 0.13558083413863573,
+        "trades_per_day_oos": 0.5121951219512195,
+        "trades_per_day_is": 0.573170731707317
+      }
+    ],
+    "portfolio_trades_per_day_oos": 2.1951219512195124,
+    "scheme": "EQUAL_WEIGHT_1_OVER_5",
+    "note": "Bootstrap locked formal equity→R; RESEARCH_ONLY ≠ production MDD gate"
+  },
+  "first_principles": {
+    "start": 10000.0,
+    "target": 100000.0,
+    "multiple": 10.0,
+    "trading_days": 756,
+    "required_cagr_approx": 1.1544346900318838,
+    "required_daily_log_return": 0.003045747477505352,
+    "required_daily_arith_return": 0.0030503904789602743,
+    "locked_e_r_daily_oos": 0.03981980631437031,
+    "locked_e_r_daily_full": 0.057263683212682055,
+    "required_base_risk_x_scale_at_oos_er": 0.07660485475187856,
+    "required_base_risk_x_scale_at_full_er": 0.053269197994667436,
+    "interpretation": "At locked OOS E_R, need ~base_risk×scale ≈ 0.077 every day with no hard-stop drag to hit 10× in expectation; MDD budget must absorb the path vol of that leverage."
+  },
+  "compact_baseline_risk1_scale3": [
+    {
+      "mdd_hard": 0.08,
+      "p_hit_100k": 0.0,
+      "final_p50": 12377.2805209786,
+      "final_p90": 15075.487781648824,
+      "p_hard_stop": 0.411,
+      "mdd_p90": 0.08265556317738634
+    },
+    {
+      "mdd_hard": 0.08,
+      "p_hit_100k": 0.0,
+      "final_p50": 12373.28430466602,
+      "final_p90": 15212.784377443055,
+      "p_hard_stop": 0.4135,
+      "mdd_p90": 0.08260125792694037
+    },
+    {
+      "mdd_hard": 0.08,
+      "p_hit_100k": 0.0,
+      "final_p50": 12350.181314644677,
+      "final_p90": 14945.829102108857,
+      "p_hard_stop": 0.418,
+      "mdd_p90": 0.0827722976155236
+    },
+    {
+      "mdd_hard": 0.12,
+      "p_hit_100k": 0.0,
+      "final_p50": 12640.391949822337,
+      "final_p90": 15471.406903959692,
+      "p_hard_stop": 0.061,
+      "mdd_p90": 0.1108013445970119
+    },
+    {
+      "mdd_hard": 0.12,
+      "p_hit_100k": 0.0,
+      "final_p50": 12678.632933674744,
+      "final_p90": 15359.08499600394,
+      "p_hard_stop": 0.056,
+      "mdd_p90": 0.11117229051897619
+    },
+    {
+      "mdd_hard": 0.12,
+      "p_hit_100k": 0.0,
+      "final_p50": 12679.956480364152,
+      "final_p90": 15539.749462642772,
+      "p_hard_stop": 0.0655,
+      "mdd_p90": 0.11341771683379376
+    },
+    {
+      "mdd_hard": 0.15,
+      "p_hit_100k": 0.0,
+      "final_p50": 12722.96556319312,
+      "final_p90": 15263.352395782096,
+      "p_hard_stop": 0.0105,
+      "mdd_p90": 0.11713870380471139
+    },
+    {
+      "mdd_hard": 0.15,
+      "p_hit_100k": 0.0,
+      "final_p50": 12690.78341339077,
+      "final_p90": 15283.16566528265,
+      "p_hard_stop": 0.0175,
+      "mdd_p90": 0.11567364077289737
+    },
+    {
+      "mdd_hard": 0.15,
+      "p_hit_100k": 0.0,
+      "final_p50": 12643.615088375464,
+      "final_p90": 15283.387557990163,
+      "p_hard_stop": 0.0155,
+      "mdd_p90": 0.11307938440861422
+    },
+    {
+      "mdd_hard": 0.2,
+      "p_hit_100k": 0.0,
+      "final_p50": 12762.647970203026,
+      "final_p90": 15306.35056089104,
+      "p_hard_stop": 0.001,
+      "mdd_p90": 0.11426290884103492
+    },
+    {
+      "mdd_hard": 0.2,
+      "p_hit_100k": 0.0,
+      "final_p50": 12770.220077454007,
+      "final_p90": 15519.428963613966,
+      "p_hard_stop": 0.0,
+      "mdd_p90": 0.11460281209087382
+    },
+    {
+      "mdd_hard": 0.2,
+      "p_hit_100k": 0.0,
+      "final_p50": 12803.681923142327,
+      "final_p90": 15513.482939337353,
+      "p_hard_stop": 0.001,
+      "mdd_p90": 0.11256729833164364
+    },
+    {
+      "mdd_hard": 0.25,
+      "p_hit_100k": 0.0,
+      "final_p50": 12744.578663342094,
+      "final_p90": 15317.38214292197,
+      "p_hard_stop": 0.0,
+      "mdd_p90": 0.112550049250903
+    },
+    {
+      "mdd_hard": 0.25,
+      "p_hit_100k": 0.0,
+      "final_p50": 12681.526273704125,
+      "final_p90": 15332.062415388007,
+      "p_hard_stop": 0.0,
+      "mdd_p90": 0.11574768919399818
+    },
+    {
+      "mdd_hard": 0.25,
+      "p_hit_100k": 0.0,
+      "final_p50": 12680.303175065143,
+      "final_p90": 15429.659836723176,
+      "p_hard_stop": 0.0,
+      "mdd_p90": 0.11498061423598163
+    },
+    {
+      "mdd_hard": 0.3,
+      "p_hit_100k": 0.0,
+      "final_p50": 12727.798713250006,
+      "final_p90": 15502.40596690279,
+      "p_hard_stop": 0.0,
+      "mdd_p90": 0.11372453091154301
+    },
+    {
+      "mdd_hard": 0.3,
+      "p_hit_100k": 0.0,
+      "final_p50": 12804.986800360115,
+      "final_p90": 15468.529286425872,
+      "p_hard_stop": 0.0,
+      "mdd_p90": 0.11368809216866277
+    },
+    {
+      "mdd_hard": 0.3,
+      "p_hit_100k": 0.0,
+      "final_p50": 12760.898576059019,
+      "final_p90": 15421.654086412878,
+      "p_hard_stop": 0.0,
+      "mdd_p90": 0.11265032694777151
+    },
+    {
+      "mdd_hard": 0.4,
+      "p_hit_100k": 0.0,
+      "final_p50": 12796.752833641007,
+      "final_p90": 15478.410749456523,
+      "p_hard_stop": 0.0,
+      "mdd_p90": 0.11417644418378954
+    },
+    {
+      "mdd_hard": 0.4,
+      "p_hit_100k": 0.0,
+      "final_p50": 12725.709838632996,
+      "final_p90": 15259.022576108375,
+      "p_hard_stop": 0.0,
+      "mdd_p90": 0.1137259526990476
+    },
+    {
+      "mdd_hard": 0.4,
+      "p_hit_100k": 0.0,
+      "final_p50": 12690.630467359093,
+      "final_p90": 15439.18768106395,
+      "p_hard_stop": 0.0,
+      "mdd_p90": 0.11525311972197434
+    }
+  ],
+  "aggressive_best_per_mdd_baseline_er1": [
+    {
+      "mdd_hard": 0.08,
+      "base_risk": 0.01,
+      "max_scale": 3.0,
+      "p_hit_100k": 0.0,
+      "final_p50": 12373.28430466602,
+      "final_p90": 15212.784377443055,
+      "p_hard_stop": 0.4135
+    },
+    {
+      "mdd_hard": 0.12,
+      "base_risk": 0.02,
+      "max_scale": 5.0,
+      "p_hit_100k": 0.0005,
+      "final_p50": 12478.593630246214,
+      "final_p90": 20706.6392074371,
+      "p_hard_stop": 0.9255
+    },
+    {
+      "mdd_hard": 0.15,
+      "base_risk": 0.05,
+      "max_scale": 5.0,
+      "p_hit_100k": 0.002,
+      "final_p50": 10666.594413046205,
+      "final_p90": 17475.24277441129,
+      "p_hard_stop": 1.0
+    },
+    {
+      "mdd_hard": 0.2,
+      "base_risk": 0.03,
+      "max_scale": 3.0,
+      "p_hit_100k": 0.0105,
+      "final_p50": 14574.51774447719,
+      "final_p90": 29692.587765838598,
+      "p_hard_stop": 0.9385
+    },
+    {
+      "mdd_hard": 0.25,
+      "base_risk": 0.03,
+      "max_scale": 3.0,
+      "p_hit_100k": 0.0255,
+      "final_p50": 17174.184824335138,
+      "final_p90": 40513.51881119853,
+      "p_hard_stop": 0.744
+    },
+    {
+      "mdd_hard": 0.3,
+      "base_risk": 0.05,
+      "max_scale": 3.0,
+      "p_hit_100k": 0.048,
+      "final_p50": 15219.58596603684,
+      "final_p90": 41028.33084633941,
+      "p_hard_stop": 0.987
+    },
+    {
+      "mdd_hard": 0.4,
+      "base_risk": 0.05,
+      "max_scale": 3.0,
+      "p_hit_100k": 0.139,
+      "final_p50": 20575.658712028977,
+      "final_p90": 78562.66809577955,
+      "p_hard_stop": 0.8435
+    }
+  ],
+  "milestones": {
+    "prod_like_risk1pct_scale3": {
+      "first_mdd_p_ge_1pct": null,
+      "first_mdd_p_ge_10pct": null,
+      "first_mdd_p_ge_50pct": null,
+      "by_mdd_best_is_same_knobs": {
+        "8%": {
+          "p_hit_100k": 0.0,
+          "final_p50": 12377.2805209786,
+          "final_p90": 15075.487781648824,
+          "base_risk": 0.01,
+          "max_scale": 3.0
+        },
+        "12%": {
+          "p_hit_100k": 0.0005,
+          "final_p50": 12478.593630246214,
+          "final_p90": 20706.6392074371,
+          "base_risk": 0.02,
+          "max_scale": 5.0
+        },
+        "15%": {
+          "p_hit_100k": 0.002,
+          "final_p50": 10666.594413046205,
+          "final_p90": 17475.24277441129,
+          "base_risk": 0.05,
+          "max_scale": 5.0
+        },
+        "20%": {
+          "p_hit_100k": 0.0105,
+          "final_p50": 14574.51774447719,
+          "final_p90": 29692.587765838598,
+          "base_risk": 0.03,
+          "max_scale": 3.0
+        },
+        "25%": {
+          "p_hit_100k": 0.0255,
+          "final_p50": 17174.184824335138,
+          "final_p90": 40513.51881119853,
+          "base_risk": 0.03,
+          "max_scale": 3.0
+        },
+        "30%": {
+          "p_hit_100k": 0.048,
+          "final_p50": 15219.58596603684,
+          "final_p90": 41028.33084633941,
+          "base_risk": 0.05,
+          "max_scale": 3.0
+        },
+        "40%": {
+          "p_hit_100k": 0.139,
+          "final_p50": 20575.658712028977,
+          "final_p90": 78562.66809577955,
+          "base_risk": 0.05,
+          "max_scale": 3.0
+        }
+      }
+    },
+    "min_mdd_for_p10_at_risk1_scale3_by_er_mult": {
+      "er_mult_1": null,
+      "er_mult_1.5": null,
+      "er_mult_2": null,
+      "er_mult_3": {
+        "mdd_hard": 0.2,
+        "p_hit_100k": 0.1045,
+        "final_p50": 28273.57721053915,
+        "final_p90": 86160.68201665915
+      },
+      "er_mult_5": {
+        "mdd_hard": 0.25,
+        "p_hit_100k": 0.16,
+        "final_p50": 27836.13634377587,
+        "final_p90": 97751.40985237836
+      },
+      "er_mult_8": {
+        "mdd_hard": 0.3,
+        "p_hit_100k": 0.146,
+        "final_p50": 22464.831479893797,
+        "final_p90": 90646.08934488358
+      }
+    }
+  },
+  "honesty": [
+    "RESEARCH_ONLY — 唔改生產 Portfolio MDD 8% 硬閘",
+    "極粗 Monte Carlo；bootstrap 鎖定日 R ≠ 未來分佈",
+    "放寬 MDD／抬 risk／抬 E_R 只係理論掃描；唔 ENABLE",
+    "未建模成本漂移、流動性、跳空、強平、行為干預",
+    "expectation ≠ guarantee"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "hypothesis_id": "H-W36-E-USDCHF-ORBHTF-H4-ASIA-K0p25-RR2p0-20261209-DRAFT",
+  "symbol": "USDCHF",
+  "cell_id": "USDCHF-ORBHTF-H4-ASIA-K0p25-RR2p0",
+  "family": "session-orb-htf",
+  "runner": "session_orb_htf",
+  "timeframe": "H4",
+  "spec": {
+    "tf": "H4",
+    "minutes": 240,
+    "min_children": 8,
+    "session": "asia",
+    "orb_hours": [
+      0
+    ],
+    "entry_hours": [
+      4,
+      8
+    ],
+    "orb_bars": 1,
+    "k_beyond_atr": 0.25,
+    "atr_len": 14,
+    "time_stop_bars": 6,
+    "rr": 2.0
+  },
+  "n_is": 207,
+  "n_oos": 106,
+  "e_r_is": -0.5117914077448644,
+  "e_r_oos": -0.4175702131290572,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": -0.5117914077448644,
+    "e_r_oos": -0.4175702131290572,
+    "n_is": 207,
+    "is_ratio": null,
+    "oos_keep": null,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "e_is<=0 (-0.5118)",
+      "e_oos<=0 (-0.4176)"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "bars_n_resampled": 2160,
+  "span_days": 489.8333333333333,
+  "is_frac": 0.6666666666666666,
+  "tpd_oos_measured": 0.6492004083021435,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "275b9a779aa3d05e31e4112e79107c890f382c3facc0ba05c66fe47f395e447a",
+    "m5_n": 100000,
+    "m5_t0": 1754440200,
+    "m5_t1": 1796765400
+  },
+  "cost_stress_mult": 1.5,
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_AND_OOS_E_R_STRESS_LE_0"
+  },
+  "params_used": {
+    "orb_hours": [
+      0
+    ],
+    "entry_hours": [
+      4,
+      8
+    ],
+    "orb_bars": 1,
+    "k_beyond_atr": 0.25,
+    "time_stop_bars": 6,
+    "rr_overlay": 2.0,
+    "atr_len": 14,
+    "side_mode": "both",
+    "stop_distance_price": 0.0012874241940631645,
+    "take_distance_price": 0.002574848388126329,
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.0022378571428571803,
+      "local_atr_med": 0.0019207142857142676,
+      "stop_over_atr_eurusd": 0.6702840727736882,
+      "take_over_atr_eurusd": 1.1171401212894803,
+      "stop_atr_raw": 0.0012874241940631645,
+      "stop_floor_cost": 0.00105,
+      "stop_distance_price": 0.0012874241940631645,
+      "take_distance_price": 0.002145706990105274,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.0,
+      "take_after_rr": 0.002574848388126329
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "USDCHF",
+      "cost_rt_med": 0.00015000000000000001,
+      "cost_rt_stress_1x": 0.00028000000000000003,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 0.00042,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_SESSION_ORB_HTF_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 36,
+  "experiment": "E_session_orb_htf",
+  "oil_mass": 0.0
+}
