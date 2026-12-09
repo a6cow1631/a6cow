@@ -1,0 +1,135 @@
+{
+  "note": "executed",
+  "contrast_only": true,
+  "n_stress_joint": 0,
+  "n_seal_core": 0,
+  "n_both": 0,
+  "best_x15": 191756.46093047108,
+  "rows": [
+    {
+      "id": "ultra_passers_eq3",
+      "note": "ultrashort passers only",
+      "combo_e_r": 0.221766336306038,
+      "combo_meta": {
+        "cells": [
+          "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+          "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+          "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8"
+        ],
+        "oil_mass": 0.0
+      },
+      "oil_mass": 0.0,
+      "stress": {
+        "combo_e_r": 0.221766336306038,
+        "baseline": {
+          "p_hit_100k": 0.39066666666666666,
+          "final_p50": 32442.406295400153,
+          "final_p10": 7232.85701978495,
+          "p_hard_stop": 0.9308333333333333,
+          "er_mult": 5.569246986166435,
+          "base_risk": 0.05,
+          "max_scale": 0.87,
+          "mdd_degrade_frac": 0.33,
+          "risk_taper_start_frac": 0.3,
+          "risk_taper_floor": 0.28,
+          "combo_e_r": 0.221766336306038,
+          "vol_shrink": 1.0,
+          "beats_w27": false,
+          "p50_ge_100k": false,
+          "hard_ok": false
+        },
+        "cost_x1p5": {
+          "p_hit_100k": 0.6725,
+          "final_p50": 191756.46093047108,
+          "final_p10": 12620.295001911429,
+          "p_hard_stop": 0.412,
+          "er_mult": 3.7128313241109567,
+          "base_risk": 0.05,
+          "max_scale": 0.87,
+          "mdd_degrade_frac": 0.33,
+          "risk_taper_start_frac": 0.3,
+          "risk_taper_floor": 0.28,
+          "combo_e_r": 0.14784422420402535,
+          "vol_shrink": 1.0,
+          "beats_w27": true,
+          "p50_ge_100k": true,
+          "hard_ok": false
+        },
+        "joint_pass": false,
+        "gap_c15": -91756.46093047108
+      },
+      "seal": {
+        "calendar_core_ok": false,
+        "alt_seed_pass": false,
+        "oos_window_pass": false,
+        "thirds_ok": false
+      },
+      "stress_joint_pass": false,
+      "seal_core_pass": false,
+      "both_gates_pass": false
+    },
+    {
+      "id": "stable3_plus_ultra_eq3",
+      "note": "W33 stable3 + ultrashort",
+      "combo_e_r": 0.13510138003695957,
+      "combo_meta": {
+        "cells": [
+          "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+          "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+          "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8"
+        ],
+        "oil_mass": 0.0
+      },
+      "oil_mass": 0.0,
+      "stress": {
+        "combo_e_r": 0.13510138003695957,
+        "baseline": {
+          "p_hit_100k": 0.7146666666666667,
+          "final_p50": 208792.86173640247,
+          "final_p10": 17025.961146097812,
+          "p_hard_stop": 0.2866666666666667,
+          "er_mult": 3.392818613188576,
+          "base_risk": 0.05,
+          "max_scale": 0.87,
+          "mdd_degrade_frac": 0.33,
+          "risk_taper_start_frac": 0.3,
+          "risk_taper_floor": 0.28,
+          "combo_e_r": 0.13510138003695957,
+          "vol_shrink": 1.0,
+          "beats_w27": true,
+          "p50_ge_100k": true,
+          "hard_ok": false
+        },
+        "cost_x1p5": {
+          "p_hit_100k": 0.6035,
+          "final_p50": 112058.73755428582,
+          "final_p10": 26439.060280016773,
+          "p_hard_stop": 0.048,
+          "er_mult": 2.2618790754590505,
+          "base_risk": 0.05,
+          "max_scale": 0.87,
+          "mdd_degrade_frac": 0.33,
+          "risk_taper_start_frac": 0.3,
+          "risk_taper_floor": 0.28,
+          "combo_e_r": 0.09006758669130638,
+          "vol_shrink": 1.0,
+          "beats_w27": true,
+          "p50_ge_100k": true,
+          "hard_ok": true
+        },
+        "joint_pass": false,
+        "gap_c15": -12058.73755428582
+      },
+      "seal": {
+        "calendar_core_ok": false,
+        "alt_seed_pass": false,
+        "oos_window_pass": false,
+        "thirds_ok": true
+      },
+      "stress_joint_pass": false,
+      "seal_core_pass": false,
+      "both_gates_pass": false
+    }
+  ],
+  "process_mismatch_zh": "過程層錯配：超短日邊≈0.222（e×tpd）餵入 W33 10k pack（base_risk=0.05，HARD_CAP=0.24）→ baseline p_hard_stop 遠超硬帽（ultra_eq3 baseline hard=0.923；stable3+ultra baseline hard=0.291）→ stress_joint=0；seal alt_seed／oos_window 全紅。"
+}
