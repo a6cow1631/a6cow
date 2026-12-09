@@ -1,0 +1,76 @@
+{
+  "hypothesis_id": "H-W32-AUDUSD-ORB-ASIA-BOTH-N6-TS72-RR2p5-20261209-DRAFT",
+  "symbol": "AUDUSD",
+  "cell_id": "AUDUSD-ORB-ASIA-BOTH-N6-TS72-RR2p5",
+  "family": "session-orb-continuation",
+  "runner": "session_orb_continuation",
+  "n_is": 231,
+  "n_oos": 117,
+  "e_r_is": -0.29524281778828204,
+  "e_r_oos": -0.21874920141586804,
+  "pf_stress_is": 0.5422447667940057,
+  "pf_stress_oos": 0.5787073431900671,
+  "bars_n": 100000,
+  "bars_sha256": "4edd6efb3f592411fb8360b42195e581113d78e7d24b38f23fca4edd2585152a",
+  "cost_stress_mult": 1.5,
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_AND_OOS_E_R_STRESS_LE_0",
+    "candidate_pass": false
+  },
+  "params_used": {
+    "k_beyond_atr": 0.0,
+    "atr_len": 14,
+    "side_mode": "both",
+    "orb_hours": [
+      0,
+      1
+    ],
+    "entry_hours": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "orb_bars": 6,
+    "stop_distance_price": 0.001225247524750993,
+    "take_distance_price": 0.0030631188118774824,
+    "time_stop_bars": 72,
+    "rr_overlay": 2.5,
+    "stop_rule": "ATR_MATCHED_EURUSD_WAVE10_THEN_RR_2p5",
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.0002885714285714158,
+      "local_atr_med": 0.00023571428571399013,
+      "stop_over_atr_eurusd": 5.198019801980427,
+      "take_over_atr_eurusd": 8.663366336634047,
+      "stop_atr_raw": 0.001225247524750993,
+      "stop_floor_cost": 0.00075,
+      "stop_distance_price": 0.001225247524750993,
+      "take_distance_price": 0.002042079207918322,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.5,
+      "take_after_rr": 0.0030631188118774824
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "AUDUSD",
+      "cost_rt_med": 0.00011,
+      "cost_rt_stress_1x": 0.0002,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 0.00030000000000000003,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "is_oos_formal_gate_opened": false,
+  "g_11_14_pass": false,
+  "kind": "COARSE_WF_IS_OOS_ROUGH_CUT_NOT_SEALED",
+  "wave": 32,
+  "non_usoil": true
+}

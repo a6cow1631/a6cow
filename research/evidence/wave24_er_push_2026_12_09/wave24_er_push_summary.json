@@ -1,0 +1,97 @@
+{
+  "tag": "WAVE24_ER_PUSH_SUMMARY",
+  "claim_id": "AC117-WAVE24-ER-PUSH-V1",
+  "ts_hk": "2026-12-09 03:14:22",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "demo_two_week_continues": true,
+  "status": "NO_LARGER_LEVER_VS_WAVE23",
+  "success_claim": false,
+  "handoff_status": "PRESENT_WITH_PASSERS",
+  "headline": {
+    "baseline_40pct_risk5_er1": {
+      "pack": "MDD40% / risk5% / scale≤3 / er×1",
+      "p_hit_100k": 0.139,
+      "final_p10": 9161.506317121995,
+      "final_p50": 20575.658712028977,
+      "source": "AC-115 primary"
+    },
+    "wave23_40pct_risk5": {
+      "p_hit_100k": 0.17016666666666666,
+      "final_p10": 9344.633159322335,
+      "final_p50": 21175.260512745015,
+      "combo_e_r_oos": 0.050683158878230425
+    },
+    "wave24_best_40pct_risk5": {
+      "scheme_id": "EQUAL_1_OVER_6_USOIL_VARIANT",
+      "combo_e_r_oos": 0.06563241892051383,
+      "er_mult_vs_locked": 1.6482355138133402,
+      "p_hit_100k": 0.16433333333333333,
+      "final_p10": 8900.168293434856,
+      "final_p50": 20600.272139483437
+    },
+    "wave24_top_combo_40pct_risk1": {
+      "scheme_id": "EDGE_REWEIGHT_5_PLUS_USOIL_VARIANT",
+      "combo_e_r_oos": 0.11259380291460641,
+      "p_hit_100k": 0.2395,
+      "final_p10": 19624.617173193292,
+      "final_p50": 48420.38081997214
+    },
+    "usoil_variant_line": {
+      "symbol": "USOIL",
+      "cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5",
+      "role": "passer",
+      "n_is": 145,
+      "n_oos": 90,
+      "e_r_is": 0.03574843867702107,
+      "e_r_oos": 0.19469548195123143,
+      "pf_stress": 1.0858061114259812,
+      "pass": true,
+      "bars_sha256": "c6ee2555c2c75a7f853a602bc05a6ada1842fede8b9283a2e3e336824a113758",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave24_er_push_2026_12_09\\lines\\USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5_evidence.json",
+      "evidence_sha256": "a9d33c9c60d415800e181c79f8e4bc86a73f8d578e220d6427724fd855a2c683",
+      "fail_reason": null,
+      "hypothesis": "USOIL UKFIX discrete TS96 (longer hold)",
+      "runner": "xag_ukfix_both_n12_long_nyshort_k0",
+      "material_lift_vs_w23": true,
+      "lift_note": "OOS 0.1947 vs W23 0.1050 (×1.854)"
+    },
+    "deltas_vs_wave23": {
+      "delta_combo_e_r_best_pack": 0.014949260042283405,
+      "delta_p_hit_100k_risk5_vs_mc": 0.0036666666666666514,
+      "delta_p50_risk5_vs_mc": -253.67130005472427,
+      "delta_p_hit_100k_risk5_vs_pin": -0.005833333333333329,
+      "delta_p50_risk5_vs_pin": -574.9883732615781,
+      "wave23_pin_p": 0.17016666666666666,
+      "wave23_pin_p50": 21175.260512745015,
+      "pack_lift": false,
+      "risk1_lift": false,
+      "delta_p_risk1_equal_variant": 0.0,
+      "delta_p50_risk1_equal_variant": 3354.176820279099,
+      "equal_variant_risk1": {
+        "p_hit_100k": 0.0,
+        "final_p50": 17915.257744684146
+      },
+      "has_new_edge": true,
+      "line_er_proof": true,
+      "top_combo_e_r_oos": 0.11259380291460641,
+      "note": "pack_lift judged vs Wave23 headline pin under MDD40%/risk5%. risk1_lift only for EQUAL_1_OVER_6 variant vs W23 equal — EDGE_REWEIGHT toys excluded from success_claim."
+    },
+    "next_lever_proven": null,
+    "n_new_market_passers": 0,
+    "n_fails": 11,
+    "one_liner_zh": "Wave24：基線 AC-115 P≈13.9%/p50≈20576；Wave23+USOIL P≈17.0%/p50≈21175。 USOIL變體線證 USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5 OOS≈0.195（vs W23≈0.105）； risk5最佳包 P≈16.4%/p50≈20600（ΔP vs W23針 -0.6%／Δp50 -575）；等權變體 risk1% P≈0.0%。 線 E_R 有升但爆發包 P／p50 未明顯拉高 → 唔報成功。 新市 passer=0／FAIL=11。 中位仍遠未 100k。唔改生產 8%。ENABLE=false。"
+  },
+  "calibration_sha256": "b42cd774d70688eb81b8393b5a8488b44ef4c6aa961255c58a79fa22811b1cb0",
+  "honesty": [
+    "RESEARCH_ONLY — 唔改生產 Portfolio MDD 8%／LOCKFILE／EVENTS",
+    "唔假造新市場粗切 WF 數字",
+    "MC er_mult／reweight＝會計＋moment-matched；≠密封 OOS／G-PORT",
+    "ENABLE=false；AllowSend=false；Demo 兩週繼續",
+    "expectation ≠ guarantee",
+    "達標先報：要有比 Wave23 更大嘅可重播槓桿先 success_claim",
+    "中位未到 100k 唔報中位達標"
+  ]
+}

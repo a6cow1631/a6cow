@@ -1,0 +1,43 @@
+{
+  "tag": "WAVE23_ER_PUSH_INDEX",
+  "ts_hk": "2026-12-09 03:09:02",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "SUCCESS_LEVER_PROVEN",
+  "success_claim": true,
+  "headline_one_liner_zh": "Wave23 腳手架：基線 40%+risk5% P(≥100k)≈13.9%、p50≈20576（AC-115）。 已證下一槓桿：USOIL → combo OOS E_R≈0.051（×1.27）；同包 P≈17.0%、p50≈21175。",
+  "files": {
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave23_er_push_2026_12_09\\wave23_er_push_calibration.json",
+    "calibration_sha256": "a646e339593f0278bbe760c0e019d923e374927b113672775c33b543e1f95c36",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave23_er_push_2026_12_09\\wave23_er_push_summary.json",
+    "summary_sha256": "cb8cb1a14ecd0b2b7be22abe1f7ec7545ee350f2ad98914239f3c9c543139cb3",
+    "handoff_schema": "C:\\workspace\\a6cow\\research\\evidence\\wave23_er_push_2026_12_09\\wave23_sixth_line_handoff.schema.json",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave23_er_push_2026_12_09\\wave23_sixth_line_handoff.json",
+    "handoff_status": "PRESENT_WITH_PASSERS"
+  },
+  "contrast_vs_ac115": {
+    "ac115_p_hit_100k": 0.139,
+    "ac115_p50": 20575.658712028977,
+    "ac115_p10": 9161.506317121995,
+    "wave23_success": true,
+    "wave23_next_lever": {
+      "kind": "sixth_line_or_rule",
+      "symbol": "USOIL",
+      "cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+      "passer_e_r_oos": 0.10499992169754892,
+      "combo_e_r_oos": 0.05068315887823341,
+      "er_mult_vs_locked_oos": 1.2728127926614927,
+      "under_40pct_risk5": {
+        "p_hit_100k": 0.17016666666666666,
+        "final_p10": 9344.633159322335,
+        "final_p50": 21175.260512745015
+      },
+      "baseline_40pct_risk5_er1": {
+        "p_hit_100k": 0.12983333333333333,
+        "final_p10": 8983.732735974492,
+        "final_p50": 19308.98306855618
+      }
+    }
+  }
+}
