@@ -1,0 +1,44 @@
+{
+  "cell_id": "EURJPY-U3-M5-SPREADGATE-LONDON_NY-N12-TS6-RR1p0",
+  "symbol": "EURJPY",
+  "family": "session-spread-gate",
+  "n_is": 1386,
+  "n_oos": 702,
+  "e_r_is": -0.430535895615259,
+  "e_r_oos": -0.4009119823934644,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "e_is<=0 (-0.4305)",
+      "e_oos<=0 (-0.4009)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 0.378,
+    "risk_per_min_lot_usd_approx": 378.0,
+    "margin_per_min_lot_usd_approx": 10.0,
+    "risk_le_2pct": false,
+    "margin_le_50pct": true,
+    "feasible_1000": false,
+    "symbol": "EURJPY",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 4.299269193419197,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "9cabf9f0fb016c3676be2b41b0f514caf8e22bfc6b111c4cfba2169aedcdf308",
+    "n": 100000,
+    "tf": "M5"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 39,
+  "experiment": "U3_SESSION_SPREAD_GATE",
+  "oil_mass": 0.0
+}

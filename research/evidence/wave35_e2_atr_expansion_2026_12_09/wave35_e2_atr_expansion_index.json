@@ -1,0 +1,23 @@
+{
+  "tag": "WAVE35_E2_ATR_EXPANSION_INDEX",
+  "ts_hk": "2026-12-09 17:19:13",
+  "files": {
+    "declared_scope": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e2_atr_expansion_2026_12_09\\declared_scope.json",
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e2_atr_expansion_2026_12_09\\wave35_e2_atr_expansion_calibration.json",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e2_atr_expansion_2026_12_09\\wave35_e2_atr_expansion_summary.json",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e2_atr_expansion_2026_12_09\\wave35_e2_atr_expansion_handoff.json"
+  },
+  "sha256": {
+    "declared_scope": "fa154315a2d14f6928a4414b81cbb8c307835856684b28bf0afa6348255c021a",
+    "calibration": "acd8f64f2ee7f6ce762a1a8e12b0162465c652cbc5d5fd0b0e6caeff33b549cd",
+    "summary": "356eed194d38b271e18bf7efbb828c1adba53256842ae56b67a56eb3c7ffa400",
+    "handoff": "f4dd1d76372405dd5a1782bd4221c94a2ef690eaa30070301c6a76f931aab211"
+  },
+  "status": "E2_ATR_EXPANSION_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "n_scanned": 336,
+  "n_pass": 0,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

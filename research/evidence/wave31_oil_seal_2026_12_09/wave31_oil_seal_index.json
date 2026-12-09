@@ -1,0 +1,15 @@
+{
+  "tag": "WAVE31_OIL_SEAL_INDEX",
+  "ts_hk": "2026-12-09 05:27:33",
+  "files": [
+    "wave31_oil_seal_calibration.json",
+    "wave31_oil_seal_summary.json",
+    "wave31_oil_seal_handoff.json",
+    "wave31_oil_seal_phase2.json",
+    "wave31_oil_seal_index.json"
+  ],
+  "status": "OIL_SEAL_FAIL_HARD_SIX_TRADEOFF",
+  "success_claim": false,
+  "sealed_success_claim": false,
+  "calibration_sha256": "86c7aef774eeb6fe0275b0c816eb5c7dba46499ae5d2cd2c135c3c2ae8f82da0"
+}

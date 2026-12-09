@@ -1,0 +1,57 @@
+{
+  "tag": "WAVE40_DECLARED_N_LOCK",
+  "ts_hk": "2026-12-09 20:40:55",
+  "U1": {
+    "family": "m1-micro-meanrev",
+    "declared_n": 384,
+    "n_symbols_m1": 12,
+    "specs_per_symbol": 32,
+    "cell_ids_head": [
+      "EURUSD-U1-M1-MR-M10-Z1p0-TS6-RR0p8-HSESS",
+      "EURUSD-U1-M1-MR-M10-Z1p0-TS6-RR0p8-H24",
+      "EURUSD-U1-M1-MR-M10-Z1p0-TS6-RR1p2-HSESS",
+      "EURUSD-U1-M1-MR-M10-Z1p0-TS6-RR1p2-H24",
+      "EURUSD-U1-M1-MR-M10-Z1p0-TS12-RR0p8-HSESS",
+      "EURUSD-U1-M1-MR-M10-Z1p0-TS12-RR0p8-H24",
+      "EURUSD-U1-M1-MR-M10-Z1p0-TS12-RR1p2-HSESS",
+      "EURUSD-U1-M1-MR-M10-Z1p0-TS12-RR1p2-H24"
+    ],
+    "skip_m1": []
+  },
+  "U4": {
+    "family": "spread-aware-scalp",
+    "declared_n": 288,
+    "n_symbols_m1": 12,
+    "n_symbols_m5": 12,
+    "spread_mults": [
+      0.75,
+      1.0,
+      1.25
+    ],
+    "sessions": [
+      "london_ny",
+      "ny_overlap"
+    ],
+    "timeframes": [
+      "M1",
+      "M5"
+    ],
+    "time_stops": [
+      4,
+      8
+    ],
+    "cell_ids_head": [
+      "EURUSD-U4-M1-SAS-SM0p75-LONDON_NY-N12-TS4-RR1p0",
+      "EURUSD-U4-M1-SAS-SM0p75-LONDON_NY-N12-TS8-RR1p0",
+      "EURUSD-U4-M1-SAS-SM0p75-NY_OVERLAP-N12-TS4-RR1p0",
+      "EURUSD-U4-M1-SAS-SM0p75-NY_OVERLAP-N12-TS8-RR1p0",
+      "EURUSD-U4-M1-SAS-SM1p0-LONDON_NY-N12-TS4-RR1p0",
+      "EURUSD-U4-M1-SAS-SM1p0-LONDON_NY-N12-TS8-RR1p0",
+      "EURUSD-U4-M1-SAS-SM1p0-NY_OVERLAP-N12-TS4-RR1p0",
+      "EURUSD-U4-M1-SAS-SM1p0-NY_OVERLAP-N12-TS8-RR1p0"
+    ]
+  },
+  "force_fetch": false,
+  "ENABLE": false,
+  "AllowSend": false
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "LOCKED5_TRUE_BAR_RETEST",
+  "method": "champion_line",
+  "symbol": "USTEC",
+  "cell_id": "USTEC-K0p15-TS120-SS1p25-RR1p800-AFNA",
+  "n_is": 108,
+  "n_oos": 37,
+  "e_r_is": 0.12153145241268709,
+  "e_r_oos": 0.0006685633000815231,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": 0.12153145241268709,
+    "e_r_oos": 0.0006685633000815231,
+    "n_is": 108,
+    "is_ratio": 181.78002351889168,
+    "oos_keep": 0.0055011545308556635,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "OOS_decay oos_keep=0.006<0.5"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "bars_sha256": "4f85929a664144b6aa3aec40617ece3ba283d53eeb10fa386a2cc3560e0add2f",
+  "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 33
+}

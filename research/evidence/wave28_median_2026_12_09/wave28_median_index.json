@@ -1,0 +1,25 @@
+{
+  "tag": "WAVE28_MEDIAN_INDEX",
+  "ts_hk": "2026-12-09 03:52:05",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "SUCCESS_LEVER_PROVEN",
+  "success_claim": true,
+  "six_digit_target_reached": true,
+  "headline_one_liner_zh": "Wave28：對照 W27 針 `EQ7_FAILFADE_PLUS_MEANREV__MICRO_DEG0p32_TAP0p40_FL0p25__R0p05_S2p0` P≈42.7%/p50≈54162（5-seed mean P≈43.2%）。 更大槓桿：`W7_OOS_TILT_TS96_MR__MICRO_DEG0p31_TAP0p30_FL0p30__R0p05_S0p75` → P≈73.0%、p50≈192460（ΔP +30.3%／Δp50 +138298；5-seed mean P≈72.7%；第二抽樣亦超針）。 本波 MC 中位過 100k（研究線）；≠ 密封 OOS、≠ 生產結果、≠ 保證。 唔改生產 8%。ENABLE=false。期望≠保證。",
+  "files": {
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave28_median_2026_12_09\\wave28_median_calibration.json",
+    "calibration_sha256": "2c0b2187a44d3c9f1907da877a4ea271e874d658f0be35b3ba07324f440b68d9",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave28_median_2026_12_09\\wave28_median_summary.json",
+    "summary_sha256": "dbb499a099db712b4378d912f016f44f87f203e402e15357075dbe8d7f22ddc0"
+  },
+  "contrast": {
+    "wave27_p": 0.4266666666666667,
+    "wave27_p50": 54162.422270974435,
+    "wave28_p": 0.7296666666666667,
+    "wave28_p50": 192459.92540741918,
+    "wave28_success": true,
+    "six_digit_target_reached": true
+  }
+}

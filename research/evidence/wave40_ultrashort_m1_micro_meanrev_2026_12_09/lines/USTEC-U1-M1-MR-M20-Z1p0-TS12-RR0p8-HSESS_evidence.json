@@ -1,0 +1,68 @@
+{
+  "cell_id": "USTEC-U1-M1-MR-M20-Z1p0-TS12-RR0p8-HSESS",
+  "symbol": "USTEC",
+  "family": "m1-micro-meanrev",
+  "n_is": 392,
+  "n_oos": 200,
+  "e_r_is": -0.13133386700038036,
+  "e_r_oos": -0.21607759543135124,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "e_is<=0 (-0.1313)",
+      "e_oos<=0 (-0.2161)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 61.763613861380215,
+    "risk_per_min_lot_usd_approx": 0.6176361386138022,
+    "margin_per_min_lot_usd_approx": 0.01,
+    "risk_le_2pct": true,
+    "margin_le_50pct": true,
+    "feasible_1000": true,
+    "symbol": "USTEC",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 5.818377723155662,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "997013bf5f6b71e5edd7ca25d9ad3b80aa60e5c86c341493dcab5624a2764670",
+    "n": 100000,
+    "tf": "M1"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 40,
+  "experiment": "U1_M1_MICRO_MEANREV",
+  "oil_mass": 0.0,
+  "params": {
+    "mid_len": 20,
+    "z_k": 1.0,
+    "time_stop_bars": 12,
+    "rr_overlay": 0.8,
+    "atr_len": 14,
+    "stop_atr_mult": 1.0,
+    "side_mode": "both",
+    "allow_hours": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "max_per_day": 8,
+    "stop_distance_price": null,
+    "take_distance_price": null
+  }
+}

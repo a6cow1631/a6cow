@@ -1,0 +1,647 @@
+{
+  "tag": "WAVE37_I_BASKET_RESID_MOM_SUMMARY",
+  "claim_id": "WAVE37-I-BASKET-RESID-MOM-V1",
+  "ts_hk": "2026-12-09 20:25:49",
+  "tz": "Asia/Hong_Kong",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "expectation_ne_guarantee": true,
+  "status": "I_BASKET_RESID_MOM_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "upgrade_shiwan_claim": false,
+  "six_digit_claim": false,
+  "oil_mass": 0.0,
+  "n_paths_note": "run_mc_cell uses wave25 N_PATHS=6000",
+  "search_scope": {
+    "experiment": "I_basket_resid_mom",
+    "family": "basket-resid-mom",
+    "not_families": [
+      "atr-band-meanrev",
+      "session-orb-continuation",
+      "oil-tilt",
+      "donchian-trend-htf",
+      "atr-expansion-breakout"
+    ],
+    "timeframes": [
+      "D1"
+    ],
+    "source_bars": "cached M5 resample D1; force_fetch=false",
+    "symbols_valid": [
+      "EURUSD",
+      "GBPUSD",
+      "AUDUSD",
+      "USDCHF",
+      "USDCAD",
+      "EURJPY",
+      "US30",
+      "USTEC",
+      "US500",
+      "JP225",
+      "XAUUSD",
+      "XAGUSD"
+    ],
+    "symbols_skipped": [],
+    "oil_excluded": [
+      "USOIL",
+      "UKOIL",
+      "XNGUSD"
+    ],
+    "specs": [
+      {
+        "lookback": 5,
+        "top_k": 1,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 5,
+        "top_k": 2,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 10,
+        "top_k": 1,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 10,
+        "top_k": 2,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 20,
+        "top_k": 1,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 20,
+        "top_k": 2,
+        "tf": "D1",
+        "hold_days": 1
+      }
+    ],
+    "n_books_declared": 6,
+    "declared_scope_path": "C:\\workspace\\a6cow\\research\\evidence\\wave37_basket_resid_mom_2026_12_09\\declared_scope.json",
+    "locked_constants_not_searched": {
+      "atr_len": 14,
+      "hold_days": 1,
+      "is_frac": 0.6666666666666666,
+      "cost_stress_mult": 1.5,
+      "equal_risk": true,
+      "risk_unit": "D1_ATR(14)"
+    },
+    "gate": {
+      "n_is_min": 100,
+      "e_is_floor": 0.03,
+      "is_ratio_min": 0.6,
+      "oos_keep_min": 0.5,
+      "n_is_definition": "IS portfolio day count"
+    },
+    "oil_mass": 0.0,
+    "oil_tilt_scale_search": false,
+    "process_micro_search": false,
+    "fold_only_if_gate_pass": true,
+    "fold_rank": "min(e_is,e_oos) then n_is; top 3",
+    "forbid_post_hoc_e1_e2_grid_expand": true
+  },
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "RESEARCH_LINE_PAUSE": true,
+    "reasons": [
+      "declared_scope_complete",
+      "zero_is_stable_passers",
+      "consecutive_3_families_exhausted_g_h_i"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": null,
+    "n_seal": 0,
+    "next": "RESEARCH_LINE_PAUSE_write_geometric_gap_update_ghi",
+    "forbid_post_hoc_grid_expand": true,
+    "forbid_post_hoc_def_e1e2e3_grid_expand": true
+  },
+  "panel_meta": {
+    "n_days": 347,
+    "symbols": [
+      "AUDUSD",
+      "EURJPY",
+      "EURUSD",
+      "GBPUSD",
+      "JP225",
+      "US30",
+      "US500",
+      "USDCAD",
+      "USDCHF",
+      "USTEC",
+      "XAGUSD",
+      "XAUUSD"
+    ],
+    "cost_rt": {
+      "EURUSD": 0.00027,
+      "GBPUSD": 0.00033,
+      "AUDUSD": 0.00030000000000000003,
+      "USDCHF": 0.00042,
+      "USDCAD": 0.0007245000000000001,
+      "EURJPY": 0.1512,
+      "US30": 10.8,
+      "USTEC": 10.935000000000219,
+      "US500": 1.2600000000000002,
+      "JP225": 19.53,
+      "XAUUSD": 1.17,
+      "XAGUSD": 0.093
+    },
+    "m5": {
+      "EURUSD": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "72c380b70cce2b826130f11827afe3077942ccb5eb4f1633cf9c3c79513c5bf1",
+        "m5_n": 100000,
+        "m5_t0": 1754445600,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "GBPUSD": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "117f030564889047b89adc7790a5590dee5ad0b08f979db1e74df9abe7c43317",
+        "m5_n": 100000,
+        "m5_t0": 1754427000,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "AUDUSD": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "7d0b8b87fa7d0e011b1bf8b6898d591737755ae7fe23a065d62de506d0cf4882",
+        "m5_n": 100000,
+        "m5_t0": 1754447400,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "USDCHF": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "275b9a779aa3d05e31e4112e79107c890f382c3facc0ba05c66fe47f395e447a",
+        "m5_n": 100000,
+        "m5_t0": 1754440200,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "USDCAD": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "61d62b792b002b4dcd0f5747dca31883e7b143c95731c428c5fd1d612beb09e8",
+        "m5_n": 100000,
+        "m5_t0": 1754451000,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "EURJPY": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "9cabf9f0fb016c3676be2b41b0f514caf8e22bfc6b111c4cfba2169aedcdf308",
+        "m5_n": 100000,
+        "m5_t0": 1754442300,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "US30": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "b21eda153ecc542bfccdd3e39eb3d51a8fdf9dace8c84e17fe9a2285381f884d",
+        "m5_n": 100000,
+        "m5_t0": 1752217500,
+        "m5_t1": 1796765400,
+        "d1_n": 366
+      },
+      "USTEC": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "4f85929a664144b6aa3aec40617ece3ba283d53eeb10fa386a2cc3560e0add2f",
+        "m5_n": 100000,
+        "m5_t0": 1752217500,
+        "m5_t1": 1796765400,
+        "d1_n": 366
+      },
+      "US500": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "09c72a254569cca3f0c36e1f95227e776a4c9e06276b1628380bd85ae854c99f",
+        "m5_n": 100000,
+        "m5_t0": 1752217500,
+        "m5_t1": 1796765400,
+        "d1_n": 366
+      },
+      "JP225": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "9767be84d9aaca3cfe8e34c502a4e1831773484e822a3b6f0d9e28404a4c669e",
+        "m5_n": 100000,
+        "m5_t0": 1752141000,
+        "m5_t1": 1796765400,
+        "d1_n": 367
+      },
+      "XAUUSD": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "8f732c95eb3a7b473acaa04aa0ad404760a2c44a158ef989a8b2effeb1fa1b66",
+        "m5_n": 100000,
+        "m5_t0": 1752259800,
+        "m5_t1": 1796765400,
+        "d1_n": 364
+      },
+      "XAGUSD": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "4cb787a88cf40777c81b6aeb8d6605f1e2be0f62bc75330b2b9eb5b32ea76153",
+        "m5_n": 100000,
+        "m5_t0": 1752204900,
+        "m5_t1": 1796765400,
+        "d1_n": 365
+      }
+    }
+  },
+  "screens": {
+    "n_declared": 6,
+    "n_scanned": 6,
+    "n_skipped": 0,
+    "n_pass": 0,
+    "reason_tag_counts": {
+      "e_is_nonpos": 5,
+      "e_oos_nonpos": 6,
+      "e_is_knife": 1,
+      "oos_keep": 1
+    },
+    "passers": [],
+    "closest_nonpassers_not_admitted": [],
+    "rows": [
+      {
+        "cell_id": "BASKET-RESID-D1-L5-K1",
+        "family": "basket-resid-mom",
+        "timeframe": "D1",
+        "lookback": 5,
+        "top_k": 1,
+        "symbols": [
+          "EURUSD",
+          "GBPUSD",
+          "AUDUSD",
+          "USDCHF",
+          "USDCAD",
+          "EURJPY",
+          "US30",
+          "USTEC",
+          "US500",
+          "JP225",
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "n_is": 222,
+        "n_oos": 111,
+        "e_r_is": -4.276385752687455e-05,
+        "e_r_oos": -0.06414377411606811,
+        "is_stable_pass": false,
+        "is_ratio": null,
+        "oos_keep": null,
+        "fail_reasons": [
+          "e_is<=0 (-0.0000)",
+          "e_oos<=0 (-0.0641)"
+        ],
+        "reason_tags": [
+          "e_is_nonpos",
+          "e_oos_nonpos"
+        ],
+        "span_days": 347.0,
+        "tpd_oos_measured": 1.0,
+        "n_portfolio_days": 333,
+        "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave37_basket_resid_mom_2026_12_09\\lines\\BASKET-RESID-D1-L5-K1_evidence.json",
+        "evidence_sha256": "3b8d76b6d4dca831149f0f3d0584c29b4db29c33df17222692e2f81a9ca8b297",
+        "scanned": true,
+        "oil": false,
+        "oil_mass": 0.0,
+        "source": "wave37_i_basket_resid_mom_panel"
+      },
+      {
+        "cell_id": "BASKET-RESID-D1-L5-K2",
+        "family": "basket-resid-mom",
+        "timeframe": "D1",
+        "lookback": 5,
+        "top_k": 2,
+        "symbols": [
+          "EURUSD",
+          "GBPUSD",
+          "AUDUSD",
+          "USDCHF",
+          "USDCAD",
+          "EURJPY",
+          "US30",
+          "USTEC",
+          "US500",
+          "JP225",
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "n_is": 222,
+        "n_oos": 111,
+        "e_r_is": -0.0013811821159859532,
+        "e_r_oos": -0.0482287153811077,
+        "is_stable_pass": false,
+        "is_ratio": null,
+        "oos_keep": null,
+        "fail_reasons": [
+          "e_is<=0 (-0.0014)",
+          "e_oos<=0 (-0.0482)"
+        ],
+        "reason_tags": [
+          "e_is_nonpos",
+          "e_oos_nonpos"
+        ],
+        "span_days": 347.0,
+        "tpd_oos_measured": 1.0,
+        "n_portfolio_days": 333,
+        "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave37_basket_resid_mom_2026_12_09\\lines\\BASKET-RESID-D1-L5-K2_evidence.json",
+        "evidence_sha256": "f9530c3624174e2e4bcb41740b2f83a2d857fb641d93cce6daee4e92065392f4",
+        "scanned": true,
+        "oil": false,
+        "oil_mass": 0.0,
+        "source": "wave37_i_basket_resid_mom_panel"
+      },
+      {
+        "cell_id": "BASKET-RESID-D1-L10-K1",
+        "family": "basket-resid-mom",
+        "timeframe": "D1",
+        "lookback": 10,
+        "top_k": 1,
+        "symbols": [
+          "EURUSD",
+          "GBPUSD",
+          "AUDUSD",
+          "USDCHF",
+          "USDCAD",
+          "EURJPY",
+          "US30",
+          "USTEC",
+          "US500",
+          "JP225",
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "n_is": 222,
+        "n_oos": 111,
+        "e_r_is": 0.009442973118257493,
+        "e_r_oos": -0.084628491417335,
+        "is_stable_pass": false,
+        "is_ratio": null,
+        "oos_keep": -8.962059973856142,
+        "fail_reasons": [
+          "e_is_knife<0.03 (0.0094)",
+          "e_oos<=0 (-0.0846)",
+          "OOS_decay oos_keep=-8.962<0.5"
+        ],
+        "reason_tags": [
+          "e_is_knife",
+          "e_oos_nonpos",
+          "oos_keep"
+        ],
+        "span_days": 347.0,
+        "tpd_oos_measured": 1.0,
+        "n_portfolio_days": 333,
+        "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave37_basket_resid_mom_2026_12_09\\lines\\BASKET-RESID-D1-L10-K1_evidence.json",
+        "evidence_sha256": "1136f5c9c25b9fc330653620a790c555996e50b0b3f18b66ca5031dda6d0e07c",
+        "scanned": true,
+        "oil": false,
+        "oil_mass": 0.0,
+        "source": "wave37_i_basket_resid_mom_panel"
+      },
+      {
+        "cell_id": "BASKET-RESID-D1-L10-K2",
+        "family": "basket-resid-mom",
+        "timeframe": "D1",
+        "lookback": 10,
+        "top_k": 2,
+        "symbols": [
+          "EURUSD",
+          "GBPUSD",
+          "AUDUSD",
+          "USDCHF",
+          "USDCAD",
+          "EURJPY",
+          "US30",
+          "USTEC",
+          "US500",
+          "JP225",
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "n_is": 222,
+        "n_oos": 111,
+        "e_r_is": -0.008096295043103698,
+        "e_r_oos": -0.06298388701000393,
+        "is_stable_pass": false,
+        "is_ratio": null,
+        "oos_keep": null,
+        "fail_reasons": [
+          "e_is<=0 (-0.0081)",
+          "e_oos<=0 (-0.0630)"
+        ],
+        "reason_tags": [
+          "e_is_nonpos",
+          "e_oos_nonpos"
+        ],
+        "span_days": 347.0,
+        "tpd_oos_measured": 1.0,
+        "n_portfolio_days": 333,
+        "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave37_basket_resid_mom_2026_12_09\\lines\\BASKET-RESID-D1-L10-K2_evidence.json",
+        "evidence_sha256": "b54219d5f35539207eadbf579e5cb252e7ae0efdb35bd3241e70560f4c6ee202",
+        "scanned": true,
+        "oil": false,
+        "oil_mass": 0.0,
+        "source": "wave37_i_basket_resid_mom_panel"
+      },
+      {
+        "cell_id": "BASKET-RESID-D1-L20-K1",
+        "family": "basket-resid-mom",
+        "timeframe": "D1",
+        "lookback": 20,
+        "top_k": 1,
+        "symbols": [
+          "EURUSD",
+          "GBPUSD",
+          "AUDUSD",
+          "USDCHF",
+          "USDCAD",
+          "EURJPY",
+          "US30",
+          "USTEC",
+          "US500",
+          "JP225",
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "n_is": 217,
+        "n_oos": 109,
+        "e_r_is": -0.001374964445437644,
+        "e_r_oos": -0.1179035555708334,
+        "is_stable_pass": false,
+        "is_ratio": null,
+        "oos_keep": null,
+        "fail_reasons": [
+          "e_is<=0 (-0.0014)",
+          "e_oos<=0 (-0.1179)"
+        ],
+        "reason_tags": [
+          "e_is_nonpos",
+          "e_oos_nonpos"
+        ],
+        "span_days": 347.0,
+        "tpd_oos_measured": 1.0,
+        "n_portfolio_days": 326,
+        "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave37_basket_resid_mom_2026_12_09\\lines\\BASKET-RESID-D1-L20-K1_evidence.json",
+        "evidence_sha256": "1303f1a0dccf1b0e2cab7294c26fa0383ba32ea7b093e2fce0d4c55691655fca",
+        "scanned": true,
+        "oil": false,
+        "oil_mass": 0.0,
+        "source": "wave37_i_basket_resid_mom_panel"
+      },
+      {
+        "cell_id": "BASKET-RESID-D1-L20-K2",
+        "family": "basket-resid-mom",
+        "timeframe": "D1",
+        "lookback": 20,
+        "top_k": 2,
+        "symbols": [
+          "EURUSD",
+          "GBPUSD",
+          "AUDUSD",
+          "USDCHF",
+          "USDCAD",
+          "EURJPY",
+          "US30",
+          "USTEC",
+          "US500",
+          "JP225",
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "n_is": 217,
+        "n_oos": 109,
+        "e_r_is": -0.028268218713192707,
+        "e_r_oos": -0.08852709395911455,
+        "is_stable_pass": false,
+        "is_ratio": null,
+        "oos_keep": null,
+        "fail_reasons": [
+          "e_is<=0 (-0.0283)",
+          "e_oos<=0 (-0.0885)"
+        ],
+        "reason_tags": [
+          "e_is_nonpos",
+          "e_oos_nonpos"
+        ],
+        "span_days": 347.0,
+        "tpd_oos_measured": 1.0,
+        "n_portfolio_days": 326,
+        "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave37_basket_resid_mom_2026_12_09\\lines\\BASKET-RESID-D1-L20-K2_evidence.json",
+        "evidence_sha256": "2e8053407866c5343ea733191084f6ee6d1088ea9a097b9ec0471bd38a92e506",
+        "scanned": true,
+        "oil": false,
+        "oil_mass": 0.0,
+        "source": "wave37_i_basket_resid_mom_panel"
+      }
+    ]
+  },
+  "fold": {
+    "executed": false,
+    "note": "skipped: zero IS-stable new books",
+    "stable3_loaded": [],
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both_gates": 0,
+    "rows": [],
+    "best": null
+  },
+  "first_three_experiments": {
+    "E1_donchian_htf": {
+      "status": "E1_DONCHIAN_HTF_FAMILY_EXHAUSTED_ZERO",
+      "declared_n": 105,
+      "n_scanned": 105,
+      "n_pass": 0,
+      "FAMILY_EXHAUSTED": true
+    },
+    "E2_atr_expansion": {
+      "status": "E2_ATR_EXPANSION_FAMILY_EXHAUSTED_ZERO",
+      "declared_n": 336,
+      "n_scanned": 336,
+      "n_pass": 0,
+      "FAMILY_EXHAUSTED": true
+    },
+    "I_basket_resid_mom": {
+      "status": "I_BASKET_RESID_MOM_FAMILY_EXHAUSTED_ZERO",
+      "declared_n": 6,
+      "n_scanned": 6,
+      "n_pass": 0,
+      "FAMILY_EXHAUSTED": true
+    },
+    "RESEARCH_LINE_PAUSE": true,
+    "suggested_next_family": null,
+    "note_zh": "藍圖前三實驗完結：三族皆 FAMILY_EXHAUSTED（IS穩=0）；去油穩態地板未抬；觸發 RESEARCH_LINE_PAUSE。Wave37 G/H/I 連續耗盡；寫幾何缺口更新；需用戶／協調員新票先恢復。"
+  },
+  "upstream": {
+    "plan": "docs/research-line-true-edge-plan-2026-12-09.md §3; Wave37 Family I",
+    "e1": {
+      "status": "E1_DONCHIAN_HTF_FAMILY_EXHAUSTED_ZERO",
+      "declared_n": 105,
+      "n_scanned": 105,
+      "n_pass": 0,
+      "FAMILY_EXHAUSTED": true
+    },
+    "e2": {
+      "status": "E2_ATR_EXPANSION_FAMILY_EXHAUSTED_ZERO",
+      "declared_n": 336,
+      "n_scanned": 336,
+      "n_pass": 0,
+      "FAMILY_EXHAUSTED": true
+    },
+    "wave33": {
+      "status": "IS_STABLE_LINES_FOLD_FAIL",
+      "deoil_best_x1p5": 18900.0
+    },
+    "wave34": {
+      "status": "STABLE_FAMILY_FOLD_FAIL",
+      "fold_best_x1p5": 16200
+    }
+  },
+  "cost_overlay": {
+    "n_symbols": 24,
+    "archived_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4",
+    "pinned_72ec1d04_present": false,
+    "note": "archived7_sha84905 overlay + wave32 live rows; pin 72ec1d04 ABSENT_ON_DISK"
+  },
+  "headline": {
+    "status": "I_BASKET_RESID_MOM_FAMILY_EXHAUSTED_ZERO",
+    "success_claim": false,
+    "n_scanned": 6,
+    "n_pass": 0,
+    "n_skipped": 0,
+    "fold_executed": false,
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "FAMILY_EXHAUSTED": true,
+    "RESEARCH_LINE_PAUSE": true,
+    "best_x15": null,
+    "distance_summary_zh": "宣告範圍掃完：已掃 6／宣告 6；跑時跳過 0；IS 穩態新書=0。冇穩態 passer，所以冇摺入、冇聯合抗壓、冇日曆密封。success_claim=false。唔報十萬。唔造槓桿數字。 前三實驗（E1 Donchian HTF／E2 ATR-expansion／E3 xs-mom-fx）連續 G/H/I 族停 → RESEARCH_LINE_PAUSE。寫幾何缺口更新；唔造假槓桿。"
+  },
+  "gates": {
+    "line_pass": false,
+    "joint_stress_pass": false,
+    "seal_core_pass": false,
+    "oil_mass_zero": true,
+    "success_claim": false,
+    "upgrade_shiwan_claim": false
+  },
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "prod_mdd_8pct_unchanged": true,
+    "expectation_ne_guarantee": true,
+    "oil_mass": 0.0,
+    "no_oil_tilt_or_scale_search": true,
+    "no_fabricated_leverage": true,
+    "no_shiwan_without_line_stress_and_seal": true,
+    "no_post_hoc_e1_e2_grid_expand": true
+  },
+  "rng_seed": 202612093739
+}

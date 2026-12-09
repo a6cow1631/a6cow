@@ -1,0 +1,51 @@
+{
+  "hypothesis_id": "H-W38-K-BTCUSD-SLOW-W1-DON-N8-TS8-RR2p0-20261209-DRAFT",
+  "symbol": "BTCUSD",
+  "cell_id": "BTCUSD-SLOW-W1-DON-N8-TS8-RR2p0",
+  "family": "slow-trend-w1",
+  "runner": "w1_donchian",
+  "timeframe": "W1",
+  "spec": {
+    "variant": "w1_donchian",
+    "runner": "w1_donchian",
+    "tf": "W1",
+    "minutes": 10080,
+    "min_children": 100,
+    "donchian_n": 8,
+    "ma_len": null,
+    "pb_atr": null,
+    "atr_len": 14,
+    "time_stop_bars": 8,
+    "rr": 2.0
+  },
+  "n_is": 0,
+  "n_oos": 0,
+  "e_r_is": 0.0,
+  "e_r_oos": 0.0,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": 0.0,
+    "e_r_oos": 0.0,
+    "n_is": 0,
+    "is_ratio": null,
+    "oos_keep": null,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "n_is<100 (0)",
+      "e_is<=0 (0.0000)",
+      "e_oos<=0 (0.0000)"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "bars_n_resampled": 50,
+  "fail_structural": "resampled_bars_too_short:50<54",
+  "cost_stress_mult": 1.5,
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_SLOW_TREND_W1_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 38,
+  "experiment": "K_slow_trend_w1",
+  "oil_mass": 0.0
+}

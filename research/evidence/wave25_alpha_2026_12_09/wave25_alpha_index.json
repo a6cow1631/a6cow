@@ -1,0 +1,27 @@
+{
+  "tag": "WAVE25_ALPHA_INDEX",
+  "ts_hk": "2026-12-09 03:21:09",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "SUCCESS_LEVER_PROVEN",
+  "success_claim": true,
+  "headline_one_liner_zh": "Wave25：對照 Wave23 針 P≈17.0%/p50≈21175。 新族 passer=2。 更大槓桿：portfolio_layer_early_degrade → 同包 P≈20.3%、p50≈23939。",
+  "files": {
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave25_alpha_2026_12_09\\wave25_alpha_calibration.json",
+    "calibration_sha256": "51cba0d661470be1d0ca5274a067acdf6a521cbbc6d0a7d0461f13d25bd8e288",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave25_alpha_2026_12_09\\wave25_alpha_summary.json",
+    "summary_sha256": "b929601600b63da35fc7d6dfc9d2c4ee6901b29e8b706f9db33caac856b86eb1",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave25_alpha_2026_12_09\\wave25_alpha_handoff.json",
+    "handoff_status": "PRESENT_WITH_PASSERS"
+  },
+  "contrast": {
+    "ac115_p": 0.139,
+    "ac115_p50": 20575.658712028977,
+    "wave23_p": 0.17016666666666666,
+    "wave23_p50": 21175.260512745015,
+    "wave25_p_measured": 0.20333333333333334,
+    "wave25_p50_measured": 23938.541765460803,
+    "wave25_success": true
+  }
+}

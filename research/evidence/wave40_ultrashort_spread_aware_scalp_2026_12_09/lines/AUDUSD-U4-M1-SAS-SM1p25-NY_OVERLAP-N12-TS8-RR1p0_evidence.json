@@ -1,0 +1,67 @@
+{
+  "cell_id": "AUDUSD-U4-M1-SAS-SM1p25-NY_OVERLAP-N12-TS8-RR1p0",
+  "symbol": "AUDUSD",
+  "family": "spread-aware-scalp",
+  "n_is": 282,
+  "n_oos": 136,
+  "e_r_is": -0.37602836879432877,
+  "e_r_oos": -0.3854901960784321,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "n_is<300 (282)",
+      "e_is<=0 (-0.3760)",
+      "e_oos<=0 (-0.3855)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 0.00075,
+    "risk_per_min_lot_usd_approx": 0.75,
+    "margin_per_min_lot_usd_approx": 10.0,
+    "risk_le_2pct": true,
+    "margin_le_50pct": true,
+    "feasible_1000": true,
+    "symbol": "AUDUSD",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 4.1773852946822805,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "339371814bc93cf042f04a78297837daa343fa52d690e135874b41206b0af224",
+    "n": 100000,
+    "tf": "M1"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 40,
+  "experiment": "U4_SPREAD_AWARE_SCALP",
+  "oil_mass": 0.0,
+  "params": {
+    "donchian_n": 12,
+    "time_stop_bars": 8,
+    "rr_overlay": 1.0,
+    "atr_len": 14,
+    "stop_atr_mult": 1.5,
+    "side_mode": "both",
+    "max_per_day": 6,
+    "allow_hours": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "session_name": "ny_overlap",
+    "spread_mult": 1.25,
+    "spread_med_overall": 9e-05,
+    "point": 1e-05,
+    "stop_distance_price": null,
+    "take_distance_price": null
+  }
+}

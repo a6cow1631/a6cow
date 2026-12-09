@@ -1,0 +1,462 @@
+{
+  "experiment": "J_champ_sister",
+  "family": "champ-sister",
+  "wave": 38,
+  "ts_hk_declared": "2026-12-09 20:33:14",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "production_mdd_gate_unchanged": 0.08,
+  "expectation_ne_guarantee": true,
+  "source_bars": "cached M5; force_fetch=false; live a6cost",
+  "RESEARCH_LINE_PAUSE_lifted": true,
+  "upstream_pause_context": {
+    "g": "G_PULLBACK_TREND_FAMILY_EXHAUSTED_ZERO",
+    "h": "H_RANGE_MEANREV_HTF_FAMILY_EXHAUSTED_ZERO",
+    "i": "I_BASKET_RESID_MOM_FAMILY_EXHAUSTED_ZERO",
+    "geometric_gap": "docs/research-line-geometric-gap-update-ghi-2026-12-09.md",
+    "tracker": "AC-138"
+  },
+  "anchors_w33_stable3": [
+    "EURUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "related_fx": [
+    "GBPUSD"
+  ],
+  "oil_excluded": [
+    "USOIL",
+    "UKOIL",
+    "XNGUSD"
+  ],
+  "neighborhood_rule": "one_knob_delta_only; no full cartesian; no post-hoc add",
+  "baselines": {
+    "EURUSD": {
+      "k_beyond_atr": 0.5,
+      "time_stop_bars": 72,
+      "stop_scale": 1.25,
+      "rr_take_over_stop": 2.0,
+      "atr_floor_frac": 0.5,
+      "atr_len": 14
+    },
+    "XAUUSD": {
+      "k_beyond_atr": 0.0,
+      "time_stop_bars": 72,
+      "stop_scale": 1.0,
+      "rr_take_over_stop": 2.5,
+      "atr_floor_frac": null,
+      "atr_len": 14
+    },
+    "XAGUSD": {
+      "k_beyond_atr": 0.0,
+      "time_stop_bars": 72,
+      "rr_overlay": 2.5,
+      "atr_len": 14
+    }
+  },
+  "corr_soft_max_for_fold_rank": 0.55,
+  "books": [
+    {
+      "cell_id": "EURUSD-K0p25-TS72-SS1p25-RR2p000-AF0p50",
+      "symbol": "EURUSD",
+      "kind": "same_market_knob",
+      "anchor": "EURUSD",
+      "knobs": {
+        "k_beyond_atr": 0.25,
+        "time_stop_bars": 72,
+        "stop_scale": 1.25,
+        "rr_take_over_stop": 2.0,
+        "atr_floor_frac": 0.5,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "EURUSD-K0p75-TS72-SS1p25-RR2p000-AF0p50",
+      "symbol": "EURUSD",
+      "kind": "same_market_knob",
+      "anchor": "EURUSD",
+      "knobs": {
+        "k_beyond_atr": 0.75,
+        "time_stop_bars": 72,
+        "stop_scale": 1.25,
+        "rr_take_over_stop": 2.0,
+        "atr_floor_frac": 0.5,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "EURUSD-K0p50-TS48-SS1p25-RR2p000-AF0p50",
+      "symbol": "EURUSD",
+      "kind": "same_market_knob",
+      "anchor": "EURUSD",
+      "knobs": {
+        "k_beyond_atr": 0.5,
+        "time_stop_bars": 48,
+        "stop_scale": 1.25,
+        "rr_take_over_stop": 2.0,
+        "atr_floor_frac": 0.5,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "EURUSD-K0p50-TS96-SS1p25-RR2p000-AF0p50",
+      "symbol": "EURUSD",
+      "kind": "same_market_knob",
+      "anchor": "EURUSD",
+      "knobs": {
+        "k_beyond_atr": 0.5,
+        "time_stop_bars": 96,
+        "stop_scale": 1.25,
+        "rr_take_over_stop": 2.0,
+        "atr_floor_frac": 0.5,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "EURUSD-K0p50-TS72-SS1p00-RR2p000-AF0p50",
+      "symbol": "EURUSD",
+      "kind": "same_market_knob",
+      "anchor": "EURUSD",
+      "knobs": {
+        "k_beyond_atr": 0.5,
+        "time_stop_bars": 72,
+        "stop_scale": 1.0,
+        "rr_take_over_stop": 2.0,
+        "atr_floor_frac": 0.5,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "EURUSD-K0p50-TS72-SS1p50-RR2p000-AF0p50",
+      "symbol": "EURUSD",
+      "kind": "same_market_knob",
+      "anchor": "EURUSD",
+      "knobs": {
+        "k_beyond_atr": 0.5,
+        "time_stop_bars": 72,
+        "stop_scale": 1.5,
+        "rr_take_over_stop": 2.0,
+        "atr_floor_frac": 0.5,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR1p500-AF0p50",
+      "symbol": "EURUSD",
+      "kind": "same_market_knob",
+      "anchor": "EURUSD",
+      "knobs": {
+        "k_beyond_atr": 0.5,
+        "time_stop_bars": 72,
+        "stop_scale": 1.25,
+        "rr_take_over_stop": 1.5,
+        "atr_floor_frac": 0.5,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p500-AF0p50",
+      "symbol": "EURUSD",
+      "kind": "same_market_knob",
+      "anchor": "EURUSD",
+      "knobs": {
+        "k_beyond_atr": 0.5,
+        "time_stop_bars": 72,
+        "stop_scale": 1.25,
+        "rr_take_over_stop": 2.5,
+        "atr_floor_frac": 0.5,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "XAUUSD-K0p15-TS72-SS1p00-RR2p500-AFNA",
+      "symbol": "XAUUSD",
+      "kind": "same_market_knob",
+      "anchor": "XAUUSD",
+      "knobs": {
+        "k_beyond_atr": 0.15,
+        "time_stop_bars": 72,
+        "stop_scale": 1.0,
+        "rr_take_over_stop": 2.5,
+        "atr_floor_frac": null,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "XAUUSD-K0p30-TS72-SS1p00-RR2p500-AFNA",
+      "symbol": "XAUUSD",
+      "kind": "same_market_knob",
+      "anchor": "XAUUSD",
+      "knobs": {
+        "k_beyond_atr": 0.3,
+        "time_stop_bars": 72,
+        "stop_scale": 1.0,
+        "rr_take_over_stop": 2.5,
+        "atr_floor_frac": null,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "XAUUSD-K0p00-TS48-SS1p00-RR2p500-AFNA",
+      "symbol": "XAUUSD",
+      "kind": "same_market_knob",
+      "anchor": "XAUUSD",
+      "knobs": {
+        "k_beyond_atr": 0.0,
+        "time_stop_bars": 48,
+        "stop_scale": 1.0,
+        "rr_take_over_stop": 2.5,
+        "atr_floor_frac": null,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "XAUUSD-K0p00-TS96-SS1p00-RR2p500-AFNA",
+      "symbol": "XAUUSD",
+      "kind": "same_market_knob",
+      "anchor": "XAUUSD",
+      "knobs": {
+        "k_beyond_atr": 0.0,
+        "time_stop_bars": 96,
+        "stop_scale": 1.0,
+        "rr_take_over_stop": 2.5,
+        "atr_floor_frac": null,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "XAUUSD-K0p00-TS72-SS0p75-RR2p500-AFNA",
+      "symbol": "XAUUSD",
+      "kind": "same_market_knob",
+      "anchor": "XAUUSD",
+      "knobs": {
+        "k_beyond_atr": 0.0,
+        "time_stop_bars": 72,
+        "stop_scale": 0.75,
+        "rr_take_over_stop": 2.5,
+        "atr_floor_frac": null,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "XAUUSD-K0p00-TS72-SS1p25-RR2p500-AFNA",
+      "symbol": "XAUUSD",
+      "kind": "same_market_knob",
+      "anchor": "XAUUSD",
+      "knobs": {
+        "k_beyond_atr": 0.0,
+        "time_stop_bars": 72,
+        "stop_scale": 1.25,
+        "rr_take_over_stop": 2.5,
+        "atr_floor_frac": null,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p000-AFNA",
+      "symbol": "XAUUSD",
+      "kind": "same_market_knob",
+      "anchor": "XAUUSD",
+      "knobs": {
+        "k_beyond_atr": 0.0,
+        "time_stop_bars": 72,
+        "stop_scale": 1.0,
+        "rr_take_over_stop": 2.0,
+        "atr_floor_frac": null,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR3p000-AFNA",
+      "symbol": "XAUUSD",
+      "kind": "same_market_knob",
+      "anchor": "XAUUSD",
+      "knobs": {
+        "k_beyond_atr": 0.0,
+        "time_stop_bars": 72,
+        "stop_scale": 1.0,
+        "rr_take_over_stop": 3.0,
+        "atr_floor_frac": null,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "XAGUSD-SISTER-K0p15-TS72-RR2p500",
+      "symbol": "XAGUSD",
+      "kind": "same_market_knob",
+      "anchor": "XAGUSD",
+      "knobs": {
+        "k_beyond_atr": 0.15,
+        "time_stop_bars": 72,
+        "rr_overlay": 2.5,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "XAGUSD-SISTER-K0p30-TS72-RR2p500",
+      "symbol": "XAGUSD",
+      "kind": "same_market_knob",
+      "anchor": "XAGUSD",
+      "knobs": {
+        "k_beyond_atr": 0.3,
+        "time_stop_bars": 72,
+        "rr_overlay": 2.5,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "XAGUSD-SISTER-K0p00-TS48-RR2p500",
+      "symbol": "XAGUSD",
+      "kind": "same_market_knob",
+      "anchor": "XAGUSD",
+      "knobs": {
+        "k_beyond_atr": 0.0,
+        "time_stop_bars": 48,
+        "rr_overlay": 2.5,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "XAGUSD-SISTER-K0p00-TS96-RR2p500",
+      "symbol": "XAGUSD",
+      "kind": "same_market_knob",
+      "anchor": "XAGUSD",
+      "knobs": {
+        "k_beyond_atr": 0.0,
+        "time_stop_bars": 96,
+        "rr_overlay": 2.5,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "XAGUSD-SISTER-K0p00-TS72-RR2p000",
+      "symbol": "XAGUSD",
+      "kind": "same_market_knob",
+      "anchor": "XAGUSD",
+      "knobs": {
+        "k_beyond_atr": 0.0,
+        "time_stop_bars": 72,
+        "rr_overlay": 2.0,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "XAGUSD-SISTER-K0p00-TS72-RR3p000",
+      "symbol": "XAGUSD",
+      "kind": "same_market_knob",
+      "anchor": "XAGUSD",
+      "knobs": {
+        "k_beyond_atr": 0.0,
+        "time_stop_bars": 72,
+        "rr_overlay": 3.0,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "GBPUSD-FLNA-SISTER-K0p25-TS72",
+      "symbol": "GBPUSD",
+      "kind": "related_market_transplant",
+      "anchor": "EURUSD",
+      "knobs": {
+        "k_beyond_atr": 0.25,
+        "time_stop_bars": 72,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "GBPUSD-FLNA-SISTER-K0p75-TS72",
+      "symbol": "GBPUSD",
+      "kind": "related_market_transplant",
+      "anchor": "EURUSD",
+      "knobs": {
+        "k_beyond_atr": 0.75,
+        "time_stop_bars": 72,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "GBPUSD-FLNA-SISTER-K0p50-TS48",
+      "symbol": "GBPUSD",
+      "kind": "related_market_transplant",
+      "anchor": "EURUSD",
+      "knobs": {
+        "k_beyond_atr": 0.5,
+        "time_stop_bars": 48,
+        "atr_len": 14
+      }
+    },
+    {
+      "cell_id": "GBPUSD-FLNA-SISTER-K0p50-TS96",
+      "symbol": "GBPUSD",
+      "kind": "related_market_transplant",
+      "anchor": "EURUSD",
+      "knobs": {
+        "k_beyond_atr": 0.5,
+        "time_stop_bars": 96,
+        "atr_len": 14
+      }
+    }
+  ],
+  "skipped_books": [],
+  "declared_n": 26,
+  "declared_prefilter_n": 26,
+  "gate_line": {
+    "n_is_min": 100,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "non_oil_primary": true
+  },
+  "fold": {
+    "rank": "low max|corr| vs W33 then min(e_is,e_oos) then n_is; top 3",
+    "plus_w33_stable3": true,
+    "process_frozen_w30": {
+      "deg": 0.33,
+      "tap": 0.3,
+      "floor": 0.28,
+      "risk": 0.05,
+      "scale": 0.87,
+      "vol_shrink": 1.0
+    },
+    "oil_mass": 0.0,
+    "no_process_micro_search": true
+  },
+  "success_claim_requires": [
+    "line_pass",
+    "joint_stress_pass",
+    "seal_core_pass",
+    "oil_mass=0"
+  ],
+  "family_stop": "plan §6.1; no post-hoc knob/symbol add; no G/H/I reopen",
+  "cell_ids": [
+    "EURUSD-K0p25-TS72-SS1p25-RR2p000-AF0p50",
+    "EURUSD-K0p75-TS72-SS1p25-RR2p000-AF0p50",
+    "EURUSD-K0p50-TS48-SS1p25-RR2p000-AF0p50",
+    "EURUSD-K0p50-TS96-SS1p25-RR2p000-AF0p50",
+    "EURUSD-K0p50-TS72-SS1p00-RR2p000-AF0p50",
+    "EURUSD-K0p50-TS72-SS1p50-RR2p000-AF0p50",
+    "EURUSD-K0p50-TS72-SS1p25-RR1p500-AF0p50",
+    "EURUSD-K0p50-TS72-SS1p25-RR2p500-AF0p50",
+    "XAUUSD-K0p15-TS72-SS1p00-RR2p500-AFNA",
+    "XAUUSD-K0p30-TS72-SS1p00-RR2p500-AFNA",
+    "XAUUSD-K0p00-TS48-SS1p00-RR2p500-AFNA",
+    "XAUUSD-K0p00-TS96-SS1p00-RR2p500-AFNA",
+    "XAUUSD-K0p00-TS72-SS0p75-RR2p500-AFNA",
+    "XAUUSD-K0p00-TS72-SS1p25-RR2p500-AFNA",
+    "XAUUSD-K0p00-TS72-SS1p00-RR2p000-AFNA",
+    "XAUUSD-K0p00-TS72-SS1p00-RR3p000-AFNA",
+    "XAGUSD-SISTER-K0p15-TS72-RR2p500",
+    "XAGUSD-SISTER-K0p30-TS72-RR2p500",
+    "XAGUSD-SISTER-K0p00-TS48-RR2p500",
+    "XAGUSD-SISTER-K0p00-TS96-RR2p500",
+    "XAGUSD-SISTER-K0p00-TS72-RR2p000",
+    "XAGUSD-SISTER-K0p00-TS72-RR3p000",
+    "GBPUSD-FLNA-SISTER-K0p25-TS72",
+    "GBPUSD-FLNA-SISTER-K0p75-TS72",
+    "GBPUSD-FLNA-SISTER-K0p50-TS48",
+    "GBPUSD-FLNA-SISTER-K0p50-TS96"
+  ],
+  "missing_cost_key_means": "not_scanned"
+}
