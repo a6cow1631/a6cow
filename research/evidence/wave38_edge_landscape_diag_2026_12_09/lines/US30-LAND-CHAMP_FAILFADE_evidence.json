@@ -1,0 +1,47 @@
+{
+  "hypothesis_id": "H-W38-L-US30-LAND-CHAMP_FAILFADE-20261209-DRAFT",
+  "symbol": "US30",
+  "cell_id": "US30-LAND-CHAMP_FAILFADE",
+  "family": "edge-landscape-diag",
+  "rule": "champ_failfade",
+  "rule_label": "W15/W19 FAILFADE champ / locked candidate",
+  "method": "active:H-IDX-US30-FAILFADE-FRANK-LONG-N12-N14-SHORT-K0-ATRSTOP-20261208-DRAFT",
+  "timeframe": "M5",
+  "n_is": 118,
+  "n_oos": 68,
+  "e_r_is": 0.12509286025823366,
+  "e_r_oos": 0.04928843829568661,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": 0.12509286025823366,
+    "e_r_oos": 0.04928843829568661,
+    "n_is": 118,
+    "is_ratio": 2.537975731910762,
+    "oos_keep": 0.39401479983700693,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "OOS_decay oos_keep=0.394<0.5"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "death_tag": "oos_decay",
+  "bars_n": 100000,
+  "span_days": 515.6006944444445,
+  "tpd_oos_measured": 0.3956550140410659,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "b21eda153ecc542bfccdd3e39eb3d51a8fdf9dace8c84e17fe9a2285381f884d",
+    "m5_n": 100000
+  },
+  "cost_stress_mult": 1.5,
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_EDGE_LANDSCAPE_DIAG_NOT_SEALED",
+  "wave": 38,
+  "experiment": "L_edge_landscape_diag",
+  "oil_mass": 0.0,
+  "diagnostic_family": true,
+  "gates_not_relaxed": true
+}

@@ -1,0 +1,48 @@
+{
+  "hypothesis_id": "H-W38-L-JP225-LAND-DONCHIAN_M15_N24-20261209-DRAFT",
+  "symbol": "JP225",
+  "cell_id": "JP225-LAND-DONCHIAN_M15_N24",
+  "family": "edge-landscape-diag",
+  "rule": "donchian_m15_n24",
+  "rule_label": "Wave34-style Donchian M15 N24 (known positive-class)",
+  "method": "runner",
+  "timeframe": "M15",
+  "n_is": 280,
+  "n_oos": 138,
+  "e_r_is": -0.017056248755687457,
+  "e_r_oos": 0.01479218712546587,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": -0.017056248755687457,
+    "e_r_oos": 0.01479218712546587,
+    "n_is": 280,
+    "is_ratio": -1.1530579359913473,
+    "oos_keep": null,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "e_is<=0 (-0.0171)",
+      "IS≪OOS is_ratio=-1.153<0.6"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "death_tag": "is_nonpos_cost",
+  "bars_n": 33353,
+  "span_days": 516.4861111111111,
+  "tpd_oos_measured": 0.8015704412832443,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "9767be84d9aaca3cfe8e34c502a4e1831773484e822a3b6f0d9e28404a4c669e",
+    "m5_n": 100000
+  },
+  "cost_stress_mult": 1.5,
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_EDGE_LANDSCAPE_DIAG_NOT_SEALED",
+  "wave": 38,
+  "experiment": "L_edge_landscape_diag",
+  "oil_mass": 0.0,
+  "diagnostic_family": true,
+  "gates_not_relaxed": true
+}
