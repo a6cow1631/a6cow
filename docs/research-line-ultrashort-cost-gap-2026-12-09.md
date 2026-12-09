@@ -72,14 +72,29 @@ U6：XAU／US30／USTEC／EUR；先要 expansion 觸發先 fade。
 
 ---
 
+## Wave43 JP225 近閘密封（更新）
+
+| 項 | 值 |
+|---|---|
+| 鄰域 | JP225 U1 一因子 ±；declared_n=**14**（開跑前鎖） |
+| 主欄 | 校準 Demo 地板；對照 a6×1.5 |
+| 過閘 | **0**／14 |
+| e_is≥0.03 | 3（最高 Z0.8＝0.0506；全敗 is_ratio） |
+| 旗 | `ULTRASHORT_3D_INFEASIBLE_UNDER_MEASURED_COST=true` **維持** |
+
+細節：`docs/strategy-research-wave43-jp225-near-miss-2026-12-09.md`。  
+**近閘密封後仍唔過；3 日旗維持。** 唔事後加格放寬 e_is。
+
+---
+
 ## 解讀
 
 **喺測得零售成本（校準後）下，3 日大幅增值是否幾何上需要未觀測到嘅邊？→ 是。**  
-a6×1.5 確偏嚴，但換測得地板後最佳仍欠線閘；G0 稀疏厚邊需求遠高過 0.03。加槓桿只放大波動／爆倉，唔製造期望。禁造假數。**唔再盲加 TA 族。**
+a6×1.5 確偏嚴，但換測得地板後最佳仍欠線閘；JP225 近閘密封抬高局部 e_is 仍敗 is_ratio。G0 稀疏厚邊需求遠高過 0.03。加槓桿只放大波動／爆倉，唔製造期望。禁造假數。**唔再盲加 TA 族／唔亂掃全市。**
 
 前序 Wave39：U2／U3 成本後全負。
 
 `ULTRASHORT_LINE_PAUSE=true`。`ULTRASHORT_3D_INFEASIBLE_UNDER_MEASURED_COST=true`（研究旗 ≠ 放棄產品線）。  
-證據：`research/evidence/wave42_ultrashort_demo_cost_calib_2026_12_09/`（兼 wave41／40／39）。
+證據：`research/evidence/wave43_jp225_u1_near_miss_2026_12_09/`（兼 wave42／41／40／39）。
 
 *完。*
