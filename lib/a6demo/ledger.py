@@ -471,6 +471,34 @@ def run_ledger_tick(*, write_tick_file: bool = True) -> dict[str, Any]:
 
         start = parse_hk(str(session["clock_start_ts_hk"]))
         deals = pull_deals_since(start, magics)
+        # Preserve already-booked deals if MT5 history is empty/partial
+        # (headless init can return account_info but no deal history).
+        history_gap = False
+        prior_deals: list[dict[str, Any]] = []
+        if LEDGER_STATE.is_file():
+            try:
+                prior = json.loads(LEDGER_STATE.read_text(encoding="utf-8"))
+                prior_deals = list(prior.get("deals") or [])
+            except (OSError, json.JSONDecodeError):
+                prior_deals = []
+        if prior_deals:
+            by_ticket: dict[int, dict[str, Any]] = {}
+            for row in prior_deals:
+                try:
+                    by_ticket[int(row["ticket"])] = row
+                except (KeyError, TypeError, ValueError):
+                    continue
+            for row in deals:
+                try:
+                    by_ticket[int(row["ticket"])] = row
+                except (KeyError, TypeError, ValueError):
+                    continue
+            merged = sorted(
+                by_ticket.values(), key=lambda r: r.get("time_utc") or ""
+            )
+            if len(deals) < len(prior_deals):
+                history_gap = True
+            deals = merged
         trade_counts = count_closed_trades(deals)
         slip = aggregate_slippage(deals)
         status = build_status(session, deals, slip, trade_counts)
@@ -512,6 +540,7 @@ def run_ledger_tick(*, write_tick_file: bool = True) -> dict[str, Any]:
             "red_lines": red_line_payload(),
             "ENABLE": False,
             "AllowSend": False,
+            "history_gap": history_gap,
             "note": "auto ledger tick — plan ≠ completed two weeks; never ENABLE",
         }
         body = json.dumps(
@@ -556,6 +585,7 @@ def run_ledger_tick(*, write_tick_file: bool = True) -> dict[str, Any]:
             "honest_state": status["honest_state"],
             "g_demo_pass": False,
             "plan_is_not_completed_two_weeks": True,
+            "history_gap": history_gap,
         }
         _write_json(LAST_TICK, out)
         return out

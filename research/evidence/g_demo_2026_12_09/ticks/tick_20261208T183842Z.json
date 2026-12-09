@@ -1,0 +1,111 @@
+{
+  "ok": true,
+  "claim_id": "G-DEMO-TWO-WEEK-PLAN-2026-12-09-V1",
+  "tick_stamp_utc": "20261208T183842Z",
+  "tick_path": "C:\\workspace\\a6cow\\research\\evidence\\g_demo_2026_12_09\\ticks\\tick_20261208T183842Z.json",
+  "deals": 10,
+  "trade_counts_closed": {
+    "EURUSD": 1,
+    "USTEC": 1,
+    "XAUUSD": 1,
+    "US30": 1,
+    "XAGUSD": 1,
+    "_unscoped": 0
+  },
+  "slippage": {
+    "adverse_med": 0.0,
+    "adverse_p90": 0.0,
+    "n_known": 10,
+    "n_unknown": 0
+  },
+  "status": {
+    "claim_id": "G-DEMO-TWO-WEEK-PLAN-2026-12-09-V1",
+    "version": "0.1.0-gdemo-plan",
+    "counting_active": true,
+    "clock_start_ts_hk": "2026-12-09 01:37:33",
+    "planned_end_ts_hk": "2026-12-23 01:37:33",
+    "mode": "oneshot_allowed",
+    "days_elapsed": 0.04247,
+    "min_days": 14,
+    "days_ok": false,
+    "per_strategy": {
+      "EURUSD": {
+        "trades_closed": 1,
+        "deals": 2,
+        "min_trades": 30,
+        "trades_ok": false,
+        "days_elapsed": 0.04247,
+        "days_ok": false,
+        "adverse_med": 0.0,
+        "adverse_p90": 0.0,
+        "line_pass_eligible": false
+      },
+      "USTEC": {
+        "trades_closed": 1,
+        "deals": 2,
+        "min_trades": 30,
+        "trades_ok": false,
+        "days_elapsed": 0.04247,
+        "days_ok": false,
+        "adverse_med": -0.499999999996,
+        "adverse_p90": -0.499999999996,
+        "line_pass_eligible": false
+      },
+      "XAUUSD": {
+        "trades_closed": 1,
+        "deals": 2,
+        "min_trades": 30,
+        "trades_ok": false,
+        "days_elapsed": 0.04247,
+        "days_ok": false,
+        "adverse_med": 0.0,
+        "adverse_p90": 0.0,
+        "line_pass_eligible": false
+      },
+      "US30": {
+        "trades_closed": 1,
+        "deals": 2,
+        "min_trades": 30,
+        "trades_ok": false,
+        "days_elapsed": 0.04247,
+        "days_ok": false,
+        "adverse_med": 0.0,
+        "adverse_p90": 0.0,
+        "line_pass_eligible": false
+      },
+      "XAGUSD": {
+        "trades_closed": 1,
+        "deals": 2,
+        "min_trades": 30,
+        "trades_ok": false,
+        "days_elapsed": 0.04247,
+        "days_ok": false,
+        "adverse_med": 0.0,
+        "adverse_p90": 0.0,
+        "line_pass_eligible": false
+      }
+    },
+    "unscoped_closed_trades": 0,
+    "total_deals_tracked": 10,
+    "slippage": {
+      "adverse_med": 0.0,
+      "adverse_p90": 0.0,
+      "n_known": 10,
+      "n_unknown": 0
+    },
+    "all_strategies_trade_ok": false,
+    "g_demo_pass_eligible": false,
+    "g_demo_pass": false,
+    "ENABLE": false,
+    "AllowSend": false,
+    "honest_state": "IN_PROGRESS",
+    "honest_note": "劇本／開始計數 ≠ 已完成兩週；門檻仍係 ≥14 日 ∧ ≥30 單／策略",
+    "written_ts_hk": "2026-12-09 02:38:42",
+    "written_ts_hk_iso": "2026-12-09T02:38:42+08:00"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "honest_state": "IN_PROGRESS",
+  "g_demo_pass": false,
+  "plan_is_not_completed_two_weeks": true
+}

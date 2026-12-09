@@ -1,0 +1,67 @@
+{
+  "claim_id": "G-DEMO-TWO-WEEK-PLAN-2026-12-09-V1",
+  "version": "0.1.0-gdemo-plan",
+  "action": "開始計數",
+  "counting_active": true,
+  "mode": "oneshot_allowed",
+  "tz": "Asia/Hong_Kong",
+  "clock_start_ts_hk": "2026-12-09 01:37:33",
+  "planned_end_ts_hk": "2026-12-23 01:37:33",
+  "min_days": 14,
+  "min_trades_per_strategy": 30,
+  "strategies": [
+    "EURUSD",
+    "USTEC",
+    "XAUUSD",
+    "US30",
+    "XAGUSD"
+  ],
+  "line_magics": {
+    "EURUSD": 261209001,
+    "USTEC": 261209002,
+    "XAUUSD": 261209003,
+    "US30": 261209004,
+    "XAGUSD": 261209005
+  },
+  "oneshot_magic": 261209090,
+  "include_legacy_micro": true,
+  "locked_cells": {
+    "EURUSD": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+    "USTEC": "USTEC-K0p15-TS120-SS1p25-RR1p800-AFNA",
+    "XAUUSD": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+    "US30": "US30-FRANK-LONG-N12-N14-SHORT-K0-ATRSTOP",
+    "XAGUSD": "XAGUSD-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "ADAPT_ENABLE": false,
+  "portfolio_ea_enable": false,
+  "honest": {
+    "plan_is_not_completed_two_weeks": true,
+    "g_demo_pass": false,
+    "thresholds_not_shortened": true,
+    "note": "開始計數只開鐘／寫狀態檔；≠ G-DEMO PASS；≠ 已完成兩週"
+  },
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "ADAPT_ENABLE": false,
+    "real_money": false,
+    "portfolio_ea_enable_forbidden": true,
+    "min_days": 14,
+    "min_trades_per_strategy": 30,
+    "auto_enable": false,
+    "forbidden": [
+      "ENABLE_TRUE",
+      "ALLOW_SEND_TRUE",
+      "ADAPT_ENABLE_TRUE",
+      "CLAIM_TWO_WEEKS_DONE_WITHOUT_THRESHOLDS",
+      "SHORTEN_14D_OR_30_TRADES"
+    ],
+    "note": "G-DEMO plan/ledger only; NEVER ENABLE Portfolio; plan ≠ completed two weeks"
+  },
+  "note": "oneshot_allowed (clock preserved); Portfolio ENABLE=false",
+  "written_ts_hk": "2026-12-09 01:37:33",
+  "latch_opened_ts_hk": "2026-12-09 01:53:56",
+  "latch_note": "AC-111 follow-up: mode->oneshot_allowed without --force; clock preserved"
+}

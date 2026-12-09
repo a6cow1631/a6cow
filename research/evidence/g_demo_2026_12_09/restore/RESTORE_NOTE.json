@@ -1,0 +1,20 @@
+{
+  "restored_at_hk": "2026-12-09 17:25:00",
+  "source": "state JSON + __pycache__ bytecode reconstruct",
+  "missing_originals": [
+    "oneshot_round/* (lost; deals still in ledger_last.json)",
+    "quote_cache/* (lost; slippage already baked into ledger deals)",
+    "earlier ticks before 20261208T183842Z"
+  ],
+  "clock_preserved": {
+    "clock_start_ts_hk": "2026-12-09 01:37:33",
+    "planned_end_ts_hk": "2026-12-23 01:37:33"
+  },
+  "deals_from_state": 10,
+  "incident": {
+    "hk": "2026-12-09 17:17:34",
+    "what": "headless mt5.initialize returned account_info but history_deals empty; tick briefly wrote deals=0",
+    "fix": "restored ledger/status/last_tick from pre-tick copies; quarantined bad tick under restore/bad_ticks; added ledger merge/history_gap safeguard"
+  },
+  "note": "Evidence tree rehydrated from lib/a6demo/state; not a full byte-for-byte recovery of original oneshot artifacts. ENABLE=false."
+}
