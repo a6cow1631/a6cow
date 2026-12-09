@@ -1,0 +1,53 @@
+{
+  "doc_id": "research-line-true-edge-plan-2026-12-09",
+  "tracker": "AC-131",
+  "status": "TRUE_EDGE_PLAN_QUEUED_LOCAL_OFFLINE",
+  "success_claim": false,
+  "upgrade_shiwan_claim": false,
+  "ENABLE": false,
+  "AllowSend": false,
+  "local_worker": "offline_at_plan_time",
+  "upstream_frozen_read": {
+    "steady_deoil_x1_5_p50_approx": 18900,
+    "shiwan_depends_on_unsealed_oil_oos": true,
+    "nonoil_donchian_fold_worse": true,
+    "sources": [
+      "strategy-research-wave28-robust-2026-12-09.md",
+      "strategy-research-wave29-stress-100k-2026-12-09.md",
+      "strategy-research-wave30-sealed-2026-12-09.md",
+      "strategy-research-wave31-oil-seal-2026-12-09.md",
+      "strategy-research-wave32-nonoil-2026-12-09.md",
+      "strategy-research-wave33-is-stable-2026-12-09.md",
+      "strategy-research-wave34-stable-family-2026-12-09.md"
+    ]
+  },
+  "gate": {
+    "line": "n_is>=100 && e_is>=0.03 && is_ratio>=0.60 && oos_keep>=0.50",
+    "joint_stress": "baseline_hardstop<=24% && beat_W27 && p50>=100k at cost x1.0 and x1.5; VS=1; oil_mass=0",
+    "seal_core": "alt_seed && oos_window && thirds>=2/3"
+  },
+  "experiments_queued": [
+    {
+      "id": "E1_donchian_htf",
+      "family": "donchian-trend-htf",
+      "timeframes": ["H4", "D1"],
+      "runner_reserved": "lib/a6research/scripts/run_wave35_donchian_htf_v1.py",
+      "executed": false
+    },
+    {
+      "id": "E2_atr_expansion",
+      "family": "atr-expansion-breakout",
+      "timeframes": ["M15", "H1"],
+      "runner_reserved": "lib/a6research/scripts/run_wave35_atr_expansion_v1.py",
+      "executed": false
+    },
+    {
+      "id": "E3_xs_mom_fx",
+      "family": "xs-mom-fx-daily",
+      "timeframes": ["D1"],
+      "runner_reserved": "lib/a6research/scripts/run_wave35_xs_mom_fx_v1.py",
+      "executed": false
+    }
+  ],
+  "note": "Plan only. No new measured p50/E_R in this artifact. Local worker runs later on C:\\workspace\\a6cow."
+}
