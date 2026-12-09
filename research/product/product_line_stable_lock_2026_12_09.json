@@ -1,0 +1,133 @@
+{
+  "lock_id": "PRODUCT-LINE-STABLE-2026-12-09",
+  "ts_hk": "2026-12-09 12:58:00",
+  "tz": "Asia/Hong_Kong",
+  "tracker": "AC-130",
+  "status": "PRODUCT_LINE_STABLE_LOCKED",
+  "track": "product",
+  "RESEARCH_ONLY": true,
+  "RESEARCH_PRODUCT": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "upgrade_shiwan_claim": false,
+  "success_claim_100k": false,
+  "expectation_ne_guarantee": true,
+  "gate": {
+    "n_is_min": 100,
+    "e_is_min": 0.03,
+    "is_ratio_min": 0.60,
+    "oos_keep_min": 0.50,
+    "source": "wave33_is_stable"
+  },
+  "product_lines": [
+    {
+      "symbol": "EURUSD",
+      "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+      "RESEARCH_PRODUCT": true,
+      "role": "product_stable",
+      "e_r_is": 0.15695597484275253,
+      "e_r_oos": 0.13902564102563228,
+      "oos_keep": 0.8857620180749163,
+      "source": "wave33_truebar_champion"
+    },
+    {
+      "symbol": "XAUUSD",
+      "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+      "RESEARCH_PRODUCT": true,
+      "role": "product_stable",
+      "e_r_is": 0.10716126152702227,
+      "e_r_oos": 0.11858254792113747,
+      "oos_keep": 1.1065803652492012,
+      "source": "wave33_truebar_champion"
+    },
+    {
+      "symbol": "XAGUSD",
+      "cell_id": "XAGUSD-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+      "cell_id_wave33_draft": "H-MET-XAGUSD-FAILFADE-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5-20261209-DRAFT",
+      "RESEARCH_PRODUCT": true,
+      "role": "product_stable",
+      "e_r_is": 0.16590415977373044,
+      "e_r_oos": 0.08523284089093325,
+      "oos_keep": 0.5137474612280889,
+      "source": "wave33_truebar_champion"
+    }
+  ],
+  "ea_line_table_retained_not_product": [
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-K0p15-TS120-SS1p25-RR1p800-AFNA",
+      "RESEARCH_PRODUCT": false,
+      "reason": "wave33_oos_collapse",
+      "oos_keep": 0.006
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-FRANK-LONG-N12-N14-SHORT-K0-ATRSTOP",
+      "RESEARCH_PRODUCT": false,
+      "reason": "wave33_oos_keep_below_0_50",
+      "oos_keep": 0.39
+    }
+  ],
+  "research_passers_not_product": [
+    {
+      "source": "wave34_donchian",
+      "symbols": ["XAUUSD", "JP225", "JP225"],
+      "note": "IS-stable passers but fold joint/seal fail; best x1.5 p50≈16.2k worse than product baseline",
+      "RESEARCH_PRODUCT": false
+    }
+  ],
+  "system_modules": {
+    "equity_risk_scale": {
+      "formula": "risk_fraction * equity * scale",
+      "seed_equity": 10000,
+      "base_risk": 0.01,
+      "min_scale": 0.5,
+      "max_scale": 3.0,
+      "step_pct": 0.25,
+      "delta_scale": 0.25,
+      "mdd_degrade": 0.06,
+      "mdd_hard": 0.08,
+      "broker_leverage_blind_boost": false
+    },
+    "degrade_taper": {
+      "product_track": "mdd_6pct_to_8pct_linear_to_floor",
+      "research_explosive_40pct": "separate_ledger_only",
+      "write_40pct_into_production_events": false
+    },
+    "order_gate": {
+      "AllowSend": false,
+      "ENABLE": false,
+      "path": "Validate->PaperFill|Reject"
+    }
+  },
+  "honest_ceiling": {
+    "product_baseline_cost_x1p5_p50": 18946.201757387782,
+    "product_baseline_gap_to_100k": 81053.79824261222,
+    "product_narrative_zh": "約2萬級中位；期望≠保證",
+    "explosive_research_p50": 20600,
+    "explosive_research_p_hit_100k": 0.139,
+    "explosive_is_product": false,
+    "full_oil_oos_tilt_p50": 100400,
+    "full_oil_excluded": true,
+    "full_oil_reason_zh": "油OOS溢價；基線硬停≈25.4%；唔作產品claim"
+  },
+  "explicit_exclusions": [
+    "oil_oos_premium_primary_claim",
+    "oil_tilt_or_oil_mass_gt_0_as_product",
+    "knife_is_edges",
+    "is_much_less_than_oos_luck",
+    "scale_microsearch_to_fake_100k",
+    "production_mdd_8_to_40_as_delivered",
+    "wave34_donchian_as_product_upgrade",
+    "g_11_14_pass_or_RESEARCH_PRODUCT_as_ENABLE"
+  ],
+  "upstream": {
+    "wave33": "docs/strategy-research-wave33-is-stable-2026-12-09.md",
+    "wave34": "docs/strategy-research-wave34-stable-family-2026-12-09.md",
+    "explosive_40pct": "docs/explosive-40pct-maintrack-2026-12-09.md",
+    "portfolio_ea_lock": "docs/portfolio-ea-champions-locked-2026-12-09.md",
+    "equity_risk_scale": "docs/equity-risk-scale-module-2026-12-09.md"
+  },
+  "doc": "docs/product-line-stable-lock-2026-12-09.md"
+}

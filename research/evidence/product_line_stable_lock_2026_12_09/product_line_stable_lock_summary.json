@@ -1,0 +1,25 @@
+{
+  "tag": "PRODUCT_LINE_STABLE_LOCK_SUMMARY",
+  "claim_id": "PRODUCT-LINE-STABLE-2026-12-09",
+  "ts_hk": "2026-12-09 12:58:00",
+  "tz": "Asia/Hong_Kong",
+  "RESEARCH_ONLY": true,
+  "RESEARCH_PRODUCT": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "PRODUCT_LINE_STABLE_LOCKED",
+  "success_claim_100k": false,
+  "upgrade_shiwan_claim": false,
+  "product_symbols": ["EURUSD", "XAUUSD", "XAGUSD"],
+  "n_product_lines": 3,
+  "honest_ceiling_p50_x1p5": 18946.2,
+  "honest_ceiling_narrative_zh": "約2萬級中位；期望≠保證",
+  "excluded_fake_leverage": [
+    "oil_oos_premium",
+    "knife_is",
+    "production_8pct_rewrite_for_fake_100k"
+  ],
+  "system_modules": ["EquityRiskScale", "MDD_degrade_6_to_8", "DryRun_OrderGate"],
+  "headline_zh": "產品線鎖EUR/XAU/XAG＋degrade/權益倍數；誠實≈18.9k；殺油溢價；ENABLE=false"
+}
