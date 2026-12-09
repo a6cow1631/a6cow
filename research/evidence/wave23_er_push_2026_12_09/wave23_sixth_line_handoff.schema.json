@@ -1,0 +1,155 @@
+{
+  "$id": "wave23_sixth_line_handoff.schema.json",
+  "title": "Wave23 sixth-line / E_R handoff (local worker → cloud)",
+  "description": "Drop real coarse-WF results here. Do NOT invent numbers. Cloud MC will fold a PASSER into combo E_R and re-calibrate.",
+  "type": "object",
+  "required": [
+    "handoff_id",
+    "ts_hk",
+    "RESEARCH_ONLY",
+    "ENABLE",
+    "source_worker",
+    "candidates",
+    "passers",
+    "honesty"
+  ],
+  "properties": {
+    "handoff_id": {
+      "type": "string"
+    },
+    "ts_hk": {
+      "type": "string"
+    },
+    "RESEARCH_ONLY": {
+      "const": true
+    },
+    "ENABLE": {
+      "const": false
+    },
+    "AllowSend": {
+      "const": false
+    },
+    "production_mdd_gate_unchanged": {
+      "const": 0.08
+    },
+    "source_worker": {
+      "type": "object",
+      "properties": {
+        "machine": {
+          "type": "string"
+        },
+        "workspace": {
+          "type": "string"
+        },
+        "bars_root": {
+          "type": "string"
+        },
+        "cost_sha256": {
+          "type": "string"
+        }
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "symbol",
+          "cell_id",
+          "role",
+          "n_is",
+          "n_oos",
+          "e_r_is",
+          "e_r_oos",
+          "pass"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "cell_id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "literal",
+              "adapt",
+              "book",
+              "control",
+              "passer"
+            ]
+          },
+          "n_is": {
+            "type": "integer"
+          },
+          "n_oos": {
+            "type": "integer"
+          },
+          "e_r_is": {
+            "type": "number"
+          },
+          "e_r_oos": {
+            "type": "number"
+          },
+          "pf_stress": {
+            "type": "number"
+          },
+          "pass": {
+            "type": "boolean"
+          },
+          "bars_sha256": {
+            "type": "string"
+          },
+          "evidence_path": {
+            "type": "string"
+          },
+          "evidence_sha256": {
+            "type": "string"
+          },
+          "fail_reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "passers": {
+      "type": "array",
+      "description": "Subset with n_is≥100 ∧ e_r_is>0 ∧ e_r_oos>0 @ cost×1.5",
+      "items": {
+        "type": "object"
+      }
+    },
+    "corr_vs_locked_oos": {
+      "type": "object",
+      "description": "Optional pairwise |ρ| of passer daily R vs each locked line OOS"
+    },
+    "honesty": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "example_empty_passers": {
+    "handoff_id": "WAVE23-LOCAL-WF-PENDING",
+    "ts_hk": "TBD",
+    "RESEARCH_ONLY": true,
+    "ENABLE": false,
+    "AllowSend": false,
+    "production_mdd_gate_unchanged": 0.08,
+    "source_worker": {
+      "machine": "DESKTOP-PKSLKH3",
+      "workspace": "C:\\\\workspace\\\\a6cow",
+      "bars_root": "C:\\\\workspace\\\\a6cow\\\\data\\\\bars",
+      "cost_sha256": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6"
+    },
+    "candidates": [],
+    "passers": [],
+    "honesty": [
+      "No fabricated WF numbers",
+      "IS/OOS = coarse calendar split ≠ sealed OOS",
+      "ENABLE=false"
+    ]
+  }
+}

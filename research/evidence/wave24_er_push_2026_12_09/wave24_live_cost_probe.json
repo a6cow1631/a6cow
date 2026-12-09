@@ -1,0 +1,249 @@
+{
+  "ts_hk": "2026-12-09 03:12:33",
+  "ENABLE": false,
+  "AllowSend": false,
+  "pinned_a6cost_sha256": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6",
+  "de40_note": "DE40/GER40 unavailable on Exness trial terminal (symbol_info missing)",
+  "rows": [
+    {
+      "ok": true,
+      "key": "AUDJPY",
+      "broker_symbol": "AUDJPYm",
+      "point": 0.001,
+      "digits": 3,
+      "contract_size": 100000.0,
+      "spread_med_overall": 0.011,
+      "spread_p90_overall": 0.011,
+      "slippage_floor_per_side": 0.001,
+      "commission_standard": 0.0,
+      "slippage_measured": {
+        "adverse_price_med": 0.001
+      },
+      "swap_history": [
+        {
+          "long_points": null,
+          "short_points": null
+        }
+      ],
+      "tick_n": 0,
+      "source": "MT5_LIVE_TICK_SAMPLE_WAVE24",
+      "live_sha256": "LIVE_PROBE_NOT_PINNED_72ec1d04"
+    },
+    {
+      "ok": true,
+      "key": "AUS200",
+      "broker_symbol": "AUS200m",
+      "point": 0.01,
+      "digits": 2,
+      "contract_size": 1.0,
+      "spread_med_overall": 1.4000000000000001,
+      "spread_p90_overall": 1.4000000000000001,
+      "slippage_floor_per_side": 0.07,
+      "commission_standard": 0.0,
+      "slippage_measured": {
+        "adverse_price_med": 0.07
+      },
+      "swap_history": [
+        {
+          "long_points": null,
+          "short_points": null
+        }
+      ],
+      "tick_n": 0,
+      "source": "MT5_LIVE_TICK_SAMPLE_WAVE24",
+      "live_sha256": "LIVE_PROBE_NOT_PINNED_72ec1d04"
+    },
+    {
+      "ok": true,
+      "key": "ETHUSD",
+      "broker_symbol": "ETHUSDm",
+      "point": 0.01,
+      "digits": 2,
+      "contract_size": 1.0,
+      "spread_med_overall": 1.0,
+      "spread_p90_overall": 1.0,
+      "slippage_floor_per_side": 0.05,
+      "commission_standard": 0.0,
+      "slippage_measured": {
+        "adverse_price_med": 0.05
+      },
+      "swap_history": [
+        {
+          "long_points": null,
+          "short_points": null
+        }
+      ],
+      "tick_n": 0,
+      "source": "MT5_LIVE_TICK_SAMPLE_WAVE24",
+      "live_sha256": "LIVE_PROBE_NOT_PINNED_72ec1d04"
+    },
+    {
+      "ok": true,
+      "key": "EURCHF",
+      "broker_symbol": "EURCHFm",
+      "point": 1e-05,
+      "digits": 5,
+      "contract_size": 100000.0,
+      "spread_med_overall": 0.0,
+      "spread_p90_overall": 0.0,
+      "slippage_floor_per_side": 1e-05,
+      "commission_standard": 0.0,
+      "slippage_measured": {
+        "adverse_price_med": 1e-05
+      },
+      "swap_history": [
+        {
+          "long_points": null,
+          "short_points": null
+        }
+      ],
+      "tick_n": 0,
+      "source": "MT5_LIVE_TICK_SAMPLE_WAVE24",
+      "live_sha256": "LIVE_PROBE_NOT_PINNED_72ec1d04"
+    },
+    {
+      "ok": true,
+      "key": "EURGBP",
+      "broker_symbol": "EURGBPm",
+      "point": 1e-05,
+      "digits": 5,
+      "contract_size": 100000.0,
+      "spread_med_overall": 0.00012999999999996348,
+      "spread_p90_overall": 0.00012999999999996348,
+      "slippage_floor_per_side": 1e-05,
+      "commission_standard": 0.0,
+      "slippage_measured": {
+        "adverse_price_med": 1e-05
+      },
+      "swap_history": [
+        {
+          "long_points": null,
+          "short_points": null
+        }
+      ],
+      "tick_n": 1,
+      "source": "MT5_LIVE_TICK_SAMPLE_WAVE24",
+      "live_sha256": "LIVE_PROBE_NOT_PINNED_72ec1d04"
+    },
+    {
+      "ok": true,
+      "key": "EURJPY",
+      "broker_symbol": "EURJPYm",
+      "point": 0.001,
+      "digits": 3,
+      "contract_size": 100000.0,
+      "spread_med_overall": 0.016000000000005343,
+      "spread_p90_overall": 0.016000000000016713,
+      "slippage_floor_per_side": 0.001,
+      "commission_standard": 0.0,
+      "slippage_measured": {
+        "adverse_price_med": 0.001
+      },
+      "swap_history": [
+        {
+          "long_points": null,
+          "short_points": null
+        }
+      ],
+      "tick_n": 2,
+      "source": "MT5_LIVE_TICK_SAMPLE_WAVE24",
+      "live_sha256": "LIVE_PROBE_NOT_PINNED_72ec1d04"
+    },
+    {
+      "ok": true,
+      "key": "UKOIL",
+      "broker_symbol": "UKOILm",
+      "point": 0.001,
+      "digits": 3,
+      "contract_size": 1000.0,
+      "spread_med_overall": 0.016999999999995907,
+      "spread_p90_overall": 0.017000000000005854,
+      "slippage_floor_per_side": 0.001,
+      "commission_standard": 0.0,
+      "slippage_measured": {
+        "adverse_price_med": 0.001
+      },
+      "swap_history": [
+        {
+          "long_points": null,
+          "short_points": null
+        }
+      ],
+      "tick_n": 4,
+      "source": "MT5_LIVE_TICK_SAMPLE_WAVE24",
+      "live_sha256": "LIVE_PROBE_NOT_PINNED_72ec1d04"
+    },
+    {
+      "ok": true,
+      "key": "USDCHF",
+      "broker_symbol": "USDCHFm",
+      "point": 1e-05,
+      "digits": 5,
+      "contract_size": 100000.0,
+      "spread_med_overall": 0.00013000000000000002,
+      "spread_p90_overall": 0.00013000000000000002,
+      "slippage_floor_per_side": 1e-05,
+      "commission_standard": 0.0,
+      "slippage_measured": {
+        "adverse_price_med": 1e-05
+      },
+      "swap_history": [
+        {
+          "long_points": null,
+          "short_points": null
+        }
+      ],
+      "tick_n": 0,
+      "source": "MT5_LIVE_TICK_SAMPLE_WAVE24",
+      "live_sha256": "LIVE_PROBE_NOT_PINNED_72ec1d04"
+    },
+    {
+      "ok": true,
+      "key": "USOIL",
+      "broker_symbol": "USOILm",
+      "point": 0.001,
+      "digits": 3,
+      "contract_size": 1000.0,
+      "spread_med_overall": 0.014,
+      "spread_p90_overall": 0.014,
+      "slippage_floor_per_side": 0.001,
+      "commission_standard": 0.0,
+      "slippage_measured": {
+        "adverse_price_med": 0.001
+      },
+      "swap_history": [
+        {
+          "long_points": null,
+          "short_points": null
+        }
+      ],
+      "tick_n": 0,
+      "source": "MT5_LIVE_TICK_SAMPLE_WAVE24",
+      "live_sha256": "LIVE_PROBE_NOT_PINNED_72ec1d04"
+    },
+    {
+      "ok": true,
+      "key": "XNGUSD",
+      "broker_symbol": "XNGUSDm",
+      "point": 0.0001,
+      "digits": 4,
+      "contract_size": 10000.0,
+      "spread_med_overall": 0.0092,
+      "spread_p90_overall": 0.0092,
+      "slippage_floor_per_side": 0.00046,
+      "commission_standard": 0.0,
+      "slippage_measured": {
+        "adverse_price_med": 0.00046
+      },
+      "swap_history": [
+        {
+          "long_points": null,
+          "short_points": null
+        }
+      ],
+      "tick_n": 0,
+      "source": "MT5_LIVE_TICK_SAMPLE_WAVE24",
+      "live_sha256": "LIVE_PROBE_NOT_PINNED_72ec1d04"
+    }
+  ]
+}

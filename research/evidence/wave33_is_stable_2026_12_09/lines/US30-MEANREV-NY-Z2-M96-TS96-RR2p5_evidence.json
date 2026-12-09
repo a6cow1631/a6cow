@@ -1,0 +1,85 @@
+{
+  "hypothesis_id": "H-W33-US30-MEANREV-NY-Z2-M96-TS96-RR2p5-20261209-DRAFT",
+  "symbol": "US30",
+  "cell_id": "US30-MEANREV-NY-Z2-M96-TS96-RR2p5",
+  "family": "atr-band-meanrev",
+  "runner": "atr_band_meanrev",
+  "n_is": 240,
+  "n_oos": 121,
+  "e_r_is": -0.16964739110172475,
+  "e_r_oos": 0.1034318188006832,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": -0.16964739110172475,
+    "e_r_oos": 0.1034318188006832,
+    "n_is": 240,
+    "is_ratio": -1.6401857094734196,
+    "oos_keep": null,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "e_is<=0 (-0.1696)",
+      "IS≪OOS is_ratio=-1.640<0.6"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "coarse_old_pass": false,
+  "bars_n": 100000,
+  "bars_sha256": "642d1ce277af12be402f84f094f4be583d716faa2cb1d3edb63758dc24f12748",
+  "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave20\\bars",
+  "cost_stress_mult": 1.5,
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_E_R_STRESS_LE_0"
+  },
+  "params_used": {
+    "atr_len": 14,
+    "mid_len": 96,
+    "z_k": 2.0,
+    "stop_atr_mult": 1.0,
+    "side_mode": "both",
+    "signal_hours": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "stop_distance_price": 123.97277227708025,
+    "take_distance_price": 309.93193069270063,
+    "time_stop_bars": 96,
+    "rr_overlay": 2.5,
+    "stop_rule": "ATR_MATCHED_EURUSD_WAVE10_THEN_RR_2p5",
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.0002885714285712889,
+      "local_atr_med": 23.849999999960087,
+      "stop_over_atr_eurusd": 5.1980198019827135,
+      "take_over_atr_eurusd": 8.663366336637857,
+      "stop_atr_raw": 123.97277227708025,
+      "stop_floor_cost": 27.0,
+      "stop_distance_price": 123.97277227708025,
+      "take_distance_price": 206.62128712846712,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.5,
+      "take_after_rr": 309.93193069270063
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "US30",
+      "cost_rt_med": 2.5,
+      "cost_rt_stress_1x": 7.2,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 10.8,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 33
+}

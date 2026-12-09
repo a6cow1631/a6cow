@@ -1,0 +1,263 @@
+{
+  "handoff_id": "WAVE38-K-SLOW-TREND-W1-DESKTOP",
+  "ts_hk": "2026-12-09 20:34:25",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "K_SLOW_TREND_W1_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "upgrade_shiwan_claim": false,
+  "oil_mass": 0.0,
+  "search_scope": {
+    "experiment": "K_slow_trend_w1",
+    "family": "slow-trend-w1",
+    "not_families": [
+      "pullback-trend",
+      "donchian-trend-htf-e1",
+      "champ-sister",
+      "oil-tilt"
+    ],
+    "timeframes": [
+      "W1",
+      "D1"
+    ],
+    "source_bars": "cached M5 resample W1/D1; force_fetch=false; distinct from E1 Donchian grid",
+    "symbols_valid": [
+      "EURUSD",
+      "GBPUSD",
+      "AUDUSD",
+      "USDCAD",
+      "USDCHF",
+      "EURJPY",
+      "EURGBP",
+      "EURCHF",
+      "AUDJPY",
+      "XAUUSD",
+      "XAGUSD",
+      "XCUUSD",
+      "US30",
+      "USTEC",
+      "US500",
+      "JP225",
+      "UK100",
+      "HK50",
+      "AUS200",
+      "BTCUSD",
+      "ETHUSD"
+    ],
+    "symbols_skipped": [
+      {
+        "symbol": "NZDUSD",
+        "reason": "no_a6cost_key"
+      }
+    ],
+    "oil_excluded": [
+      "USOIL",
+      "UKOIL",
+      "XNGUSD"
+    ],
+    "specs": [
+      {
+        "variant": "w1_donchian",
+        "runner": "w1_donchian",
+        "tf": "W1",
+        "minutes": 10080,
+        "min_children": 100,
+        "donchian_n": 8,
+        "ma_len": null,
+        "pb_atr": null,
+        "atr_len": 14,
+        "time_stop_bars": 8,
+        "rr": 2.0
+      },
+      {
+        "variant": "w1_donchian",
+        "runner": "w1_donchian",
+        "tf": "W1",
+        "minutes": 10080,
+        "min_children": 100,
+        "donchian_n": 13,
+        "ma_len": null,
+        "pb_atr": null,
+        "atr_len": 14,
+        "time_stop_bars": 13,
+        "rr": 2.0
+      },
+      {
+        "variant": "w1_donchian",
+        "runner": "w1_donchian",
+        "tf": "W1",
+        "minutes": 10080,
+        "min_children": 100,
+        "donchian_n": 20,
+        "ma_len": null,
+        "pb_atr": null,
+        "atr_len": 14,
+        "time_stop_bars": 20,
+        "rr": 2.0
+      },
+      {
+        "variant": "w1_donchian",
+        "runner": "w1_donchian",
+        "tf": "W1",
+        "minutes": 10080,
+        "min_children": 100,
+        "donchian_n": 26,
+        "ma_len": null,
+        "pb_atr": null,
+        "atr_len": 14,
+        "time_stop_bars": 26,
+        "rr": 2.0
+      },
+      {
+        "variant": "d1_ma_pullback",
+        "runner": "d1_ma_pullback",
+        "tf": "D1",
+        "minutes": 1440,
+        "min_children": 48,
+        "donchian_n": null,
+        "ma_len": 50,
+        "pb_atr": 0.5,
+        "atr_len": 14,
+        "time_stop_bars": 12,
+        "rr": 2.0
+      },
+      {
+        "variant": "d1_ma_pullback",
+        "runner": "d1_ma_pullback",
+        "tf": "D1",
+        "minutes": 1440,
+        "min_children": 48,
+        "donchian_n": null,
+        "ma_len": 50,
+        "pb_atr": 1.0,
+        "atr_len": 14,
+        "time_stop_bars": 12,
+        "rr": 2.0
+      },
+      {
+        "variant": "d1_ma_pullback",
+        "runner": "d1_ma_pullback",
+        "tf": "D1",
+        "minutes": 1440,
+        "min_children": 48,
+        "donchian_n": null,
+        "ma_len": 100,
+        "pb_atr": 0.5,
+        "atr_len": 14,
+        "time_stop_bars": 25,
+        "rr": 2.0
+      },
+      {
+        "variant": "d1_ma_pullback",
+        "runner": "d1_ma_pullback",
+        "tf": "D1",
+        "minutes": 1440,
+        "min_children": 48,
+        "donchian_n": null,
+        "ma_len": 100,
+        "pb_atr": 1.0,
+        "atr_len": 14,
+        "time_stop_bars": 25,
+        "rr": 2.0
+      },
+      {
+        "variant": "d1_ma_pullback",
+        "runner": "d1_ma_pullback",
+        "tf": "D1",
+        "minutes": 1440,
+        "min_children": 48,
+        "donchian_n": null,
+        "ma_len": 200,
+        "pb_atr": 0.5,
+        "atr_len": 14,
+        "time_stop_bars": 50,
+        "rr": 2.0
+      },
+      {
+        "variant": "d1_ma_pullback",
+        "runner": "d1_ma_pullback",
+        "tf": "D1",
+        "minutes": 1440,
+        "min_children": 48,
+        "donchian_n": null,
+        "ma_len": 200,
+        "pb_atr": 1.0,
+        "atr_len": 14,
+        "time_stop_bars": 50,
+        "rr": 2.0
+      }
+    ],
+    "n_books_declared": 210,
+    "declared_scope_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_slow_trend_w1_2026_12_09\\declared_scope.json",
+    "locked_constants_not_searched": {
+      "atr_len": 14,
+      "stop_atr_mult": 2.0,
+      "rr": 2.0,
+      "not_e1_donchian_same_grid": true
+    },
+    "gate": {
+      "n_is_min": 100,
+      "e_is_floor": 0.03,
+      "is_ratio_min": 0.6,
+      "oos_keep_min": 0.5
+    },
+    "stop_rule": "max(2*ATR, atr-matched cost floor)",
+    "take_rule": "RR=2.0 * stop",
+    "one_trade_per_utc_day": true,
+    "side_mode": "both",
+    "oil_mass": 0.0,
+    "oil_tilt_scale_search": false,
+    "process_micro_search": false,
+    "fold_only_if_gate_pass": true,
+    "fold_rank": "min(e_is,e_oos) then n_is; top 3",
+    "forbid_post_hoc_ghi_e1_grid_expand": true,
+    "RESEARCH_LINE_PAUSE_lifted": true
+  },
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "reasons": [
+      "declared_scope_complete",
+      "zero_is_stable_passers"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": null,
+    "n_seal": 0,
+    "next": "open_L_edge_landscape_diag",
+    "forbid_post_hoc_grid_expand": true,
+    "forbid_post_hoc_ghi_e1_grid_expand": true
+  },
+  "n_scanned": 210,
+  "n_pass": 0,
+  "n_skipped": 0,
+  "reason_tag_counts": {
+    "n_is": 210,
+    "e_is_nonpos": 166,
+    "is_ratio": 52,
+    "e_oos_nonpos": 147,
+    "oos_keep": 36,
+    "tf_history_short": 8
+  },
+  "passers": [],
+  "closest_nonpassers_not_admitted": [],
+  "fold": {
+    "executed": false,
+    "note": "skipped: zero IS-stable new books",
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "best_id": null,
+    "best_x15": null
+  },
+  "distance_summary_zh": "宣告範圍掃完：已掃 210／宣告 210；跑時跳過 0；IS 穩態新書=0。冇穩態 passer，所以冇摺入、冇聯合抗壓、冇日曆密封。success_claim=false。唔報十萬。唔造槓桿數字。",
+  "gates": {
+    "line_pass": false,
+    "joint_stress_pass": false,
+    "seal_core_pass": false,
+    "oil_mass_zero": true,
+    "success_claim": false,
+    "upgrade_shiwan_claim": false
+  },
+  "next_experiment": "open_L_edge_landscape_diag"
+}

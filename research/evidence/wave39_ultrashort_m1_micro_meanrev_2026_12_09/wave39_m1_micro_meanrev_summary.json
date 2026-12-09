@@ -1,0 +1,575 @@
+{
+  "tag": "WAVE39_U1_M1_MICRO_MEANREV_SUMMARY",
+  "ts_hk": "2026-12-09 20:36:29",
+  "tz": "Asia/Hong_Kong",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "status": "U1_M1_MICRO_MEANREV_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "upgrade_shiwan_claim": false,
+  "oil_mass": 0.0,
+  "account_usd_target": 1000.0,
+  "gate_n_is_min": 300,
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "reasons": [
+      "declared_scope_complete",
+      "no_m1_cache_force_fetch_false"
+    ],
+    "next": "open_U2_m5_break_scalp",
+    "forbid_post_hoc_grid_expand": true,
+    "best_x15": null
+  },
+  "screens": {
+    "n_declared": 32,
+    "n_scanned": 0,
+    "n_pass": 0,
+    "passers": [],
+    "rows": [
+      {
+        "symbol": "EURUSD",
+        "cell_id": "EURUSD-U1-M1-NOCACHE-0",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "EURUSD",
+        "cell_id": "EURUSD-U1-M1-NOCACHE-1",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "EURUSD",
+        "cell_id": "EURUSD-U1-M1-NOCACHE-2",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "EURUSD",
+        "cell_id": "EURUSD-U1-M1-NOCACHE-3",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "GBPUSD",
+        "cell_id": "GBPUSD-U1-M1-NOCACHE-4",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "GBPUSD",
+        "cell_id": "GBPUSD-U1-M1-NOCACHE-5",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "GBPUSD",
+        "cell_id": "GBPUSD-U1-M1-NOCACHE-6",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "GBPUSD",
+        "cell_id": "GBPUSD-U1-M1-NOCACHE-7",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "AUDUSD",
+        "cell_id": "AUDUSD-U1-M1-NOCACHE-8",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "AUDUSD",
+        "cell_id": "AUDUSD-U1-M1-NOCACHE-9",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "AUDUSD",
+        "cell_id": "AUDUSD-U1-M1-NOCACHE-10",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "AUDUSD",
+        "cell_id": "AUDUSD-U1-M1-NOCACHE-11",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "USDCHF",
+        "cell_id": "USDCHF-U1-M1-NOCACHE-12",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "USDCHF",
+        "cell_id": "USDCHF-U1-M1-NOCACHE-13",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "USDCHF",
+        "cell_id": "USDCHF-U1-M1-NOCACHE-14",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "USDCHF",
+        "cell_id": "USDCHF-U1-M1-NOCACHE-15",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "USDCAD",
+        "cell_id": "USDCAD-U1-M1-NOCACHE-16",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "USDCAD",
+        "cell_id": "USDCAD-U1-M1-NOCACHE-17",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "USDCAD",
+        "cell_id": "USDCAD-U1-M1-NOCACHE-18",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "USDCAD",
+        "cell_id": "USDCAD-U1-M1-NOCACHE-19",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "EURJPY",
+        "cell_id": "EURJPY-U1-M1-NOCACHE-20",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "EURJPY",
+        "cell_id": "EURJPY-U1-M1-NOCACHE-21",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "EURJPY",
+        "cell_id": "EURJPY-U1-M1-NOCACHE-22",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "EURJPY",
+        "cell_id": "EURJPY-U1-M1-NOCACHE-23",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "XAUUSD",
+        "cell_id": "XAUUSD-U1-M1-NOCACHE-24",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "XAUUSD",
+        "cell_id": "XAUUSD-U1-M1-NOCACHE-25",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "XAUUSD",
+        "cell_id": "XAUUSD-U1-M1-NOCACHE-26",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "XAUUSD",
+        "cell_id": "XAUUSD-U1-M1-NOCACHE-27",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "XAGUSD",
+        "cell_id": "XAGUSD-U1-M1-NOCACHE-28",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "XAGUSD",
+        "cell_id": "XAGUSD-U1-M1-NOCACHE-29",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "XAGUSD",
+        "cell_id": "XAGUSD-U1-M1-NOCACHE-30",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      },
+      {
+        "symbol": "XAGUSD",
+        "cell_id": "XAGUSD-U1-M1-NOCACHE-31",
+        "family": "m1-micro-meanrev",
+        "n_is": 0,
+        "n_oos": 0,
+        "e_r_is": 0.0,
+        "e_r_oos": 0.0,
+        "is_stable_pass": false,
+        "fail_reasons": [
+          "no_m1_cache_force_fetch_false"
+        ],
+        "scanned": false,
+        "feasibility_1000": null,
+        "oil_mass": 0.0
+      }
+    ]
+  },
+  "fold": {
+    "executed": false,
+    "note": "skipped: zero passers",
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "rows": [],
+    "best_x15": null
+  },
+  "headline": {
+    "status": "U1_M1_MICRO_MEANREV_FAMILY_EXHAUSTED_ZERO",
+    "success_claim": false,
+    "FAMILY_EXHAUSTED": true,
+    "n_pass": 0,
+    "best_x15": null,
+    "structural_blocker": "no_m1_cache_force_fetch_false"
+  },
+  "gates": {
+    "line_pass": false,
+    "joint_stress_pass": false,
+    "seal_core_pass": false,
+    "success_claim": false
+  },
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "prod_mdd_8pct_unchanged": true,
+    "oil_mass": 0.0,
+    "leverage_is_not_edge": true,
+    "force_fetch": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "handoff_id": "WAVE39-U2_M5_BREAK_SCALP-DESKTOP",
+  "ts_hk": "2026-12-09 20:36:45",
+  "status": "U2_M5_BREAK_SCALP_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "n_declared": 144,
+  "n_scanned": 144,
+  "n_pass": 0,
+  "best_x15": null,
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "reasons": [
+      "declared_scope_complete",
+      "zero_is_stable_passers"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": null,
+    "next": "open_U3_session_spread_gate",
+    "forbid_post_hoc_grid_expand": true
+  },
+  "structural_blocker": null,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

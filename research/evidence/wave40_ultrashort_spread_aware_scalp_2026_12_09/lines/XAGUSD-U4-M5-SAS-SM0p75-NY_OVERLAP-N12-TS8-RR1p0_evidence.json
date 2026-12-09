@@ -1,0 +1,66 @@
+{
+  "cell_id": "XAGUSD-U4-M5-SAS-SM0p75-NY_OVERLAP-N12-TS8-RR1p0",
+  "symbol": "XAGUSD",
+  "family": "spread-aware-scalp",
+  "n_is": 389,
+  "n_oos": 73,
+  "e_r_is": -0.1365694320718639,
+  "e_r_oos": -0.2005152540940811,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "e_is<=0 (-0.1366)",
+      "e_oos<=0 (-0.2005)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 0.643069306931386,
+    "risk_per_min_lot_usd_approx": 32.1534653465693,
+    "margin_per_min_lot_usd_approx": 0.5,
+    "risk_le_2pct": false,
+    "margin_le_50pct": true,
+    "feasible_1000": false,
+    "symbol": "XAGUSD",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 0.42462719224425216,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "4cb787a88cf40777c81b6aeb8d6605f1e2be0f62bc75330b2b9eb5b32ea76153",
+    "n": 100000,
+    "tf": "M5"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 40,
+  "experiment": "U4_SPREAD_AWARE_SCALP",
+  "oil_mass": 0.0,
+  "params": {
+    "donchian_n": 12,
+    "time_stop_bars": 8,
+    "rr_overlay": 1.0,
+    "atr_len": 14,
+    "stop_atr_mult": 1.5,
+    "side_mode": "both",
+    "max_per_day": 6,
+    "allow_hours": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "session_name": "ny_overlap",
+    "spread_mult": 0.75,
+    "spread_med_overall": 0.03,
+    "point": 0.001,
+    "stop_distance_price": null,
+    "take_distance_price": null
+  }
+}

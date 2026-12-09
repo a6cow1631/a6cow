@@ -1,0 +1,18 @@
+{
+  "tag": "WAVE30_SEALED_INDEX",
+  "ts_hk": "2026-12-09 04:51:35",
+  "out_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave30_sealed_2026_12_09",
+  "files": {
+    "calibration": "wave30_sealed_calibration.json",
+    "calibration_sha256": "086023cf4cd7cadd9bb4cf9535f802e1fd17ce4953aae268d8ba93fd3f8e2c4a",
+    "summary": "wave30_sealed_summary.json",
+    "summary_sha256": "d96cf31109f64ee71f02f8fd8384f414847fa15c484f6d3ba7548cd73d608669",
+    "handoff": "wave30_sealed_handoff.json",
+    "handoff_sha256": "34a2fd77a21878e3b21f8064eefe95a6b5534cfbefdfb75997a74345e5cc9619"
+  },
+  "status": "SEALED_FAIL_IS_OIL_DECAY_KNIFE_EDGE",
+  "sealed_success_claim": false,
+  "six_digit_claim": false,
+  "upgrade_shiwan_claim": false,
+  "ENABLE": false
+}

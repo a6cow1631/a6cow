@@ -1,0 +1,136 @@
+{
+  "handoff_id": "WAVE38-L-EDGE-LANDSCAPE-DIAG-DESKTOP",
+  "ts_hk": "2026-12-09 20:34:43",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "status": "L_EDGE_LANDSCAPE_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "oil_mass": 0.0,
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "reasons": [
+      "declared_scope_complete",
+      "zero_is_stable_passers"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": 15055.970885778228,
+    "n_seal": 0,
+    "next": "write_geometric_gap_update_jkl",
+    "forbid_post_hoc_grid_expand": true,
+    "forbid_gate_relaxation": true
+  },
+  "landscape": {
+    "n_scanned": 40,
+    "n_pass": 3,
+    "death_tag_counts": {
+      "pass": 3,
+      "cost_or_no_edge": 19,
+      "is_nonpos_cost": 6,
+      "oos_decay": 5,
+      "no_champ_on_neighbor": 4,
+      "knife_is": 3
+    },
+    "top_death_tags": [
+      [
+        "cost_or_no_edge",
+        19
+      ],
+      [
+        "is_nonpos_cost",
+        6
+      ],
+      [
+        "oos_decay",
+        5
+      ],
+      [
+        "no_champ_on_neighbor",
+        4
+      ],
+      [
+        "knife_is",
+        3
+      ]
+    ],
+    "by_rule": {
+      "champ_failfade": {
+        "scanned": 8,
+        "pass": 3
+      },
+      "atr_band_meanrev": {
+        "scanned": 8,
+        "pass": 0
+      },
+      "session_orb": {
+        "scanned": 8,
+        "pass": 0
+      },
+      "donchian_m15_n24": {
+        "scanned": 8,
+        "pass": 0
+      },
+      "donchian_h1_n55": {
+        "scanned": 8,
+        "pass": 0
+      }
+    },
+    "by_symbol": {
+      "EURUSD": {
+        "scanned": 5,
+        "pass": 1
+      },
+      "XAUUSD": {
+        "scanned": 5,
+        "pass": 1
+      },
+      "XAGUSD": {
+        "scanned": 5,
+        "pass": 1
+      },
+      "GBPUSD": {
+        "scanned": 5,
+        "pass": 0
+      },
+      "AUDUSD": {
+        "scanned": 5,
+        "pass": 0
+      },
+      "US30": {
+        "scanned": 5,
+        "pass": 0
+      },
+      "USTEC": {
+        "scanned": 5,
+        "pass": 0
+      },
+      "JP225": {
+        "scanned": 5,
+        "pass": 0
+      }
+    },
+    "conclusion_zh": "邊景觀：喺宣告市×規則卡上，IS 穩過閘＝3／40。有過閘線，按 §3.1 正式摺入（閘唔放寬）。",
+    "gates_relaxed": false
+  },
+  "n_scanned": 40,
+  "n_pass_new": 0,
+  "passers_new": [],
+  "fold": {
+    "executed": true,
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "best_x15": 15055.970885778228
+  },
+  "distance_summary_zh": "邊景觀：喺宣告市×規則卡上，IS 穩過閘＝3／40。有過閘線，按 §3.1 正式摺入（閘唔放寬）。 最佳×1.5≈15056。",
+  "gates": {
+    "line_pass": false,
+    "joint_stress_pass": false,
+    "seal_core_pass": false,
+    "oil_mass_zero": true,
+    "success_claim": false,
+    "upgrade_shiwan_claim": false,
+    "gates_relaxed": false
+  },
+  "next_experiment": "write_geometric_gap_update_jkl"
+}

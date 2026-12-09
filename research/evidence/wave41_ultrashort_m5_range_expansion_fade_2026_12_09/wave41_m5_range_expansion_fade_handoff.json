@@ -1,0 +1,25 @@
+{
+  "handoff_id": "WAVE41-U6_M5_RANGE_EXPANSION_FADE-DESKTOP",
+  "ts_hk": "2026-12-09 20:47:14",
+  "status": "U6_M5_RANGE_EXPANSION_FADE_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "n_declared": 64,
+  "n_scanned": 64,
+  "n_pass": 0,
+  "best_x15": null,
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "reasons": [
+      "declared_scope_complete",
+      "zero_is_stable_passers"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": null,
+    "next": "write_ultrashort_cost_gap_if_exhausted",
+    "forbid_post_hoc_grid_expand": true
+  },
+  "structural_blocker": null,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

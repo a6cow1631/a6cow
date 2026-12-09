@@ -1,0 +1,77 @@
+{
+  "tag": "WAVE40_ULTRASHORT_ROLLUP",
+  "ts_hk": "2026-12-09 20:42:05",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "account_usd_target": 1000.0,
+  "success_horizon": {
+    "base_usd": 1000.0,
+    "trading_days": 3,
+    "clock_hours_alt": 72,
+    "primary_eval": "cost_x1p5_path_median_mdd",
+    "leverage_is_not_edge": true,
+    "note": "Do not fabricate 3-day terminal via all-in leverage / VS<1"
+  },
+  "declared_n_lock": "C:\\workspace\\a6cow\\research\\evidence\\wave40_ultrashort_declared_n_lock_2026_12_09.json",
+  "m1_cache_manifest": "C:\\workspace\\a6cow\\research\\evidence\\wave40_ultrashort_m1_cache_2026_12_09\\m1_cache_manifest.json",
+  "families": {
+    "U1": {
+      "status": "U1_M1_MICRO_MEANREV_FAMILY_EXHAUSTED_ZERO",
+      "success_claim": false,
+      "FAMILY_EXHAUSTED": true,
+      "n_pass": 0,
+      "n_scanned": 384,
+      "n_declared": 384,
+      "best_x15": null,
+      "structural_blocker": null,
+      "e_is_distribution": {
+        "n": 384,
+        "min": -0.4598699763593288,
+        "max": -0.010918370281861588,
+        "median": -0.37858251742700927,
+        "p90": -0.08309547475505705,
+        "n_positive": 0,
+        "n_ge_floor_0p03": 0,
+        "gap_to_floor_from_best": 0.040918370281861585
+      }
+    },
+    "U4": {
+      "status": "U4_SPREAD_AWARE_SCALP_FAMILY_EXHAUSTED_ZERO",
+      "success_claim": false,
+      "FAMILY_EXHAUSTED": true,
+      "n_pass": 0,
+      "n_scanned": 288,
+      "n_declared": 288,
+      "best_x15": null,
+      "structural_blocker": null,
+      "e_is_distribution": {
+        "n": 288,
+        "min": -0.45909621397186073,
+        "max": 0.0,
+        "median": -0.15008527250414055,
+        "p90": 0.0,
+        "n_positive": 0,
+        "n_ge_floor_0p03": 0,
+        "gap_to_floor_from_best": 0.03
+      }
+    }
+  },
+  "ULTRASHORT_LINE_PAUSE": true,
+  "success_claim_any": false,
+  "cost_overlay": {
+    "n_symbols": 24,
+    "archived_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4",
+    "pinned_72ec1d04_present": false,
+    "note": "archived7_sha84905 overlay + wave32 live rows; pin 72ec1d04 ABSENT_ON_DISK"
+  },
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "prod_mdd_8pct_unchanged": true,
+    "leverage_is_not_edge": true,
+    "force_fetch": false,
+    "u2_u3_grids_unchanged": true
+  }
+}

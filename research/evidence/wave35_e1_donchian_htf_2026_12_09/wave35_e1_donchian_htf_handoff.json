@@ -1,0 +1,164 @@
+{
+  "handoff_id": "WAVE35-E1-DONCHIAN-HTF-DESKTOP",
+  "ts_hk": "2026-12-09 17:12:10",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "E1_DONCHIAN_HTF_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "upgrade_shiwan_claim": false,
+  "oil_mass": 0.0,
+  "search_scope": {
+    "experiment": "E1_donchian_htf",
+    "family": "donchian-trend-htf",
+    "not_families": [
+      "atr-band-meanrev",
+      "session-orb-continuation",
+      "oil-tilt",
+      "donchian-trend-m15-h1"
+    ],
+    "timeframes": [
+      "H4",
+      "D1"
+    ],
+    "source_bars": "cached M5 resample; force_fetch=false",
+    "symbols_valid": [
+      "EURUSD",
+      "GBPUSD",
+      "AUDUSD",
+      "USDCAD",
+      "USDCHF",
+      "EURJPY",
+      "EURGBP",
+      "EURCHF",
+      "AUDJPY",
+      "XAUUSD",
+      "XAGUSD",
+      "XCUUSD",
+      "US30",
+      "USTEC",
+      "US500",
+      "JP225",
+      "UK100",
+      "HK50",
+      "AUS200",
+      "BTCUSD",
+      "ETHUSD"
+    ],
+    "symbols_skipped": [
+      {
+        "symbol": "NZDUSD",
+        "reason": "no_a6cost_key"
+      }
+    ],
+    "oil_excluded": [
+      "USOIL",
+      "UKOIL",
+      "XNGUSD"
+    ],
+    "specs": [
+      {
+        "tf": "H4",
+        "minutes": 240,
+        "min_children": 12,
+        "donchian_n": 20,
+        "time_stop_bars": 14,
+        "rr": 2.0
+      },
+      {
+        "tf": "H4",
+        "minutes": 240,
+        "min_children": 12,
+        "donchian_n": 55,
+        "time_stop_bars": 20,
+        "rr": 2.0
+      },
+      {
+        "tf": "D1",
+        "minutes": 1440,
+        "min_children": 48,
+        "donchian_n": 20,
+        "time_stop_bars": 10,
+        "rr": 2.0
+      },
+      {
+        "tf": "D1",
+        "minutes": 1440,
+        "min_children": 48,
+        "donchian_n": 55,
+        "time_stop_bars": 20,
+        "rr": 2.0
+      },
+      {
+        "tf": "D1",
+        "minutes": 1440,
+        "min_children": 48,
+        "donchian_n": 100,
+        "time_stop_bars": 40,
+        "rr": 2.0
+      }
+    ],
+    "n_books_declared": 105,
+    "declared_scope_path": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e1_donchian_htf_2026_12_09\\declared_scope.json",
+    "gate": {
+      "n_is_min": 100,
+      "e_is_floor": 0.03,
+      "is_ratio_min": 0.6,
+      "oos_keep_min": 0.5
+    },
+    "stop_rule": "max(2*ATR, atr-matched cost floor)",
+    "take_rule": "RR=2.0 * stop",
+    "one_trade_per_utc_day": true,
+    "side_mode": "both",
+    "oil_mass": 0.0,
+    "oil_tilt_scale_search": false,
+    "process_micro_search": false,
+    "fold_only_if_gate_pass": true,
+    "fold_rank": "min(e_is,e_oos) then n_is; top 3"
+  },
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "reasons": [
+      "declared_scope_complete",
+      "zero_is_stable_passers"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": null,
+    "n_seal": 0,
+    "next": "open_E2_atr_expansion",
+    "forbid_post_hoc_grid_expand": true
+  },
+  "n_scanned": 105,
+  "n_pass": 0,
+  "n_skipped": 0,
+  "reason_tag_counts": {
+    "e_is_nonpos": 83,
+    "e_oos_nonpos": 86,
+    "n_is": 91,
+    "is_ratio": 15,
+    "oos_keep": 17,
+    "e_is_knife": 1
+  },
+  "passers": [],
+  "closest_nonpassers_not_admitted": [],
+  "fold": {
+    "executed": false,
+    "note": "skipped: zero IS-stable new books",
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "best_id": null,
+    "best_x15": null
+  },
+  "distance_summary_zh": "宣告範圍掃完：已掃 105／宣告 105；跑時跳過 0；IS 穩態新書=0。冇穩態 passer，所以冇摺入、冇聯合抗壓、冇日曆密封。success_claim=false。唔報十萬。唔造槓桿數字。",
+  "gates": {
+    "line_pass": false,
+    "joint_stress_pass": false,
+    "seal_core_pass": false,
+    "oil_mass_zero": true,
+    "success_claim": false,
+    "upgrade_shiwan_claim": false
+  },
+  "next_experiment": "open_E2_atr_expansion"
+}

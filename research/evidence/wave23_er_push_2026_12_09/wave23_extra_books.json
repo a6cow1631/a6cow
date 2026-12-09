@@ -1,0 +1,37 @@
+{
+  "ENABLE": false,
+  "results": [
+    {
+      "cell_id": "USOIL-FRANK-LONG-N12-N14-SHORT-K0-TS36",
+      "pass": false,
+      "n_is": 108,
+      "e_r_is": -0.06901821835929953,
+      "e_r_oos": -0.00017551557702880712,
+      "bars_sha": "c6ee2555c2c75a7f853a602bc05a6ada1842fede8b9283a2e3e336824a113758"
+    },
+    {
+      "cell_id": "USOIL-ASIA-LOND-LONG-NYSHORT-K0-TS72-RR2p5",
+      "pass": false,
+      "n_is": 151,
+      "e_r_is": -0.1913655265110947,
+      "e_r_oos": 0.10664219716536952,
+      "bars_sha": "c6ee2555c2c75a7f853a602bc05a6ada1842fede8b9283a2e3e336824a113758"
+    },
+    {
+      "cell_id": "HK50-ASIA-LONG-HANDOFF-SHORT-K0-TS72-RR2p5",
+      "pass": false,
+      "n_is": 131,
+      "e_r_is": -0.4034008092791553,
+      "e_r_oos": -0.34419530020075323,
+      "bars_sha": "d34b92536c562d677fd24c9076f79225a117f6538536450ea55215ba19f84439"
+    },
+    {
+      "cell_id": "XCUUSD-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+      "pass": false,
+      "n_is": 175,
+      "e_r_is": -0.3200149027301991,
+      "e_r_oos": -0.4748442063797476,
+      "bars_sha": "5b6fd46b6f110854a7756b6005858dd2f72f398cb67f4afaf30ae4b25e757347"
+    }
+  ]
+}

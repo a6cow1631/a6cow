@@ -1,0 +1,137 @@
+{
+  "experiment": "E3_xs_mom_fx",
+  "family": "xs-mom-fx-daily",
+  "ts_hk_declared": "2026-12-09 17:24:55",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "production_mdd_gate_unchanged": 0.08,
+  "expectation_ne_guarantee": true,
+  "source_bars": "cached M5 resample D1; force_fetch=false",
+  "upstream_e1": {
+    "status": "E1_DONCHIAN_HTF_FAMILY_EXHAUSTED_ZERO",
+    "declared_n": 105,
+    "n_pass": 0,
+    "forbid_post_hoc_e1_grid_expand": true
+  },
+  "upstream_e2": {
+    "status": "E2_ATR_EXPANSION_FAMILY_EXHAUSTED_ZERO",
+    "declared_n": 336,
+    "n_pass": 0,
+    "forbid_post_hoc_e2_grid_expand": true
+  },
+  "symbols_candidate_g10_fx": [
+    "EURUSD",
+    "GBPUSD",
+    "AUDUSD",
+    "USDCHF",
+    "USDCAD",
+    "EURJPY",
+    "EURGBP",
+    "AUDJPY"
+  ],
+  "oil_excluded": [
+    "USOIL",
+    "UKOIL",
+    "XNGUSD"
+  ],
+  "valid_symbols": [
+    "EURUSD",
+    "GBPUSD",
+    "AUDUSD",
+    "USDCHF",
+    "USDCAD",
+    "EURJPY",
+    "EURGBP",
+    "AUDJPY"
+  ],
+  "skipped_symbols": [],
+  "locked_constants_not_searched": {
+    "atr_len": 14,
+    "hold_days": 1,
+    "is_frac": 0.6666666666666666,
+    "cost_stress_mult": 1.5,
+    "equal_risk": true,
+    "weight": "1/(2k) per leg",
+    "risk_unit": "D1_ATR(14)"
+  },
+  "specs": [
+    {
+      "lookback": 5,
+      "top_k": 1,
+      "tf": "D1",
+      "hold_days": 1
+    },
+    {
+      "lookback": 5,
+      "top_k": 2,
+      "tf": "D1",
+      "hold_days": 1
+    },
+    {
+      "lookback": 10,
+      "top_k": 1,
+      "tf": "D1",
+      "hold_days": 1
+    },
+    {
+      "lookback": 10,
+      "top_k": 2,
+      "tf": "D1",
+      "hold_days": 1
+    },
+    {
+      "lookback": 20,
+      "top_k": 1,
+      "tf": "D1",
+      "hold_days": 1
+    },
+    {
+      "lookback": 20,
+      "top_k": 2,
+      "tf": "D1",
+      "hold_days": 1
+    }
+  ],
+  "declared_n": 6,
+  "n_books_built": 6,
+  "n_specs": 6,
+  "gate_line": {
+    "n_is_min": 100,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "n_is_definition": "IS portfolio day count",
+    "non_oil_primary": true
+  },
+  "fold": {
+    "rank": "min(e_is,e_oos) then n_is; top 3",
+    "plus_w33_stable3": true,
+    "process_frozen_w30": {
+      "deg": 0.33,
+      "tap": 0.3,
+      "floor": 0.28,
+      "risk": 0.05,
+      "scale": 0.87,
+      "vol_shrink": 1.0
+    },
+    "oil_mass": 0.0,
+    "no_process_micro_search": true
+  },
+  "success_claim_requires": [
+    "line_pass",
+    "joint_stress_pass",
+    "seal_core_pass",
+    "oil_mass=0"
+  ],
+  "family_stop": "plan §6.1; no post-hoc L/k/symbol add; no E1/E2 reopen",
+  "cell_ids": [
+    "XSMOM-FX-D1-L5-K1",
+    "XSMOM-FX-D1-L5-K2",
+    "XSMOM-FX-D1-L10-K1",
+    "XSMOM-FX-D1-L10-K2",
+    "XSMOM-FX-D1-L20-K1",
+    "XSMOM-FX-D1-L20-K2"
+  ]
+}
