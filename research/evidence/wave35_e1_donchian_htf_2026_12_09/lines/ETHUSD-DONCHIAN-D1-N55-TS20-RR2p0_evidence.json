@@ -1,0 +1,96 @@
+{
+  "hypothesis_id": "H-W35-E1-ETHUSD-DONCHIAN-D1-N55-TS20-RR2p0-20261209-DRAFT",
+  "symbol": "ETHUSD",
+  "cell_id": "ETHUSD-DONCHIAN-D1-N55-TS20-RR2p0",
+  "family": "donchian-trend-htf",
+  "runner": "donchian_trend",
+  "timeframe": "D1",
+  "spec": {
+    "tf": "D1",
+    "minutes": 1440,
+    "min_children": 48,
+    "donchian_n": 55,
+    "time_stop_bars": 20,
+    "rr": 2.0
+  },
+  "n_is": 4,
+  "n_oos": 10,
+  "e_r_is": 0.20377444667385997,
+  "e_r_oos": 0.6568018626509678,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": 0.20377444667385997,
+    "e_r_oos": 0.6568018626509678,
+    "n_is": 4,
+    "is_ratio": 0.31025254077598147,
+    "oos_keep": 3.223180694987611,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "n_is<100 (4)",
+      "IS≪OOS is_ratio=0.310<0.6"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "bars_n_resampled": 348,
+  "span_days": 347.0,
+  "is_frac": 0.6666666666666666,
+  "tpd_oos_measured": 0.08645533141210374,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "dc52c54ffa30e9e5ca8f1d5e43c60df94bb4aa535088ee586f665c266eb52b12",
+    "m5_n": 100000,
+    "m5_t0": 1766756100,
+    "m5_t1": 1796765400
+  },
+  "cost_stress_mult": 1.5,
+  "stop_rule": "max(2*ATR, atr_matched_cost_floor)",
+  "take_rule": "precommitted_rr * stop",
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_N_LT_100"
+  },
+  "params_used": {
+    "donchian_n": 55,
+    "time_stop_bars": 20,
+    "rr_overlay": 2.0,
+    "atr_len": 14,
+    "stop_atr_mult": 2.0,
+    "side_mode": "both",
+    "stop_distance_price": 24.73549549549551,
+    "take_distance_price": 49.47099099099102,
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.005946428571428575,
+      "local_atr_med": 98.05857142857154,
+      "stop_over_atr_eurusd": 0.2522522522522521,
+      "take_over_atr_eurusd": 0.4204204204204202,
+      "stop_atr_raw": 24.73549549549551,
+      "stop_floor_cost": 7.875000000000001,
+      "stop_distance_price": 24.73549549549551,
+      "take_distance_price": 41.22582582582585,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.0,
+      "take_after_rr": 49.47099099099102
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "ETHUSD",
+      "cost_rt_med": 1.1,
+      "cost_rt_stress_1x": 2.1,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 3.1500000000000004,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_DONCHIAN_HTF_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 35,
+  "experiment": "E1_donchian_htf",
+  "oil_mass": 0.0
+}
