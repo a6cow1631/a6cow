@@ -85,18 +85,19 @@ Wave41：離開放密 mean-rev，改掃稀疏爆發／急擴衰竭（G0 幾何�
 | G0 | `geometry-floor` | 3 日 2×／5×／10× 公開算術地板 | — | Wave41；**唔當過閘** |
 | U5 | `m1-impulse-burst` | M1 ATR／range 分位躍遷後順勢短持 | M1 | Wave41 **耗盡**（best e_is −0.080） |
 | U6 | `m5-range-expansion-fade` | M5 急擴後衰竭回歸（≠常駐 mean-rev） | M5 | Wave41 **耗盡**（best e_is −0.044） |
+| W42 | `demo-cost-calib` | Exness Demo 真成交／點差校準成本地板 | — | **完成**：測得≪a6×1.5；重評仍無 e_is≥0.03 → `ULTRASHORT_3D_INFEASIBLE_UNDER_MEASURED_COST=true` |
 
-停損：每族 § 搜盡；禁事後加格改舊族。連續耗盡 → 寫超短成本缺口（對齊 3 日地平線）。
+停損：每族 § 搜盡；禁事後加格改舊族。連續耗盡 → 寫超短成本缺口（對齊 3 日地平線）。**唔再盲加 TA 族**；Wave42 只校準成本。
 
 ---
 
 ## 交付
 
-- `research/evidence/wave41_ultrashort_*`（G0／U5／U6／rollup／cost-gap）  
-- `docs/strategy-research-wave41-*-2026-12-09.md`  
-- 更新本藍圖；缺口報告對齊 3 日地平線＋「未觀測邊」句  
-- PR → a6cow1631/a6cow  
-- **達標先報**；中途唔報成功
+- `research/evidence/wave42_ultrashort_demo_cost_calib_2026_12_09/`  
+- `docs/research-line-ultrashort-demo-cost-calib-2026-12-09.md`  
+- 缺口：`docs/research-line-ultrashort-cost-gap-wave42-2026-12-09.md`（兼更新主缺口）  
+- 前序：`research/evidence/wave41_ultrashort_*`；PR#29／#30  
+- **達標或校準結論齊先報**；中途唔報成功
 
 ---
 

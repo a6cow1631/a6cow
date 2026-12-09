@@ -1,14 +1,15 @@
 # 超短支線成本缺口報告 — $1000 × ≈3 交易日 — 2026-12-09
 
-整理時間：2026-12-09 20:50（香港時間 UTC+8）  
-性質：**ULTRASHORT_LINE_PAUSE** — ≠ 十萬、≠ ENABLE、≠ 已成 3 日  
-藍圖：`docs/research-line-ultrashort-hft-1000-2026-12-09.md` §3 日目標
+整理時間：2026-12-09 21:05（香港時間 UTC+8）  
+性質：**ULTRASHORT_LINE_PAUSE** ＋ **ULTRASHORT_3D_INFEASIBLE_UNDER_MEASURED_COST** — ≠ 十萬、≠ ENABLE、≠ 已成 3 日、≠ 放棄產品線  
+藍圖：`docs/research-line-ultrashort-hft-1000-2026-12-09.md` §3 日目標  
+Wave42 校準：`docs/research-line-ultrashort-demo-cost-calib-2026-12-09.md`
 
 ---
 
 ## 一句
 
-**密集 mean-rev（U1／U4）同稀疏爆發／急擴衰竭（U5／U6）喺 a6cost×1.5 下皆未交出 IS 穩正邊。G0 寫死：稀疏 2 單／日 × 2% 風險要 ≈6.5R／筆先有機會 3 日 2×——觀測最佳仍全負。喺測得成本下，3 日大幅增值幾何上需要未觀測到嘅邊；唔係槓桿不足。`success_claim=false`。**
+**密集 mean-rev（U1／U4）同稀疏爆發／急擴衰竭（U5／U6）喺 a6cost×1.5 下皆未交出 IS 穩正邊。Wave42：Demo 真成本中位 ≈ a6×1.5×0.38；校準重評後最近 e_is＝0.0273 仍 <0.03。G0：稀疏 2 單／日 × 2% 要 ≈6.5R／筆先有機會 3 日 2×。喺測得零售成本下，3 日大幅增值仍需未觀測邊。`ULTRASHORT_3D_INFEASIBLE_UNDER_MEASURED_COST=true`。`success_claim=false`。**
 
 ---
 
@@ -58,13 +59,27 @@ U6：XAU／US30／USTEC／EUR；先要 expansion 觸發先 fade。
 
 ---
 
+## Wave42 Demo 成本校準（更新）
+
+| 項 | 值 |
+|---|---|
+| 測得／(a6×1.5) 中位 | ≈0.38（五 G-DEMO 鍵皆明顯低於） |
+| 校準後最佳 e_is | JP225 U1 **0.0273**（仍 <0.03） |
+| 過閘 | **0** |
+| 旗 | `ULTRASHORT_3D_INFEASIBLE_UNDER_MEASURED_COST=true` |
+
+細節：`docs/research-line-ultrashort-demo-cost-calib-2026-12-09.md`；`docs/research-line-ultrashort-cost-gap-wave42-2026-12-09.md`。
+
+---
+
 ## 解讀
 
-**喺測得 a6cost×1.5 下，3 日大幅增值是否幾何上需要未觀測到嘅邊？→ 是。**  
-觀測到嘅最佳 e_is 全 ≤0；G0 顯示稀疏厚邊需求遠高過線閘地板。加槓桿只放大波動／爆倉，唔製造期望。禁造假數。
+**喺測得零售成本（校準後）下，3 日大幅增值是否幾何上需要未觀測到嘅邊？→ 是。**  
+a6×1.5 確偏嚴，但換測得地板後最佳仍欠線閘；G0 稀疏厚邊需求遠高過 0.03。加槓桿只放大波動／爆倉，唔製造期望。禁造假數。**唔再盲加 TA 族。**
 
 前序 Wave39：U2／U3 成本後全負。
 
-`ULTRASHORT_LINE_PAUSE=true`。證據：`research/evidence/wave41_ultrashort_*`（兼 wave40／39）。
+`ULTRASHORT_LINE_PAUSE=true`。`ULTRASHORT_3D_INFEASIBLE_UNDER_MEASURED_COST=true`（研究旗 ≠ 放棄產品線）。  
+證據：`research/evidence/wave42_ultrashort_demo_cost_calib_2026_12_09/`（兼 wave41／40／39）。
 
 *完。*
