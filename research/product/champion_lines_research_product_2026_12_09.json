@@ -1,0 +1,39 @@
+{
+  "file": "champion_lines_research_product_2026_12_09",
+  "ts_hk": "2026-12-09 12:58:00",
+  "note_zh": "產品線 RESEARCH_PRODUCT 標記；≠ ENABLE；唔改生產 8%",
+  "RESEARCH_PRODUCT": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "knobs_generation": "g_11_14_locked_2026_12_09",
+  "product_champion_lines": [
+    {
+      "symbol": "EURUSD",
+      "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+      "RESEARCH_PRODUCT": true
+    },
+    {
+      "symbol": "XAUUSD",
+      "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+      "RESEARCH_PRODUCT": true
+    },
+    {
+      "symbol": "XAGUSD",
+      "cell_id": "XAGUSD-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+      "RESEARCH_PRODUCT": true
+    }
+  ],
+  "g1114_retained_not_product": [
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-K0p15-TS120-SS1p25-RR1p800-AFNA",
+      "RESEARCH_PRODUCT": false
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-FRANK-LONG-N12-N14-SHORT-K0-ATRSTOP",
+      "RESEARCH_PRODUCT": false
+    }
+  ],
+  "lock_ref": "research/product/product_line_stable_lock_2026_12_09.json"
+}
