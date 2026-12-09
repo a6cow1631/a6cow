@@ -1,0 +1,73 @@
+{
+  "hypothesis_id": "H-W32-US30-MEANREV-NY-Z1p5-M48-TS96-RR2p5-20261209-DRAFT",
+  "symbol": "US30",
+  "cell_id": "US30-MEANREV-NY-Z1p5-M48-TS96-RR2p5",
+  "family": "atr-band-meanrev",
+  "runner": "atr_band_meanrev",
+  "n_is": 243,
+  "n_oos": 122,
+  "e_r_is": -0.09282598588841501,
+  "e_r_oos": -0.04143300284688078,
+  "pf_stress_is": 0.8623065295150643,
+  "pf_stress_oos": 0.9336379831685626,
+  "bars_n": 100000,
+  "bars_sha256": "6b65e152e26b4458badc699205393df34766487e6e22b970c7db6380f84a9ae0",
+  "cost_stress_mult": 1.5,
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_AND_OOS_E_R_STRESS_LE_0",
+    "candidate_pass": false
+  },
+  "params_used": {
+    "atr_len": 14,
+    "mid_len": 48,
+    "z_k": 1.5,
+    "stop_atr_mult": 1.0,
+    "side_mode": "both",
+    "signal_hours": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "stop_distance_price": 124.00990099027737,
+    "take_distance_price": 310.02475247569345,
+    "time_stop_bars": 96,
+    "rr_overlay": 2.5,
+    "stop_rule": "ATR_MATCHED_EURUSD_WAVE10_THEN_RR_2p5",
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.0002885714285714158,
+      "local_atr_med": 23.857142857176118,
+      "stop_over_atr_eurusd": 5.198019801980427,
+      "take_over_atr_eurusd": 8.663366336634047,
+      "stop_atr_raw": 124.00990099027737,
+      "stop_floor_cost": 14.625,
+      "stop_distance_price": 124.00990099027737,
+      "take_distance_price": 206.683168317129,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.5,
+      "take_after_rr": 310.02475247569345
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "US30",
+      "cost_rt_med": 2.6,
+      "cost_rt_stress_1x": 3.9000000000000004,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 5.8500000000000005,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "is_oos_formal_gate_opened": false,
+  "g_11_14_pass": false,
+  "kind": "COARSE_WF_IS_OOS_ROUGH_CUT_NOT_SEALED",
+  "wave": 32,
+  "non_usoil": true
+}

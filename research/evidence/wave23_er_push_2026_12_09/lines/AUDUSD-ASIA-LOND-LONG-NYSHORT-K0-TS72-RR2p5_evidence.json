@@ -1,0 +1,121 @@
+{
+  "hypothesis_id": "H-W23-AUDUSD-ASIA-LOND-LONG-NYSHORT-K0-TS72-RR2p5-20261209-DRAFT",
+  "symbol": "AUDUSD",
+  "cell_id": "AUDUSD-ASIA-LOND-LONG-NYSHORT-K0-TS72-RR2p5",
+  "runner": "gbp_frank_lond_long_ny_short_k0",
+  "n_is": 207,
+  "n_oos": 91,
+  "e_r_is": -0.16364358561461873,
+  "e_r_oos": -0.31418803418806224,
+  "pf_stress_is": 0.6981144100753386,
+  "pf_stress_oos": 0.4395675761296922,
+  "bars_n": 100000,
+  "bars_sha256": "4edd6efb3f592411fb8360b42195e581113d78e7d24b38f23fca4edd2585152a",
+  "cost_stress_mult": 1.5,
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_AND_OOS_E_R_STRESS_LE_0",
+    "candidate_pass": false
+  },
+  "params_used": {
+    "k_beyond_atr": 0.0,
+    "atr_len": 14,
+    "stop_distance_price": 0.0012252475247515318,
+    "take_distance_price": 0.0030631188118788294,
+    "time_stop_bars": 72,
+    "rr_overlay": 2.5,
+    "morning_side_mode": "long",
+    "ny_side_mode": "short",
+    "morning_sessions": [
+      "FRANK",
+      "LOND"
+    ],
+    "ny_geometries": [
+      [
+        [
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ]
+      ],
+      [
+        [
+          10,
+          11,
+          12,
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ]
+      ],
+      [
+        [
+          14,
+          15,
+          16
+        ],
+        [
+          17
+        ],
+        [
+          18
+        ]
+      ],
+      [
+        [
+          13,
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    ],
+    "stop_rule": "ATR_MATCHED_THEN_RR_2p5",
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.0002885714285712889,
+      "local_atr_med": 0.00023571428571399013,
+      "stop_over_atr_eurusd": 5.1980198019827135,
+      "take_over_atr_eurusd": 8.663366336637857,
+      "stop_atr_raw": 0.0012252475247515318,
+      "stop_floor_cost": 0.00075,
+      "stop_distance_price": 0.0012252475247515318,
+      "take_distance_price": 0.00204207920791922,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.5,
+      "take_after_rr": 0.0030631188118788294
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "AUDUSD",
+      "cost_rt_med": 0.00011,
+      "cost_rt_stress_1x": 0.0002,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 0.00030000000000000003,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "is_oos_formal_gate_opened": false,
+  "g_11_14_pass": false,
+  "kind": "COARSE_WF_IS_OOS_ROUGH_CUT_NOT_SEALED"
+}

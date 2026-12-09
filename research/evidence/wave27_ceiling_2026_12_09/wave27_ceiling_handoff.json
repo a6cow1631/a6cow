@@ -1,0 +1,160 @@
+{
+  "handoff_id": "WAVE27-CEILING-DESKTOP",
+  "ts_hk": "2026-12-09 03:29:46",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "SUCCESS_LEVER_PROVEN",
+  "success_claim": true,
+  "wave26_pin": {
+    "id": "EQ7_FAILFADE_PLUS_MEANREV__STACK_DEG0p35_TAP0p50",
+    "p": 0.33266666666666667,
+    "p50": 35761.410413410515
+  },
+  "best": {
+    "id": "EQ7_FAILFADE_PLUS_MEANREV__MICRO_DEG0p32_TAP0p40_FL0p25__R0p05_S2p0",
+    "kind": "risk_curve",
+    "p_hit_100k": 0.4266666666666667,
+    "final_p50": 54162.422270974435,
+    "p_hard_stop": 0.19666666666666666,
+    "mdd_degrade_frac": 0.32,
+    "risk_taper_start_frac": 0.4,
+    "risk_taper_floor": 0.25,
+    "base_risk": 0.05,
+    "max_scale": 2.0,
+    "scheme_id": "EQ7_FAILFADE_PLUS_MEANREV"
+  },
+  "next_lever_proven": {
+    "kind": "risk_curve_down",
+    "id": "EQ7_FAILFADE_PLUS_MEANREV__MICRO_DEG0p32_TAP0p40_FL0p25__R0p05_S2p0",
+    "scheme_id": "EQ7_FAILFADE_PLUS_MEANREV",
+    "under_40pct": {
+      "p_hit_100k": 0.4266666666666667,
+      "final_p10": 15036.918890552599,
+      "final_p50": 54162.422270974435,
+      "p_hard_stop": 0.19666666666666666,
+      "mdd_degrade_frac": 0.32,
+      "risk_taper_start_frac": 0.4,
+      "risk_taper_floor": 0.25,
+      "base_risk": 0.05,
+      "max_scale": 2.0,
+      "vol_shrink": 1.0,
+      "combo_e_r_oos": 0.06656951085015303
+    },
+    "vs_w26_pin": {
+      "pin_p": 0.33266666666666667,
+      "pin_p50": 35761.410413410515,
+      "delta_p": 0.09400000000000003,
+      "delta_p50": 18401.01185756392
+    },
+    "vs_this_run_w26_reconfirm": {
+      "p": 0.30366666666666664,
+      "p50": 33441.44830764344,
+      "delta_p": 0.12300000000000005,
+      "delta_p50": 20720.973963330995
+    },
+    "seed_stability": {
+      "n_seeds": 5,
+      "rows": [
+        {
+          "seed": 2026211928,
+          "p_hit_100k": 0.4236666666666667,
+          "final_p50": 53811.997455528224,
+          "p_hard_stop": 0.20466666666666666
+        },
+        {
+          "seed": 2026212928,
+          "p_hit_100k": 0.43283333333333335,
+          "final_p50": 57236.65438226795,
+          "p_hard_stop": 0.19466666666666665
+        },
+        {
+          "seed": 2026213928,
+          "p_hit_100k": 0.43133333333333335,
+          "final_p50": 56364.356851813995,
+          "p_hard_stop": 0.19216666666666668
+        },
+        {
+          "seed": 2026214928,
+          "p_hit_100k": 0.437,
+          "final_p50": 56800.603598424714,
+          "p_hard_stop": 0.18983333333333333
+        },
+        {
+          "seed": 2026215928,
+          "p_hit_100k": 0.434,
+          "final_p50": 55859.85160004734,
+          "p_hard_stop": 0.19216666666666668
+        }
+      ],
+      "p_mean": 0.4317666666666667,
+      "p_std": 0.004456705310228863,
+      "p50_mean": 56014.69277761644,
+      "p50_std": 1192.3886462484252,
+      "all_beat_w26_pin": true,
+      "all_beat_this_w26_reconfirm": true
+    }
+  },
+  "measured_edges": {
+    "failfade": {
+      "id": "USOIL_FAILFADE_W23",
+      "cell_id": "USOIL-CONTROL-FAILFADE-UKFIX-TS72-RR2p5",
+      "e_r_oos": 0.10499992169754892,
+      "e_r_is": 0.029509659546519268,
+      "n_is": 145,
+      "source": "wave25_control_reconfirm",
+      "family": "failfade-ukfix",
+      "measured": true,
+      "evidence_sha256": "cb3c5bfc9789aea3e3e5f32ad6a3be8d16f620227e5bf4e86982bcd5839e80fa"
+    },
+    "ts96": {
+      "id": "USOIL_FAILFADE_TS96_W24",
+      "cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS96-RR2p5",
+      "e_r_oos": 0.19469548195123143,
+      "e_r_is": 0.03574843867702107,
+      "n_is": 145,
+      "source": "wave24_bar_wf",
+      "family": "failfade-ukfix-ts96",
+      "measured": true,
+      "evidence_sha256": "a9d33c9c60d415800e181c79f8e4bc86a73f8d578e220d6427724fd855a2c683",
+      "note": "W24 line lift; pack failed under default degrade — retest under early_degrade"
+    },
+    "best_meanrev": {
+      "id": "MEANREV_USOIL-MEANREV-LOND-Z2-M48-TS72-RR2p5",
+      "cell_id": "USOIL-MEANREV-LOND-Z2-M48-TS72-RR2p5",
+      "e_r_oos": 0.16188762268167078,
+      "e_r_is": 0.03227004469034147,
+      "n_is": 243,
+      "source": "wave25_bar_wf",
+      "family": "atr-band-meanrev",
+      "measured": true,
+      "evidence_sha256": "4d04d11908a2288e76ba7cca21781461f3f62f883ed47cde0696ac826a4025e9"
+    },
+    "meanrev_passers": [
+      {
+        "id": "MEANREV_USOIL-MEANREV-LOND-Z2-M48-TS72-RR2p5",
+        "cell_id": "USOIL-MEANREV-LOND-Z2-M48-TS72-RR2p5",
+        "e_r_oos": 0.16188762268167078,
+        "e_r_is": 0.03227004469034147,
+        "n_is": 243,
+        "source": "wave25_bar_wf",
+        "family": "atr-band-meanrev",
+        "measured": true,
+        "evidence_sha256": "4d04d11908a2288e76ba7cca21781461f3f62f883ed47cde0696ac826a4025e9"
+      },
+      {
+        "id": "MEANREV_USOIL-MEANREV-LOND-Z1p5-M96-TS48-RR2",
+        "cell_id": "USOIL-MEANREV-LOND-Z1p5-M96-TS48-RR2",
+        "e_r_oos": 0.10264631568088033,
+        "e_r_is": 0.03186595270278919,
+        "n_is": 244,
+        "source": "wave25_bar_wf",
+        "family": "atr-band-meanrev",
+        "measured": true,
+        "evidence_sha256": "3b0ead66a7d16ff304564f5f560efb9f95c504e3bd68c58b8b197c4581e1d480"
+      }
+    ]
+  },
+  "one_liner_zh": "Wave27：對照 W26 針 `EQ7_FAILFADE_PLUS_MEANREV__STACK_DEG0p35_TAP0p50` P≈33.3%/p50≈35761（5-seed mean P≈32.2%）。 更大槓桿：risk_curve_down `EQ7_FAILFADE_PLUS_MEANREV__MICRO_DEG0p32_TAP0p40_FL0p25__R0p05_S2p0` → P≈42.7%、p50≈54162（ΔP +9.4%／Δp50 +18401）。 中位仍遠未 100k。唔改生產 8%。ENABLE=false。期望≠保證。"
+}

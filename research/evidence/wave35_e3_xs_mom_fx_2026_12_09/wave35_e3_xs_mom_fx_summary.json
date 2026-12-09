@@ -1,0 +1,576 @@
+{
+  "tag": "WAVE35_E3_XS_MOM_FX_SUMMARY",
+  "claim_id": "WAVE35-E3-XS-MOM-FX-V1",
+  "ts_hk": "2026-12-09 17:24:55",
+  "tz": "Asia/Hong_Kong",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "expectation_ne_guarantee": true,
+  "status": "E3_XS_MOM_FX_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "upgrade_shiwan_claim": false,
+  "six_digit_claim": false,
+  "oil_mass": 0.0,
+  "n_paths_note": "run_mc_cell uses wave25 N_PATHS=6000",
+  "search_scope": {
+    "experiment": "E3_xs_mom_fx",
+    "family": "xs-mom-fx-daily",
+    "not_families": [
+      "atr-band-meanrev",
+      "session-orb-continuation",
+      "oil-tilt",
+      "donchian-trend-htf",
+      "atr-expansion-breakout"
+    ],
+    "timeframes": [
+      "D1"
+    ],
+    "source_bars": "cached M5 resample D1; force_fetch=false",
+    "symbols_valid": [
+      "EURUSD",
+      "GBPUSD",
+      "AUDUSD",
+      "USDCHF",
+      "USDCAD",
+      "EURJPY",
+      "EURGBP",
+      "AUDJPY"
+    ],
+    "symbols_skipped": [],
+    "oil_excluded": [
+      "USOIL",
+      "UKOIL",
+      "XNGUSD"
+    ],
+    "specs": [
+      {
+        "lookback": 5,
+        "top_k": 1,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 5,
+        "top_k": 2,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 10,
+        "top_k": 1,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 10,
+        "top_k": 2,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 20,
+        "top_k": 1,
+        "tf": "D1",
+        "hold_days": 1
+      },
+      {
+        "lookback": 20,
+        "top_k": 2,
+        "tf": "D1",
+        "hold_days": 1
+      }
+    ],
+    "n_books_declared": 6,
+    "declared_scope_path": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e3_xs_mom_fx_2026_12_09\\declared_scope.json",
+    "locked_constants_not_searched": {
+      "atr_len": 14,
+      "hold_days": 1,
+      "is_frac": 0.6666666666666666,
+      "cost_stress_mult": 1.5,
+      "equal_risk": true,
+      "risk_unit": "D1_ATR(14)"
+    },
+    "gate": {
+      "n_is_min": 100,
+      "e_is_floor": 0.03,
+      "is_ratio_min": 0.6,
+      "oos_keep_min": 0.5,
+      "n_is_definition": "IS portfolio day count"
+    },
+    "oil_mass": 0.0,
+    "oil_tilt_scale_search": false,
+    "process_micro_search": false,
+    "fold_only_if_gate_pass": true,
+    "fold_rank": "min(e_is,e_oos) then n_is; top 3",
+    "forbid_post_hoc_e1_e2_grid_expand": true
+  },
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "RESEARCH_LINE_PAUSE": true,
+    "reasons": [
+      "declared_scope_complete",
+      "zero_is_stable_passers",
+      "consecutive_3_families_exhausted_e1_e2_e3"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": null,
+    "n_seal": 0,
+    "next": "RESEARCH_LINE_PAUSE_open_family_D_mtf_confirm_only_after_user_ticket",
+    "suggested_next_family_if_resume": "mtf-confirm",
+    "forbid_post_hoc_grid_expand": true,
+    "forbid_post_hoc_e1_e2_grid_expand": true
+  },
+  "panel_meta": {
+    "n_days": 348,
+    "symbols": [
+      "AUDJPY",
+      "AUDUSD",
+      "EURGBP",
+      "EURJPY",
+      "EURUSD",
+      "GBPUSD",
+      "USDCAD",
+      "USDCHF"
+    ],
+    "cost_rt": {
+      "EURUSD": 0.00027,
+      "GBPUSD": 0.00033,
+      "AUDUSD": 0.00030000000000000003,
+      "USDCHF": 0.00042,
+      "USDCAD": 0.0007245000000000001,
+      "EURJPY": 0.1512,
+      "EURGBP": 0.001134,
+      "AUDJPY": 0.14175
+    },
+    "m5": {
+      "EURUSD": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "72c380b70cce2b826130f11827afe3077942ccb5eb4f1633cf9c3c79513c5bf1",
+        "m5_n": 100000,
+        "m5_t0": 1754445600,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "GBPUSD": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "117f030564889047b89adc7790a5590dee5ad0b08f979db1e74df9abe7c43317",
+        "m5_n": 100000,
+        "m5_t0": 1754427000,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "AUDUSD": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "7d0b8b87fa7d0e011b1bf8b6898d591737755ae7fe23a065d62de506d0cf4882",
+        "m5_n": 100000,
+        "m5_t0": 1754447400,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "USDCHF": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "275b9a779aa3d05e31e4112e79107c890f382c3facc0ba05c66fe47f395e447a",
+        "m5_n": 100000,
+        "m5_t0": 1754440200,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "USDCAD": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "61d62b792b002b4dcd0f5747dca31883e7b143c95731c428c5fd1d612beb09e8",
+        "m5_n": 100000,
+        "m5_t0": 1754451000,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "EURJPY": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "9cabf9f0fb016c3676be2b41b0f514caf8e22bfc6b111c4cfba2169aedcdf308",
+        "m5_n": 100000,
+        "m5_t0": 1754442300,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "EURGBP": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "fea55a5176e52aa61db7b55d79a279f4c5e76075d30c25658a0a42cde561322e",
+        "m5_n": 100000,
+        "m5_t0": 1754442900,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "AUDJPY": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "7c251dccfd9b2a95ad26db167e99d481bfdf39a93077de16c6bb7fc5d5446f89",
+        "m5_n": 100000,
+        "m5_t0": 1754401200,
+        "m5_t1": 1796765400,
+        "d1_n": 349
+      }
+    }
+  },
+  "screens": {
+    "n_declared": 6,
+    "n_scanned": 6,
+    "n_skipped": 0,
+    "n_pass": 0,
+    "reason_tag_counts": {
+      "e_is_nonpos": 6,
+      "e_oos_nonpos": 6
+    },
+    "passers": [],
+    "closest_nonpassers_not_admitted": [],
+    "rows": [
+      {
+        "cell_id": "XSMOM-FX-D1-L5-K1",
+        "family": "xs-mom-fx-daily",
+        "timeframe": "D1",
+        "lookback": 5,
+        "top_k": 1,
+        "symbols": [
+          "EURUSD",
+          "GBPUSD",
+          "AUDUSD",
+          "USDCHF",
+          "USDCAD",
+          "EURJPY",
+          "EURGBP",
+          "AUDJPY"
+        ],
+        "n_is": 222,
+        "n_oos": 112,
+        "e_r_is": -0.1310599657727816,
+        "e_r_oos": -0.057336239348005434,
+        "is_stable_pass": false,
+        "is_ratio": null,
+        "oos_keep": null,
+        "fail_reasons": [
+          "e_is<=0 (-0.1311)",
+          "e_oos<=0 (-0.0573)"
+        ],
+        "reason_tags": [
+          "e_is_nonpos",
+          "e_oos_nonpos"
+        ],
+        "span_days": 348.0,
+        "tpd_oos_measured": 1.0,
+        "n_portfolio_days": 334,
+        "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e3_xs_mom_fx_2026_12_09\\lines\\XSMOM-FX-D1-L5-K1_evidence.json",
+        "evidence_sha256": "004e0b220ad47c514d684448bb17f521e871d4dadc93143a094ba6f7ac755c84",
+        "scanned": true,
+        "oil": false,
+        "oil_mass": 0.0,
+        "source": "wave35_e3_xs_mom_fx_panel"
+      },
+      {
+        "cell_id": "XSMOM-FX-D1-L5-K2",
+        "family": "xs-mom-fx-daily",
+        "timeframe": "D1",
+        "lookback": 5,
+        "top_k": 2,
+        "symbols": [
+          "EURUSD",
+          "GBPUSD",
+          "AUDUSD",
+          "USDCHF",
+          "USDCAD",
+          "EURJPY",
+          "EURGBP",
+          "AUDJPY"
+        ],
+        "n_is": 222,
+        "n_oos": 112,
+        "e_r_is": -0.12047349133260335,
+        "e_r_oos": -0.08366284521062219,
+        "is_stable_pass": false,
+        "is_ratio": null,
+        "oos_keep": null,
+        "fail_reasons": [
+          "e_is<=0 (-0.1205)",
+          "e_oos<=0 (-0.0837)"
+        ],
+        "reason_tags": [
+          "e_is_nonpos",
+          "e_oos_nonpos"
+        ],
+        "span_days": 348.0,
+        "tpd_oos_measured": 1.0,
+        "n_portfolio_days": 334,
+        "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e3_xs_mom_fx_2026_12_09\\lines\\XSMOM-FX-D1-L5-K2_evidence.json",
+        "evidence_sha256": "db0d0b580a181176e2a9029495793c10e54dfeb24853decc0fa06e98a39762cc",
+        "scanned": true,
+        "oil": false,
+        "oil_mass": 0.0,
+        "source": "wave35_e3_xs_mom_fx_panel"
+      },
+      {
+        "cell_id": "XSMOM-FX-D1-L10-K1",
+        "family": "xs-mom-fx-daily",
+        "timeframe": "D1",
+        "lookback": 10,
+        "top_k": 1,
+        "symbols": [
+          "EURUSD",
+          "GBPUSD",
+          "AUDUSD",
+          "USDCHF",
+          "USDCAD",
+          "EURJPY",
+          "EURGBP",
+          "AUDJPY"
+        ],
+        "n_is": 222,
+        "n_oos": 112,
+        "e_r_is": -0.15730885205977282,
+        "e_r_oos": -0.05891878513036007,
+        "is_stable_pass": false,
+        "is_ratio": null,
+        "oos_keep": null,
+        "fail_reasons": [
+          "e_is<=0 (-0.1573)",
+          "e_oos<=0 (-0.0589)"
+        ],
+        "reason_tags": [
+          "e_is_nonpos",
+          "e_oos_nonpos"
+        ],
+        "span_days": 348.0,
+        "tpd_oos_measured": 1.0,
+        "n_portfolio_days": 334,
+        "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e3_xs_mom_fx_2026_12_09\\lines\\XSMOM-FX-D1-L10-K1_evidence.json",
+        "evidence_sha256": "b571993076274fbfae80298afb42fcb57999f899527c898716a0e66fc5c4e8ee",
+        "scanned": true,
+        "oil": false,
+        "oil_mass": 0.0,
+        "source": "wave35_e3_xs_mom_fx_panel"
+      },
+      {
+        "cell_id": "XSMOM-FX-D1-L10-K2",
+        "family": "xs-mom-fx-daily",
+        "timeframe": "D1",
+        "lookback": 10,
+        "top_k": 2,
+        "symbols": [
+          "EURUSD",
+          "GBPUSD",
+          "AUDUSD",
+          "USDCHF",
+          "USDCAD",
+          "EURJPY",
+          "EURGBP",
+          "AUDJPY"
+        ],
+        "n_is": 222,
+        "n_oos": 112,
+        "e_r_is": -0.15789394953355804,
+        "e_r_oos": -0.10861544906011908,
+        "is_stable_pass": false,
+        "is_ratio": null,
+        "oos_keep": null,
+        "fail_reasons": [
+          "e_is<=0 (-0.1579)",
+          "e_oos<=0 (-0.1086)"
+        ],
+        "reason_tags": [
+          "e_is_nonpos",
+          "e_oos_nonpos"
+        ],
+        "span_days": 348.0,
+        "tpd_oos_measured": 1.0,
+        "n_portfolio_days": 334,
+        "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e3_xs_mom_fx_2026_12_09\\lines\\XSMOM-FX-D1-L10-K2_evidence.json",
+        "evidence_sha256": "718b03ab9508054cda87792520ecf67c7253d3cbc02675a941caa8416391b028",
+        "scanned": true,
+        "oil": false,
+        "oil_mass": 0.0,
+        "source": "wave35_e3_xs_mom_fx_panel"
+      },
+      {
+        "cell_id": "XSMOM-FX-D1-L20-K1",
+        "family": "xs-mom-fx-daily",
+        "timeframe": "D1",
+        "lookback": 20,
+        "top_k": 1,
+        "symbols": [
+          "EURUSD",
+          "GBPUSD",
+          "AUDUSD",
+          "USDCHF",
+          "USDCAD",
+          "EURJPY",
+          "EURGBP",
+          "AUDJPY"
+        ],
+        "n_is": 218,
+        "n_oos": 109,
+        "e_r_is": -0.08701070420370687,
+        "e_r_oos": -0.18072158360980745,
+        "is_stable_pass": false,
+        "is_ratio": null,
+        "oos_keep": null,
+        "fail_reasons": [
+          "e_is<=0 (-0.0870)",
+          "e_oos<=0 (-0.1807)"
+        ],
+        "reason_tags": [
+          "e_is_nonpos",
+          "e_oos_nonpos"
+        ],
+        "span_days": 348.0,
+        "tpd_oos_measured": 1.0,
+        "n_portfolio_days": 327,
+        "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e3_xs_mom_fx_2026_12_09\\lines\\XSMOM-FX-D1-L20-K1_evidence.json",
+        "evidence_sha256": "f32bf9464473def6dcbd6e048527ab9ad98f8193c9acce4a87c76dddeab172cd",
+        "scanned": true,
+        "oil": false,
+        "oil_mass": 0.0,
+        "source": "wave35_e3_xs_mom_fx_panel"
+      },
+      {
+        "cell_id": "XSMOM-FX-D1-L20-K2",
+        "family": "xs-mom-fx-daily",
+        "timeframe": "D1",
+        "lookback": 20,
+        "top_k": 2,
+        "symbols": [
+          "EURUSD",
+          "GBPUSD",
+          "AUDUSD",
+          "USDCHF",
+          "USDCAD",
+          "EURJPY",
+          "EURGBP",
+          "AUDJPY"
+        ],
+        "n_is": 218,
+        "n_oos": 109,
+        "e_r_is": -0.10236666430813818,
+        "e_r_oos": -0.1785912874277844,
+        "is_stable_pass": false,
+        "is_ratio": null,
+        "oos_keep": null,
+        "fail_reasons": [
+          "e_is<=0 (-0.1024)",
+          "e_oos<=0 (-0.1786)"
+        ],
+        "reason_tags": [
+          "e_is_nonpos",
+          "e_oos_nonpos"
+        ],
+        "span_days": 348.0,
+        "tpd_oos_measured": 1.0,
+        "n_portfolio_days": 327,
+        "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e3_xs_mom_fx_2026_12_09\\lines\\XSMOM-FX-D1-L20-K2_evidence.json",
+        "evidence_sha256": "7b6b3c8813c9f633f3968b3c757683ea2ceaacfa462e328e3ae338e306c6c06d",
+        "scanned": true,
+        "oil": false,
+        "oil_mass": 0.0,
+        "source": "wave35_e3_xs_mom_fx_panel"
+      }
+    ]
+  },
+  "fold": {
+    "executed": false,
+    "note": "skipped: zero IS-stable new books",
+    "stable3_loaded": [],
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both_gates": 0,
+    "rows": [],
+    "best": null
+  },
+  "first_three_experiments": {
+    "E1_donchian_htf": {
+      "status": "E1_DONCHIAN_HTF_FAMILY_EXHAUSTED_ZERO",
+      "declared_n": 105,
+      "n_scanned": 105,
+      "n_pass": 0,
+      "FAMILY_EXHAUSTED": true
+    },
+    "E2_atr_expansion": {
+      "status": "E2_ATR_EXPANSION_FAMILY_EXHAUSTED_ZERO",
+      "declared_n": 336,
+      "n_scanned": 336,
+      "n_pass": 0,
+      "FAMILY_EXHAUSTED": true
+    },
+    "E3_xs_mom_fx": {
+      "status": "E3_XS_MOM_FX_FAMILY_EXHAUSTED_ZERO",
+      "declared_n": 6,
+      "n_scanned": 6,
+      "n_pass": 0,
+      "FAMILY_EXHAUSTED": true
+    },
+    "RESEARCH_LINE_PAUSE": true,
+    "suggested_next_family": "mtf-confirm",
+    "note_zh": "藍圖前三實驗完結：三族皆 FAMILY_EXHAUSTED（IS穩=0）；去油穩態地板未抬；觸發 RESEARCH_LINE_PAUSE。下一族建議 mtf-confirm（計劃族 D）；需用戶／協調員新票先恢復。"
+  },
+  "upstream": {
+    "plan": "docs/research-line-true-edge-plan-2026-12-09.md §7 E3",
+    "e1": {
+      "status": "E1_DONCHIAN_HTF_FAMILY_EXHAUSTED_ZERO",
+      "declared_n": 105,
+      "n_scanned": 105,
+      "n_pass": 0,
+      "FAMILY_EXHAUSTED": true
+    },
+    "e2": {
+      "status": "E2_ATR_EXPANSION_FAMILY_EXHAUSTED_ZERO",
+      "declared_n": 336,
+      "n_scanned": 336,
+      "n_pass": 0,
+      "FAMILY_EXHAUSTED": true
+    },
+    "wave33": {
+      "status": "IS_STABLE_LINES_FOLD_FAIL",
+      "deoil_best_x1p5": 18900.0
+    },
+    "wave34": {
+      "status": "STABLE_FAMILY_FOLD_FAIL",
+      "fold_best_x1p5": 16200
+    }
+  },
+  "cost_overlay": {
+    "n_symbols": 24,
+    "archived_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4",
+    "pinned_72ec1d04_present": false,
+    "note": "archived7_sha84905 overlay + wave32 live rows; pin 72ec1d04 ABSENT_ON_DISK"
+  },
+  "headline": {
+    "status": "E3_XS_MOM_FX_FAMILY_EXHAUSTED_ZERO",
+    "success_claim": false,
+    "n_scanned": 6,
+    "n_pass": 0,
+    "n_skipped": 0,
+    "fold_executed": false,
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "FAMILY_EXHAUSTED": true,
+    "RESEARCH_LINE_PAUSE": true,
+    "best_x15": null,
+    "distance_summary_zh": "宣告範圍掃完：已掃 6／宣告 6；跑時跳過 0；IS 穩態新書=0。冇穩態 passer，所以冇摺入、冇聯合抗壓、冇日曆密封。success_claim=false。唔報十萬。唔造槓桿數字。 前三實驗（E1 Donchian HTF／E2 ATR-expansion／E3 xs-mom-fx）連續族停 → RESEARCH_LINE_PAUSE。建議下一族：mtf-confirm（需新票）。"
+  },
+  "gates": {
+    "line_pass": false,
+    "joint_stress_pass": false,
+    "seal_core_pass": false,
+    "oil_mass_zero": true,
+    "success_claim": false,
+    "upgrade_shiwan_claim": false
+  },
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "prod_mdd_8pct_unchanged": true,
+    "expectation_ne_guarantee": true,
+    "oil_mass": 0.0,
+    "no_oil_tilt_or_scale_search": true,
+    "no_fabricated_leverage": true,
+    "no_shiwan_without_line_stress_and_seal": true,
+    "no_post_hoc_e1_e2_grid_expand": true
+  },
+  "rng_seed": 202612093537
+}
