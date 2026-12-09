@@ -1,0 +1,16 @@
+{
+  "claim_id": "PAPER-SOAK-REARM-2026-12-10-V1",
+  "mode": "prep_24h",
+  "started_ts_hk": "2026-12-10 02:52:46",
+  "planned_end_ts_hk": "2026-12-11 02:52:46",
+  "soak_hours": 24.0,
+  "tick_minutes": 15,
+  "tz": "Asia/Hong_Kong",
+  "ENABLE": false,
+  "AllowSend": false,
+  "ADAPT_ENABLE": false,
+  "open_positions_forbidden": true,
+  "order_send_forbidden": true,
+  "note": "prep session ready; install_paper_soak_scheduler.ps1 to arm ticks; ENABLE=false",
+  "version": "0.1.0-skeleton"
+}
