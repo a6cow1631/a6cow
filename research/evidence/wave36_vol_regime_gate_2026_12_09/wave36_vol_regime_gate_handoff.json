@@ -1,0 +1,54 @@
+{
+  "handoff_id": "WAVE36-F-VOL-REGIME-GATE-DESKTOP",
+  "ts_hk": "2026-12-09 20:16:21",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "status": "F_VOL_REGIME_GATE_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "upgrade_shiwan_claim": false,
+  "oil_mass": 0.0,
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "reasons": [
+      "declared_scope_complete",
+      "zero_is_stable_passers"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": null,
+    "n_seal": 0,
+    "next": "research_line_pause_or_geometric_gap_update",
+    "forbid_post_hoc_grid_expand": true
+  },
+  "n_scanned": 24,
+  "n_pass": 0,
+  "n_skipped": 0,
+  "reason_tag_counts": {
+    "n_is": 24,
+    "e_oos_nonpos": 7,
+    "oos_keep": 11,
+    "e_is_nonpos": 4,
+    "is_ratio": 9
+  },
+  "passers": [],
+  "closest_nonpassers_not_admitted": [],
+  "fold": {
+    "executed": false,
+    "note": "skipped: zero IS-stable new books",
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "best_id": null,
+    "best_x15": null
+  },
+  "distance_summary_zh": "宣告範圍掃完：已掃 24／宣告 24；跑時跳過 0；IS 穩態新書=0。冇穩態 passer，所以冇摺入、冇聯合抗壓、冇日曆密封。success_claim=false。唔報十萬。唔造槓桿數字。",
+  "gates": {
+    "line_pass": false,
+    "joint_stress_pass": false,
+    "seal_core_pass": false,
+    "oil_mass_zero": true,
+    "success_claim": false,
+    "upgrade_shiwan_claim": false
+  },
+  "next_experiment": "research_line_pause_or_geometric_gap_update"
+}

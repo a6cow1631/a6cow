@@ -1,0 +1,62 @@
+{
+  "hypothesis_id": "H-W36-F-XAUUSD-VOLGATE-K60-HIGH_Q70-20261209-DRAFT",
+  "symbol": "XAUUSD",
+  "cell_id": "XAUUSD-VOLGATE-K60-HIGH_Q70",
+  "family": "vol-regime-gate",
+  "runner": "vol_regime_gate_champion",
+  "timeframe": "M5",
+  "spec": {
+    "k_days": 60,
+    "mode": "high_q70",
+    "side": "high",
+    "q": 0.7,
+    "atr_len": 14
+  },
+  "champion_meta": {
+    "symbol": "XAUUSD",
+    "method": "run_champion_line",
+    "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+    "ungated_n": 184,
+    "ungated_e_is": 0.10716126152706414,
+    "ungated_e_oos": 0.11858254792122597
+  },
+  "n_is": 36,
+  "n_oos": 18,
+  "e_r_is": 0.1957172487862805,
+  "e_r_oos": 0.4091726736060719,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": 0.1957172487862805,
+    "e_r_oos": 0.4091726736060719,
+    "n_is": 36,
+    "is_ratio": 0.4783243393587566,
+    "oos_keep": 2.0906316440861104,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "n_is<100 (36)",
+      "IS≪OOS is_ratio=0.478<0.6"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "ungated_n": 184,
+  "kept_n": 54,
+  "span_days": 515.1111111111111,
+  "is_frac": 0.6666666666666666,
+  "tpd_oos_measured": 0.10483175150992234,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "8f732c95eb3a7b473acaa04aa0ad404760a2c44a158ef989a8b2effeb1fa1b66",
+    "m5_n": 100000,
+    "m5_t0": 1752259800,
+    "m5_t1": 1796765400
+  },
+  "cost_stress_mult": 1.5,
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "VOL_REGIME_GATE_ON_W33_STABLE3_NOT_SEALED",
+  "wave": 36,
+  "experiment": "F_vol_regime_gate",
+  "oil_mass": 0.0
+}

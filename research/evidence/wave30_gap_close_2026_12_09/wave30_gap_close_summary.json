@@ -1,0 +1,173 @@
+{
+  "tag": "WAVE30_GAP_CLOSE_SUMMARY",
+  "claim_id": "WAVE30-GAP-CLOSE-V1",
+  "ts_hk": "2026-12-09 04:46:56",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "demo_two_week_continues": true,
+  "status": "STRESS_100K_PASS_CONDITIONAL",
+  "success_claim": true,
+  "six_digit_claim": true,
+  "headline": {
+    "w29_anchor_cost_x1p5": {
+      "p": 0.5496666666666666,
+      "p50": 97513.11606863655,
+      "hard": 0.03133333333333333,
+      "gap_to_100k": 2486.8839313634526
+    },
+    "recommended_pack": {
+      "id": "full__DEG0p33_TAP0p30_FL0p28__R0p050_S0p87",
+      "book": "full",
+      "deg": 0.33,
+      "tap": 0.3,
+      "floor": 0.28,
+      "max_scale": 0.87,
+      "base_risk": 0.05,
+      "vol_shrink": 1.0,
+      "oil_mass": 8.954918108283648,
+      "max_cost_six": 1.5,
+      "baseline": {
+        "p": 0.7165,
+        "p50": 201308.0962581426,
+        "hard": 0.23916666666666667
+      },
+      "cost_x1p5": {
+        "p_hit_100k": 0.562,
+        "final_p50": 100423.98952271946,
+        "final_p10": 27907.757932073633,
+        "p_hard_stop": 0.03233333333333333,
+        "beats_w27": true,
+        "p50_ge_100k": true,
+        "hard_ok": true,
+        "gap_to_100k": -423.98952271946473
+      },
+      "joint_pass_cost1p5": true,
+      "seed_confirm": {
+        "p50_mean": 101413.02495605356,
+        "n_six": 5,
+        "all_six": true,
+        "confirmed": true
+      }
+    },
+    "best_oil_limited": null,
+    "joint_pass_n": 95,
+    "scale_up_trap_n": 162,
+    "holdout_ok": true,
+    "seed_confirms_joint": true,
+    "best_gap_to_100k_at_cost1p5": -423.98952271946473,
+    "w29_gap_to_100k_at_cost1p5": 2486.8839313634526,
+    "gap_closed_vs_w29": true,
+    "vs1_seed_confirm_n": 5,
+    "vs1_seed_tested_n": 23
+  },
+  "stands": [
+    "VS=1 聯合條件包 `full__DEG0p33_TAP0p30_FL0p28__R0p050_S0p87` 發現＋5-seed 確認通過（p50_mean≈101413，n_six=5/5）",
+    "W29 最佳包／W28 針喺本輪可對齊重現（組合層 MC）",
+    "發現池聯合閘通過包數=95（其中 VS=1≈23；相對 W29 嘅 0）",
+    "條件包最遠六位數鄰域 cost×1.5（即主閘×1.5 邊界；基線硬停合格）",
+    "密封式 holdout（替代 moment seed）基線超 W27 比例≈100%",
+    "主閘發現差距相對 W29：2487 → -424；5-seed 中位均值≈101413"
+  ],
+  "overfit_risks": [
+    "唔用抬 max_scale→1.0 換硬停爆炸；scale-up trap 略過格≈162（S≥0.95 區另標）",
+    "推薦包基線硬停≈23.9%（帽 24%），頭寸極窄；holdout 部分 seed 基線硬停略超 24%（≈24.2–24.3%）",
+    "holdout @cost×1.5：3 seed 中 2 個 p50≥100k、1 個≈97k — 發現／5-seed 過閘≠粒粒 holdout 都過",
+    "推薦包仍用滿傾斜 oil_mass≈8.95（軟帽 7）",
+    "油線 IS≪OOS 仍在（IS combo≈0.060 vs OOS≈0.130）",
+    "vol_shrink<1 輔助包可大幅過閘，但主 claim 只用 VS=1",
+    "密封 OOS／G-11-14／G-PORT：未做（只有 moment-seed／半池 holdout）",
+    "組合層 MC ≠ 密封 OOS ≠ 生產 ≠ 保證；期望≠保證"
+  ],
+  "condition_pack": {
+    "wave30_primary_stress_gate": {
+      "need": [
+        "baseline hard_stop ≤ 24% AND beats W27 AND p50≥100k",
+        "cost_extra×1.5 p50≥100k AND beats W27 AND hard_ok",
+        "holdout moment-seed base beat_w27 ≥ 2/3",
+        "W29 best + W28 pin reproduce",
+        "5-seed confirm (all_six OR p50_mean≥100k with ≥3/5 six)"
+      ],
+      "passed": true
+    },
+    "no_scale_up_trade": {
+      "rule_zh": "唔用抬 scale 換硬停爆炸；baseline_hard_fail 唔認聯合條件包",
+      "scale_trap_soft": 0.95,
+      "n_baseline_hard_fail_with_base_p50_ge_100k": 162
+    },
+    "vol_shrink_policy": {
+      "primary_claim_requires_vol_shrink": 1.0,
+      "note_zh": "vol_shrink<1 可作硬停頭寸診斷槓桿，但主推薦／success_claim 優先用 VS=1 微網／權重／edge 通過包；VS 輔助包另列",
+      "n_joint_vs1": 23,
+      "n_joint_vs_lt1": 72
+    },
+    "neighbourhood_language": {
+      "allowed_if": "cite max_cost_six and that primary×1.5 still gaps unless joint passed",
+      "best_max_cost_six": 1.5,
+      "note_zh": "聯合閘已過（條件性；組合層 MC；≠密封 OOS≠生產≠保證）"
+    },
+    "oil_limit": {
+      "soft_cap": 7.0,
+      "full_oil_mass": 8.954918108283648,
+      "best_oil_limited_id": null,
+      "best_oil_limited_max_cost_six": null
+    },
+    "w29_anchor": {
+      "id": "full__DEG0p30_TAP0p28_FL0p30__R0p05_S0p85",
+      "baseline": {
+        "p": 0.7138333333333333,
+        "p50": 198263.8566493438,
+        "hard": 0.23733333333333334
+      },
+      "cost_x1p5": {
+        "p": 0.5496666666666666,
+        "p50": 97513.11606863655,
+        "hard": 0.03133333333333333,
+        "gap_to_100k": 2486.8839313634526
+      },
+      "w29_pool_c15_p50": 100637.41798280942
+    },
+    "recommended_pack": {
+      "id": "full__DEG0p33_TAP0p30_FL0p28__R0p050_S0p87",
+      "book": "full",
+      "deg": 0.33,
+      "tap": 0.3,
+      "floor": 0.28,
+      "max_scale": 0.87,
+      "base_risk": 0.05,
+      "vol_shrink": 1.0,
+      "oil_mass": 8.954918108283648,
+      "max_cost_six": 1.5,
+      "baseline": {
+        "p": 0.7165,
+        "p50": 201308.0962581426,
+        "hard": 0.23916666666666667
+      },
+      "cost_x1p5": {
+        "p_hit_100k": 0.562,
+        "final_p50": 100423.98952271946,
+        "final_p10": 27907.757932073633,
+        "p_hard_stop": 0.03233333333333333,
+        "beats_w27": true,
+        "p50_ge_100k": true,
+        "hard_ok": true,
+        "gap_to_100k": -423.98952271946473
+      },
+      "joint_pass_cost1p5": true,
+      "seed_confirm": {
+        "p50_mean": 101413.02495605356,
+        "n_six": 5,
+        "all_six": true,
+        "confirmed": true
+      }
+    },
+    "w28_pin_retained": {
+      "id": "W7_OOS_TILT_TS96_MR__MICRO_DEG0p31_TAP0p30_FL0p30__R0p05_S0p75",
+      "role": "research_lever_vs_W27_under_disclosed_tilt",
+      "cost_x1p5_gap_to_100k": 13817.585673508132
+    }
+  },
+  "one_liner_zh": "Wave30 收口：聯合閘 cost×1.5＋基線硬停＝過（條件性）。 主包 `full__DEG0p33_TAP0p30_FL0p28__R0p050_S0p87`（VS=1）發現 p50≈100424；5-seed p50_mean≈101413（5/5 六位數）。 相對 W29 差距 2487→-424。 success_claim=True。密封 OOS 未做。唔改生產 8%。ENABLE=false。期望≠保證。",
+  "calibration_sha256": "c616dfdd8170c37616fe3a8037d7b4f85a2ed488459ee6740198919f55c3f5ea"
+}

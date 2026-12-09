@@ -1,0 +1,159 @@
+{
+  "hypothesis_id": "H-W35-E3-XSMOM-FX-D1-L10-K2-20261209-DRAFT",
+  "cell_id": "XSMOM-FX-D1-L10-K2",
+  "family": "xs-mom-fx-daily",
+  "runner": "xs_mom_fx_panel",
+  "timeframe": "D1",
+  "symbols": [
+    "EURUSD",
+    "GBPUSD",
+    "AUDUSD",
+    "USDCHF",
+    "USDCAD",
+    "EURJPY",
+    "EURGBP",
+    "AUDJPY"
+  ],
+  "spec": {
+    "lookback": 10,
+    "top_k": 2,
+    "tf": "D1",
+    "hold_days": 1
+  },
+  "n_is": 222,
+  "n_oos": 112,
+  "e_r_is": -0.15789394953355804,
+  "e_r_oos": -0.10861544906011908,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": -0.15789394953355804,
+    "e_r_oos": -0.10861544906011908,
+    "n_is": 222,
+    "is_ratio": null,
+    "oos_keep": null,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "e_is<=0 (-0.1579)",
+      "e_oos<=0 (-0.1086)"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "n_portfolio_days": 334,
+  "span_days_panel": 348.0,
+  "is_frac": 0.6666666666666666,
+  "tpd_oos_measured": 1.0,
+  "accounting": {
+    "unit": "portfolio_day_mean_leg_R",
+    "risk_unit": "D1_ATR(14)",
+    "hold_days": 1,
+    "equal_risk_legs": 4,
+    "weight_per_leg": 0.25,
+    "cost": "per_leg stress_rt_scaled / ATR; already ×1.5",
+    "n_is_definition": "IS portfolio day count"
+  },
+  "panel_meta": {
+    "n_days": 348,
+    "n_symbols": 8,
+    "symbols": [
+      "AUDJPY",
+      "AUDUSD",
+      "EURGBP",
+      "EURJPY",
+      "EURUSD",
+      "GBPUSD",
+      "USDCAD",
+      "USDCHF"
+    ],
+    "m5": {
+      "EURUSD": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "72c380b70cce2b826130f11827afe3077942ccb5eb4f1633cf9c3c79513c5bf1",
+        "m5_n": 100000,
+        "m5_t0": 1754445600,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "GBPUSD": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "117f030564889047b89adc7790a5590dee5ad0b08f979db1e74df9abe7c43317",
+        "m5_n": 100000,
+        "m5_t0": 1754427000,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "AUDUSD": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "7d0b8b87fa7d0e011b1bf8b6898d591737755ae7fe23a065d62de506d0cf4882",
+        "m5_n": 100000,
+        "m5_t0": 1754447400,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "USDCHF": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "275b9a779aa3d05e31e4112e79107c890f382c3facc0ba05c66fe47f395e447a",
+        "m5_n": 100000,
+        "m5_t0": 1754440200,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "USDCAD": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "61d62b792b002b4dcd0f5747dca31883e7b143c95731c428c5fd1d612beb09e8",
+        "m5_n": 100000,
+        "m5_t0": 1754451000,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "EURJPY": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "9cabf9f0fb016c3676be2b41b0f514caf8e22bfc6b111c4cfba2169aedcdf308",
+        "m5_n": 100000,
+        "m5_t0": 1754442300,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "EURGBP": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "fea55a5176e52aa61db7b55d79a279f4c5e76075d30c25658a0a42cde561322e",
+        "m5_n": 100000,
+        "m5_t0": 1754442900,
+        "m5_t1": 1796765400,
+        "d1_n": 348
+      },
+      "AUDJPY": {
+        "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+        "bars_sha256": "7c251dccfd9b2a95ad26db167e99d481bfdf39a93077de16c6bb7fc5d5446f89",
+        "m5_n": 100000,
+        "m5_t0": 1754401200,
+        "m5_t1": 1796765400,
+        "d1_n": 349
+      }
+    }
+  },
+  "cost_stress_mult": 1.5,
+  "cost_rt_by_symbol": {
+    "EURUSD": 0.00027,
+    "GBPUSD": 0.00033,
+    "AUDUSD": 0.00030000000000000003,
+    "USDCHF": 0.00042,
+    "USDCAD": 0.0007245000000000001,
+    "EURJPY": 0.1512,
+    "EURGBP": 0.001134,
+    "AUDJPY": 0.14175
+  },
+  "daily_r_summary": {
+    "mean_full": -0.14136942242869224,
+    "mean_gross_full": -0.02015590714426451,
+    "mean_cost_r_full": 0.12121351528442774,
+    "cut": 222
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_PANEL_XS_MOM_FX_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 35,
+  "experiment": "E3_xs_mom_fx",
+  "oil_mass": 0.0
+}

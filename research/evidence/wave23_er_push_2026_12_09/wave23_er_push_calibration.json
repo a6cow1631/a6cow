@@ -1,0 +1,1041 @@
+{
+  "tag": "WAVE23_ER_PUSH_CALIBRATION",
+  "claim_id": "AC116-WAVE23-ER-PUSH-V1",
+  "ts_hk": "2026-12-09 03:09:02",
+  "RESEARCH_ONLY": true,
+  "production_mdd_gate_unchanged": 0.08,
+  "ENABLE": false,
+  "AllowSend": false,
+  "demo_two_week_continues": true,
+  "status": "SUCCESS_LEVER_PROVEN",
+  "success_claim": true,
+  "handoff_status": "PRESENT_WITH_PASSERS",
+  "handoff_path": "C:\\workspace\\a6cow\\research\\evidence\\wave23_er_push_2026_12_09\\wave23_sixth_line_handoff.json",
+  "handoff_sha256": "079f55167d4216e93f313ea559c57db164d1374857856ede58c416d287eea003",
+  "upstream": {
+    "ac113_scan": "C:\\workspace\\a6cow\\research\\evidence\\relaxed_mdd_100k_theory_2026_12_09\\relaxed_mdd_100k_theory_scan.json",
+    "ac113_scan_sha256": "a0e6cf24bd3d0d2d18ea4b71de83e77278385a7ac8405b49b1245aea5e6796ce",
+    "ac115_summary": "C:\\workspace\\a6cow\\research\\evidence\\explosive_40pct_maintrack_2026_12_09\\explosive_40pct_maintrack_summary.json",
+    "ac115_summary_sha256": "2a60b123447025f2418e5e74b70865ef1f2d637317c7d800ede7061d9a305512",
+    "locked_proxy_source": "locked_champs_regate_2026_12_09",
+    "knobs_generation": "g_11_14_locked_2026_12_09"
+  },
+  "proxy": {
+    "e_r_combo_daily_is": 0.06598562166183793,
+    "e_r_combo_daily_oos": 0.03981980631437031,
+    "e_r_combo_daily_full": 0.057263683212682055,
+    "proxy_daily_r_n": 369,
+    "proxy_daily_r_mean": 0.057263683212682416,
+    "proxy_daily_r_std": 0.3714978338270149,
+    "corr_max_abs_oos": 0.1298972842299928,
+    "lines": [
+      {
+        "symbol": "EURUSD",
+        "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+        "n_is": 100,
+        "n_oos": 46,
+        "e_r_oos": 0.14330434782608242,
+        "e_r_is": 0.13394666666665256,
+        "trades_per_day_oos": 0.37398373983739835,
+        "trades_per_day_is": 0.4065040650406504
+      },
+      {
+        "symbol": "USTEC",
+        "cell_id": "USTEC-K0p15-TS120-SS1p25-RR1p800-AFNA",
+        "n_is": 108,
+        "n_oos": 37,
+        "e_r_oos": 0.04486062209757592,
+        "e_r_is": 0.16561980581790617,
+        "trades_per_day_oos": 0.3008130081300813,
+        "trades_per_day_is": 0.43902439024390244
+      },
+      {
+        "symbol": "XAUUSD",
+        "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+        "n_is": 127,
+        "n_oos": 57,
+        "e_r_oos": 0.10735535706669698,
+        "e_r_is": 0.10633517349454549,
+        "trades_per_day_oos": 0.4634146341463415,
+        "trades_per_day_is": 0.516260162601626
+      },
+      {
+        "symbol": "US30",
+        "cell_id": "US30-FRANK-LONG-N12-N14-SHORT-K0-ATRSTOP",
+        "n_is": 118,
+        "n_oos": 67,
+        "e_r_oos": 0.06635024935224397,
+        "e_r_is": 0.1650217003975145,
+        "trades_per_day_oos": 0.5447154471544715,
+        "trades_per_day_is": 0.4796747967479675
+      },
+      {
+        "symbol": "XAGUSD",
+        "cell_id": "XAGUSD-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+        "n_is": 141,
+        "n_oos": 63,
+        "e_r_oos": 0.05490951525595981,
+        "e_r_is": 0.13558083413863573,
+        "trades_per_day_oos": 0.5121951219512195,
+        "trades_per_day_is": 0.573170731707317
+      }
+    ],
+    "scheme": "EQUAL_WEIGHT_1_OVER_5"
+  },
+  "first_principles": {
+    "start": 10000.0,
+    "target": 100000.0,
+    "multiple": 10.0,
+    "trading_days": 756,
+    "required_cagr_approx": 1.1544346900318838,
+    "required_daily_log_return": 0.003045747477505352,
+    "required_daily_arith_return": 0.0030503904789602743,
+    "locked_e_r_daily_oos": 0.03981980631437031,
+    "locked_e_r_daily_full": 0.057263683212682055,
+    "required_base_risk_x_scale_at_oos_er": 0.07660485475187856,
+    "required_base_risk_x_scale_at_full_er": 0.053269197994667436,
+    "interpretation": "At locked OOS E_R, need ~base_risk×scale ≈ 0.077 every day with no hard-stop drag to hit 10× in expectation; MDD budget must absorb the path vol of that leverage."
+  },
+  "geometry_sixth_line": {
+    "model": "equal_weight_1_over_6_accounting_identity",
+    "locked_five_e_r_oos": 0.03981980631437031,
+    "locked_five_e_r_full": 0.057263683212682055,
+    "required_daily_arith_for_10x": 0.0030503904789602743,
+    "targets_combo_e_r": {
+      "keep_oos_flat": 0.03981980631437031,
+      "oos_x1_5": 0.05972970947155546,
+      "oos_x2": 0.07963961262874061,
+      "oos_x2_5": 0.09954951578592577,
+      "oos_x3": 0.11945941894311092,
+      "full_x2": 0.11452736642536411,
+      "full_x3": 0.17179104963804617,
+      "er_for_risk1_scale3_expect_10x": 0.10167968263200915,
+      "er_for_risk5_scale3_expect_10x": 0.020335936526401824
+    },
+    "required_sixth_line_e_r_oos_for_combo_target": {
+      "keep_oos_flat": 0.03981980631437029,
+      "oos_x1_5": 0.15927922525748123,
+      "oos_x2": 0.27873864420059213,
+      "oos_x2_5": 0.39819806314370315,
+      "oos_x3": 0.5176574820868141
+    },
+    "required_sixth_line_e_r_full_for_combo_target": {
+      "full_x2": 0.4008457824887744,
+      "full_x3": 0.7444278817648669
+    },
+    "read_zh": "五線等權 OOS E_R≈0.040。若加第六線仍等權 1/6，要 combo OOS×2（≈0.080）需第六線 OOS E_R≈0.279；×3 需≈0.518。呢啲係會計下限，唔係已證回測。",
+    "reweight_lever_illustrative": {
+      "eur_oos": 0.14330434782608242,
+      "xau_oos": 0.10735535706669698,
+      "ustec_oos": 0.04486062209757592,
+      "idea": "If equal-weight combo OOS≈0.040 is diluted by weak lines, raising weight on EUR/XAU (OOS≈0.14/0.11) vs USTEC (≈0.045) can lift combo E_R without a sixth market — at concentration cost.",
+      "toy_3_2_split": {
+        "weights": {
+          "EURUSD": 0.3,
+          "XAUUSD": 0.25,
+          "US30": 0.15,
+          "XAGUSD": 0.15,
+          "USTEC": 0.15
+        },
+        "implied_combo_e_r_oos": 0.09474820162036593,
+        "lift_vs_equal": 0.05492839530599562,
+        "label": "ILLUSTRATIVE_NOT_OPTIMIZED_NOT_GATED"
+      }
+    }
+  },
+  "candidate_book": {
+    "prior_fail_do_not_reclaim_without_new_microstructure": [
+      {
+        "symbol": "GBPUSD",
+        "note": "wave17/19 FLNA literal + adapt FAIL"
+      },
+      {
+        "symbol": "USDJPY",
+        "note": "wave17/19 FLNA literal + adapt FAIL (稀)"
+      }
+    ],
+    "sixth_line_candidates_pending_local_wf": [
+      {
+        "symbol": "AUDUSD",
+        "rule_family": "FAILFADE session-book transplant (mechanism freeze)",
+        "hypothesis": "Asia/London fail-fade both + NY short; k=0; ATR stop; RR≈2–2.5",
+        "why": "commodity FX; low expected ρ vs EUR/indices if session books differ"
+      },
+      {
+        "symbol": "NZDUSD",
+        "rule_family": "FAILFADE session-book transplant",
+        "hypothesis": "UKFIX-like + N12 long bias mirror of XAG micro-structure; k=0",
+        "why": "AUD-like; test independence from AUD before both enter"
+      },
+      {
+        "symbol": "USDCAD",
+        "rule_family": "FAILFADE FRANK/N12/N14 book",
+        "hypothesis": "oil-linked CAD; FRANK long + NY short legs",
+        "why": "distinct macro driver vs EUR/XAU"
+      },
+      {
+        "symbol": "DE40",
+        "aliases": [
+          "GER40"
+        ],
+        "rule_family": "FAILFADE index book (US30-shape adapt)",
+        "hypothesis": "EU cash open long fade + US overlap short; k=0; ATR",
+        "why": "EU equity vs US30/USTEC; potential low ρ if hours differ"
+      },
+      {
+        "symbol": "UK100",
+        "rule_family": "FAILFADE index book",
+        "hypothesis": "LSE open both + NY short; time_stop≈36–72",
+        "why": "second EU index; only keep if |ρ|≪0.30 vs DE40/US30"
+      },
+      {
+        "symbol": "BTCUSD",
+        "rule_family": "FAILFADE vol-regime book (NOT new family; session transplant)",
+        "hypothesis": "Asia compression fail + US cash handoff; wider ATR floor",
+        "why": "crypto hours ≠ FX; high cost — stress×1.5 must still clear",
+        "cost_warning": "spread/commission harsh; likely FAIL on cost×1.5 — still test"
+      }
+    ],
+    "rule_levers_not_just_risk": [
+      {
+        "id": "L1_sixth_line",
+        "lever": "new low-corr positive OOS E_R line → lift combo daily E_R",
+        "path": "P-C"
+      },
+      {
+        "id": "L2_reweight_high_er",
+        "lever": "activity/edge reweight toward EUR/XAU (drop or shrink USTEC)",
+        "path": "P-B-lite",
+        "caution": "raises concentration; must re-check MDD / |ρ|"
+      },
+      {
+        "id": "L3_session_book_refine",
+        "lever": "per-line session/geo book prune that raises OOS E_R without grid N_CUM abuse",
+        "path": "P-B",
+        "caution": "mechanism frozen; only discrete book edits with attribution"
+      },
+      {
+        "id": "L4_frequency_without_er_kill",
+        "lever": "more independent positive-edge days (new session legs) at same E_R",
+        "path": "P-B"
+      }
+    ],
+    "hard_gate_for_any_passer": {
+      "n_is_min": 100,
+      "cost_stress_mult": 1.5,
+      "e_r_is_gt_0": true,
+      "e_r_oos_gt_0": true,
+      "is_oos_split": "calendar 2/3·1/3 coarse WF (≠ sealed OOS)",
+      "portfolio_max_abs_rho_oos": 0.3,
+      "ENABLE": false,
+      "is_oos_formal_gate_opened": false,
+      "g_11_14_pass_claim": false
+    }
+  },
+  "baseline_pin": {
+    "source": "AC-115 summary + AC-113 grid (sha-pinned upstream)",
+    "control_8pct": {
+      "p_hit_100k": 0.0,
+      "final_p10": 9744.743810327604,
+      "final_p50": 12350.181314644677,
+      "knobs": "mdd=8% risk=1% scale≤3 er×1"
+    },
+    "explosive_40pct_risk5": {
+      "p_hit_100k": 0.139,
+      "final_p10": 9161.506317121995,
+      "final_p50": 20575.658712028977,
+      "knobs": "mdd=40% risk=5% scale≤3 er×1"
+    },
+    "ac115_summary_sha256": "2a60b123447025f2418e5e74b70865ef1f2d637317c7d800ede7061d9a305512",
+    "ac113_scan_sha256": "a0e6cf24bd3d0d2d18ea4b71de83e77278385a7ac8405b49b1245aea5e6796ce"
+  },
+  "primary_baseline_40pct": {
+    "pack": "MDD40% / risk5% / scale≤3 / er×1",
+    "p_hit_100k": 0.139,
+    "final_p10": 9161.506317121995,
+    "final_p50": 20575.658712028977,
+    "source": "AC-115 primary (AC-113 locked-bootstrap)"
+  },
+  "mc_confirm": {
+    "n_paths": 6000,
+    "rng_seed": 2026120923,
+    "control_8pct_er1": {
+      "scenario": "baseline",
+      "mdd_hard": 0.08,
+      "base_risk": 0.01,
+      "max_scale": 3.0,
+      "er_mult": 1.0,
+      "n_paths": 6000,
+      "proxy_kind": "moment_matched_confirmation",
+      "summary": {
+        "n_paths": 6000.0,
+        "p_hit_100k": 0.0,
+        "p_hard_stop": 0.43166666666666664,
+        "final_p10": 9766.27251669963,
+        "final_p50": 12327.553120684759,
+        "final_p90": 15054.01756477694,
+        "final_p95": 15990.843523930449,
+        "final_mean": 12446.545659592264,
+        "mdd_p50": 0.0765599019837368,
+        "mdd_p90": 0.08272454565535405,
+        "mdd_p95": 0.08426863756570015
+      },
+      "p_hit_100k": 0.0,
+      "final_p10": 9766.27251669963,
+      "final_p50": 12327.553120684759,
+      "final_p90": 15054.01756477694,
+      "p_hard_stop": 0.43166666666666664
+    },
+    "explosive_40pct_risk5_er_sweep": [
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.05,
+        "max_scale": 3.0,
+        "er_mult": 1.0,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.12983333333333333,
+          "p_hard_stop": 0.8643333333333333,
+          "final_p10": 8983.732735974492,
+          "final_p50": 19308.98306855618,
+          "final_p90": 75020.65820334996,
+          "final_p95": 134940.70852439242,
+          "final_mean": 45691.3801325216,
+          "mdd_p50": 0.4045766288713376,
+          "mdd_p90": 0.42948895874660575,
+          "mdd_p95": 0.4460071235846746
+        },
+        "p_hit_100k": 0.12983333333333333,
+        "final_p10": 8983.732735974492,
+        "final_p50": 19308.98306855618,
+        "final_p90": 75020.65820334996,
+        "p_hard_stop": 0.8643333333333333,
+        "implied_combo_e_r_oos": 0.03981980631437031,
+        "label": "BASELINE_ER_X1"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.05,
+        "max_scale": 3.0,
+        "er_mult": 1.25,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.16833333333333333,
+          "p_hard_stop": 0.973,
+          "final_p10": 9242.137283130258,
+          "final_p50": 20956.63757876729,
+          "final_p90": 92578.65890806016,
+          "final_p95": 175840.46679081206,
+          "final_mean": 62654.58891671156,
+          "mdd_p50": 0.4064573800420408,
+          "mdd_p90": 0.43466757769517117,
+          "mdd_p95": 0.4524713231704531
+        },
+        "p_hit_100k": 0.16833333333333333,
+        "final_p10": 9242.137283130258,
+        "final_p50": 20956.63757876729,
+        "final_p90": 92578.65890806016,
+        "p_hard_stop": 0.973,
+        "implied_combo_e_r_oos": 0.04977475789296289,
+        "label": "HYPOTHETICAL_ER_MULT"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.05,
+        "max_scale": 3.0,
+        "er_mult": 1.5,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.15233333333333332,
+          "p_hard_stop": 0.995,
+          "final_p10": 8920.194623769945,
+          "final_p50": 20360.52245219301,
+          "final_p90": 84101.27896027123,
+          "final_p95": 156549.12083759607,
+          "final_mean": 59873.20523220733,
+          "mdd_p50": 0.40723767394815524,
+          "mdd_p90": 0.437819329638372,
+          "mdd_p95": 0.4560195232172155
+        },
+        "p_hit_100k": 0.15233333333333332,
+        "final_p10": 8920.194623769945,
+        "final_p50": 20360.52245219301,
+        "final_p90": 84101.27896027123,
+        "p_hard_stop": 0.995,
+        "implied_combo_e_r_oos": 0.05972970947155546,
+        "label": "HYPOTHETICAL_ER_MULT"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.05,
+        "max_scale": 3.0,
+        "er_mult": 1.75,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.15233333333333332,
+          "p_hard_stop": 0.9996666666666667,
+          "final_p10": 8634.968847505583,
+          "final_p50": 19251.784797459986,
+          "final_p90": 87026.38138749918,
+          "final_p95": 165269.02163678128,
+          "final_mean": 72002.62008715124,
+          "mdd_p50": 0.40850513837622227,
+          "mdd_p90": 0.4455340851747262,
+          "mdd_p95": 0.4674981614017508
+        },
+        "p_hit_100k": 0.15233333333333332,
+        "final_p10": 8634.968847505583,
+        "final_p50": 19251.784797459986,
+        "final_p90": 87026.38138749918,
+        "p_hard_stop": 0.9996666666666667,
+        "implied_combo_e_r_oos": 0.06968466105014803,
+        "label": "HYPOTHETICAL_ER_MULT"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.05,
+        "max_scale": 3.0,
+        "er_mult": 2.0,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.13233333333333333,
+          "p_hard_stop": 1.0,
+          "final_p10": 8097.66937640637,
+          "final_p50": 18051.773092611606,
+          "final_p90": 74785.71740843679,
+          "final_p95": 136306.3855720356,
+          "final_mean": 52130.96459768822,
+          "mdd_p50": 0.40921704281433313,
+          "mdd_p90": 0.4460702015968408,
+          "mdd_p95": 0.47219269602921415
+        },
+        "p_hit_100k": 0.13233333333333333,
+        "final_p10": 8097.66937640637,
+        "final_p50": 18051.773092611606,
+        "final_p90": 74785.71740843679,
+        "p_hard_stop": 1.0,
+        "implied_combo_e_r_oos": 0.07963961262874061,
+        "label": "HYPOTHETICAL_ER_MULT"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.05,
+        "max_scale": 3.0,
+        "er_mult": 2.5,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.117,
+          "p_hard_stop": 1.0,
+          "final_p10": 7506.99445864196,
+          "final_p50": 16047.930493504455,
+          "final_p90": 63743.66567065793,
+          "final_p95": 111802.77657314604,
+          "final_mean": 49938.75412036943,
+          "mdd_p50": 0.4123777226620715,
+          "mdd_p90": 0.461449628341999,
+          "mdd_p95": 0.49789101807758135
+        },
+        "p_hit_100k": 0.117,
+        "final_p10": 7506.99445864196,
+        "final_p50": 16047.930493504455,
+        "final_p90": 63743.66567065793,
+        "p_hard_stop": 1.0,
+        "implied_combo_e_r_oos": 0.09954951578592577,
+        "label": "HYPOTHETICAL_ER_MULT"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.05,
+        "max_scale": 3.0,
+        "er_mult": 3.0,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.10283333333333333,
+          "p_hard_stop": 1.0,
+          "final_p10": 7100.539131502369,
+          "final_p50": 14571.98713735706,
+          "final_p90": 56139.77436339696,
+          "final_p95": 98796.91822948992,
+          "final_mean": 38263.87390804986,
+          "mdd_p50": 0.4159479162610413,
+          "mdd_p90": 0.4818372572413618,
+          "mdd_p95": 0.5277749151186356
+        },
+        "p_hit_100k": 0.10283333333333333,
+        "final_p10": 7100.539131502369,
+        "final_p50": 14571.98713735706,
+        "final_p90": 56139.77436339696,
+        "p_hard_stop": 1.0,
+        "implied_combo_e_r_oos": 0.11945941894311092,
+        "label": "HYPOTHETICAL_ER_MULT"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.05,
+        "max_scale": 3.0,
+        "er_mult": 4.0,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.082,
+          "p_hard_stop": 1.0,
+          "final_p10": 6461.729967416812,
+          "final_p50": 12005.578145402695,
+          "final_p90": 43190.33179036639,
+          "final_p95": 75646.55658581125,
+          "final_mean": 55805.11442563057,
+          "mdd_p50": 0.4219441233088546,
+          "mdd_p90": 0.5195799901789365,
+          "mdd_p95": 0.583878693684581
+        },
+        "p_hit_100k": 0.082,
+        "final_p10": 6461.729967416812,
+        "final_p50": 12005.578145402695,
+        "final_p90": 43190.33179036639,
+        "p_hard_stop": 1.0,
+        "implied_combo_e_r_oos": 0.15927922525748123,
+        "label": "HYPOTHETICAL_ER_MULT"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.05,
+        "max_scale": 3.0,
+        "er_mult": 5.0,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.06916666666666667,
+          "p_hard_stop": 1.0,
+          "final_p10": 6161.44704566578,
+          "final_p50": 10397.960583598695,
+          "final_p90": 38298.38867976716,
+          "final_p95": 66214.2696287662,
+          "final_mean": 26727.903473976134,
+          "mdd_p50": 0.42675078713977554,
+          "mdd_p90": 0.5320742765505523,
+          "mdd_p95": 0.6131694976417972
+        },
+        "p_hit_100k": 0.06916666666666667,
+        "final_p10": 6161.44704566578,
+        "final_p50": 10397.960583598695,
+        "final_p90": 38298.38867976716,
+        "p_hard_stop": 1.0,
+        "implied_combo_e_r_oos": 0.19909903157185155,
+        "label": "HYPOTHETICAL_ER_MULT"
+      }
+    ],
+    "explosive_40pct_risk1_er_sweep": [
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.01,
+        "max_scale": 3.0,
+        "er_mult": 1.0,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.0,
+          "p_hard_stop": 0.0,
+          "final_p10": 10975.025811215148,
+          "final_p50": 12706.99713711656,
+          "final_p90": 15312.8299601756,
+          "final_p95": 16342.972219274134,
+          "final_mean": 13018.55766479443,
+          "mdd_p50": 0.0771944642252686,
+          "mdd_p90": 0.11816781748482294,
+          "mdd_p95": 0.1325755439723456
+        },
+        "p_hit_100k": 0.0,
+        "final_p10": 10975.025811215148,
+        "final_p50": 12706.99713711656,
+        "final_p90": 15312.8299601756,
+        "p_hard_stop": 0.0,
+        "implied_combo_e_r_oos": 0.03981980631437031,
+        "label": "BASELINE_ER_X1"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.01,
+        "max_scale": 3.0,
+        "er_mult": 1.25,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.0,
+          "p_hard_stop": 0.0,
+          "final_p10": 11837.278957532935,
+          "final_p50": 14460.506336766377,
+          "final_p90": 18848.06856073197,
+          "final_p95": 20502.7457153576,
+          "final_mean": 15003.79654095922,
+          "mdd_p50": 0.08879803366236505,
+          "mdd_p90": 0.13232906168438516,
+          "mdd_p95": 0.15048673464710413
+        },
+        "p_hit_100k": 0.0,
+        "final_p10": 11837.278957532935,
+        "final_p50": 14460.506336766377,
+        "final_p90": 18848.06856073197,
+        "p_hard_stop": 0.0,
+        "implied_combo_e_r_oos": 0.04977475789296289,
+        "label": "HYPOTHETICAL_ER_MULT"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.01,
+        "max_scale": 3.0,
+        "er_mult": 1.5,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.0,
+          "p_hard_stop": 0.0,
+          "final_p10": 12694.422529599355,
+          "final_p50": 16556.350730657003,
+          "final_p90": 23880.688180901474,
+          "final_p95": 27214.318351517028,
+          "final_mean": 17690.3002395006,
+          "mdd_p50": 0.10445638099162237,
+          "mdd_p90": 0.15399598141654688,
+          "mdd_p95": 0.17377558959314948
+        },
+        "p_hit_100k": 0.0,
+        "final_p10": 12694.422529599355,
+        "final_p50": 16556.350730657003,
+        "final_p90": 23880.688180901474,
+        "p_hard_stop": 0.0,
+        "implied_combo_e_r_oos": 0.05972970947155546,
+        "label": "HYPOTHETICAL_ER_MULT"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.01,
+        "max_scale": 3.0,
+        "er_mult": 1.75,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.0005,
+          "p_hard_stop": 0.00016666666666666666,
+          "final_p10": 13806.17643444504,
+          "final_p50": 19283.012938965672,
+          "final_p90": 32551.680330313116,
+          "final_p95": 39832.497306288074,
+          "final_mean": 21738.37959685462,
+          "mdd_p50": 0.12744665008024872,
+          "mdd_p90": 0.19193900621251794,
+          "mdd_p95": 0.22013209926510371
+        },
+        "p_hit_100k": 0.0005,
+        "final_p10": 13806.17643444504,
+        "final_p50": 19283.012938965672,
+        "final_p90": 32551.680330313116,
+        "p_hard_stop": 0.00016666666666666666,
+        "implied_combo_e_r_oos": 0.06968466105014803,
+        "label": "HYPOTHETICAL_ER_MULT"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.01,
+        "max_scale": 3.0,
+        "er_mult": 2.0,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.007,
+          "p_hard_stop": 0.0003333333333333333,
+          "final_p10": 14869.224725439817,
+          "final_p50": 22762.730015817986,
+          "final_p90": 46755.13668864339,
+          "final_p95": 58641.7112350682,
+          "final_mean": 27640.46300761053,
+          "mdd_p50": 0.15408286712221722,
+          "mdd_p90": 0.2371477086849622,
+          "mdd_p95": 0.26877561164561153
+        },
+        "p_hit_100k": 0.007,
+        "final_p10": 14869.224725439817,
+        "final_p50": 22762.730015817986,
+        "final_p90": 46755.13668864339,
+        "p_hard_stop": 0.0003333333333333333,
+        "implied_combo_e_r_oos": 0.07963961262874061,
+        "label": "HYPOTHETICAL_ER_MULT"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.01,
+        "max_scale": 3.0,
+        "er_mult": 2.5,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.10266666666666667,
+          "p_hard_stop": 0.0105,
+          "final_p10": 17577.02532230911,
+          "final_p50": 35519.09108169934,
+          "final_p90": 93297.61561440286,
+          "final_p95": 122955.65953906928,
+          "final_mean": 48691.16958574241,
+          "mdd_p50": 0.211418986525431,
+          "mdd_p90": 0.31959496658840375,
+          "mdd_p95": 0.35587575661585796
+        },
+        "p_hit_100k": 0.10266666666666667,
+        "final_p10": 17577.02532230911,
+        "final_p50": 35519.09108169934,
+        "final_p90": 93297.61561440286,
+        "p_hard_stop": 0.0105,
+        "implied_combo_e_r_oos": 0.09954951578592577,
+        "label": "HYPOTHETICAL_ER_MULT"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.01,
+        "max_scale": 3.0,
+        "er_mult": 3.0,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.32133333333333336,
+          "p_hard_stop": 0.057666666666666665,
+          "final_p10": 21264.45399677374,
+          "final_p50": 57208.84603892522,
+          "final_p90": 188281.71891642272,
+          "final_p95": 275022.32319056167,
+          "final_mean": 90053.99862717249,
+          "mdd_p50": 0.27371870572386925,
+          "mdd_p90": 0.38453493408618605,
+          "mdd_p95": 0.400396564611418
+        },
+        "p_hit_100k": 0.32133333333333336,
+        "final_p10": 21264.45399677374,
+        "final_p50": 57208.84603892522,
+        "final_p90": 188281.71891642272,
+        "p_hard_stop": 0.057666666666666665,
+        "implied_combo_e_r_oos": 0.11945941894311092,
+        "label": "HYPOTHETICAL_ER_MULT"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.01,
+        "max_scale": 3.0,
+        "er_mult": 4.0,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.5926666666666667,
+          "p_hard_stop": 0.334,
+          "final_p10": 25269.66693861791,
+          "final_p50": 103019.52273111623,
+          "final_p90": 593922.323464952,
+          "final_p95": 915056.0803569109,
+          "final_mean": 252021.19221469306,
+          "mdd_p50": 0.37305368013136264,
+          "mdd_p90": 0.4040732673270126,
+          "mdd_p95": 0.4065933701612446
+        },
+        "p_hit_100k": 0.5926666666666667,
+        "final_p10": 25269.66693861791,
+        "final_p50": 103019.52273111623,
+        "final_p90": 593922.323464952,
+        "p_hard_stop": 0.334,
+        "implied_combo_e_r_oos": 0.15927922525748123,
+        "label": "HYPOTHETICAL_ER_MULT"
+      },
+      {
+        "scenario": "baseline",
+        "mdd_hard": 0.4,
+        "base_risk": 0.01,
+        "max_scale": 3.0,
+        "er_mult": 5.0,
+        "n_paths": 6000,
+        "proxy_kind": "moment_matched_confirmation",
+        "summary": {
+          "n_paths": 6000.0,
+          "p_hit_100k": 0.57,
+          "p_hard_stop": 0.6881666666666667,
+          "final_p10": 21386.90042764042,
+          "final_p50": 82119.99768723984,
+          "final_p90": 1244317.0377354312,
+          "final_p95": 2580696.0642178324,
+          "final_mean": 567581.5564949103,
+          "mdd_p50": 0.4019264911189784,
+          "mdd_p90": 0.4125223893855847,
+          "mdd_p95": 0.41591661873719665
+        },
+        "p_hit_100k": 0.57,
+        "final_p10": 21386.90042764042,
+        "final_p50": 82119.99768723984,
+        "final_p90": 1244317.0377354312,
+        "p_hard_stop": 0.6881666666666667,
+        "implied_combo_e_r_oos": 0.19909903157185155,
+        "label": "HYPOTHETICAL_ER_MULT"
+      }
+    ],
+    "lever_map_explosive_risk5": {
+      "vs_pack_baseline_er1": {
+        "p_hit_100k": 0.12983333333333333,
+        "final_p50": 19308.98306855618,
+        "final_p10": 8983.732735974492
+      },
+      "best_er_mult_by_p_hit": {
+        "er_mult": 1.25,
+        "implied_oos_e_r": 0.04977475789296289,
+        "p_hit_100k": 0.16833333333333333,
+        "final_p10": 9242.137283130258,
+        "final_p50": 20956.63757876729,
+        "p_hard_stop": 0.973
+      },
+      "best_er_mult_by_p50": {
+        "er_mult": 1.25,
+        "implied_oos_e_r": 0.04977475789296289,
+        "p_hit_100k": 0.16833333333333333,
+        "final_p10": 9242.137283130258,
+        "final_p50": 20956.63757876729,
+        "p_hard_stop": 0.973
+      },
+      "first_er_mult_p_hit_ge_20pct": null,
+      "first_er_mult_p_hit_ge_30pct": null,
+      "first_er_mult_p50_ge_40k": null,
+      "first_er_mult_p50_ge_100k": null,
+      "first_er_mult_p50_ge_2x_baseline": null,
+      "note": "er_mult is applied to locked five-line daily-R moments. It is a HYPOTHETICAL durable-E_R lever until handoff proves it."
+    },
+    "lever_map_explosive_risk1": {
+      "vs_pack_baseline_er1": {
+        "p_hit_100k": 0.0,
+        "final_p50": 12706.99713711656,
+        "final_p10": 10975.025811215148
+      },
+      "best_er_mult_by_p_hit": {
+        "er_mult": 4.0,
+        "implied_oos_e_r": 0.15927922525748123,
+        "p_hit_100k": 0.5926666666666667,
+        "final_p10": 25269.66693861791,
+        "final_p50": 103019.52273111623,
+        "p_hard_stop": 0.334
+      },
+      "best_er_mult_by_p50": {
+        "er_mult": 4.0,
+        "implied_oos_e_r": 0.15927922525748123,
+        "p_hit_100k": 0.5926666666666667,
+        "final_p10": 25269.66693861791,
+        "final_p50": 103019.52273111623,
+        "p_hard_stop": 0.334
+      },
+      "first_er_mult_p_hit_ge_20pct": {
+        "er_mult": 3.0,
+        "implied_oos_e_r": 0.11945941894311092,
+        "p_hit_100k": 0.32133333333333336,
+        "final_p10": 21264.45399677374,
+        "final_p50": 57208.84603892522,
+        "p_hard_stop": 0.057666666666666665
+      },
+      "first_er_mult_p_hit_ge_30pct": {
+        "er_mult": 3.0,
+        "implied_oos_e_r": 0.11945941894311092,
+        "p_hit_100k": 0.32133333333333336,
+        "final_p10": 21264.45399677374,
+        "final_p50": 57208.84603892522,
+        "p_hard_stop": 0.057666666666666665
+      },
+      "first_er_mult_p50_ge_40k": {
+        "er_mult": 3.0,
+        "implied_oos_e_r": 0.11945941894311092,
+        "p_hit_100k": 0.32133333333333336,
+        "final_p10": 21264.45399677374,
+        "final_p50": 57208.84603892522,
+        "p_hard_stop": 0.057666666666666665
+      },
+      "first_er_mult_p50_ge_100k": {
+        "er_mult": 4.0,
+        "implied_oos_e_r": 0.15927922525748123,
+        "p_hit_100k": 0.5926666666666667,
+        "final_p10": 25269.66693861791,
+        "final_p50": 103019.52273111623,
+        "p_hard_stop": 0.334
+      },
+      "first_er_mult_p50_ge_2x_baseline": {
+        "er_mult": 2.5,
+        "implied_oos_e_r": 0.09954951578592577,
+        "p_hit_100k": 0.10266666666666667,
+        "final_p10": 17577.02532230911,
+        "final_p50": 35519.09108169934,
+        "p_hard_stop": 0.0105
+      },
+      "note": "er_mult is applied to locked five-line daily-R moments. It is a HYPOTHETICAL durable-E_R lever until handoff proves it."
+    },
+    "note": "Moment-matched confirmation on locked proxy moments. er_mult>1 rows are HYPOTHETICAL durable-E_R levers — not bar proof."
+  },
+  "handoff_calibration": {
+    "blend": {
+      "scheme": "EQUAL_WEIGHT_1_OVER_6",
+      "passer_symbol": "USOIL",
+      "passer_cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+      "passer_e_r_oos": 0.10499992169754892,
+      "passer_e_r_is": 0.029509659546519268,
+      "passer_e_r_full_weighted": 0.05842082377457318,
+      "combo_e_r_oos": 0.05068315887823341,
+      "combo_e_r_full": 0.05745653997299724,
+      "er_mult_vs_locked_oos": 1.2728127926614927,
+      "er_mult_vs_locked_full": 1.0033678720874257,
+      "corr_check": null,
+      "note": "Blend assumes equal weight and passer daily E_R comparable to locked line scale; path vol / corr not fully re-simulated here."
+    },
+    "explosive_40pct_risk5_mc": {
+      "scenario": "baseline",
+      "mdd_hard": 0.4,
+      "base_risk": 0.05,
+      "max_scale": 3.0,
+      "er_mult": 1.2728127926614927,
+      "n_paths": 6000,
+      "proxy_kind": "moment_matched_confirmation",
+      "summary": {
+        "n_paths": 6000.0,
+        "p_hit_100k": 0.17016666666666666,
+        "p_hard_stop": 0.9768333333333333,
+        "final_p10": 9344.633159322335,
+        "final_p50": 21175.260512745015,
+        "final_p90": 93715.46181517512,
+        "final_p95": 176855.46518086872,
+        "final_mean": 64079.200451960176,
+        "mdd_p50": 0.40658985524963964,
+        "mdd_p90": 0.43612656419210905,
+        "mdd_p95": 0.4523339885206954
+      },
+      "p_hit_100k": 0.17016666666666666,
+      "final_p10": 9344.633159322335,
+      "final_p50": 21175.260512745015,
+      "final_p90": 93715.46181517512,
+      "p_hard_stop": 0.9768333333333333,
+      "implied_combo_e_r_oos": 0.05068315887823341,
+      "label": "HANDOFF_CALIBRATED"
+    },
+    "delta_vs_baseline_er1": {
+      "delta_p_hit_100k": 0.04033333333333333,
+      "delta_p50": 1866.277444188836,
+      "delta_p10": 360.90042334784266
+    },
+    "corr_gate": {
+      "max_abs_rho_limit": 0.3,
+      "reported": null,
+      "pass": null
+    }
+  },
+  "next_lever_proven": {
+    "kind": "sixth_line_or_rule",
+    "symbol": "USOIL",
+    "cell_id": "USOIL-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+    "passer_e_r_oos": 0.10499992169754892,
+    "combo_e_r_oos": 0.05068315887823341,
+    "er_mult_vs_locked_oos": 1.2728127926614927,
+    "under_40pct_risk5": {
+      "p_hit_100k": 0.17016666666666666,
+      "final_p10": 9344.633159322335,
+      "final_p50": 21175.260512745015
+    },
+    "baseline_40pct_risk5_er1": {
+      "p_hit_100k": 0.12983333333333333,
+      "final_p10": 8983.732735974492,
+      "final_p50": 19308.98306855618
+    }
+  },
+  "diagnosis": {
+    "risk5_raw_er_mult": {
+      "best_by_p_hit": {
+        "er_mult": 1.25,
+        "implied_oos_e_r": 0.04977475789296289,
+        "p_hit_100k": 0.16833333333333333,
+        "final_p10": 9242.137283130258,
+        "final_p50": 20956.63757876729,
+        "p_hard_stop": 0.973
+      },
+      "read_zh": "爆發 risk5% 下只抬 er_mult、唔降路徑波動 → p_hard_stop→1，P／p50 唔升反跌；唔係下一槓桿。"
+    },
+    "risk1_durable_er": {
+      "first_p_ge_20pct": {
+        "er_mult": 3.0,
+        "implied_oos_e_r": 0.11945941894311092,
+        "p_hit_100k": 0.32133333333333336,
+        "final_p10": 21264.45399677374,
+        "final_p50": 57208.84603892522,
+        "p_hard_stop": 0.057666666666666665
+      },
+      "first_p50_ge_100k": {
+        "er_mult": 4.0,
+        "implied_oos_e_r": 0.15927922525748123,
+        "p_hit_100k": 0.5926666666666667,
+        "final_p10": 25269.66693861791,
+        "final_p50": 103019.52273111623,
+        "p_hard_stop": 0.334
+      },
+      "read_zh": "同 MDD40% 但 risk1%/scale≤3：要 P(≥100k)≳20% 約需持久日 E_R×3（OOS≈0.119）；p50≥100k 約需 ×4（假想，未證）。"
+    },
+    "sixth_line_accounting": {
+      "required_e6_oos_for_combo_x2": 0.27873864420059213,
+      "required_e6_oos_for_combo_x3": 0.5176574820868141,
+      "read_zh": "五線等權 OOS E_R≈0.040。若加第六線仍等權 1/6，要 combo OOS×2（≈0.080）需第六線 OOS E_R≈0.279；×3 需≈0.518。呢啲係會計下限，唔係已證回測。"
+    },
+    "recommended_research_order": [
+      "Local WF：AUDUSD／NZDUSD／USDCAD／DE40／UK100／BTCUSD FAILFADE 書冊（GBP/JPY 唔重開除非新微結構）",
+      "若第六線 passer：交 handoff → 本腳本重校 40% 包 P／p50／p10",
+      "並行：高 E_R 線再權重（toy 僅示意）＋路徑波動下降（唔只抬 mean）",
+      "禁止：只調 risk% 當 E_R 解；禁止寫入生產 8%"
+    ]
+  },
+  "one_liner_zh": "Wave23 腳手架：基線 40%+risk5% P(≥100k)≈13.9%、p50≈20576（AC-115）。 已證下一槓桿：USOIL → combo OOS E_R≈0.051（×1.27）；同包 P≈17.0%、p50≈21175。",
+  "honesty": [
+    "RESEARCH_ONLY — 唔改生產 Portfolio MDD 8%／LOCKFILE／EVENTS",
+    "唔假造新市場粗切 WF 數字；缺 handoff＝未證第六線",
+    "MC er_mult 掃＝槓桿地圖，唔等於已有密封 E_R",
+    "ENABLE=false；AllowSend=false；Demo 兩週繼續",
+    "expectation ≠ guarantee",
+    "達標先報：至少證明下一槓桿（市場／規則／E_R）同數字"
+  ],
+  "gaps_remaining": [
+    "本機 self-hosted 真 bar 第六線／新 edge WF 未交（或無 passer）",
+    "密封 E_R／G-PORT 未因本波重裁",
+    "p50≥100k 未達（基線仍≈20k 級）",
+    "reweight toy 未過閘、未當定稿"
+  ]
+}

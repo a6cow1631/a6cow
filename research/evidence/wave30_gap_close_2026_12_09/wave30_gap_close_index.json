@@ -1,0 +1,17 @@
+{
+  "tag": "WAVE30_GAP_CLOSE_INDEX",
+  "ts_hk": "2026-12-09 04:46:56",
+  "out_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave30_gap_close_2026_12_09",
+  "files": {
+    "calibration": "wave30_gap_close_calibration.json",
+    "calibration_sha256": "c616dfdd8170c37616fe3a8037d7b4f85a2ed488459ee6740198919f55c3f5ea",
+    "summary": "wave30_gap_close_summary.json",
+    "summary_sha256": "ed9abc19244aa4a54cf4a1212114224e1accea450492422666f0ad30df65f50d",
+    "handoff": "wave30_gap_close_handoff.json",
+    "handoff_sha256": "b9eb6b8de57abcd6ca0173681d1369a6e4ed0f6d2bfaa87b1064c14aa98de945"
+  },
+  "status": "STRESS_100K_PASS_CONDITIONAL",
+  "success_claim": true,
+  "six_digit_claim": true,
+  "ENABLE": false
+}
