@@ -1,0 +1,176 @@
+{
+  "handoff_id": "WAVE34-STABLE-FAMILY-DESKTOP",
+  "ts_hk": "2026-12-09 05:54:28",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "STABLE_FAMILY_FOLD_FAIL",
+  "success_claim": false,
+  "upgrade_shiwan_claim": false,
+  "search_scope": {
+    "family": "donchian-trend",
+    "not_families": [
+      "atr-band-meanrev",
+      "session-orb-continuation",
+      "oil-tilt"
+    ],
+    "timeframes": [
+      "M15",
+      "H1"
+    ],
+    "source_bars": "cached M5 resample; force_fetch=false",
+    "symbols": [
+      "EURUSD",
+      "GBPUSD",
+      "AUDUSD",
+      "NZDUSD",
+      "USDCAD",
+      "USDCHF",
+      "EURJPY",
+      "EURGBP",
+      "EURCHF",
+      "AUDJPY",
+      "XAUUSD",
+      "XAGUSD",
+      "XCUUSD",
+      "US30",
+      "USTEC",
+      "US500",
+      "JP225",
+      "UK100",
+      "HK50",
+      "AUS200",
+      "BTCUSD",
+      "ETHUSD"
+    ],
+    "oil_excluded": [
+      "USOIL",
+      "UKOIL",
+      "XNGUSD"
+    ],
+    "usd_jpy": "out_of_scope_no_local_m5_cache",
+    "specs": [
+      {
+        "tf": "M15",
+        "minutes": 15,
+        "min_children": 2,
+        "donchian_n": 48,
+        "time_stop_bars": 32,
+        "rr": 2.0
+      },
+      {
+        "tf": "M15",
+        "minutes": 15,
+        "min_children": 2,
+        "donchian_n": 96,
+        "time_stop_bars": 48,
+        "rr": 2.0
+      },
+      {
+        "tf": "H1",
+        "minutes": 60,
+        "min_children": 4,
+        "donchian_n": 24,
+        "time_stop_bars": 24,
+        "rr": 2.0
+      },
+      {
+        "tf": "H1",
+        "minutes": 60,
+        "min_children": 4,
+        "donchian_n": 55,
+        "time_stop_bars": 36,
+        "rr": 2.0
+      }
+    ],
+    "n_books_declared": 88,
+    "gate": {
+      "n_is_min": 100,
+      "e_is_floor": 0.03,
+      "is_ratio_min": 0.6,
+      "oos_keep_min": 0.5
+    },
+    "stop_rule": "max(2*ATR, atr-matched cost floor)",
+    "take_rule": "RR=2.0 * stop",
+    "one_trade_per_utc_day": true,
+    "side_mode": "both",
+    "oil_tilt_scale_search": false,
+    "process_micro_search": false,
+    "fold_only_if_gate_pass": true,
+    "fold_rank": "min(e_is,e_oos) then n_is; top 3"
+  },
+  "n_scanned": 84,
+  "n_pass": 3,
+  "n_skipped": 4,
+  "reason_tag_counts": {
+    "e_is_nonpos": 76,
+    "e_oos_nonpos": 74,
+    "exception": 4,
+    "oos_keep": 4,
+    "is_ratio": 7,
+    "e_is_knife": 1
+  },
+  "passers": [
+    {
+      "cell_id": "XAUUSD-DONCHIAN-H1-N24-TS24-RR2p0",
+      "e_r_is": 0.09597800782281339,
+      "e_r_oos": 0.09468600553570637,
+      "n_is": 201,
+      "is_ratio": 1.013645124005361,
+      "oos_keep": 0.9865385590260197
+    },
+    {
+      "cell_id": "JP225-DONCHIAN-M15-N48-TS32-RR2p0",
+      "e_r_is": 0.06300608961594777,
+      "e_r_oos": 0.06718304126041823,
+      "n_is": 272,
+      "is_ratio": 0.937827291439821,
+      "oos_keep": 1.066294411697837
+    },
+    {
+      "cell_id": "JP225-DONCHIAN-H1-N55-TS36-RR2p0",
+      "e_r_is": 0.08539871807707268,
+      "e_r_oos": 0.05393944186815817,
+      "n_is": 143,
+      "is_ratio": 1.5832332541706504,
+      "oos_keep": 0.6316188706659227
+    }
+  ],
+  "closest_nonpassers_not_admitted": [
+    {
+      "cell_id": "JP225-DONCHIAN-M15-N96-TS48-RR2p0",
+      "symbol": "JP225",
+      "timeframe": "M15",
+      "n_is": 239,
+      "e_r_is": 0.011239510296548372,
+      "e_r_oos": 0.27893672287136323,
+      "is_ratio": 0.04029412183827684,
+      "oos_keep": 24.817515666765665,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0112)",
+        "IS≪OOS is_ratio=0.040<0.6"
+      ],
+      "closeness_score": 0.06715686973046141,
+      "admitted": false
+    }
+  ],
+  "fold": {
+    "executed": true,
+    "note": "executed: frozen W30 process; no oil tilt; no scale micro-search",
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "best_id": "stable3_plus_donchian_eq3"
+  },
+  "distance_summary_zh": "Donchian 穩態新書 3／84。摺入聯合=0 密封=0 雙過=0。最佳×1.5≈16197。兩閘未同時過 → success_claim=false。",
+  "gates": {
+    "new_book_is_stable_any": true,
+    "fold_ran": true,
+    "stress_joint_any": false,
+    "seal_core_any": false,
+    "both_any": false,
+    "success_claim": false,
+    "upgrade_shiwan_claim": false
+  }
+}
