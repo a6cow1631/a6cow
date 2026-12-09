@@ -86,19 +86,20 @@ Wave41：離開放密 mean-rev，改掃稀疏爆發／急擴衰竭（G0 幾何�
 | U5 | `m1-impulse-burst` | M1 ATR／range 分位躍遷後順勢短持 | M1 | Wave41 **耗盡**（best e_is −0.080） |
 | U6 | `m5-range-expansion-fade` | M5 急擴後衰竭回歸（≠常駐 mean-rev） | M5 | Wave41 **耗盡**（best e_is −0.044） |
 | W42 | `demo-cost-calib` | Exness Demo 真成交／點差校準成本地板 | — | **完成**：測得≪a6×1.5；重評仍無 e_is≥0.03 → `ULTRASHORT_3D_INFEASIBLE_UNDER_MEASURED_COST=true` |
-| W43 | `jp225-u1-near-miss` | JP225 U1 近閘密封鄰域（一因子 ±；declared_n=14） | M1 | **密封完**：0 過閘；3 格 e_is≥0.03 敗 is_ratio；3 日旗**維持** |
+| W43 | `jp225-u1-near-miss` | JP225 U1 近閘密封鄰域（一因子 ±；declared_n=14） | M1 | **密封完**：0 過閘；3 格 e_is≥0.03 敗 is_ratio |
+| W44 | `jp225-ratio-stabilize` | 只穩 W43 三中心（session／holding／RR／filter／切日；declared_n=43） | M1 | **網掃完**：線閘 3 過；fold／seal 0；3 日中位≈$1006–1010；`success_claim=false` |
 
-停損：每族 § 搜盡；禁事後加格改舊族。連續耗盡 → 寫超短成本缺口（對齊 3 日地平線）。**唔再盲加 TA 族**；Wave42 只校準成本；Wave43 只密封近閘、唔亂掃全市。
+停損：每族 § 搜盡；禁事後加格改舊族。連續耗盡 → 寫超短成本缺口（對齊 3 日地平線）。**唔再盲加 TA 族**；Wave42 只校準成本；Wave43／44 只密封近閘／穩定化、唔亂掃全市。
 
 ---
 
 ## 交付
 
-- `research/evidence/wave43_jp225_u1_near_miss_2026_12_09/`  
-- `docs/strategy-research-wave43-jp225-near-miss-2026-12-09.md`  
-- 前序校準：`research/evidence/wave42_ultrashort_demo_cost_calib_2026_12_09/`；缺口 Wave42／主缺口  
-- 前序：`research/evidence/wave41_ultrashort_*`；PR#29／#30／#31  
-- **達標或鄰域掃完先報**；中途唔報成功
+- `research/evidence/wave44_jp225_u1_ratio_stabilize_2026_12_09/`  
+- `docs/strategy-research-wave44-jp225-ratio-stabilize-2026-12-09.md`  
+- 缺口：`docs/research-line-ultrashort-cost-gap-wave44-2026-12-09.md`  
+- 前序：Wave43 近失；Wave42 校準；PR#32  
+- **達標或穩定化網掃完先報**；中途唔報成功
 
 ---
 
