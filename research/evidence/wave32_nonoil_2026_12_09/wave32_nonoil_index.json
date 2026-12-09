@@ -1,0 +1,20 @@
+{
+  "tag": "WAVE32_NONOIL_INDEX",
+  "ts_hk": "2026-12-09 05:32:40",
+  "files": {
+    "wf_handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\wave32_nonoil_handoff.json",
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\wave32_nonoil_calibration.json",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\wave32_nonoil_summary.json",
+    "fold_handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\wave32_nonoil_fold_handoff.json",
+    "cost_probe": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\wave32_live_cost_probe.json"
+  },
+  "sha256": {
+    "wf_handoff": "edb91f9e29562dcb40a1d44e215ed8dee75e5c045f28339eec77015272aabb02",
+    "calibration": "c43b88b9892fd22bf714c4b7d20b274617fa8347eb581b2e9f7fa43dfeac6738",
+    "summary": "9c94cad603f405e31b5b4ee273dd3c325943ceb60df92354df9e68b3b255c249",
+    "fold_handoff": "a56d87f3fa9f492cf3d2c83e394ba98ea8eb2d99aca5a39eaec1a5ef1ca6596b"
+  },
+  "status": "NONOIL_FOLD_FAIL_GATES",
+  "success_claim": false,
+  "ENABLE": false
+}

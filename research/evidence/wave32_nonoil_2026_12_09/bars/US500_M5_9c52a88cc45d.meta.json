@@ -1,0 +1,17 @@
+{
+  "symbol_key": "US500",
+  "broker_symbol": "US500m",
+  "timeframe": "M5",
+  "n_bars": 100000,
+  "time_first_utc": "2025-07-11T07:05:00Z",
+  "time_last_utc": "2026-12-08T21:30:00Z",
+  "bars_sha256": "9c52a88cc45db462973d3f146e4398cbc7d4a2b54ad2650554e9f09162143925",
+  "cache_path": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars\\US500_M5_9c52a88cc45d.npz",
+  "source": "MT5_LIVE_COPY_RATES_CHUNKED",
+  "fetched_at_utc": "2026-12-08T21:31:45Z",
+  "terminal_path": "C:\\Program Files\\MetaTrader 5 EXNESS\\terminal64.exe",
+  "account_login_masked": "27*****18",
+  "account_server": "Exness-MT5Trial5",
+  "ENABLE": false,
+  "AllowSend": false
+}

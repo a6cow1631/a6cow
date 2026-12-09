@@ -1,0 +1,94 @@
+{
+  "hypothesis_id": "H-W34-XCUUSD-DONCHIAN-H1-N24-TS24-RR2p0-20261209-DRAFT",
+  "symbol": "XCUUSD",
+  "cell_id": "XCUUSD-DONCHIAN-H1-N24-TS24-RR2p0",
+  "family": "donchian-trend",
+  "runner": "donchian_trend",
+  "timeframe": "H1",
+  "spec": {
+    "tf": "H1",
+    "minutes": 60,
+    "min_children": 4,
+    "donchian_n": 24,
+    "time_stop_bars": 24,
+    "rr": 2.0
+  },
+  "n_is": 222,
+  "n_oos": 122,
+  "e_r_is": -0.389031433151177,
+  "e_r_oos": -0.2683703237881598,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": -0.389031433151177,
+    "e_r_oos": -0.2683703237881598,
+    "n_is": 222,
+    "is_ratio": null,
+    "oos_keep": null,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "e_is<=0 (-0.3890)",
+      "e_oos<=0 (-0.2684)"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "bars_n_resampled": 8374,
+  "span_days": 671.125,
+  "is_frac": 0.6666666666666666,
+  "tpd_oos_measured": 0.545352952132613,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "5b6fd46b6f110854a7756b6005858dd2f72f398cb67f4afaf30ae4b25e757347",
+    "m5_n": 100000,
+    "m5_t0": 1738768500,
+    "m5_t1": 1796755800
+  },
+  "cost_stress_mult": 1.5,
+  "stop_rule": "max(2*ATR, atr_matched_cost_floor)",
+  "take_rule": "precommitted_rr * stop",
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_AND_OOS_E_R_STRESS_LE_0"
+  },
+  "params_used": {
+    "donchian_n": 24,
+    "time_stop_bars": 24,
+    "rr_overlay": 2.0,
+    "atr_len": 14,
+    "stop_atr_mult": 2.0,
+    "side_mode": "both",
+    "stop_distance_price": 66.6225,
+    "take_distance_price": 133.245,
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.001097857142857198,
+      "local_atr_med": 43.282142857135376,
+      "stop_over_atr_eurusd": 1.3662979830838613,
+      "take_over_atr_eurusd": 2.277163305139769,
+      "stop_atr_raw": 59.13630448925162,
+      "stop_floor_cost": 66.6225,
+      "stop_distance_price": 66.6225,
+      "take_distance_price": 111.03750000000001,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.0,
+      "take_after_rr": 133.245
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "XCUUSD",
+      "cost_rt_med": 9.306000000000001,
+      "cost_rt_stress_1x": 17.766000000000002,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 26.649,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_DONCHIAN_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 34
+}
