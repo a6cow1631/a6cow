@@ -1,0 +1,48 @@
+{
+  "hypothesis_id": "H-W38-L-XAUUSD-LAND-DONCHIAN_H1_N55-20261209-DRAFT",
+  "symbol": "XAUUSD",
+  "cell_id": "XAUUSD-LAND-DONCHIAN_H1_N55",
+  "family": "edge-landscape-diag",
+  "rule": "donchian_h1_n55",
+  "rule_label": "Wave34-style Donchian H1 N55",
+  "method": "runner",
+  "timeframe": "H1",
+  "n_is": 140,
+  "n_oos": 79,
+  "e_r_is": 0.16394142705001435,
+  "e_r_oos": -0.021035097390046522,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": 0.16394142705001435,
+    "e_r_oos": -0.021035097390046522,
+    "n_is": 140,
+    "is_ratio": null,
+    "oos_keep": -0.12830861465924198,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "e_oos<=0 (-0.0210)",
+      "OOS_decay oos_keep=-0.128<0.5"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "death_tag": "oos_decay",
+  "bars_n": 8332,
+  "span_days": 515.1111111111111,
+  "tpd_oos_measured": 0.4600949094046592,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "8f732c95eb3a7b473acaa04aa0ad404760a2c44a158ef989a8b2effeb1fa1b66",
+    "m5_n": 100000
+  },
+  "cost_stress_mult": 1.5,
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_EDGE_LANDSCAPE_DIAG_NOT_SEALED",
+  "wave": 38,
+  "experiment": "L_edge_landscape_diag",
+  "oil_mass": 0.0,
+  "diagnostic_family": true,
+  "gates_not_relaxed": true
+}

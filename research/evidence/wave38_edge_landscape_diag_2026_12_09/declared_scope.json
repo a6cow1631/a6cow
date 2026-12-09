@@ -1,0 +1,199 @@
+{
+  "experiment": "L_edge_landscape_diag",
+  "family": "edge-landscape-diag",
+  "wave": 38,
+  "ts_hk_declared": "2026-12-09 20:34:27",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "production_mdd_gate_unchanged": 0.08,
+  "expectation_ne_guarantee": true,
+  "diagnostic_family": true,
+  "gates_not_relaxed": true,
+  "source_bars": "cached M5 resample as needed; force_fetch=false; live a6cost",
+  "RESEARCH_LINE_PAUSE_lifted": true,
+  "tracker": "AC-138",
+  "core_symbols": [
+    "EURUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "neighbor_symbols_max5": [
+    "GBPUSD",
+    "AUDUSD",
+    "US30",
+    "USTEC",
+    "JP225"
+  ],
+  "valid_symbols": [
+    "EURUSD",
+    "XAUUSD",
+    "XAGUSD",
+    "GBPUSD",
+    "AUDUSD",
+    "US30",
+    "USTEC",
+    "JP225"
+  ],
+  "skipped_symbols": [],
+  "rule_cards": [
+    {
+      "rule": "champ_failfade",
+      "label": "W15/W19 FAILFADE champ / locked candidate",
+      "mode": "champ_or_locked"
+    },
+    {
+      "rule": "atr_band_meanrev",
+      "label": "Wave25 ATR-band meanrev Z1.5 mid48",
+      "mode": "runner",
+      "runner": "atr_band_meanrev",
+      "tf": "M15",
+      "minutes": 15,
+      "min_children": 2,
+      "params": {
+        "mid_len": 48,
+        "z_k": 1.5,
+        "atr_len": 14,
+        "time_stop_bars": 72,
+        "rr_overlay": 2.5,
+        "stop_atr_mult": 1.0,
+        "side_mode": "both",
+        "signal_hours": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "stop_distance_price": null,
+        "take_distance_price": null
+      }
+    },
+    {
+      "rule": "session_orb",
+      "label": "Wave25 session ORB continuation N6",
+      "mode": "runner",
+      "runner": "session_orb_continuation",
+      "tf": "M15",
+      "minutes": 15,
+      "min_children": 2,
+      "params": {
+        "orb_bars": 6,
+        "atr_len": 14,
+        "time_stop_bars": 72,
+        "rr_overlay": 2.5,
+        "k_beyond_atr": 0.0,
+        "side_mode": "both",
+        "orb_hours": [
+          7,
+          8
+        ],
+        "entry_hours": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "stop_distance_price": null,
+        "take_distance_price": null
+      }
+    },
+    {
+      "rule": "donchian_m15_n24",
+      "label": "Wave34-style Donchian M15 N24 (known positive-class)",
+      "mode": "runner",
+      "runner": "donchian_trend",
+      "tf": "M15",
+      "minutes": 15,
+      "min_children": 2,
+      "params": {
+        "donchian_n": 24,
+        "atr_len": 14,
+        "time_stop_bars": 24,
+        "rr_overlay": 2.0,
+        "stop_atr_mult": 2.0,
+        "side_mode": "both",
+        "stop_distance_price": null,
+        "take_distance_price": null
+      }
+    },
+    {
+      "rule": "donchian_h1_n55",
+      "label": "Wave34-style Donchian H1 N55",
+      "mode": "runner",
+      "runner": "donchian_trend",
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 8,
+      "params": {
+        "donchian_n": 55,
+        "atr_len": 14,
+        "time_stop_bars": 20,
+        "rr_overlay": 2.0,
+        "stop_atr_mult": 2.0,
+        "side_mode": "both",
+        "stop_distance_price": null,
+        "take_distance_price": null
+      }
+    }
+  ],
+  "declared_n": 40,
+  "gate_line": {
+    "n_is_min": 100,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "non_oil_primary": true,
+    "same_as_section_3_1": true
+  },
+  "fold_if_passers": true,
+  "family_stop": "plan §6.1; no post-hoc rule/symbol add; no gate relaxation",
+  "cell_ids": [
+    "EURUSD-LAND-CHAMP_FAILFADE",
+    "EURUSD-LAND-ATR_BAND_MEANREV",
+    "EURUSD-LAND-SESSION_ORB",
+    "EURUSD-LAND-DONCHIAN_M15_N24",
+    "EURUSD-LAND-DONCHIAN_H1_N55",
+    "XAUUSD-LAND-CHAMP_FAILFADE",
+    "XAUUSD-LAND-ATR_BAND_MEANREV",
+    "XAUUSD-LAND-SESSION_ORB",
+    "XAUUSD-LAND-DONCHIAN_M15_N24",
+    "XAUUSD-LAND-DONCHIAN_H1_N55",
+    "XAGUSD-LAND-CHAMP_FAILFADE",
+    "XAGUSD-LAND-ATR_BAND_MEANREV",
+    "XAGUSD-LAND-SESSION_ORB",
+    "XAGUSD-LAND-DONCHIAN_M15_N24",
+    "XAGUSD-LAND-DONCHIAN_H1_N55",
+    "GBPUSD-LAND-CHAMP_FAILFADE",
+    "GBPUSD-LAND-ATR_BAND_MEANREV",
+    "GBPUSD-LAND-SESSION_ORB",
+    "GBPUSD-LAND-DONCHIAN_M15_N24",
+    "GBPUSD-LAND-DONCHIAN_H1_N55",
+    "AUDUSD-LAND-CHAMP_FAILFADE",
+    "AUDUSD-LAND-ATR_BAND_MEANREV",
+    "AUDUSD-LAND-SESSION_ORB",
+    "AUDUSD-LAND-DONCHIAN_M15_N24",
+    "AUDUSD-LAND-DONCHIAN_H1_N55",
+    "US30-LAND-CHAMP_FAILFADE",
+    "US30-LAND-ATR_BAND_MEANREV",
+    "US30-LAND-SESSION_ORB",
+    "US30-LAND-DONCHIAN_M15_N24",
+    "US30-LAND-DONCHIAN_H1_N55",
+    "USTEC-LAND-CHAMP_FAILFADE",
+    "USTEC-LAND-ATR_BAND_MEANREV",
+    "USTEC-LAND-SESSION_ORB",
+    "USTEC-LAND-DONCHIAN_M15_N24",
+    "USTEC-LAND-DONCHIAN_H1_N55",
+    "JP225-LAND-CHAMP_FAILFADE",
+    "JP225-LAND-ATR_BAND_MEANREV",
+    "JP225-LAND-SESSION_ORB",
+    "JP225-LAND-DONCHIAN_M15_N24",
+    "JP225-LAND-DONCHIAN_H1_N55"
+  ]
+}

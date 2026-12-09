@@ -1,0 +1,155 @@
+{
+  "experiment": "F_vol_regime_gate",
+  "family": "vol-regime-gate",
+  "wave": 36,
+  "ts_hk_declared": "2026-12-09 20:15:59",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "production_mdd_gate_unchanged": 0.08,
+  "expectation_ne_guarantee": true,
+  "source_bars": "cached M5; D1 ATR percentile; force_fetch=false",
+  "upstream_d": {
+    "status": "D_MTF_CONFIRM_FAMILY_EXHAUSTED_FOLD_FAIL",
+    "declared_n": 189,
+    "n_pass": 2
+  },
+  "upstream_e": {
+    "status": "E_SESSION_ORB_HTF_FAMILY_EXHAUSTED_ZERO",
+    "declared_n": 252,
+    "n_pass": 0
+  },
+  "symbols_stable3": [
+    "EURUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "valid_symbols": [
+    "EURUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "skipped_symbols": [],
+  "locked_constants_not_searched": {
+    "base_lines": "W33 stable3 champions only",
+    "atr_len": 14,
+    "is_frac": 0.6666666666666666,
+    "no_new_entry_logic": true
+  },
+  "specs": [
+    {
+      "k_days": 20,
+      "mode": "high_q50",
+      "side": "high",
+      "q": 0.5,
+      "atr_len": 14
+    },
+    {
+      "k_days": 20,
+      "mode": "high_q70",
+      "side": "high",
+      "q": 0.7,
+      "atr_len": 14
+    },
+    {
+      "k_days": 20,
+      "mode": "low_q30",
+      "side": "low",
+      "q": 0.3,
+      "atr_len": 14
+    },
+    {
+      "k_days": 20,
+      "mode": "low_q50",
+      "side": "low",
+      "q": 0.5,
+      "atr_len": 14
+    },
+    {
+      "k_days": 60,
+      "mode": "high_q50",
+      "side": "high",
+      "q": 0.5,
+      "atr_len": 14
+    },
+    {
+      "k_days": 60,
+      "mode": "high_q70",
+      "side": "high",
+      "q": 0.7,
+      "atr_len": 14
+    },
+    {
+      "k_days": 60,
+      "mode": "low_q30",
+      "side": "low",
+      "q": 0.3,
+      "atr_len": 14
+    },
+    {
+      "k_days": 60,
+      "mode": "low_q50",
+      "side": "low",
+      "q": 0.5,
+      "atr_len": 14
+    }
+  ],
+  "declared_n": 24,
+  "n_books_built": 24,
+  "n_specs": 8,
+  "gate_line": {
+    "n_is_min": 100,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "non_oil_primary": true
+  },
+  "fold": {
+    "rank": "min(e_is,e_oos) then n_is; top 3",
+    "plus_w33_stable3": true,
+    "process_frozen_w30": {
+      "deg": 0.33,
+      "tap": 0.3,
+      "floor": 0.28,
+      "risk": 0.05,
+      "scale": 0.87,
+      "vol_shrink": 1.0
+    },
+    "oil_mass": 0.0
+  },
+  "success_claim_requires": [
+    "line_pass",
+    "joint_stress_pass",
+    "seal_core_pass",
+    "oil_mass=0"
+  ],
+  "family_stop": "plan §6.1; no post-hoc K/mode/symbol add; no D/E reopen",
+  "cell_ids": [
+    "EURUSD-VOLGATE-K20-HIGH_Q50",
+    "EURUSD-VOLGATE-K20-HIGH_Q70",
+    "EURUSD-VOLGATE-K20-LOW_Q30",
+    "EURUSD-VOLGATE-K20-LOW_Q50",
+    "EURUSD-VOLGATE-K60-HIGH_Q50",
+    "EURUSD-VOLGATE-K60-HIGH_Q70",
+    "EURUSD-VOLGATE-K60-LOW_Q30",
+    "EURUSD-VOLGATE-K60-LOW_Q50",
+    "XAUUSD-VOLGATE-K20-HIGH_Q50",
+    "XAUUSD-VOLGATE-K20-HIGH_Q70",
+    "XAUUSD-VOLGATE-K20-LOW_Q30",
+    "XAUUSD-VOLGATE-K20-LOW_Q50",
+    "XAUUSD-VOLGATE-K60-HIGH_Q50",
+    "XAUUSD-VOLGATE-K60-HIGH_Q70",
+    "XAUUSD-VOLGATE-K60-LOW_Q30",
+    "XAUUSD-VOLGATE-K60-LOW_Q50",
+    "XAGUSD-VOLGATE-K20-HIGH_Q50",
+    "XAGUSD-VOLGATE-K20-HIGH_Q70",
+    "XAGUSD-VOLGATE-K20-LOW_Q30",
+    "XAGUSD-VOLGATE-K20-LOW_Q50",
+    "XAGUSD-VOLGATE-K60-HIGH_Q50",
+    "XAGUSD-VOLGATE-K60-HIGH_Q70",
+    "XAGUSD-VOLGATE-K60-LOW_Q30",
+    "XAGUSD-VOLGATE-K60-LOW_Q50"
+  ],
+  "missing_cost_key_means": "not_scanned"
+}

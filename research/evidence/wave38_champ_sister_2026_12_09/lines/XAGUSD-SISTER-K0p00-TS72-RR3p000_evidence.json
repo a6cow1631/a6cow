@@ -1,0 +1,54 @@
+{
+  "hypothesis_id": "H-W38-J-XAGUSD-SISTER-K0p00-TS72-RR3p000-20261209-DRAFT",
+  "symbol": "XAGUSD",
+  "cell_id": "XAGUSD-SISTER-K0p00-TS72-RR3p000",
+  "family": "champ-sister",
+  "runner": "xag_active_candidate_mutate",
+  "kind": "same_market_knob",
+  "anchor": "XAGUSD",
+  "knobs": {
+    "k_beyond_atr": 0.0,
+    "time_stop_bars": 72,
+    "rr_overlay": 3.0,
+    "atr_len": 14
+  },
+  "meta": {
+    "method": "xag_active_candidate_mutate",
+    "hid": "H-MET-XAGUSD-FAILFADE-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5-20261209-DRAFT"
+  },
+  "n_is": 141,
+  "n_oos": 63,
+  "e_r_is": 0.1569243116635531,
+  "e_r_oos": 0.02648753009005008,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": 0.1569243116635531,
+    "e_r_oos": 0.02648753009005008,
+    "n_is": 141,
+    "is_ratio": 5.9244599677680405,
+    "oos_keep": 0.16879175577866826,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "OOS_decay oos_keep=0.169<0.5"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "span_days": 515.7465277777778,
+  "tpd_oos_measured": 0.36645908371764224,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "4cb787a88cf40777c81b6aeb8d6605f1e2be0f62bc75330b2b9eb5b32ea76153",
+    "m5_n": 100000,
+    "m5_t0": 1752204900,
+    "m5_t1": 1796765400
+  },
+  "cost_stress_mult": 1.5,
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind_evidence": "COARSE_WF_CHAMP_SISTER_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 38,
+  "experiment": "J_champ_sister",
+  "oil_mass": 0.0
+}

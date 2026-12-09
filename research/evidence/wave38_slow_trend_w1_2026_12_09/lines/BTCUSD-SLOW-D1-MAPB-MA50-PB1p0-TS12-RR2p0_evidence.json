@@ -1,0 +1,103 @@
+{
+  "hypothesis_id": "H-W38-K-BTCUSD-SLOW-D1-MAPB-MA50-PB1p0-TS12-RR2p0-20261209-DRAFT",
+  "symbol": "BTCUSD",
+  "cell_id": "BTCUSD-SLOW-D1-MAPB-MA50-PB1p0-TS12-RR2p0",
+  "family": "slow-trend-w1",
+  "runner": "d1_ma_pullback",
+  "timeframe": "D1",
+  "spec": {
+    "variant": "d1_ma_pullback",
+    "runner": "d1_ma_pullback",
+    "tf": "D1",
+    "minutes": 1440,
+    "min_children": 48,
+    "donchian_n": null,
+    "ma_len": 50,
+    "pb_atr": 1.0,
+    "atr_len": 14,
+    "time_stop_bars": 12,
+    "rr": 2.0
+  },
+  "n_is": 7,
+  "n_oos": 2,
+  "e_r_is": -0.3326379000743227,
+  "e_r_oos": 0.4663188719735958,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": -0.3326379000743227,
+    "e_r_oos": 0.4663188719735958,
+    "n_is": 7,
+    "is_ratio": -0.7133271245628625,
+    "oos_keep": null,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "n_is<100 (7)",
+      "e_is<=0 (-0.3326)",
+      "IS≪OOS is_ratio=-0.713<0.6"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "bars_n_resampled": 348,
+  "span_days": 347.0,
+  "is_frac": 0.6666666666666666,
+  "tpd_oos_measured": 0.017291066282420747,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "e25e26440b7d2bede5fbe380c0d3fb93eabb25d43b361e4aaf599bc6c810f2d1",
+    "m5_n": 100000,
+    "m5_t0": 1766756100,
+    "m5_t1": 1796765400
+  },
+  "cost_stress_mult": 1.5,
+  "stop_rule": "max(2*ATR, atr_matched_cost_floor)",
+  "take_rule": "precommitted_rr * stop",
+  "verdict": {
+    "metric_pass_is100_both_pos": false,
+    "fail_reason": "IS_E_R_STRESS_LE_0"
+  },
+  "params_used": {
+    "ma_len": 50,
+    "pb_atr": 1.0,
+    "time_stop_bars": 12,
+    "rr_overlay": 2.0,
+    "atr_len": 14,
+    "stop_atr_mult": 2.0,
+    "side_mode": "both",
+    "stop_distance_price": 598.5547747747743,
+    "take_distance_price": 1197.1095495495485,
+    "_atr_stop_pin": {
+      "eur_atr_med": 0.005946428571428575,
+      "local_atr_med": 2372.8421428571423,
+      "stop_over_atr_eurusd": 0.2522522522522521,
+      "take_over_atr_eurusd": 0.4204204204204202,
+      "stop_atr_raw": 598.5547747747743,
+      "stop_floor_cost": 50.40000000001147,
+      "stop_distance_price": 598.5547747747743,
+      "take_distance_price": 997.5912912912905,
+      "min_stop_cost_frac": 0.4,
+      "rule": "stop=max(local_ATR*(EURUSD_STOP/eur_ATR), cost_stress/0.40); take=stop*(EUR_TAKE/EUR_STOP)",
+      "rr_overlay": 2.0,
+      "take_after_rr": 1197.1095495495485
+    },
+    "_wave19_cost_pin": {
+      "symbol_key": "BTCUSD",
+      "cost_rt_med": 7.0400000000016005,
+      "cost_rt_stress_1x": 13.440000000003057,
+      "cost_stress_mult": 1.5,
+      "cost_rt_stress_scaled": 20.160000000004587,
+      "formula": "stress_scaled = round_trip_cost_price(stress=True) * mult",
+      "live_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4"
+    },
+    "_cost_stress_mult": 1.5,
+    "_counts_for_stop_line": true,
+    "_counts_for_hard_gate": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "kind": "COARSE_WF_SLOW_TREND_W1_IS_STABLE_GATE_NOT_SEALED",
+  "wave": 38,
+  "experiment": "K_slow_trend_w1",
+  "oil_mass": 0.0
+}

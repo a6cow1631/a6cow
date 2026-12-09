@@ -1,0 +1,322 @@
+{
+  "handoff_id": "WAVE36-D-MTF-CONFIRM-DESKTOP",
+  "ts_hk": "2026-12-09 20:11:56",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "D_MTF_CONFIRM_FAMILY_EXHAUSTED_FOLD_FAIL",
+  "success_claim": false,
+  "upgrade_shiwan_claim": false,
+  "oil_mass": 0.0,
+  "search_scope": {
+    "experiment": "D_mtf_confirm",
+    "family": "mtf-confirm",
+    "not_families": [
+      "atr-band-meanrev",
+      "session-orb-continuation",
+      "oil-tilt",
+      "donchian-trend-htf",
+      "atr-expansion-breakout",
+      "xs-mom-fx-daily"
+    ],
+    "timeframes": [
+      "M15"
+    ],
+    "htf": "H1",
+    "source_bars": "cached M5 resample M15; H1 from completed hour; force_fetch=false",
+    "symbols_valid": [
+      "EURUSD",
+      "GBPUSD",
+      "AUDUSD",
+      "USDCAD",
+      "USDCHF",
+      "EURJPY",
+      "EURGBP",
+      "EURCHF",
+      "AUDJPY",
+      "XAUUSD",
+      "XAGUSD",
+      "XCUUSD",
+      "US30",
+      "USTEC",
+      "US500",
+      "JP225",
+      "UK100",
+      "HK50",
+      "AUS200",
+      "BTCUSD",
+      "ETHUSD"
+    ],
+    "symbols_skipped": [
+      {
+        "symbol": "NZDUSD",
+        "reason": "no_a6cost_key"
+      }
+    ],
+    "oil_excluded": [
+      "USOIL",
+      "UKOIL",
+      "XNGUSD"
+    ],
+    "specs": [
+      {
+        "tf": "M15",
+        "htf": "H1",
+        "minutes": 15,
+        "min_children": 2,
+        "h1_sma": 20,
+        "m15_channel_n": 16,
+        "channel_n": 16,
+        "atr_len": 14,
+        "time_stop_bars": 16,
+        "rr": 2.0
+      },
+      {
+        "tf": "M15",
+        "htf": "H1",
+        "minutes": 15,
+        "min_children": 2,
+        "h1_sma": 20,
+        "m15_channel_n": 32,
+        "channel_n": 32,
+        "atr_len": 14,
+        "time_stop_bars": 32,
+        "rr": 2.0
+      },
+      {
+        "tf": "M15",
+        "htf": "H1",
+        "minutes": 15,
+        "min_children": 2,
+        "h1_sma": 20,
+        "m15_channel_n": 48,
+        "channel_n": 48,
+        "atr_len": 14,
+        "time_stop_bars": 48,
+        "rr": 2.0
+      },
+      {
+        "tf": "M15",
+        "htf": "H1",
+        "minutes": 15,
+        "min_children": 2,
+        "h1_sma": 50,
+        "m15_channel_n": 16,
+        "channel_n": 16,
+        "atr_len": 14,
+        "time_stop_bars": 16,
+        "rr": 2.0
+      },
+      {
+        "tf": "M15",
+        "htf": "H1",
+        "minutes": 15,
+        "min_children": 2,
+        "h1_sma": 50,
+        "m15_channel_n": 32,
+        "channel_n": 32,
+        "atr_len": 14,
+        "time_stop_bars": 32,
+        "rr": 2.0
+      },
+      {
+        "tf": "M15",
+        "htf": "H1",
+        "minutes": 15,
+        "min_children": 2,
+        "h1_sma": 50,
+        "m15_channel_n": 48,
+        "channel_n": 48,
+        "atr_len": 14,
+        "time_stop_bars": 48,
+        "rr": 2.0
+      },
+      {
+        "tf": "M15",
+        "htf": "H1",
+        "minutes": 15,
+        "min_children": 2,
+        "h1_sma": 100,
+        "m15_channel_n": 16,
+        "channel_n": 16,
+        "atr_len": 14,
+        "time_stop_bars": 16,
+        "rr": 2.0
+      },
+      {
+        "tf": "M15",
+        "htf": "H1",
+        "minutes": 15,
+        "min_children": 2,
+        "h1_sma": 100,
+        "m15_channel_n": 32,
+        "channel_n": 32,
+        "atr_len": 14,
+        "time_stop_bars": 32,
+        "rr": 2.0
+      },
+      {
+        "tf": "M15",
+        "htf": "H1",
+        "minutes": 15,
+        "min_children": 2,
+        "h1_sma": 100,
+        "m15_channel_n": 48,
+        "channel_n": 48,
+        "atr_len": 14,
+        "time_stop_bars": 48,
+        "rr": 2.0
+      }
+    ],
+    "n_books_declared": 189,
+    "declared_scope_path": "C:\\workspace\\a6cow\\research\\evidence\\wave36_mtf_confirm_2026_12_09\\declared_scope.json",
+    "locked_constants_not_searched": {
+      "atr_len": 14,
+      "stop_atr_mult": 2.0,
+      "rr": 2.0,
+      "time_stop_bars": "equals m15_channel_n"
+    },
+    "gate": {
+      "n_is_min": 100,
+      "e_is_floor": 0.03,
+      "is_ratio_min": 0.6,
+      "oos_keep_min": 0.5
+    },
+    "stop_rule": "max(2*ATR, atr-matched cost floor)",
+    "take_rule": "RR=2.0 * stop",
+    "one_trade_per_utc_day": true,
+    "side_mode": "both_when_htf_agrees",
+    "oil_mass": 0.0,
+    "oil_tilt_scale_search": false,
+    "process_micro_search": false,
+    "fold_only_if_gate_pass": true,
+    "fold_rank": "min(e_is,e_oos) then n_is; top 3",
+    "forbid_post_hoc_e1_e2_e3_grid_expand": true,
+    "RESEARCH_LINE_PAUSE_lifted": true
+  },
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "reasons": [
+      "declared_scope_complete",
+      "joint_stress_fail_and_best_x15_not_above_w33_deoil(14087.9<=18900.0)"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": 14087.878088726058,
+    "n_seal": 0,
+    "next": "open_E_session_orb_htf",
+    "forbid_post_hoc_grid_expand": true,
+    "forbid_post_hoc_e1_e2_e3_grid_expand": true
+  },
+  "n_scanned": 189,
+  "n_pass": 2,
+  "n_skipped": 0,
+  "reason_tag_counts": {
+    "e_is_nonpos": 170,
+    "e_oos_nonpos": 174,
+    "e_is_knife": 8,
+    "oos_keep": 13,
+    "is_ratio": 12
+  },
+  "passers": [
+    {
+      "cell_id": "JP225-MTFCONF-H1S20-M15N48-RR2p0",
+      "e_r_is": 0.07019276174204465,
+      "e_r_oos": 0.04080022734584944,
+      "n_is": 259,
+      "is_ratio": 1.7204012405873341,
+      "oos_keep": 0.5812597529042738
+    },
+    {
+      "cell_id": "JP225-MTFCONF-H1S50-M15N48-RR2p0",
+      "e_r_is": 0.06703864541227168,
+      "e_r_oos": 0.03709053385889937,
+      "n_is": 249,
+      "is_ratio": 1.807432744627014,
+      "oos_keep": 0.5532709324718814
+    }
+  ],
+  "closest_nonpassers_not_admitted": [
+    {
+      "cell_id": "JP225-MTFCONF-H1S100-M15N48-RR2p0",
+      "symbol": "JP225",
+      "timeframe": "M15",
+      "n_is": 236,
+      "e_r_is": 0.05802600306193806,
+      "e_r_oos": 0.09719848530463483,
+      "is_ratio": 0.596984643125618,
+      "oos_keep": 1.6750849649403445,
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.597<0.6"
+      ],
+      "closeness_score": 0.9949744052093634,
+      "admitted": false
+    },
+    {
+      "cell_id": "JP225-MTFCONF-H1S50-M15N32-RR2p0",
+      "symbol": "JP225",
+      "timeframe": "M15",
+      "n_is": 259,
+      "e_r_is": 0.01791193568706438,
+      "e_r_oos": 0.026483897440571193,
+      "is_ratio": 0.6763330709635185,
+      "oos_keep": 1.4785614410003325,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0179)"
+      ],
+      "closeness_score": 0.5970645229021461,
+      "admitted": false
+    },
+    {
+      "cell_id": "JP225-MTFCONF-H1S100-M15N32-RR2p0",
+      "symbol": "JP225",
+      "timeframe": "M15",
+      "n_is": 250,
+      "e_r_is": 0.02441029999996775,
+      "e_r_oos": 0.07970703429362196,
+      "is_ratio": 0.30625026029755353,
+      "oos_keep": 3.265303347100497,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0244)",
+        "IS≪OOS is_ratio=0.306<0.6"
+      ],
+      "closeness_score": 0.5104171004959226,
+      "admitted": false
+    },
+    {
+      "cell_id": "JP225-MTFCONF-H1S20-M15N32-RR2p0",
+      "symbol": "JP225",
+      "timeframe": "M15",
+      "n_is": 264,
+      "e_r_is": 0.010016687336835571,
+      "e_r_oos": 0.018703588861088704,
+      "is_ratio": 0.5355489479173954,
+      "oos_keep": 1.867242954894653,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0100)",
+        "IS≪OOS is_ratio=0.536<0.6"
+      ],
+      "closeness_score": 0.33388957789451906,
+      "admitted": false
+    }
+  ],
+  "fold": {
+    "executed": true,
+    "note": "executed: frozen W30 process; oil_mass=0; no scale micro-search",
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "best_id": "stable3_plus_mtf_confirm_eq2",
+    "best_x15": 14087.878088726058
+  },
+  "distance_summary_zh": "mtf-confirm 穩態新書 2／189。摺入聯合=0 密封=0 雙過=0。最佳×1.5≈14088。未同時過閘 → success_claim=false。唔報十萬。",
+  "gates": {
+    "line_pass": true,
+    "joint_stress_pass": false,
+    "seal_core_pass": false,
+    "oil_mass_zero": true,
+    "success_claim": false,
+    "upgrade_shiwan_claim": false
+  },
+  "next_experiment": "open_E_session_orb_htf"
+}
