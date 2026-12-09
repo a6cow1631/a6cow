@@ -1,0 +1,58 @@
+{
+  "cell_id": "JP225-U5-M1-IMP-ATR-K96-Q0p92-N3-TS6-RR1p5",
+  "symbol": "JP225",
+  "family": "m1-impulse-burst",
+  "n_is": 300,
+  "n_oos": 140,
+  "e_r_is": -0.15365487853444335,
+  "e_r_oos": -0.08874461783035408,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "e_is<=0 (-0.1537)",
+      "e_oos<=0 (-0.0887)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 186.4603960396381,
+    "risk_per_min_lot_usd_approx": 1.864603960396381,
+    "margin_per_min_lot_usd_approx": 0.01,
+    "risk_le_2pct": true,
+    "margin_le_50pct": true,
+    "feasible_1000": true,
+    "symbol": "JP225",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 4.073028978577538,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "937d5eff5ce1332f0a791b1a19e761a06a7d22ab20fd8dc68614de118dabd106",
+    "n": 100000,
+    "tf": "M1"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 41,
+  "experiment": "U5_M1_IMPULSE_BURST",
+  "oil_mass": 0.0,
+  "params": {
+    "atr_len": 14,
+    "atr_pct_k": 96,
+    "atr_pct_q": 0.92,
+    "trigger": "atr",
+    "impulse_n": 3,
+    "time_stop_bars": 6,
+    "rr_overlay": 1.5,
+    "stop_atr_mult": 1.5,
+    "side_mode": "both",
+    "max_per_day": 5,
+    "stop_distance_price": null,
+    "take_distance_price": null
+  }
+}

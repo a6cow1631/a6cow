@@ -1,0 +1,87 @@
+{
+  "tag": "WAVE41_ULTRASHORT_ROLLUP",
+  "ts_hk": "2026-12-09 20:47:14",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "account_usd_target": 1000.0,
+  "success_horizon": {
+    "base_usd": 1000.0,
+    "trading_days": 3,
+    "clock_hours_alt": 72,
+    "primary_eval": "cost_x1p5_path_median_mdd",
+    "leverage_is_not_edge": true,
+    "mdd_research_hard_approx": 0.4,
+    "note": "Do not fabricate 3-day terminal via all-in leverage / VS<1"
+  },
+  "G0_path": "C:\\workspace\\a6cow\\research\\evidence\\wave41_ultrashort_g0_geometry_floor_2026_12_09.json",
+  "G0_NOT_A_GATE_PASS": true,
+  "declared_n_lock": "C:\\workspace\\a6cow\\research\\evidence\\wave41_ultrashort_declared_n_lock_2026_12_09.json",
+  "m1_cache_manifest": "C:\\workspace\\a6cow\\research\\evidence\\wave40_ultrashort_m1_cache_2026_12_09\\m1_cache_manifest.json",
+  "cost_atr_top": [
+    "US30",
+    "JP225",
+    "USTEC",
+    "US500"
+  ],
+  "families": {
+    "U5": {
+      "status": "U5_M1_IMPULSE_BURST_FAMILY_EXHAUSTED_ZERO",
+      "success_claim": false,
+      "FAMILY_EXHAUSTED": true,
+      "n_pass": 0,
+      "n_scanned": 64,
+      "n_declared": 64,
+      "best_x15": null,
+      "structural_blocker": null,
+      "e_is_distribution": {
+        "n": 64,
+        "min": -0.23361439940697223,
+        "max": -0.07956416915565145,
+        "median": -0.14824619809963524,
+        "p90": -0.10051314632691365,
+        "n_positive": 0,
+        "n_ge_floor_0p03": 0,
+        "gap_to_floor_from_best": 0.10956416915565145
+      }
+    },
+    "U6": {
+      "status": "U6_M5_RANGE_EXPANSION_FADE_FAMILY_EXHAUSTED_ZERO",
+      "success_claim": false,
+      "FAMILY_EXHAUSTED": true,
+      "n_pass": 0,
+      "n_scanned": 64,
+      "n_declared": 64,
+      "best_x15": null,
+      "structural_blocker": null,
+      "e_is_distribution": {
+        "n": 64,
+        "min": -0.20840689365279438,
+        "max": -0.04383773894968476,
+        "median": -0.097127567744132,
+        "p90": -0.06064299699874097,
+        "n_positive": 0,
+        "n_ge_floor_0p03": 0,
+        "gap_to_floor_from_best": 0.07383773894968476
+      }
+    }
+  },
+  "ULTRASHORT_LINE_PAUSE": true,
+  "success_claim_any": false,
+  "n_3day_path_sims": 0,
+  "cost_overlay": {
+    "n_symbols": 24,
+    "archived_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4",
+    "pinned_72ec1d04_present": false,
+    "note": "archived7_sha84905 overlay + wave32 live rows; pin 72ec1d04 ABSENT_ON_DISK"
+  },
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "prod_mdd_8pct_unchanged": true,
+    "leverage_is_not_edge": true,
+    "force_fetch": false,
+    "oil_mass": 0.0
+  }
+}

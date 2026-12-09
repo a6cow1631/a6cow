@@ -1,0 +1,158 @@
+{
+  "handoff_id": "WAVE33-IS-STABLE-DESKTOP",
+  "ts_hk": "2026-12-09 05:48:30",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "IS_STABLE_LINES_FOLD_FAIL",
+  "success_claim": false,
+  "sealed_success_claim": false,
+  "six_digit_claim": false,
+  "upgrade_shiwan_claim": false,
+  "gaps": {
+    "best_c15": 18946.201757387782,
+    "best_gap": 81053.79824261222,
+    "w31_nearest_c15": 91960.60066732686,
+    "w32_best_c15": 86683.59902124069,
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "distance_summary_zh": "IS穩態閘：刊出鎖定穩態2／5；真bar冠軍穩態3／5；新WF穩態0／24；油穩態0；W32複篩穩態0。摺入聯合=0 密封=0 雙過=0；最佳×1.5≈18946（距100k≈81054；對照W31≈91961／W32≈86684）。兩閘未同時過 → success_claim=false；唔報十萬已成。"
+  },
+  "gates": {
+    "is_stable_line_any": true,
+    "oil_oos_premium_avoided": true,
+    "stress_joint_any": false,
+    "seal_core_any": false,
+    "both_any": false,
+    "gport_spirit_pass": true,
+    "success_claim": false,
+    "upgrade_shiwan_claim": false
+  },
+  "best": {
+    "id": "locked_is_stable_daily_eq3__DEG0p36_TAP0p32_FL0p30_S0p92",
+    "note": "process micro on locked_is_stable_daily_eq3",
+    "combo_e_r": 0.050200687519817655,
+    "combo_meta": {
+      "kind": "locked_is_stable_daily_equal",
+      "oil_mass": 0.0,
+      "n_lines": 3,
+      "cells": [
+        "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+        "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+        "H-MET-XAGUSD-FAILFADE-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5-20261209-DRAFT"
+      ],
+      "symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "XAGUSD"
+      ],
+      "daily_ers": [
+        0.0519933291640576,
+        0.05495288806101493,
+        0.043655845334380446
+      ],
+      "scale": 0.92,
+      "deg": 0.36,
+      "tap": 0.32,
+      "floor": 0.3
+    },
+    "oil_mass": 0.0,
+    "stress": {
+      "combo_e_r": 0.050200687519817655,
+      "baseline": {
+        "p_hit_100k": 0.0925,
+        "final_p50": 35518.90089109251,
+        "final_p10": 14897.806031031527,
+        "p_hard_stop": 0.006333333333333333,
+        "er_mult": 1.260696426383698,
+        "base_risk": 0.05,
+        "max_scale": 0.92,
+        "mdd_degrade_frac": 0.36,
+        "risk_taper_start_frac": 0.32,
+        "risk_taper_floor": 0.3,
+        "combo_e_r": 0.050200687519817655,
+        "vol_shrink": 1.0,
+        "beats_w27": false,
+        "p50_ge_100k": false,
+        "hard_ok": true
+      },
+      "cost_x1p5": {
+        "p_hit_100k": 0.00016666666666666666,
+        "final_p50": 18946.201757387782,
+        "final_p10": 10008.22070549557,
+        "p_hard_stop": 0.004,
+        "er_mult": 0.8404642842557987,
+        "base_risk": 0.05,
+        "max_scale": 0.92,
+        "mdd_degrade_frac": 0.36,
+        "risk_taper_start_frac": 0.32,
+        "risk_taper_floor": 0.3,
+        "combo_e_r": 0.03346712501321177,
+        "vol_shrink": 1.0,
+        "beats_w27": false,
+        "p50_ge_100k": false,
+        "hard_ok": true
+      },
+      "joint_pass": false,
+      "gap_c15": 81053.79824261222
+    },
+    "seal": {
+      "calendar_core_ok": false,
+      "alt_seed_pass": false,
+      "oos_window_pass": false,
+      "thirds_pass_n": 0,
+      "thirds_ok": false,
+      "discovery_joint": false,
+      "discovery_c15_p50": 18765.243379697684,
+      "discovery_gap": 81234.75662030232,
+      "note": "calendar_core uses frozen W30 process; micro DEG/TAP/FL/S is stress-layer only"
+    },
+    "stress_joint_pass": false,
+    "seal_core_pass": false,
+    "stress_improved_vs_w31w32": false,
+    "seal_improved_vs_w31w32": false,
+    "both_gates_pass": false,
+    "both_clear_improve_or_pass": false,
+    "claim_eligible": false,
+    "process_layer": "micro_search",
+    "micro_n": 81,
+    "micro_joint_n": 0,
+    "micro_hard_ok_n": 81
+  },
+  "stable_lines": {
+    "champion": [
+      {
+        "symbol": "EURUSD",
+        "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+        "e_r_is": 0.15695597484275253,
+        "e_r_oos": 0.13902564102563228,
+        "n_is": 106,
+        "is_ratio": 1.1289714162426658,
+        "oos_keep": 0.8857620180749163
+      },
+      {
+        "symbol": "XAUUSD",
+        "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+        "e_r_is": 0.10716126152702227,
+        "e_r_oos": 0.11858254792113747,
+        "n_is": 126,
+        "is_ratio": 0.9036849300816943,
+        "oos_keep": 1.1065803652492012
+      },
+      {
+        "symbol": "XAGUSD",
+        "cell_id": "H-MET-XAGUSD-FAILFADE-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5-20261209-DRAFT",
+        "e_r_is": 0.16590415977373044,
+        "e_r_oos": 0.08523284089093325,
+        "n_is": 141,
+        "is_ratio": 1.9464816382927663,
+        "oos_keep": 0.5137474612280889
+      }
+    ],
+    "wf": [],
+    "oil": [],
+    "w32_rescreen": []
+  }
+}

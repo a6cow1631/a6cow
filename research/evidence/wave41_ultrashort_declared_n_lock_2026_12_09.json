@@ -1,0 +1,199 @@
+{
+  "tag": "WAVE41_DECLARED_N_LOCK",
+  "ts_hk": "2026-12-09 20:46:56",
+  "G0": {
+    "NOT_A_GATE_PASS": true,
+    "path": "C:\\workspace\\a6cow\\research\\evidence\\wave41_ultrashort_g0_geometry_floor_2026_12_09.json"
+  },
+  "U5": {
+    "family": "m1-impulse-burst",
+    "declared_n": 64,
+    "top_symbols_cost_atr": [
+      "US30",
+      "JP225",
+      "USTEC",
+      "US500"
+    ],
+    "cost_atr_rank": [
+      {
+        "symbol": "US30",
+        "ok": true,
+        "tf": "M1",
+        "atr_med": 12.285714285714286,
+        "round_trip_x1p5": 3.4499999999999997,
+        "cost_over_atr": 0.28081395348837207,
+        "spread_med": 2.3,
+        "n_bars": 100000,
+        "bars_sha256": "bd46ac722b69e8f26efb28d9ef9ac28bb02a84c210706044773b30b3b68b989f"
+      },
+      {
+        "symbol": "JP225",
+        "ok": true,
+        "tf": "M1",
+        "atr_med": 35.87142857143356,
+        "round_trip_x1p5": 10.23,
+        "cost_over_atr": 0.2851851851851455,
+        "spread_med": 6.2,
+        "n_bars": 100000,
+        "bars_sha256": "937d5eff5ce1332f0a791b1a19e761a06a7d22ab20fd8dc68614de118dabd106"
+      },
+      {
+        "symbol": "USTEC",
+        "ok": true,
+        "tf": "M1",
+        "atr_med": 11.882142857141194,
+        "round_trip_x1p5": 3.5999999999999996,
+        "cost_over_atr": 0.3029756537421524,
+        "spread_med": 2.4,
+        "n_bars": 100000,
+        "bars_sha256": "997013bf5f6b71e5edd7ca25d9ad3b80aa60e5c86c341493dcab5624a2764670"
+      },
+      {
+        "symbol": "US500",
+        "ok": true,
+        "tf": "M1",
+        "atr_med": 1.8335714285681857,
+        "round_trip_x1p5": 0.6600000000000001,
+        "cost_over_atr": 0.3599532528249452,
+        "spread_med": 0.4,
+        "n_bars": 100000,
+        "bars_sha256": "6b2f2508760a24ed81291dc3a9b6c8bd0b04d27f09f0cf36d4ab1bf2f3aaa366"
+      },
+      {
+        "symbol": "XAUUSD",
+        "ok": true,
+        "tf": "M1",
+        "atr_med": 1.9214285714281556,
+        "round_trip_x1p5": 0.75,
+        "cost_over_atr": 0.3903345724907908,
+        "spread_med": 0.24,
+        "n_bars": 100000,
+        "bars_sha256": "bd8ec4cf52dffdc22a8d166ba18cd1def2346246fa47ed2577e64338e8d94094"
+      },
+      {
+        "symbol": "GBPUSD",
+        "ok": true,
+        "tf": "M1",
+        "atr_med": 0.00014928571428558208,
+        "round_trip_x1p5": 0.00015000000000000001,
+        "cost_over_atr": 1.0047846889961052,
+        "spread_med": 0.0001,
+        "n_bars": 100000,
+        "bars_sha256": "9a731e3aff3d62994c9f5fc44f9f126ba9283c8f9a2b383caa3ba6cb3230b306"
+      },
+      {
+        "symbol": "XAGUSD",
+        "ok": true,
+        "tf": "M1",
+        "atr_med": 0.043999999999966476,
+        "round_trip_x1p5": 0.045,
+        "cost_over_atr": 1.0227272727280519,
+        "spread_med": 0.03,
+        "n_bars": 100000,
+        "bars_sha256": "9415c4c2d517e7161574826dba9933283fc9c0992071d7a4609bf9c636d1630b"
+      },
+      {
+        "symbol": "EURUSD",
+        "ok": true,
+        "tf": "M1",
+        "atr_med": 0.00011142857142854012,
+        "round_trip_x1p5": 0.00012000000000000002,
+        "cost_over_atr": 1.0769230769233795,
+        "spread_med": 8e-05,
+        "n_bars": 100000,
+        "bars_sha256": "42e3a9648d3275bca8e7b1b96ec7d6e3eec0755ca243b9bb08bab4246c740c96"
+      }
+    ],
+    "triggers": [
+      "atr",
+      "range"
+    ],
+    "atr_k": [
+      48,
+      96
+    ],
+    "atr_q": [
+      0.85,
+      0.92
+    ],
+    "ts_rr": [
+      [
+        6,
+        1.5
+      ],
+      [
+        12,
+        2.5
+      ]
+    ],
+    "max_per_day": 5,
+    "cell_ids_head": [
+      "US30-U5-M1-IMP-ATR-K48-Q0p85-N3-TS6-RR1p5",
+      "US30-U5-M1-IMP-ATR-K48-Q0p85-N3-TS12-RR2p5",
+      "US30-U5-M1-IMP-ATR-K48-Q0p92-N3-TS6-RR1p5",
+      "US30-U5-M1-IMP-ATR-K48-Q0p92-N3-TS12-RR2p5",
+      "US30-U5-M1-IMP-ATR-K96-Q0p85-N3-TS6-RR1p5",
+      "US30-U5-M1-IMP-ATR-K96-Q0p85-N3-TS12-RR2p5",
+      "US30-U5-M1-IMP-ATR-K96-Q0p92-N3-TS6-RR1p5",
+      "US30-U5-M1-IMP-ATR-K96-Q0p92-N3-TS12-RR2p5"
+    ],
+    "skip_m1": []
+  },
+  "U6": {
+    "family": "m5-range-expansion-fade",
+    "declared_n": 64,
+    "symbols": [
+      "EURUSD",
+      "US30",
+      "USTEC",
+      "XAUUSD"
+    ],
+    "triggers": [
+      "range",
+      "atr"
+    ],
+    "atr_k": [
+      36,
+      72
+    ],
+    "atr_q": [
+      0.8,
+      0.9
+    ],
+    "ts_rr": [
+      [
+        6,
+        1.2
+      ],
+      [
+        12,
+        1.8
+      ]
+    ],
+    "max_per_day": 3,
+    "cell_ids_head": [
+      "XAUUSD-U6-M5-FADE-RANGE-K36-Q0p8-M20-TS6-RR1p2",
+      "XAUUSD-U6-M5-FADE-RANGE-K36-Q0p8-M20-TS12-RR1p8",
+      "XAUUSD-U6-M5-FADE-RANGE-K36-Q0p9-M20-TS6-RR1p2",
+      "XAUUSD-U6-M5-FADE-RANGE-K36-Q0p9-M20-TS12-RR1p8",
+      "XAUUSD-U6-M5-FADE-RANGE-K72-Q0p8-M20-TS6-RR1p2",
+      "XAUUSD-U6-M5-FADE-RANGE-K72-Q0p8-M20-TS12-RR1p8",
+      "XAUUSD-U6-M5-FADE-RANGE-K72-Q0p9-M20-TS6-RR1p2",
+      "XAUUSD-U6-M5-FADE-RANGE-K72-Q0p9-M20-TS12-RR1p8"
+    ],
+    "skip_m5": []
+  },
+  "force_fetch": false,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "success_horizon": {
+    "base_usd": 1000.0,
+    "trading_days": 3,
+    "clock_hours_alt": 72,
+    "primary_eval": "cost_x1p5_path_median_mdd",
+    "leverage_is_not_edge": true,
+    "mdd_research_hard_approx": 0.4,
+    "note": "Do not fabricate 3-day terminal via all-in leverage / VS<1"
+  }
+}

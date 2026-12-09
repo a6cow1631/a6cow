@@ -1,0 +1,117 @@
+{
+  "handoff_id": "WAVE29-STRESS-100K-DESKTOP",
+  "ts_hk": "2026-12-09 04:25:21",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "STRESS_NEIGH_HOLD_PRIMARY_GAP",
+  "success_claim": false,
+  "six_digit_claim": false,
+  "recommended_pack": {
+    "id": "full__DEG0p30_TAP0p28_FL0p30__R0p05_S0p85",
+    "book": "full",
+    "deg": 0.3,
+    "tap": 0.28,
+    "floor": 0.3,
+    "max_scale": 0.85,
+    "oil_mass": 8.954918108283648,
+    "max_cost_six": 1.45,
+    "baseline": {
+      "p": 0.7225,
+      "p50": 196457.8660617974,
+      "hard": 0.229
+    },
+    "cost_x1p5": {
+      "p_hit_100k": 0.5558333333333333,
+      "final_p50": 97958.41822850704,
+      "final_p10": 26397.92859925565,
+      "p_hard_stop": 0.031,
+      "beats_w27": true,
+      "p50_ge_100k": false,
+      "hard_ok": true,
+      "gap_to_100k": 2041.581771492958
+    }
+  },
+  "w28_pin": {
+    "id": "W7_OOS_TILT_TS96_MR__MICRO_DEG0p31_TAP0p30_FL0p30__R0p05_S0p75",
+    "baseline": {
+      "p_hit_100k": 0.7273333333333334,
+      "final_p50": 187989.2356898787,
+      "final_p10": 24411.721802994933,
+      "p_hard_stop": 0.17666666666666667,
+      "er_mult": 3.255819278484367,
+      "base_risk": 0.05,
+      "max_scale": 0.75,
+      "mdd_degrade_frac": 0.31,
+      "risk_taper_start_frac": 0.3,
+      "risk_taper_floor": 0.3,
+      "combo_e_r": 0.12964609306384037,
+      "beats_w27": true,
+      "p50_ge_100k": true,
+      "hard_ok": true
+    },
+    "cost_x1p5": {
+      "p_hit_100k": 0.4885,
+      "final_p50": 85347.25422752407,
+      "final_p10": 26687.72364131139,
+      "p_hard_stop": 0.020833333333333332,
+      "er_mult": 2.1705461856562445,
+      "base_risk": 0.05,
+      "max_scale": 0.75,
+      "mdd_degrade_frac": 0.31,
+      "risk_taper_start_frac": 0.3,
+      "risk_taper_floor": 0.3,
+      "combo_e_r": 0.08643072870922691,
+      "beats_w27": true,
+      "p50_ge_100k": false,
+      "hard_ok": true
+    },
+    "gap_to_100k_at_cost1p5": 14652.74577247593,
+    "repro_ok": true,
+    "oil_mass_full": 8.954918108283648,
+    "max_cost_six": 1.4
+  },
+  "gates": {
+    "stress_100k_joint": false,
+    "holdout_ok": true,
+    "repro_ok": true,
+    "success_claim": false,
+    "six_digit_claim": false,
+    "status": "STRESS_NEIGH_HOLD_PRIMARY_GAP",
+    "best_gap_to_100k_at_cost1p5": 2041.581771492958,
+    "pin_gap_to_100k_at_cost1p5": 14652.74577247593,
+    "best_c15_among_baseline_ok": {
+      "id": "full__DEG0p30_TAP0p28_FL0p30__R0p05_S0p85",
+      "cost_x1p5": {
+        "p_hit_100k": 0.5558333333333333,
+        "final_p50": 97958.41822850704,
+        "final_p10": 26397.92859925565,
+        "p_hard_stop": 0.031,
+        "beats_w27": true,
+        "p50_ge_100k": false,
+        "hard_ok": true,
+        "gap_to_100k": 2041.581771492958
+      },
+      "max_cost_six": 1.45,
+      "oil_mass": 8.954918108283648
+    }
+  },
+  "stands": [
+    "W28 針喺本輪 daily_r 池可重現（組合層 MC）",
+    "條件包 `full__DEG0p30_TAP0p28_FL0p30__R0p05_S0p85` 喺成本鄰域最遠仍保 p50≥100k：cost×1.45（基線硬停合格）",
+    "油質量封頂包 `cap7__DEG0p33_TAP0p30_FL0p28__R0p05_S0p90` （oil_mass≈7.00≤7）最遠 cost×1.4 仍六位數",
+    "密封式 holdout（替代 moment seed）基線超 W27 比例≈100%"
+  ],
+  "overfit_risks": [
+    "聯合閘未過：基線硬停≤24% 且成本×1.5 額外 p50≥100k 嘅包數=0",
+    "主閘差距：最佳基線合格包喺 cost×1.5 嘅 p50 距 100k ≈2042（W28 針距離 ≈14653）",
+    "抬高 max_scale 去「硬過」cost×1.5 會令基線硬停爆笠（scale-up trap）—本波記錄 baseline_hard_fail 且基線 p50≥100k 嘅略過格≈152",
+    "推薦包仍用接近滿傾斜 oil_mass≈8.95（軟帽 7）；油限制包更早喺成本鄰域失六位數",
+    "油線 IS≪OOS 仍在（IS combo≈0.060 vs OOS≈0.130）",
+    "等權 EQ7 喺基線硬停合格前提下，成本鄰域幾乎無 p50≥100k 緩衝",
+    "密封 OOS／G-11-14／G-PORT：未做（只有 moment-seed／半池 holdout）",
+    "組合層 MC ≠ 密封 OOS ≠ 生產 ≠ 保證"
+  ],
+  "one_liner_zh": "Wave29 抗壓：聯合閘 cost×1.5＋基線硬停＝未過。 最佳條件包 `full__DEG0p30_TAP0p28_FL0p30__R0p05_S0p85` 最遠六位數鄰域 cost×1.45；主閘×1.5 差距≈2042。 success_claim=False。密封 OOS 未做。唔改生產 8%。ENABLE=false。期望≠保證。"
+}

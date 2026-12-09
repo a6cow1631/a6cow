@@ -1,0 +1,23 @@
+{
+  "tag": "WAVE37_H_RANGE_MEANREV_HTF_INDEX",
+  "ts_hk": "2026-12-09 20:25:35",
+  "files": {
+    "declared_scope": "C:\\workspace\\a6cow\\research\\evidence\\wave37_range_meanrev_htf_2026_12_09\\declared_scope.json",
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave37_range_meanrev_htf_2026_12_09\\wave37_range_meanrev_htf_calibration.json",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave37_range_meanrev_htf_2026_12_09\\wave37_range_meanrev_htf_summary.json",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave37_range_meanrev_htf_2026_12_09\\wave37_range_meanrev_htf_handoff.json"
+  },
+  "sha256": {
+    "declared_scope": "7b106c89dcf79e7741d76b310a4160735f2dadb76c4ecfe21179b1bc4894e58e",
+    "calibration": "8e6f2e3f92a533eca27a517cfb460b07a7cbe1b79b6c9895e2dab0da1de8d703",
+    "summary": "b5d0fe0aded40f543b758a6bd529f78e2fe495cce773a4d37d2295385a64d47f",
+    "handoff": "b4e0709c2950cf5061d25f8ad02c9131cf7a900e4e30d5b3b9a352bfce53cfb5"
+  },
+  "status": "H_RANGE_MEANREV_HTF_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "n_scanned": 168,
+  "n_pass": 0,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

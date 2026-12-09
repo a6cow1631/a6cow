@@ -1,0 +1,23 @@
+{
+  "tag": "WAVE36_D_MTF_CONFIRM_INDEX",
+  "ts_hk": "2026-12-09 20:11:56",
+  "files": {
+    "declared_scope": "C:\\workspace\\a6cow\\research\\evidence\\wave36_mtf_confirm_2026_12_09\\declared_scope.json",
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave36_mtf_confirm_2026_12_09\\wave36_mtf_confirm_calibration.json",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave36_mtf_confirm_2026_12_09\\wave36_mtf_confirm_summary.json",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave36_mtf_confirm_2026_12_09\\wave36_mtf_confirm_handoff.json"
+  },
+  "sha256": {
+    "declared_scope": "2f88de38413dc631edd8ac36baa86c6cb395b429a47534e01864fe8c6093dcf4",
+    "calibration": "1bf9d42ea2d94cd6d90733cb5c265f3f1ae7a97db288482d4bd39f904b483c6c",
+    "summary": "1c8c42d35436cfeed39033cd3246090320e18351ac045ce712ce9df6f5cae475",
+    "handoff": "363aab71028bac173699a8f815f1ca5a2a830fd1444f2af79057d37472f31465"
+  },
+  "status": "D_MTF_CONFIRM_FAMILY_EXHAUSTED_FOLD_FAIL",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "n_scanned": 189,
+  "n_pass": 2,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

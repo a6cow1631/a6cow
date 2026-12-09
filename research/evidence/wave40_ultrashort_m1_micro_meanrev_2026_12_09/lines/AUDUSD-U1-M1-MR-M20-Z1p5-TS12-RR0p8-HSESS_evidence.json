@@ -1,0 +1,68 @@
+{
+  "cell_id": "AUDUSD-U1-M1-MR-M20-Z1p5-TS12-RR0p8-HSESS",
+  "symbol": "AUDUSD",
+  "family": "m1-micro-meanrev",
+  "n_is": 376,
+  "n_oos": 184,
+  "e_r_is": -0.382127659574466,
+  "e_r_oos": -0.42608695652173545,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "e_is<=0 (-0.3821)",
+      "e_oos<=0 (-0.4261)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 0.00075,
+    "risk_per_min_lot_usd_approx": 0.75,
+    "margin_per_min_lot_usd_approx": 10.0,
+    "risk_le_2pct": true,
+    "margin_le_50pct": true,
+    "feasible_1000": true,
+    "symbol": "AUDUSD",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 5.65175657515838,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "339371814bc93cf042f04a78297837daa343fa52d690e135874b41206b0af224",
+    "n": 100000,
+    "tf": "M1"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 40,
+  "experiment": "U1_M1_MICRO_MEANREV",
+  "oil_mass": 0.0,
+  "params": {
+    "mid_len": 20,
+    "z_k": 1.5,
+    "time_stop_bars": 12,
+    "rr_overlay": 0.8,
+    "atr_len": 14,
+    "stop_atr_mult": 1.0,
+    "side_mode": "both",
+    "allow_hours": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "max_per_day": 8,
+    "stop_distance_price": null,
+    "take_distance_price": null
+  }
+}

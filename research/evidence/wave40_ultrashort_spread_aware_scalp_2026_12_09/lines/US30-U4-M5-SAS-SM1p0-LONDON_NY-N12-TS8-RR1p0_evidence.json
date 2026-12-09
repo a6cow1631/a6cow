@@ -1,0 +1,71 @@
+{
+  "cell_id": "US30-U4-M5-SAS-SM1p0-LONDON_NY-N12-TS8-RR1p0",
+  "symbol": "US30",
+  "family": "spread-aware-scalp",
+  "n_is": 1271,
+  "n_oos": 591,
+  "e_r_is": -0.069998912348028,
+  "e_r_oos": -0.11053077093314351,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "e_is<=0 (-0.0700)",
+      "e_oos<=0 (-0.1105)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 124.08415841574332,
+    "risk_per_min_lot_usd_approx": 1.2408415841574332,
+    "margin_per_min_lot_usd_approx": 0.01,
+    "risk_le_2pct": true,
+    "margin_le_50pct": true,
+    "feasible_1000": true,
+    "symbol": "US30",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 3.4387075485039698,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "b21eda153ecc542bfccdd3e39eb3d51a8fdf9dace8c84e17fe9a2285381f884d",
+    "n": 100000,
+    "tf": "M5"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 40,
+  "experiment": "U4_SPREAD_AWARE_SCALP",
+  "oil_mass": 0.0,
+  "params": {
+    "donchian_n": 12,
+    "time_stop_bars": 8,
+    "rr_overlay": 1.0,
+    "atr_len": 14,
+    "stop_atr_mult": 1.5,
+    "side_mode": "both",
+    "max_per_day": 6,
+    "allow_hours": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "session_name": "london_ny",
+    "spread_mult": 1.0,
+    "spread_med_overall": 2.3,
+    "point": 0.1,
+    "stop_distance_price": null,
+    "take_distance_price": null
+  }
+}
