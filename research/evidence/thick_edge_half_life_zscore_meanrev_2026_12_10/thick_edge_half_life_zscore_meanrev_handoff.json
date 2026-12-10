@@ -1,0 +1,183 @@
+{
+  "status": "THICK_EDGE_HLZ_ZERO_FAMILY_EXHAUSTED",
+  "family": "half-life-zscore-meanrev-htf",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "near_0p61_claim": false,
+  "edge_lift_pause": true,
+  "calendar_pause": true,
+  "session_range_pause": true,
+  "bar_pattern_pause": true,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 0.0007364286480188418,
+    "best_cell_id": "XAGUSD-HLZ-H1-FadeShort-L48-TS48",
+    "proxy_source": "best_positive_oos_proxy_nonpass_not_admitted",
+    "gap_daily_to_100x": 0.005373571351981158,
+    "gap_multiple_to_100x_vs_proxy": 8.296798361168145,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "closest_nonpass": [
+    {
+      "cell_id": "XAUUSD-HLZ-H1-FadeLong-L48-TS48",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "mode_name": "FadeLong",
+      "hl_lookback": 48,
+      "n_is": 62,
+      "e_r_is": 0.05937737910882063,
+      "e_r_oos": -0.3475424143620973,
+      "net_cap": -0.3475424143620973,
+      "is_ratio": null,
+      "oos_keep": -5.8531113966003465,
+      "day_rate_proxy_oos_1pct_risk": -0.0008331534896840273,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (62)",
+        "e_oos<=0 (-0.3475)",
+        "OOS_decay oos_keep=-5.853<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 38,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 6.3531113966003465
+      },
+      "closeness_score": 2.599245970294021,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD-HLZ-H4-FadeLong-L24-TS18",
+      "symbol": "XAGUSD",
+      "timeframe": "H4",
+      "mode_name": "FadeLong",
+      "hl_lookback": 24,
+      "n_is": 26,
+      "e_r_is": 0.05518928469371177,
+      "e_r_oos": -0.3430940927285305,
+      "net_cap": -0.3430940927285305,
+      "is_ratio": null,
+      "oos_keep": -6.21667946291796,
+      "day_rate_proxy_oos_1pct_risk": -0.00044083472005353045,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (26)",
+        "e_oos<=0 (-0.3431)",
+        "OOS_decay oos_keep=-6.217<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 74,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 6.71667946291796
+      },
+      "closeness_score": 2.099642823123726,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD-HLZ-H1-FadeShort-L48-TS48",
+      "symbol": "XAGUSD",
+      "timeframe": "H1",
+      "mode_name": "FadeShort",
+      "hl_lookback": 48,
+      "n_is": 93,
+      "e_r_is": -0.36500115078266726,
+      "e_r_oos": 0.35034342819137104,
+      "net_cap": -0.36500115078266726,
+      "is_ratio": -1.0418381548270106,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": 0.0007364286480188418,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (93)",
+        "e_is<=0 (-0.3650)",
+        "IS≪OOS is_ratio=-1.042<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 7,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 1.6418381548270107,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.1936030752883158,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-HLZ-H1-FadeBoth-L48-TS48",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "mode_name": "FadeBoth",
+      "hl_lookback": 48,
+      "n_is": 141,
+      "e_r_is": -0.08587633928581366,
+      "e_r_oos": -0.45541190461494824,
+      "net_cap": -0.45541190461494824,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0019237193624071613,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.0859)",
+        "e_oos<=0 (-0.4554)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-HLZ-H1-FadeBoth-L48-TS48",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "mode_name": "FadeBoth",
+      "hl_lookback": 48,
+      "n_is": 139,
+      "e_r_is": -0.20421139134119562,
+      "e_r_oos": -0.08323049394411325,
+      "net_cap": -0.20421139134119562,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.00032605481791976793,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.2042)",
+        "e_oos<=0 (-0.0832)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    }
+  ],
+  "passers": [],
+  "next_shortest_step": "本族 IS-stable 0 → `FAMILY_EXHAUSTED`；下一最短非 bar＝`adf-gated-zscore-meanrev-htf`（ADF 平穩閘＋z-score meanrev；≠ AR(1) half-life／Hurst R/S／Lo–MacKinlay VR／lag-1 autocorr fade／bar-range／session-range／日曆／超短；中低頻；oil_mass=0）。日曆系維持 `THICK_EDGE_CALENDAR_PAUSE`；session-range 維持 `SESSION_RANGE_PAUSE`；bar-pattern 維持 `BAR_PATTERN_PAUSE`；唔假槓桿；唔放寬閘；唔問用戶。",
+  "next_family": "adf-gated-zscore-meanrev-htf",
+  "distance_zh": "厚邊族 half-life-zscore-meanrev-htf：IS-stable 過閘 0／已掃 24（宣告 24）。相對 W33 仍要 ≈7.22× 邊抬先到 0.61%/日；本族無密封過閘線。success_claim_3y_100x=false。ENABLE=false。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_half_life_zscore_meanrev_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_half_life_zscore_meanrev_2026_12_10\\thick_edge_half_life_zscore_meanrev_summary.json",
+  "ts_hk": "2026-12-10 15:47:50",
+  "handoff_to": "adf-gated-zscore-meanrev-htf"
+}
