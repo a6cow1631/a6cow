@@ -32,9 +32,14 @@ from a6port.product_core_freeze import (
     load_freeze,
     validate_freeze,
 )
+from a6port.three_year_capability import (
+    HORIZON_TRADING_DAYS,
+    compound_multiple,
+    daily_rate_for_multiple,
+)
 
 EDGE_LIFT_PAUSE = True
-BRAIN_VERSION = "v1.1_sentence_progress_2026_12_10"
+BRAIN_VERSION = "v1.2_capability_map_aligned_2026_12_10"
 
 SUCCESS_NORTH_STAR = (
     "small_to_large",  # 細本→大本
@@ -46,11 +51,10 @@ S3_LARGE_BAND_FLOOR = 350_000.0
 S4_STABLE_500_EQUITY = 591_017.0
 S5_STABLE_1000_EQUITY = 1_182_033.0
 
-# Capability needles (user hard goal): 3y ≈100–200× — expectation ≠ guarantee.
-# Sealed W33 alone implies ~1.9× / 756d — not a success claim (see store 100x doc).
-TRADING_DAYS_3Y = 252 * 3
-DAILY_RATE_FOR_100X_3Y = 100.0 ** (1.0 / TRADING_DAYS_3Y) - 1.0  # ≈0.006110
-DAILY_RATE_FOR_200X_3Y = 200.0 ** (1.0 / TRADING_DAYS_3Y) - 1.0  # ≈0.007033
+# Capability needles — single source: three_year_capability (expectation ≠ guarantee).
+TRADING_DAYS_3Y = HORIZON_TRADING_DAYS
+DAILY_RATE_FOR_100X_3Y = daily_rate_for_multiple(100.0)
+DAILY_RATE_FOR_200X_3Y = daily_rate_for_multiple(200.0)
 
 
 @dataclass(frozen=True)
@@ -130,7 +134,7 @@ def sentence2_ready(equity: float, expected_daily: float, core_ok: bool, hard_st
 
 def implied_3y_multiple(daily_rate: float = W33_SEALED_DAILY_RATE) -> float:
     """Compound multiple over ≈756 trading days at sealed (or given) day-rate."""
-    return round((1.0 + float(daily_rate)) ** TRADING_DAYS_3Y, 6)
+    return round(compound_multiple(float(daily_rate), TRADING_DAYS_3Y), 6)
 
 
 def gap_daily_rate_to_target(target_rate: float, daily_rate: float = W33_SEALED_DAILY_RATE) -> float:

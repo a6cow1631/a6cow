@@ -1,0 +1,176 @@
+{
+  "claim_id": "THREE_YEAR_100X_200X_CAPABILITY_2026_12_10",
+  "ENABLE": false,
+  "AllowSend": false,
+  "edge_lift_pause": true,
+  "fake_leverage_used": false,
+  "success_claim_3y_100x": false,
+  "success_claim_capital_scale": false,
+  "expectation_not_guarantee": true,
+  "nature": "capability_target_map",
+  "horizon": {
+    "years": 3,
+    "trading_days": 756,
+    "trading_days_per_year": 252
+  },
+  "w33_needle": {
+    "daily_rate": 0.000846,
+    "daily_rate_pct": 0.0846,
+    "seed_usd": 10000.0,
+    "source": "final-evolution-form-lock / equity-risk-scale-path; cost×1.5 oil_mass=0"
+  },
+  "verdict": {
+    "one_liner_zh": "否——以現凍核 W33 密封日率 0.0846%/日，三年（756 交易日）純複利約 1.90×，遠低於 100×–200×；能力目標未達，唔係失敗敘事偷換成已成。",
+    "reachable_100x_3y_with_current_core": false,
+    "reachable_200x_3y_with_current_core": false,
+    "current_3y_multiple_at_w33": 1.8951644425488336,
+    "rows": [
+      {
+        "target_multiple": 100.0,
+        "horizon_trading_days": 756,
+        "horizon_years": 3,
+        "required_daily_rate": 0.00611008583999495,
+        "required_daily_rate_pct": 0.611008583999495,
+        "required_cagr": 3.6415888336127784,
+        "required_cagr_pct": 364.15888336127784,
+        "current_w33_daily_rate": 0.000846,
+        "current_w33_daily_rate_pct": 0.0846,
+        "current_3y_multiple_at_w33": 1.8951644425488336,
+        "edge_lift_vs_w33": 7.2223,
+        "daily_rate_gap_pp": 0.526408583999495,
+        "years_at_w33_to_target": 21.61,
+        "reachable_with_current_core_in_3y": false,
+        "fake_leverage_used": false
+      },
+      {
+        "target_multiple": 200.0,
+        "horizon_trading_days": 756,
+        "horizon_years": 3,
+        "required_daily_rate": 0.007032972306308283,
+        "required_daily_rate_pct": 0.7032972306308283,
+        "required_cagr": 4.848035476425731,
+        "required_cagr_pct": 484.8035476425731,
+        "current_w33_daily_rate": 0.000846,
+        "current_w33_daily_rate_pct": 0.0846,
+        "current_3y_multiple_at_w33": 1.8951644425488336,
+        "edge_lift_vs_w33": 8.3132,
+        "daily_rate_gap_pp": 0.6186972306308283,
+        "years_at_w33_to_target": 24.86,
+        "reachable_with_current_core_in_3y": false,
+        "fake_leverage_used": false
+      }
+    ]
+  },
+  "size_invariant": {
+    "seed_a_usd": 10000.0,
+    "seed_b_usd": 1000000.0,
+    "daily_rate": 0.000846,
+    "trading_days": 756,
+    "multiple_a": 1.8951644425488336,
+    "multiple_b": 1.8951644425488336,
+    "end_equity_a_usd": 18951.644425488335,
+    "end_equity_b_usd": 1895164.4425488336,
+    "multiples_match": true,
+    "absolute_dollars_differ": true,
+    "note": "Size-invariant capability = same multiple under same sealed equity day-rate. Absolute $ PnL scales with book size; do NOT use broker leverage to fake the multiple on a small seed."
+  },
+  "required_modules": [
+    {
+      "id": "M1_sealed_edge_floor",
+      "role": "凍核 W33 密封日率地板（唯一現針）；唔抬假日％",
+      "status": "已凍；0.0846%/日遠低於 100× 所需 ~0.611%/日"
+    },
+    {
+      "id": "M2_true_edge_lift",
+      "role": "真邊抬（成本後淨邊↑）——解 EDGE_LIFT_PAUSE 嘅唯一正道",
+      "status": "PAUSE；封印 B／慢袖／異質連續耗盡；禁超短／假槓桿湊倍數"
+    },
+    {
+      "id": "M3_size_invariant_accounting",
+      "role": "倍數能力會計：細大本同一日率→同一倍數；絕對$隨 size 變",
+      "status": "本模組；BrainTick 可掛 capability_gap"
+    },
+    {
+      "id": "M4_equity_risk_scale",
+      "role": "權益↑→risk_budget$↑；跟住長大，唔製造日率",
+      "status": "已建；禁把 scale 當日％抬升"
+    },
+    {
+      "id": "M5_trading_brain_minimal",
+      "role": "單一真相源：階段／缺口／紅線／能力 gap",
+      "status": "已掛 3y gap KPI；針源對齊本模組"
+    },
+    {
+      "id": "M6_hetero_sleeve_when_unpaused",
+      "role": "異質第二袖（封印 C）——分散、唔係滿倉疊同質",
+      "status": "暫停；無過閘第二袖；唔作本輪下一動"
+    },
+    {
+      "id": "M7_drawdown_rails",
+      "role": "產 8%／研 40% 分帳；HARD_STOP 斷流防護",
+      "status": "已建；生產 8% 不改"
+    }
+  ],
+  "banned_fake_leverage": [
+    {
+      "id": "X1",
+      "ban": "經紀槓桿／滿倉／VS<1 把細本「算成」大本倍數",
+      "why": "倍數能力必須來自權益日率，唔係名義曝險膨脹"
+    },
+    {
+      "id": "X2",
+      "ban": "EquityRiskScale 反推假日％",
+      "why": "scale 只改 risk_budget$；會計主表用密封權益日率"
+    },
+    {
+      "id": "X3",
+      "ban": "超短／HFT／DOM 主邊湊三年百倍敘事",
+      "why": "Wave39–46 成本牆後無穩邊；形態鎖黑名單"
+    },
+    {
+      "id": "X4",
+      "ban": "放寬 IS 閘／oil_mass>0／月 10%+ 當常態規格",
+      "why": "偷換能力目標為已成；同 1–3%/月 可持續帶衝突"
+    },
+    {
+      "id": "X5",
+      "ban": "細本報日薪舞台 或 未達標報 success_claim_3y_100x",
+      "why": "能力＝有機會；未實測＝false"
+    }
+  ],
+  "next_verifications": [
+    {
+      "id": "V1",
+      "do": "本能力會計單測＋evidence 刊出",
+      "gate": "PASSED_THIS_ROUND；數字可重算；fake_leverage_used=false；ENABLE=false"
+    },
+    {
+      "id": "V2",
+      "do": "BrainTick 掛 3y gap KPI（implied_3y_multiple／gap_to_100x|200x）",
+      "gate": "PASSED；設計旗 only；針源=three_year_capability；≠ success_claim"
+    },
+    {
+      "id": "V3",
+      "do": "紙倉複利路徑跟蹤（種子→倍數），對照密封日率；唔開新邊族",
+      "gate": "AllowSend=false；產 8% 不改；禁假槓桿"
+    },
+    {
+      "id": "V4",
+      "do": "EDGE_LIFT_PAUSE 維持；解暫停先決＝預先宣告閘真邊過閘",
+      "gate": "成本後淨邊≥現核 或 寫死一族；禁超短／放寬閘"
+    }
+  ],
+  "alignment": {
+    "serves_sentence1_small_to_large": true,
+    "serves_sentence2_stable_output": "indirect — higher sealed day-rate shortens path to S4/S5 equity bands",
+    "does_not_replace_capital_scale_north_star": true,
+    "note_zh": "三年百倍係「倍數能力」硬目標；細本→大本／大本穩出仍係資本路徑成功口徑。兩者並行：冇真邊抬就兩句同百倍都慢／唔達。"
+  },
+  "generated_at_hk": "2026-12-10 14:21:05 HKT",
+  "unit_tests": {
+    "ran": true,
+    "errors": 0,
+    "failures": 0,
+    "tests_run": 7
+  }
+}
