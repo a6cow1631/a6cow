@@ -1,0 +1,475 @@
+{
+  "kind": "REGIME_VOL_BUDGET_HTF",
+  "family": "regime-vol-budget-htf",
+  "status": "THICK_EDGE_REGIMEVOLBUDGET_PASS_BELOW_0P61",
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "cost_mult": 1.5,
+  "success_claim_3y_100x": false,
+  "near_0p61_claim": false,
+  "cross_residual_iso_pause_honored": true,
+  "no_fake_leverage": true,
+  "ultrashort_paused": true,
+  "n_sleeves_loaded": 9,
+  "symbols": [
+    "EURUSD",
+    "XAUUSD"
+  ],
+  "bar_info": {
+    "EURUSD": {
+      "npz_path": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars\\EURUSD_M5_6c37ad6319af.npz",
+      "bars_sha256": "d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12",
+      "m5_n": 100000,
+      "n_d1_atr": 408
+    },
+    "XAUUSD": {
+      "npz_path": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars\\XAUUSD_M5_d9213a8896ae.npz",
+      "bars_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+      "m5_n": 100000,
+      "n_d1_atr": 420
+    }
+  },
+  "errors": [],
+  "schemes": {
+    "session_order_baseline": {
+      "scheme": "session_order_baseline",
+      "note": "Control: sleeve-stack session_order (1 token×session).",
+      "off_session_trades_dropped": 1427,
+      "selected_counts": {
+        "overnight-inventory": 96,
+        "one-time-framing": 105,
+        "bracketed-auction": 34,
+        "smt-divergence": 54,
+        "unfinished-auction": 47,
+        "holding-cost-wall": 17,
+        "excess-reclaim": 31,
+        "acceptance-rejection": 27,
+        "volume-imbalance": 10
+      },
+      "mean_active_token_scale": 1.0,
+      "mean_daily_budget_tokens": 1.1137566137566137,
+      "max_session_weight": 1.0,
+      "daily_budget_cap_tokens": 3.0,
+      "risk_frac_per_unit_token": 0.01,
+      "claimable": true,
+      "disclosure_only": false,
+      "no_fake_leverage_claim_ok": true,
+      "mean_scale_le_1": true,
+      "honesty_note": "Day equity move = risk_frac × Σ (w_sess × R_sess). Primary claim requires per-session w≤1 and mean active scale≤1 (time-multiplex 1%/window). Recycle that fills idle budget into active sessions is disclosure-only.",
+      "full": {
+        "n_days": 378,
+        "n_active_days": 298,
+        "mean_daily_r_units": 0.21621210410924935,
+        "e_r_active_day": 0.274255621990927,
+        "day_rate_proxy_1pct_risk": 0.0021621210410924935,
+        "mdd_r_units": 23.115773706231266,
+        "mdd_pct_proxy_1pct_risk": 0.2129341528470149,
+        "tpd_active": 0.7883597883597884
+      },
+      "is": {
+        "n_days": 252,
+        "n_active_days": 198,
+        "mean_daily_r_units": 0.2081841979287039,
+        "e_r_active_day": 0.26496170645471406,
+        "day_rate_proxy_1pct_risk": 0.002081841979287039,
+        "mdd_r_units": 23.115773706231266,
+        "mdd_pct_proxy_1pct_risk": 0.2129341528470149,
+        "tpd_active": 0.7857142857142857
+      },
+      "oos": {
+        "n_days": 126,
+        "n_active_days": 100,
+        "mean_daily_r_units": 0.2322679164703402,
+        "e_r_active_day": 0.29265757475262866,
+        "day_rate_proxy_1pct_risk": 0.002322679164703402,
+        "mdd_r_units": 10.483947060176373,
+        "mdd_pct_proxy_1pct_risk": 0.1014294966409716,
+        "tpd_active": 0.7936507936507936
+      },
+      "n_days": 378,
+      "cut_i": 252
+    },
+    "inv_vol_parity_renorm": {
+      "scheme": "inv_vol_parity_renorm",
+      "note": "Inverse-vol weights among active sessions; mean scale=1.",
+      "off_session_trades_dropped": 1427,
+      "selected_counts": {
+        "overnight-inventory": 96,
+        "one-time-framing": 105,
+        "bracketed-auction": 34,
+        "smt-divergence": 54,
+        "unfinished-auction": 47,
+        "holding-cost-wall": 17,
+        "excess-reclaim": 31,
+        "acceptance-rejection": 27,
+        "volume-imbalance": 10
+      },
+      "mean_active_token_scale": 0.9477517224985028,
+      "mean_daily_budget_tokens": 1.05556474913193,
+      "max_session_weight": 1.0,
+      "daily_budget_cap_tokens": 3.0,
+      "risk_frac_per_unit_token": 0.01,
+      "claimable": true,
+      "disclosure_only": false,
+      "no_fake_leverage_claim_ok": true,
+      "mean_scale_le_1": true,
+      "honesty_note": "Day equity move = risk_frac × Σ (w_sess × R_sess). Primary claim requires per-session w≤1 and mean active scale≤1 (time-multiplex 1%/window). Recycle that fills idle budget into active sessions is disclosure-only.",
+      "full": {
+        "n_days": 378,
+        "n_active_days": 298,
+        "mean_daily_r_units": 0.20104288423897052,
+        "e_r_active_day": 0.2550141283299693,
+        "day_rate_proxy_1pct_risk": 0.002010428842389705,
+        "mdd_r_units": 24.358583218763798,
+        "mdd_pct_proxy_1pct_risk": 0.22220931558261,
+        "tpd_active": 0.7883597883597884
+      },
+      "is": {
+        "n_days": 252,
+        "n_active_days": 198,
+        "mean_daily_r_units": 0.19623983420499228,
+        "e_r_active_day": 0.249759788988172,
+        "day_rate_proxy_1pct_risk": 0.001962398342049923,
+        "mdd_r_units": 24.358583218763798,
+        "mdd_pct_proxy_1pct_risk": 0.22220931558261,
+        "tpd_active": 0.7857142857142857
+      },
+      "oos": {
+        "n_days": 126,
+        "n_active_days": 100,
+        "mean_daily_r_units": 0.21064898430692688,
+        "e_r_active_day": 0.2654177202267279,
+        "day_rate_proxy_1pct_risk": 0.002106489843069269,
+        "mdd_r_units": 10.483947060176373,
+        "mdd_pct_proxy_1pct_risk": 0.10142949664097169,
+        "tpd_active": 0.7936507936507936
+      },
+      "n_days": 378,
+      "cut_i": 252
+    },
+    "low_vol_tilt_renorm": {
+      "scheme": "low_vol_tilt_renorm",
+      "note": "ATR%ile tilt (low→1.35, mid→1, high→0.65); mean scale=1.",
+      "off_session_trades_dropped": 1427,
+      "selected_counts": {
+        "overnight-inventory": 96,
+        "one-time-framing": 105,
+        "bracketed-auction": 34,
+        "smt-divergence": 54,
+        "unfinished-auction": 47,
+        "holding-cost-wall": 17,
+        "excess-reclaim": 31,
+        "acceptance-rejection": 27,
+        "volume-imbalance": 10
+      },
+      "mean_active_token_scale": 0.9933507058867621,
+      "mean_daily_budget_tokens": 1.1063509184611822,
+      "max_session_weight": 1.0,
+      "daily_budget_cap_tokens": 3.0,
+      "risk_frac_per_unit_token": 0.01,
+      "claimable": true,
+      "disclosure_only": false,
+      "no_fake_leverage_claim_ok": true,
+      "mean_scale_le_1": true,
+      "honesty_note": "Day equity move = risk_frac × Σ (w_sess × R_sess). Primary claim requires per-session w≤1 and mean active scale≤1 (time-multiplex 1%/window). Recycle that fills idle budget into active sessions is disclosure-only.",
+      "full": {
+        "n_days": 378,
+        "n_active_days": 298,
+        "mean_daily_r_units": 0.21925142923237334,
+        "e_r_active_day": 0.27811087332160106,
+        "day_rate_proxy_1pct_risk": 0.0021925142923237334,
+        "mdd_r_units": 21.96820128128408,
+        "mdd_pct_proxy_1pct_risk": 0.2036264761846329,
+        "tpd_active": 0.7883597883597884
+      },
+      "is": {
+        "n_days": 252,
+        "n_active_days": 198,
+        "mean_daily_r_units": 0.2119733008886606,
+        "e_r_active_day": 0.2697842011310226,
+        "day_rate_proxy_1pct_risk": 0.002119733008886606,
+        "mdd_r_units": 21.96820128128408,
+        "mdd_pct_proxy_1pct_risk": 0.2036264761846329,
+        "tpd_active": 0.7857142857142857
+      },
+      "oos": {
+        "n_days": 126,
+        "n_active_days": 100,
+        "mean_daily_r_units": 0.2338076859197988,
+        "e_r_active_day": 0.2945976842589465,
+        "day_rate_proxy_1pct_risk": 0.002338076859197988,
+        "mdd_r_units": 10.483947060176376,
+        "mdd_pct_proxy_1pct_risk": 0.10142949664097103,
+        "tpd_active": 0.7936507936507936
+      },
+      "n_days": 378,
+      "cut_i": 252
+    },
+    "unused_recycle_cap3": {
+      "scheme": "unused_recycle_cap3",
+      "note": "DISCLOSURE ONLY: recycle idle session slots so active days deploy Σw=3. Inflates mean risk vs 1%/window time-multiplex — NOT claimable.",
+      "off_session_trades_dropped": 1427,
+      "selected_counts": {
+        "overnight-inventory": 96,
+        "one-time-framing": 105,
+        "bracketed-auction": 34,
+        "smt-divergence": 54,
+        "unfinished-auction": 47,
+        "holding-cost-wall": 17,
+        "excess-reclaim": 31,
+        "acceptance-rejection": 27,
+        "volume-imbalance": 10
+      },
+      "mean_active_token_scale": 2.1235154394299287,
+      "mean_daily_budget_tokens": 2.365079365079365,
+      "max_session_weight": 3.0,
+      "daily_budget_cap_tokens": 3.0,
+      "risk_frac_per_unit_token": 0.01,
+      "claimable": false,
+      "disclosure_only": true,
+      "no_fake_leverage_claim_ok": false,
+      "mean_scale_le_1": false,
+      "honesty_note": "Day equity move = risk_frac × Σ (w_sess × R_sess). Primary claim requires per-session w≤1 and mean active scale≤1 (time-multiplex 1%/window). Recycle that fills idle budget into active sessions is disclosure-only.",
+      "full": {
+        "n_days": 378,
+        "n_active_days": 298,
+        "mean_daily_r_units": 0.49653451968174994,
+        "e_r_active_day": 0.6298323773144345,
+        "day_rate_proxy_1pct_risk": 0.004965345196817499,
+        "mdd_r_units": 46.76943059792697,
+        "mdd_pct_proxy_1pct_risk": 0.4070157691974032,
+        "tpd_active": 0.7883597883597884
+      },
+      "is": {
+        "n_days": 252,
+        "n_active_days": 198,
+        "mean_daily_r_units": 0.4809022399291912,
+        "e_r_active_day": 0.6120573962735161,
+        "day_rate_proxy_1pct_risk": 0.004809022399291912,
+        "mdd_r_units": 46.76943059792697,
+        "mdd_pct_proxy_1pct_risk": 0.4070157691974032,
+        "tpd_active": 0.7857142857142857
+      },
+      "oos": {
+        "n_days": 126,
+        "n_active_days": 100,
+        "mean_daily_r_units": 0.5277990791868675,
+        "e_r_active_day": 0.6650268397754531,
+        "day_rate_proxy_1pct_risk": 0.005277990791868675,
+        "mdd_r_units": 22.24255942485783,
+        "mdd_pct_proxy_1pct_risk": 0.209867651250947,
+        "tpd_active": 0.7936507936507936
+      },
+      "n_days": 378,
+      "cut_i": 252
+    },
+    "combo_tilt_recycle": {
+      "scheme": "combo_tilt_recycle",
+      "note": "DISCLOSURE ONLY: tilt × recycle; same honesty class as unused_recycle.",
+      "off_session_trades_dropped": 1427,
+      "selected_counts": {
+        "overnight-inventory": 96,
+        "one-time-framing": 105,
+        "bracketed-auction": 34,
+        "smt-divergence": 54,
+        "unfinished-auction": 47,
+        "holding-cost-wall": 17,
+        "excess-reclaim": 31,
+        "acceptance-rejection": 27,
+        "volume-imbalance": 10
+      },
+      "mean_active_token_scale": 2.1235154394299287,
+      "mean_daily_budget_tokens": 2.365079365079365,
+      "max_session_weight": 3.0,
+      "daily_budget_cap_tokens": 3.0,
+      "risk_frac_per_unit_token": 0.01,
+      "claimable": false,
+      "disclosure_only": true,
+      "no_fake_leverage_claim_ok": false,
+      "mean_scale_le_1": false,
+      "honesty_note": "Day equity move = risk_frac × Σ (w_sess × R_sess). Primary claim requires per-session w≤1 and mean active scale≤1 (time-multiplex 1%/window). Recycle that fills idle budget into active sessions is disclosure-only.",
+      "full": {
+        "n_days": 378,
+        "n_active_days": 298,
+        "mean_daily_r_units": 0.4965346546921106,
+        "e_r_active_day": 0.6298325485691872,
+        "day_rate_proxy_1pct_risk": 0.004965346546921106,
+        "mdd_r_units": 46.76921411247076,
+        "mdd_pct_proxy_1pct_risk": 0.40701443593403186,
+        "tpd_active": 0.7883597883597884
+      },
+      "is": {
+        "n_days": 252,
+        "n_active_days": 198,
+        "mean_daily_r_units": 0.48090304434380204,
+        "e_r_active_day": 0.6120584200739299,
+        "day_rate_proxy_1pct_risk": 0.00480903044343802,
+        "mdd_r_units": 46.76921411247076,
+        "mdd_pct_proxy_1pct_risk": 0.40701443593403186,
+        "tpd_active": 0.7857142857142857
+      },
+      "oos": {
+        "n_days": 126,
+        "n_active_days": 100,
+        "mean_daily_r_units": 0.5277978753887276,
+        "e_r_active_day": 0.6650253229897968,
+        "day_rate_proxy_1pct_risk": 0.0052779787538872755,
+        "mdd_r_units": 22.242559424857838,
+        "mdd_pct_proxy_1pct_risk": 0.20986765125094672,
+        "tpd_active": 0.7936507936507936
+      },
+      "n_days": 378,
+      "cut_i": 252
+    },
+    "session_order_audit_twin": {
+      "scheme": "session_order_audit_twin",
+      "note": "Exact pass_below build_session_order_token on reused trades",
+      "oos": {
+        "n_days": 126,
+        "n_active_days": 100,
+        "mean_daily_r_units": 0.2322679164703402,
+        "e_r_active_day": 0.29265757475262866,
+        "day_rate_proxy_1pct_risk": 0.002322679164703402,
+        "mdd_r_units": 10.483947060176373,
+        "mdd_pct_proxy_1pct_risk": 0.1014294966409716,
+        "tpd_active": 0.7936507936507936
+      },
+      "is": {
+        "n_days": 252,
+        "n_active_days": 198,
+        "mean_daily_r_units": 0.2081841979287039,
+        "e_r_active_day": 0.26496170645471406,
+        "day_rate_proxy_1pct_risk": 0.002081841979287039,
+        "mdd_r_units": 23.115773706231266,
+        "mdd_pct_proxy_1pct_risk": 0.2129341528470149,
+        "tpd_active": 0.7857142857142857
+      },
+      "full": {
+        "n_days": 378,
+        "n_active_days": 298,
+        "mean_daily_r_units": 0.21621210410924935,
+        "e_r_active_day": 0.274255621990927,
+        "day_rate_proxy_1pct_risk": 0.0021621210410924935,
+        "mdd_r_units": 23.115773706231266,
+        "mdd_pct_proxy_1pct_risk": 0.2129341528470149,
+        "tpd_active": 0.7883597883597884
+      }
+    },
+    "w33_plus_best_rvb": {
+      "scheme": "w33_plus_best_rvb",
+      "note": "W33 sealed smooth day-rate + best CLAIMABLE RVB OOS. Portfolio additive proxy; may correlate with XAU sleeves; ≠ ENABLE.",
+      "w33_daily": 0.000846,
+      "best_rvb_scheme": "low_vol_tilt_renorm",
+      "best_rvb_oos": 0.002338076859197988,
+      "sum_proxy": 0.003184076859197988,
+      "is_success_claim": false
+    }
+  },
+  "scheme_table": [
+    {
+      "scheme": "session_order_baseline",
+      "oos_day_rate": 0.002322679164703402,
+      "oos_pct": 0.23226791647034023,
+      "gap_x": 2.630582860022437,
+      "mean_active_token_scale": 1.0,
+      "mean_daily_budget_tokens": 1.1137566137566137,
+      "max_session_weight": 1.0,
+      "claimable": true,
+      "disclosure_only": false
+    },
+    {
+      "scheme": "inv_vol_parity_renorm",
+      "oos_day_rate": 0.002106489843069269,
+      "oos_pct": 0.21064898430692688,
+      "gap_x": 2.900559914923398,
+      "mean_active_token_scale": 0.9477517224985028,
+      "mean_daily_budget_tokens": 1.05556474913193,
+      "max_session_weight": 1.0,
+      "claimable": true,
+      "disclosure_only": false
+    },
+    {
+      "scheme": "low_vol_tilt_renorm",
+      "oos_day_rate": 0.002338076859197988,
+      "oos_pct": 0.2338076859197988,
+      "gap_x": 2.613258831061638,
+      "mean_active_token_scale": 0.9933507058867621,
+      "mean_daily_budget_tokens": 1.1063509184611822,
+      "max_session_weight": 1.0,
+      "claimable": true,
+      "disclosure_only": false
+    },
+    {
+      "scheme": "unused_recycle_cap3",
+      "oos_day_rate": 0.005277990791868675,
+      "oos_pct": 0.5277990791868675,
+      "gap_x": 1.1576374876237234,
+      "mean_active_token_scale": 2.1235154394299287,
+      "mean_daily_budget_tokens": 2.365079365079365,
+      "max_session_weight": 3.0,
+      "claimable": false,
+      "disclosure_only": true
+    },
+    {
+      "scheme": "combo_tilt_recycle",
+      "oos_day_rate": 0.0052779787538872755,
+      "oos_pct": 0.5277978753887276,
+      "gap_x": 1.1576401279561677,
+      "mean_active_token_scale": 2.1235154394299287,
+      "mean_daily_budget_tokens": 2.365079365079365,
+      "max_session_weight": 3.0,
+      "claimable": false,
+      "disclosure_only": true
+    },
+    {
+      "scheme": "w33_plus_best_rvb",
+      "oos_day_rate": 0.003184076859197988,
+      "oos_pct": 0.3184076859197988,
+      "gap_x": 1.9189235279763315,
+      "claimable": false
+    }
+  ],
+  "primary_scheme": "low_vol_tilt_renorm",
+  "primary_oos_day_rate": 0.002338076859197988,
+  "best_disclosure_only": {
+    "scheme": "unused_recycle_cap3",
+    "oos_day_rate": 0.005277990791868675,
+    "note": "inflates mean deployed risk; NOT success claim"
+  },
+  "capability_gap_primary": {
+    "best_oos_day_rate": 0.002338076859197988,
+    "target_0p61": 0.00611,
+    "w33_sealed": 0.000846,
+    "gap_vs_0p61_x": 2.613258831061638,
+    "near_0p61": false,
+    "hit_0p61": false,
+    "usd10k_expected_daily_pnl": 23.38076859197988,
+    "years3_multiple_proxy": 12.899723183370602
+  },
+  "capability_gap_w33_plus": {
+    "best_oos_day_rate": 0.003184076859197988,
+    "target_0p61": 0.00611,
+    "w33_sealed": 0.000846,
+    "gap_vs_0p61_x": 1.9189235279763315,
+    "near_0p61": false,
+    "hit_0p61": false,
+    "usd10k_expected_daily_pnl": 31.84076859197988,
+    "years3_multiple_proxy": 32.49301591398811
+  },
+  "w33_plus_best_rvb": {
+    "scheme": "w33_plus_best_rvb",
+    "note": "W33 sealed smooth day-rate + best CLAIMABLE RVB OOS. Portfolio additive proxy; may correlate with XAU sleeves; ≠ ENABLE.",
+    "w33_daily": 0.000846,
+    "best_rvb_scheme": "low_vol_tilt_renorm",
+    "best_rvb_oos": 0.002338076859197988,
+    "sum_proxy": 0.003184076859197988,
+    "is_success_claim": false
+  },
+  "upstream_primary_oos": 0.002322679164703402,
+  "upstream_naive_sum_ub": 0.004528687829626166,
+  "distance_zh": "主測(可宣稱) low_vol_tilt_renorm OOS≈0.2338%/日；目標0.61% 差約2.61×；W33+best_claimable≈0.3184%/日（非宣稱）；上游 session_order≈0.2323%/日；披露UB unused_recycle_cap3≈0.5278%/日（抬均部署風險、非宣稱）",
+  "next_family": "orthogonal-edge-sleeve-htf",
+  "next_shortest_step": "Next shortest non-isomorphic after regime-vol-budget: discover / admit orthogonal IS-stable sleeves (new mechanism, low correlation to current PASS_BELOW book) to raise stackable day-rate UB — ≠ cross-residual iso; ≠ paused calendar/bar/session-range; ≠ fake leverage; ≠ gate relax",
+  "ts_hk": "2026-12-10 23:25:34"
+}
