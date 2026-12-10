@@ -1,0 +1,155 @@
+{
+  "family": "london-fix-liquidity-htf",
+  "status": "THICK_EDGE_LONDONFIXLIQUIDITYHTF_ZERO_FAMILY_EXHAUSTED",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-LONDONFIXLIQUIDITYHTF-H1-LfxFail-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\EURUSD-LONDONFIXLIQUIDITYHTF-H1-LfxFail-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-LONDONFIXLIQUIDITYHTF-H1-LfxClear-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\EURUSD-LONDONFIXLIQUIDITYHTF-H1-LfxClear-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-LONDONFIXLIQUIDITYHTF-H1-LfxBoth-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\EURUSD-LONDONFIXLIQUIDITYHTF-H1-LfxBoth-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-LONDONFIXLIQUIDITYHTF-H4-LfxFail-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\EURUSD-LONDONFIXLIQUIDITYHTF-H4-LfxFail-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-LONDONFIXLIQUIDITYHTF-H4-LfxClear-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\EURUSD-LONDONFIXLIQUIDITYHTF-H4-LfxClear-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-LONDONFIXLIQUIDITYHTF-H4-LfxBoth-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\EURUSD-LONDONFIXLIQUIDITYHTF-H4-LfxBoth-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-LONDONFIXLIQUIDITYHTF-H1-LfxFail-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\GBPUSD-LONDONFIXLIQUIDITYHTF-H1-LfxFail-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-LONDONFIXLIQUIDITYHTF-H1-LfxClear-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\GBPUSD-LONDONFIXLIQUIDITYHTF-H1-LfxClear-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-LONDONFIXLIQUIDITYHTF-H1-LfxBoth-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\GBPUSD-LONDONFIXLIQUIDITYHTF-H1-LfxBoth-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-LONDONFIXLIQUIDITYHTF-H4-LfxFail-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\GBPUSD-LONDONFIXLIQUIDITYHTF-H4-LfxFail-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-LONDONFIXLIQUIDITYHTF-H4-LfxClear-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\GBPUSD-LONDONFIXLIQUIDITYHTF-H4-LfxClear-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-LONDONFIXLIQUIDITYHTF-H4-LfxBoth-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\GBPUSD-LONDONFIXLIQUIDITYHTF-H4-LfxBoth-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LONDONFIXLIQUIDITYHTF-H1-LfxFail-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\XAUUSD-LONDONFIXLIQUIDITYHTF-H1-LfxFail-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LONDONFIXLIQUIDITYHTF-H1-LfxClear-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\XAUUSD-LONDONFIXLIQUIDITYHTF-H1-LfxClear-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LONDONFIXLIQUIDITYHTF-H1-LfxBoth-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\XAUUSD-LONDONFIXLIQUIDITYHTF-H1-LfxBoth-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LONDONFIXLIQUIDITYHTF-H4-LfxFail-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\XAUUSD-LONDONFIXLIQUIDITYHTF-H4-LfxFail-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LONDONFIXLIQUIDITYHTF-H4-LfxClear-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\XAUUSD-LONDONFIXLIQUIDITYHTF-H4-LfxClear-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LONDONFIXLIQUIDITYHTF-H4-LfxBoth-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\XAUUSD-LONDONFIXLIQUIDITYHTF-H4-LfxBoth-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-LONDONFIXLIQUIDITYHTF-H1-LfxFail-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\XAGUSD-LONDONFIXLIQUIDITYHTF-H1-LfxFail-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-LONDONFIXLIQUIDITYHTF-H1-LfxClear-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\XAGUSD-LONDONFIXLIQUIDITYHTF-H1-LfxClear-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-LONDONFIXLIQUIDITYHTF-H1-LfxBoth-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\XAGUSD-LONDONFIXLIQUIDITYHTF-H1-LfxBoth-RT48-Smin1-Look24-L0.85-I0.60-E0.25-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-LONDONFIXLIQUIDITYHTF-H4-LfxFail-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\XAGUSD-LONDONFIXLIQUIDITYHTF-H4-LfxFail-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-LONDONFIXLIQUIDITYHTF-H4-LfxClear-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\XAGUSD-LONDONFIXLIQUIDITYHTF-H4-LfxClear-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-LONDONFIXLIQUIDITYHTF-H4-LfxBoth-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\lines\\XAGUSD-LONDONFIXLIQUIDITYHTF-H4-LfxBoth-RT18-Smin1-Look12-L0.85-I0.60-E0.25-Fade3-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\thick_edge_london_fix_liquidity_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_fix_liquidity_htf_2026_12_10\\thick_edge_london_fix_liquidity_htf_scope.json"
+}
