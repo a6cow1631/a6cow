@@ -1,0 +1,155 @@
+{
+  "family": "bracketed-auction-htf",
+  "status": "THICK_EDGE_BRKAUCHTF_PASS_BELOW_0P61",
+  "n_pass": 2,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-BRKAUCHTF-H1-BrkBreak-RT48-Ready4-B0.10-LB5-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\EURUSD-BRKAUCHTF-H1-BrkBreak-RT48-Ready4-B0.10-LB5-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-BRKAUCHTF-H1-BrkFade-RT48-Ready4-B0.10-LB5-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\EURUSD-BRKAUCHTF-H1-BrkFade-RT48-Ready4-B0.10-LB5-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-BRKAUCHTF-H1-BrkBoth-RT48-Ready4-B0.10-LB5-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\EURUSD-BRKAUCHTF-H1-BrkBoth-RT48-Ready4-B0.10-LB5-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-BRKAUCHTF-H4-BrkBreak-RT18-Ready2-B0.10-LB5-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\EURUSD-BRKAUCHTF-H4-BrkBreak-RT18-Ready2-B0.10-LB5-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-BRKAUCHTF-H4-BrkFade-RT18-Ready2-B0.10-LB5-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\EURUSD-BRKAUCHTF-H4-BrkFade-RT18-Ready2-B0.10-LB5-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-BRKAUCHTF-H4-BrkBoth-RT18-Ready2-B0.10-LB5-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\EURUSD-BRKAUCHTF-H4-BrkBoth-RT18-Ready2-B0.10-LB5-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-BRKAUCHTF-H1-BrkBreak-RT48-Ready4-B0.10-LB5-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\GBPUSD-BRKAUCHTF-H1-BrkBreak-RT48-Ready4-B0.10-LB5-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-BRKAUCHTF-H1-BrkFade-RT48-Ready4-B0.10-LB5-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\GBPUSD-BRKAUCHTF-H1-BrkFade-RT48-Ready4-B0.10-LB5-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-BRKAUCHTF-H1-BrkBoth-RT48-Ready4-B0.10-LB5-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\GBPUSD-BRKAUCHTF-H1-BrkBoth-RT48-Ready4-B0.10-LB5-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-BRKAUCHTF-H4-BrkBreak-RT18-Ready2-B0.10-LB5-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\GBPUSD-BRKAUCHTF-H4-BrkBreak-RT18-Ready2-B0.10-LB5-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-BRKAUCHTF-H4-BrkFade-RT18-Ready2-B0.10-LB5-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\GBPUSD-BRKAUCHTF-H4-BrkFade-RT18-Ready2-B0.10-LB5-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-BRKAUCHTF-H4-BrkBoth-RT18-Ready2-B0.10-LB5-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\GBPUSD-BRKAUCHTF-H4-BrkBoth-RT18-Ready2-B0.10-LB5-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BRKAUCHTF-H1-BrkBreak-RT48-Ready4-B0.10-LB5-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\XAUUSD-BRKAUCHTF-H1-BrkBreak-RT48-Ready4-B0.10-LB5-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BRKAUCHTF-H1-BrkFade-RT48-Ready4-B0.10-LB5-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\XAUUSD-BRKAUCHTF-H1-BrkFade-RT48-Ready4-B0.10-LB5-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BRKAUCHTF-H1-BrkBoth-RT48-Ready4-B0.10-LB5-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\XAUUSD-BRKAUCHTF-H1-BrkBoth-RT48-Ready4-B0.10-LB5-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BRKAUCHTF-H4-BrkBreak-RT18-Ready2-B0.10-LB5-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\XAUUSD-BRKAUCHTF-H4-BrkBreak-RT18-Ready2-B0.10-LB5-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BRKAUCHTF-H4-BrkFade-RT18-Ready2-B0.10-LB5-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\XAUUSD-BRKAUCHTF-H4-BrkFade-RT18-Ready2-B0.10-LB5-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BRKAUCHTF-H4-BrkBoth-RT18-Ready2-B0.10-LB5-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\XAUUSD-BRKAUCHTF-H4-BrkBoth-RT18-Ready2-B0.10-LB5-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-BRKAUCHTF-H1-BrkBreak-RT48-Ready4-B0.10-LB5-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\XAGUSD-BRKAUCHTF-H1-BrkBreak-RT48-Ready4-B0.10-LB5-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-BRKAUCHTF-H1-BrkFade-RT48-Ready4-B0.10-LB5-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\XAGUSD-BRKAUCHTF-H1-BrkFade-RT48-Ready4-B0.10-LB5-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-BRKAUCHTF-H1-BrkBoth-RT48-Ready4-B0.10-LB5-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\XAGUSD-BRKAUCHTF-H1-BrkBoth-RT48-Ready4-B0.10-LB5-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-BRKAUCHTF-H4-BrkBreak-RT18-Ready2-B0.10-LB5-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\XAGUSD-BRKAUCHTF-H4-BrkBreak-RT18-Ready2-B0.10-LB5-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-BRKAUCHTF-H4-BrkFade-RT18-Ready2-B0.10-LB5-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\XAGUSD-BRKAUCHTF-H4-BrkFade-RT18-Ready2-B0.10-LB5-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-BRKAUCHTF-H4-BrkBoth-RT18-Ready2-B0.10-LB5-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\lines\\XAGUSD-BRKAUCHTF-H4-BrkBoth-RT18-Ready2-B0.10-LB5-D0.50-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\thick_edge_bracketed_auction_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_bracketed_auction_htf_2026_12_10\\thick_edge_bracketed_auction_htf_scope.json"
+}
