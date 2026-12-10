@@ -1,0 +1,183 @@
+{
+  "status": "THICK_EDGE_HEMR_ZERO_FAMILY_EXHAUSTED",
+  "family": "hurst-exponent-meanrev-htf",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "near_0p61_claim": false,
+  "edge_lift_pause": true,
+  "calendar_pause": true,
+  "session_range_pause": true,
+  "bar_pattern_pause": true,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 0.00011211358864398917,
+    "best_cell_id": "GBPUSD-HEMR-H1-FadeLong-L48-TS48",
+    "proxy_source": "closest_nonpass_proxy_not_admitted",
+    "gap_daily_to_100x": 0.005997886411356011,
+    "gap_multiple_to_100x_vs_proxy": 54.498300107063606,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "closest_nonpass": [
+    {
+      "cell_id": "GBPUSD-HEMR-H1-FadeLong-L48-TS48",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "mode_name": "FadeLong",
+      "h_lookback": 48,
+      "n_is": 3,
+      "e_r_is": 0.8313443278360596,
+      "e_r_oos": 1.8313443278360515,
+      "net_cap": 0.8313443278360596,
+      "is_ratio": 0.45395304159889505,
+      "oos_keep": 2.2028710204867012,
+      "day_rate_proxy_oos_1pct_risk": 0.00011211358864398917,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (3)",
+        "IS≪OOS is_ratio=0.454<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 97,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.14604695840110493,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 6.286588402664824,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-HEMR-H1-FadeBoth-L48-TS48",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "mode_name": "FadeBoth",
+      "h_lookback": 48,
+      "n_is": 6,
+      "e_r_is": 0.33134432783606654,
+      "e_r_oos": 1.8313443278360515,
+      "net_cap": 0.33134432783606654,
+      "is_ratio": 0.18092956239834418,
+      "oos_keep": 5.52701275979625,
+      "day_rate_proxy_oos_1pct_risk": 0.00011211358864398917,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (6)",
+        "IS≪OOS is_ratio=0.181<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 94,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.4190704376016558,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 5.861549270663907,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-HEMR-H4-FadeBoth-L24-TS18",
+      "symbol": "GBPUSD",
+      "timeframe": "H4",
+      "mode_name": "FadeBoth",
+      "h_lookback": 24,
+      "n_is": 13,
+      "e_r_is": 0.07368256962402772,
+      "e_r_oos": -0.9376195604803783,
+      "net_cap": -0.9376195604803783,
+      "is_ratio": null,
+      "oos_keep": -12.725120272876893,
+      "day_rate_proxy_oos_1pct_risk": -0.00017221583763925316,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (13)",
+        "e_oos<=0 (-0.9376)",
+        "OOS_decay oos_keep=-12.725<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 87,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 13.225120272876893
+      },
+      "closeness_score": 2.13,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-HEMR-H4-FadeBoth-L24-TS18",
+      "symbol": "EURUSD",
+      "timeframe": "H4",
+      "mode_name": "FadeBoth",
+      "h_lookback": 24,
+      "n_is": 10,
+      "e_r_is": 0.2679184610967495,
+      "e_r_oos": -1.1800000000000146,
+      "net_cap": -1.1800000000000146,
+      "is_ratio": null,
+      "oos_keep": -4.404325088945246,
+      "day_rate_proxy_oos_1pct_risk": -0.0002168084382443034,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (10)",
+        "e_oos<=0 (-1.1800)",
+        "OOS_decay oos_keep=-4.404<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 90,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 4.904325088945246
+      },
+      "closeness_score": 2.1,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-HEMR-H4-FadeShort-L24-TS18",
+      "symbol": "GBPUSD",
+      "timeframe": "H4",
+      "mode_name": "FadeShort",
+      "h_lookback": 24,
+      "n_is": 5,
+      "e_r_is": 0.9181924095190122,
+      "e_r_oos": -0.8213539762530696,
+      "net_cap": -0.8213539762530696,
+      "is_ratio": null,
+      "oos_keep": -0.8945336159806956,
+      "day_rate_proxy_oos_1pct_risk": -0.00010057395627588606,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (5)",
+        "e_oos<=0 (-0.8214)",
+        "OOS_decay oos_keep=-0.895<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 95,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 1.3945336159806956
+      },
+      "closeness_score": 2.05,
+      "admitted": false
+    }
+  ],
+  "passers": [],
+  "next_shortest_step": "本族 IS-stable 0 → `FAMILY_EXHAUSTED`；下一最短非 bar＝`half-life-zscore-meanrev-htf`（AR(1) half-life + z-score meanrev；≠ Hurst R/S／Lo–MacKinlay VR／lag-1 autocorr fade／bar-range／session-range／日曆／超短；中低頻；oil_mass=0）。日曆系維持 `THICK_EDGE_CALENDAR_PAUSE`；session-range 維持 `SESSION_RANGE_PAUSE`；bar-pattern 維持 `BAR_PATTERN_PAUSE`；唔假槓桿；唔放寬閘；唔問用戶。",
+  "next_family": "half-life-zscore-meanrev-htf",
+  "distance_zh": "厚邊族 hurst-exponent-meanrev-htf：IS-stable 過閘 0／已掃 24（宣告 24）。相對 W33 仍要 ≈7.22× 邊抬先到 0.61%/日；本族無密封過閘線。success_claim_3y_100x=false。ENABLE=false。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_hurst_exponent_meanrev_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_hurst_exponent_meanrev_2026_12_10\\thick_edge_hurst_exponent_meanrev_summary.json",
+  "ts_hk": "2026-12-10 15:44:03",
+  "handoff_to": "half-life-zscore-meanrev-htf"
+}
