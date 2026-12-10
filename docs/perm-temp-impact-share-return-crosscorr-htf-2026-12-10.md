@@ -65,5 +65,5 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - handoff sha256：`1183e2f8683b6d38cc5e7a6f7e617da809346a82e91df71a3695c43d7442aeda`
 - `lib/a6research/perm_temp_impact_share_return_crosscorr_htf_v1.py`／`perm_temp_impact_share_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/perm-temp-impact-share-return-crosscorr-htf-ba4d`
-- PR：（開 PR 後回填；stack on #284）
+- PR：https://github.com/a6cow1631/a6cow/pull/285 （stack on #284）
 - 手交 ts_hk：`2026-12-11 06:06:29`
