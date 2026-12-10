@@ -1,0 +1,155 @@
+{
+  "family": "overnight-inventory-htf",
+  "status": "THICK_EDGE_OVNINVHTF_PASS_BELOW_0P61",
+  "n_pass": 1,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-OVNINVHTF-H1-InvWith-RT48-Ready4-B0.10-I0.35-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\EURUSD-OVNINVHTF-H1-InvWith-RT48-Ready4-B0.10-I0.35-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-OVNINVHTF-H1-InvFade-RT48-Ready4-B0.10-I0.35-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\EURUSD-OVNINVHTF-H1-InvFade-RT48-Ready4-B0.10-I0.35-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-OVNINVHTF-H1-InvBoth-RT48-Ready4-B0.10-I0.35-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\EURUSD-OVNINVHTF-H1-InvBoth-RT48-Ready4-B0.10-I0.35-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-OVNINVHTF-H4-InvWith-RT18-Ready2-B0.10-I0.35-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\EURUSD-OVNINVHTF-H4-InvWith-RT18-Ready2-B0.10-I0.35-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-OVNINVHTF-H4-InvFade-RT18-Ready2-B0.10-I0.35-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\EURUSD-OVNINVHTF-H4-InvFade-RT18-Ready2-B0.10-I0.35-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-OVNINVHTF-H4-InvBoth-RT18-Ready2-B0.10-I0.35-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\EURUSD-OVNINVHTF-H4-InvBoth-RT18-Ready2-B0.10-I0.35-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-OVNINVHTF-H1-InvWith-RT48-Ready4-B0.10-I0.35-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\GBPUSD-OVNINVHTF-H1-InvWith-RT48-Ready4-B0.10-I0.35-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-OVNINVHTF-H1-InvFade-RT48-Ready4-B0.10-I0.35-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\GBPUSD-OVNINVHTF-H1-InvFade-RT48-Ready4-B0.10-I0.35-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-OVNINVHTF-H1-InvBoth-RT48-Ready4-B0.10-I0.35-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\GBPUSD-OVNINVHTF-H1-InvBoth-RT48-Ready4-B0.10-I0.35-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-OVNINVHTF-H4-InvWith-RT18-Ready2-B0.10-I0.35-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\GBPUSD-OVNINVHTF-H4-InvWith-RT18-Ready2-B0.10-I0.35-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-OVNINVHTF-H4-InvFade-RT18-Ready2-B0.10-I0.35-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\GBPUSD-OVNINVHTF-H4-InvFade-RT18-Ready2-B0.10-I0.35-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-OVNINVHTF-H4-InvBoth-RT18-Ready2-B0.10-I0.35-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\GBPUSD-OVNINVHTF-H4-InvBoth-RT18-Ready2-B0.10-I0.35-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OVNINVHTF-H1-InvWith-RT48-Ready4-B0.10-I0.35-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\XAUUSD-OVNINVHTF-H1-InvWith-RT48-Ready4-B0.10-I0.35-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OVNINVHTF-H1-InvFade-RT48-Ready4-B0.10-I0.35-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\XAUUSD-OVNINVHTF-H1-InvFade-RT48-Ready4-B0.10-I0.35-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OVNINVHTF-H1-InvBoth-RT48-Ready4-B0.10-I0.35-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\XAUUSD-OVNINVHTF-H1-InvBoth-RT48-Ready4-B0.10-I0.35-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OVNINVHTF-H4-InvWith-RT18-Ready2-B0.10-I0.35-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\XAUUSD-OVNINVHTF-H4-InvWith-RT18-Ready2-B0.10-I0.35-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OVNINVHTF-H4-InvFade-RT18-Ready2-B0.10-I0.35-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\XAUUSD-OVNINVHTF-H4-InvFade-RT18-Ready2-B0.10-I0.35-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OVNINVHTF-H4-InvBoth-RT18-Ready2-B0.10-I0.35-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\XAUUSD-OVNINVHTF-H4-InvBoth-RT18-Ready2-B0.10-I0.35-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-OVNINVHTF-H1-InvWith-RT48-Ready4-B0.10-I0.35-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\XAGUSD-OVNINVHTF-H1-InvWith-RT48-Ready4-B0.10-I0.35-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-OVNINVHTF-H1-InvFade-RT48-Ready4-B0.10-I0.35-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\XAGUSD-OVNINVHTF-H1-InvFade-RT48-Ready4-B0.10-I0.35-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-OVNINVHTF-H1-InvBoth-RT48-Ready4-B0.10-I0.35-D0.50-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\XAGUSD-OVNINVHTF-H1-InvBoth-RT48-Ready4-B0.10-I0.35-D0.50-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-OVNINVHTF-H4-InvWith-RT18-Ready2-B0.10-I0.35-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\XAGUSD-OVNINVHTF-H4-InvWith-RT18-Ready2-B0.10-I0.35-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-OVNINVHTF-H4-InvFade-RT18-Ready2-B0.10-I0.35-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\XAGUSD-OVNINVHTF-H4-InvFade-RT18-Ready2-B0.10-I0.35-D0.50-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-OVNINVHTF-H4-InvBoth-RT18-Ready2-B0.10-I0.35-D0.50-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\lines\\XAGUSD-OVNINVHTF-H4-InvBoth-RT18-Ready2-B0.10-I0.35-D0.50-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\thick_edge_overnight_inventory_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_inventory_htf_2026_12_10\\thick_edge_overnight_inventory_htf_scope.json"
+}
