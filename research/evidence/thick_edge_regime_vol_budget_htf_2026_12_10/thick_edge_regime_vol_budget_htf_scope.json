@@ -1,0 +1,27 @@
+{
+  "family": "regime-vol-budget-htf",
+  "ENABLE": false,
+  "AllowSend": false,
+  "cost_mult": 1.5,
+  "oil_mass": 0.0,
+  "cross_residual_iso_pause": true,
+  "no_fake_leverage": true,
+  "ultrashort_paused": true,
+  "upstream_family": "pass-below-sleeve-stack-htf",
+  "upstream_evidence": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pass_below_sleeve_stack_htf_2026_12_10",
+  "upstream_primary_oos_day_rate": 0.002322679164703402,
+  "atr_len": 14,
+  "atr_lookback_d1": 60,
+  "schemes": [
+    "session_order_baseline",
+    "inv_vol_parity_renorm",
+    "low_vol_tilt_renorm",
+    "unused_recycle_cap3",
+    "combo_tilt_recycle",
+    "w33_plus_best_rvb"
+  ],
+  "target_daily_100x": 0.00611,
+  "primary_scheme_rule": "Max OOS among CLAIMABLE schemes only: mean active scale≤1 and per-session weight≤1 (time-multiplex). Recycle = disclosure UB.",
+  "ts_hk_declared": "2026-12-10 23:25:34",
+  "next_family_if_below": "orthogonal-edge-sleeve-htf"
+}

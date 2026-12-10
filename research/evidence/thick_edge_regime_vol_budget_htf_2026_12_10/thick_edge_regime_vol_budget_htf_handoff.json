@@ -1,0 +1,12 @@
+{
+  "family": "regime-vol-budget-htf",
+  "status": "THICK_EDGE_REGIMEVOLBUDGET_PASS_BELOW_0P61",
+  "primary_scheme": "low_vol_tilt_renorm",
+  "primary_oos_day_rate": 0.002338076859197988,
+  "hit_0p61": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "next_family": "orthogonal-edge-sleeve-htf",
+  "distance_zh": "主測(可宣稱) low_vol_tilt_renorm OOS≈0.2338%/日；目標0.61% 差約2.61×；W33+best_claimable≈0.3184%/日（非宣稱）；上游 session_order≈0.2323%/日；披露UB unused_recycle_cap3≈0.5278%/日（抬均部署風險、非宣稱）",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_regime_vol_budget_htf_2026_12_10"
+}

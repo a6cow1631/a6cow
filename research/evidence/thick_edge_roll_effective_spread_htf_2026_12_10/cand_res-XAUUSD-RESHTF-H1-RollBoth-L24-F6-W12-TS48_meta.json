@@ -1,0 +1,50 @@
+{
+  "sleeve_id": "res-XAUUSD-RESHTF-H1-RollBoth-L24-F6-W12-TS48",
+  "family": "roll-effective-spread-htf",
+  "cell_id": "XAUUSD-RESHTF-H1-RollBoth-L24-F6-W12-TS48",
+  "symbol": "XAUUSD",
+  "session_assigned": "london",
+  "priority": 49,
+  "n_is": 140,
+  "n_oos": 69,
+  "e_r_is": 0.044962395793079105,
+  "e_r_oos": 0.024699270402291463,
+  "day_rate_proxy_oos_1pct_risk": 9.964753561684586e-05,
+  "t_cut": 1782105600,
+  "m5": {
+    "npz_path": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars\\XAUUSD_M5_d9213a8896ae.npz",
+    "bars_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+    "m5_n": 100000
+  },
+  "is_base": false,
+  "is_res_passer": true,
+  "ENABLE": false,
+  "n_trades_persisted": 209,
+  "corr_pack": {
+    "cell_id": "XAUUSD-RESHTF-H1-RollBoth-L24-F6-W12-TS48",
+    "sleeve_id": "res-XAUUSD-RESHTF-H1-RollBoth-L24-F6-W12-TS48",
+    "symbol": "XAUUSD",
+    "mode_name": "RollBoth",
+    "solo_oos_day_rate": 9.964753561684586e-05,
+    "screen_proxy_oos": 9.964753561684586e-05,
+    "n_is": 140,
+    "e_r_is": 0.044962395793079105,
+    "e_r_oos": 0.024699270402291463,
+    "corr": {
+      "n_days_union": 432,
+      "n_days_active_either": 344,
+      "rho_full": -0.0351306006383351,
+      "rho_active_either": -0.03567993614715946,
+      "rho_used": -0.0351306006383351,
+      "abs_rho_used": 0.0351306006383351,
+      "corr_max": 0.45,
+      "admitted_by_corr": true
+    },
+    "pos_ok": true,
+    "n_is_ok": true,
+    "e_is_ok": true,
+    "admitted": true,
+    "session_assigned": "london",
+    "priority": 49
+  }
+}
