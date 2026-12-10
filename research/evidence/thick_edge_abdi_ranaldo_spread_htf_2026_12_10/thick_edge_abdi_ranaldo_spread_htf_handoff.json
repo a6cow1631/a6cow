@@ -1,0 +1,20 @@
+{
+  "status": "THICK_EDGE_ARHTF_PASS_BELOW_0P61",
+  "family": "abdi-ranaldo-spread-htf",
+  "n_pass": 1,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "n_stack_admitted": 1,
+  "primary_oos_day_rate": 0.0025653811269791466,
+  "base_oos_day_rate": 0.00238972723766998,
+  "lift_vs_base_oos": 0.00017565388930916668,
+  "best_solo_passer_oos": 0.0004898166675867344,
+  "hit_0p61": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "next_family": "fht-zero-return-spread-htf",
+  "distance_zh": "族 abdi-ranaldo-spread-htf：IS-stable 過閘 1／24；袖疊加 session_order OOS≈0.2565%/日（ortho base≈0.2390%；抬升 0.0176pp；准入疊加 1；最佳 solo≈0.0490%；eqw≈0.0625%；naive_ub≈0.5300%）；距 0.61% 差約 2.38×。success_claim=false。ENABLE=false。※ 下一＝`fht-zero-return-spread-htf`。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_abdi_ranaldo_spread_htf_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_abdi_ranaldo_spread_htf_2026_12_10\\thick_edge_abdi_ranaldo_spread_htf_summary.json",
+  "ts_hk": "2026-12-11 00:29:52"
+}
