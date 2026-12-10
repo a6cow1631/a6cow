@@ -1,0 +1,425 @@
+{
+  "status": "THICK_EDGE_FXCARRY_ZERO_FAMILY_EXHAUSTED",
+  "family": "fx-carry-swap-pinned",
+  "sleeve_is_stable_pass": false,
+  "near_0p61_claim": false,
+  "edge_lift_pause": true,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "cost_stress_mult": 1.5,
+  "headline": {
+    "n_declared": 24,
+    "n_scanned": 24,
+    "n_pass": 0,
+    "n_fail": 24,
+    "n_exception": 0
+  },
+  "by_tf": {
+    "H1": {
+      "scanned": 12,
+      "pass": 0
+    },
+    "H4": {
+      "scanned": 12,
+      "pass": 0
+    }
+  },
+  "by_mode": {
+    "carry_hold": {
+      "scanned": 12,
+      "pass": 0
+    },
+    "carry_trend": {
+      "scanned": 12,
+      "pass": 0
+    }
+  },
+  "by_symbol": {
+    "EURUSD": {
+      "scanned": 12,
+      "pass": 0
+    },
+    "GBPUSD": {
+      "scanned": 12,
+      "pass": 0
+    }
+  },
+  "reason_tag_counts": {
+    "e_is_nonpos": 23,
+    "e_oos_nonpos": 12,
+    "is_ratio": 12,
+    "e_is_knife": 1,
+    "oos_keep": 1
+  },
+  "passers": [],
+  "closest_nonpass": [
+    {
+      "cell_id": "EURUSD-FXCARRY-H4-HOLD-TS42-S",
+      "symbol": "EURUSD",
+      "timeframe": "H4",
+      "mode": "carry_hold",
+      "n_is": 277,
+      "e_r_is": -0.18532794528244192,
+      "e_r_oos": 0.30135326395315076,
+      "net_cap": -0.18532794528244192,
+      "is_ratio": -0.6149856910501342,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": 0.0025839068566244974,
+      "mean_swap_r_oos": 0.0,
+      "clock_hold_hours": 168.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.1853)",
+        "IS≪OOS is_ratio=-0.615<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 1.2149856910501342,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.9750238482497762,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-FXCARRY-H1-TREND-L48-TS96-S",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode": "carry_trend",
+      "n_is": 208,
+      "e_r_is": 0.01863661783811547,
+      "e_r_oos": -0.08090909090910538,
+      "net_cap": -0.08090909090910538,
+      "is_ratio": null,
+      "oos_keep": -4.341404197473573,
+      "day_rate_proxy_oos_1pct_risk": -0.0005996427052319235,
+      "mean_swap_r_oos": 0.0,
+      "clock_hold_hours": 96.0,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0186)",
+        "e_oos<=0 (-0.0809)",
+        "OOS_decay oos_keep=-4.341<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": 0.011363382161884528,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 4.841404197473573
+      },
+      "closeness_score": 1.621220594603849,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-FXCARRY-H4-HOLD-TS30-S",
+      "symbol": "EURUSD",
+      "timeframe": "H4",
+      "mode": "carry_hold",
+      "n_is": 277,
+      "e_r_is": -0.20137336339280465,
+      "e_r_oos": 0.21876280460668843,
+      "net_cap": -0.20137336339280465,
+      "is_ratio": -0.9205100645644579,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": 0.001875747763214885,
+      "mean_swap_r_oos": 0.0,
+      "clock_hold_hours": 120.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.2014)",
+        "IS≪OOS is_ratio=-0.921<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 1.520510064564458,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.4658165590592367,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-FXCARRY-H1-HOLD-TS48-S",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode": "carry_hold",
+      "n_is": 279,
+      "e_r_is": -0.10081130777580082,
+      "e_r_oos": -0.12392273387434752,
+      "net_cap": -0.12392273387434752,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0010702370006740755,
+      "mean_swap_r_oos": 0.0,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.1008)",
+        "e_oos<=0 (-0.1239)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-FXCARRY-H1-HOLD-TS96-S",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode": "carry_hold",
+      "n_is": 279,
+      "e_r_is": -0.08933413430527294,
+      "e_r_oos": -0.09176372913341986,
+      "net_cap": -0.09176372913341986,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0007925013850807982,
+      "mean_swap_r_oos": 0.0,
+      "clock_hold_hours": 96.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.0893)",
+        "e_oos<=0 (-0.0918)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-FXCARRY-H1-HOLD-TS144-S",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode": "carry_hold",
+      "n_is": 279,
+      "e_r_is": -0.09594168472142604,
+      "e_r_oos": -0.11591397115332627,
+      "net_cap": -0.11591397115332627,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0010010707232229418,
+      "mean_swap_r_oos": 0.0,
+      "clock_hold_hours": 144.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.0959)",
+        "e_oos<=0 (-0.1159)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-FXCARRY-H1-TREND-L96-TS96-S",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode": "carry_trend",
+      "n_is": 192,
+      "e_r_is": -0.1036428364246798,
+      "e_r_oos": -0.1115596330275358,
+      "net_cap": -0.1115596330275358,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0007448064653339863,
+      "mean_swap_r_oos": 0.0,
+      "clock_hold_hours": 96.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.1036)",
+        "e_oos<=0 (-0.1116)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-FXCARRY-H1-TREND-L144-TS96-S",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode": "carry_trend",
+      "n_is": 185,
+      "e_r_is": -0.18038649153006173,
+      "e_r_oos": -0.05132075471698959,
+      "net_cap": -0.18038649153006173,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0003332028923862735,
+      "mean_swap_r_oos": 0.0,
+      "clock_hold_hours": 96.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.1804)",
+        "e_oos<=0 (-0.0513)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-FXCARRY-H1-HOLD-TS48-S",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "mode": "carry_hold",
+      "n_is": 280,
+      "e_r_is": -0.19523791543341204,
+      "e_r_oos": -0.22016662993056363,
+      "net_cap": -0.22016662993056363,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0019004605280631593,
+      "mean_swap_r_oos": -0.0025735122982243584,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.1952)",
+        "e_oos<=0 (-0.2202)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-FXCARRY-H1-HOLD-TS96-S",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "mode": "carry_hold",
+      "n_is": 280,
+      "e_r_is": -0.14611276953853916,
+      "e_r_oos": -0.17952970265873772,
+      "net_cap": -0.17952970265873772,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0015496858612290664,
+      "mean_swap_r_oos": -0.0032621986878900314,
+      "clock_hold_hours": 96.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.1461)",
+        "e_oos<=0 (-0.1795)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    }
+  ],
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "prior_psz_daily_proxy": 0.000313,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 0.0025839068566244974,
+    "best_cell_id": "EURUSD-FXCARRY-H4-HOLD-TS42-S",
+    "proxy_source": "closest_nonpass_proxy_not_admitted",
+    "gap_daily_to_100x": 0.0035260931433755026,
+    "gap_multiple_to_100x_vs_proxy": 2.364636319740192,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R]_swap針 × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "distance_zh": "厚邊族 fx-carry-swap-pinned：IS-stable 過閘 0／已掃 24（宣告 24）。相對 W33 仍要 ≈7.22× 邊抬；本族無密封過閘線。success_claim_3y_100x=false。ENABLE=false。",
+  "next_shortest_step": "全零 → FAMILY_EXHAUSTED；下一厚邊族＝`commodity-fx-residual-htf`（商品→商品貨幣殘差回歸；≠ lead-lag 同號；oil_mass=0）。唔開超短；唔假槓桿；唔放寬閘；唔問用戶。",
+  "next_family": "commodity-fx-residual-htf",
+  "universe": {
+    "valid": [
+      {
+        "symbol": "EURUSD",
+        "carry_side": -1
+      },
+      {
+        "symbol": "GBPUSD",
+        "carry_side": -1
+      }
+    ],
+    "skipped": [
+      {
+        "symbol": "USDJPY",
+        "reason": "no_m5_cache"
+      }
+    ],
+    "pins": {
+      "EURUSD": {
+        "swap_long_points": -5.9,
+        "swap_short_points": 0.0,
+        "n_snapshots": 3,
+        "snapshot_utc_latest": "20261208T110706Z",
+        "multi_snapshot_agree": true,
+        "swap_enforceable": true,
+        "swap_boundary_status": "ACCEPTED_BY_INDEPENDENT_REVIEW_RATE_AND_WINTER_CLOCK",
+        "swap_accruals_dst": "PENDING_NOT_CLAIMED_AS_VERIFIED_CASH_MODEL",
+        "live_sha256": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6",
+        "carry_side": -1,
+        "carry_side_swap_points": 0.0
+      },
+      "GBPUSD": {
+        "swap_long_points": -1.6,
+        "swap_short_points": -1.0,
+        "n_snapshots": 3,
+        "snapshot_utc_latest": "20261208T110706Z",
+        "multi_snapshot_agree": true,
+        "swap_enforceable": true,
+        "swap_boundary_status": "ACCEPTED_BY_INDEPENDENT_REVIEW_RATE_AND_WINTER_CLOCK",
+        "swap_accruals_dst": "PENDING_NOT_CLAIMED_AS_VERIFIED_CASH_MODEL",
+        "live_sha256": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6",
+        "carry_side": -1,
+        "carry_side_swap_points": -1.0
+      }
+    }
+  },
+  "gate": {
+    "n_is_min": 100,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5
+  },
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "oil_mass": 0.0,
+    "cost_x": 1.5,
+    "no_gate_relax": true,
+    "no_fake_leverage": true,
+    "ultrashort_paused": true,
+    "swap_invented": false
+  },
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_fx_carry_swap_pinned_2026_12_10",
+  "ts_hk": "2026-12-10 14:35:13",
+  "HK_NOTE": "Asia/Hong_Kong"
+}
