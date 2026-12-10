@@ -1,0 +1,155 @@
+{
+  "family": "pair-spread-zscore-meanrev-htf",
+  "status": "THICK_EDGE_PSZ_PASS_BELOW_0P61",
+  "n_pass": 1,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "XAGUSD_to_XAUUSD-PSZ-H1-L48-Z2p0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\XAGUSD_to_XAUUSD-PSZ-H1-L48-Z2p0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD_to_XAUUSD-PSZ-H1-L96-Z2p0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\XAGUSD_to_XAUUSD-PSZ-H1-L96-Z2p0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD_to_XAUUSD-PSZ-H1-L144-Z2p0-TS48",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\XAGUSD_to_XAUUSD-PSZ-H1-L144-Z2p0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD_to_XAUUSD-PSZ-H4-L20-Z2p0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\XAGUSD_to_XAUUSD-PSZ-H4-L20-Z2p0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD_to_XAUUSD-PSZ-H4-L40-Z2p0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\XAGUSD_to_XAUUSD-PSZ-H4-L40-Z2p0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD_to_XAUUSD-PSZ-H4-L60-Z2p0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\XAGUSD_to_XAUUSD-PSZ-H4-L60-Z2p0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD_to_XAGUSD-PSZ-H1-L48-Z2p0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\XAUUSD_to_XAGUSD-PSZ-H1-L48-Z2p0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD_to_XAGUSD-PSZ-H1-L96-Z2p0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\XAUUSD_to_XAGUSD-PSZ-H1-L96-Z2p0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD_to_XAGUSD-PSZ-H1-L144-Z2p0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\XAUUSD_to_XAGUSD-PSZ-H1-L144-Z2p0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD_to_XAGUSD-PSZ-H4-L20-Z2p0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\XAUUSD_to_XAGUSD-PSZ-H4-L20-Z2p0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD_to_XAGUSD-PSZ-H4-L40-Z2p0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\XAUUSD_to_XAGUSD-PSZ-H4-L40-Z2p0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD_to_XAGUSD-PSZ-H4-L60-Z2p0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\XAUUSD_to_XAGUSD-PSZ-H4-L60-Z2p0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD_to_EURUSD-PSZ-H1-L48-Z2p0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\GBPUSD_to_EURUSD-PSZ-H1-L48-Z2p0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD_to_EURUSD-PSZ-H1-L96-Z2p0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\GBPUSD_to_EURUSD-PSZ-H1-L96-Z2p0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD_to_EURUSD-PSZ-H1-L144-Z2p0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\GBPUSD_to_EURUSD-PSZ-H1-L144-Z2p0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD_to_EURUSD-PSZ-H4-L20-Z2p0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\GBPUSD_to_EURUSD-PSZ-H4-L20-Z2p0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD_to_EURUSD-PSZ-H4-L40-Z2p0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\GBPUSD_to_EURUSD-PSZ-H4-L40-Z2p0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD_to_EURUSD-PSZ-H4-L60-Z2p0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\GBPUSD_to_EURUSD-PSZ-H4-L60-Z2p0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD_to_GBPUSD-PSZ-H1-L48-Z2p0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\EURUSD_to_GBPUSD-PSZ-H1-L48-Z2p0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD_to_GBPUSD-PSZ-H1-L96-Z2p0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\EURUSD_to_GBPUSD-PSZ-H1-L96-Z2p0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD_to_GBPUSD-PSZ-H1-L144-Z2p0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\EURUSD_to_GBPUSD-PSZ-H1-L144-Z2p0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD_to_GBPUSD-PSZ-H4-L20-Z2p0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\EURUSD_to_GBPUSD-PSZ-H4-L20-Z2p0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD_to_GBPUSD-PSZ-H4-L40-Z2p0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\EURUSD_to_GBPUSD-PSZ-H4-L40-Z2p0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD_to_GBPUSD-PSZ-H4-L60-Z2p0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\lines\\EURUSD_to_GBPUSD-PSZ-H4-L60-Z2p0-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\thick_edge_pair_spread_zscore_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pair_spread_zscore_2026_12_10\\thick_edge_pair_spread_zscore_scope.json"
+}

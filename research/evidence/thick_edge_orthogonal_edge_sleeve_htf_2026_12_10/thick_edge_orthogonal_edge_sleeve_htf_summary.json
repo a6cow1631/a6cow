@@ -1,0 +1,343 @@
+{
+  "kind": "ORTHOGONAL_EDGE_SLEEVE_HTF",
+  "family": "orthogonal-edge-sleeve-htf",
+  "status": "THICK_EDGE_ORTHOSLEEVE_PASS_BELOW_0P61",
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "cost_mult": 1.5,
+  "success_claim_3y_100x": false,
+  "near_0p61_claim": false,
+  "cross_residual_iso_pause_honored": true,
+  "no_fake_leverage": true,
+  "ultrashort_paused": true,
+  "paused_families_not_reopened": true,
+  "corr_max": 0.45,
+  "n_base_sleeves": 9,
+  "n_candidates_ran": 3,
+  "n_admitted": 2,
+  "n_rejected": 1,
+  "errors": [],
+  "base_session_order_oos": 0.002322679164703402,
+  "upstream_regime_vol_budget_oos": 0.002338,
+  "corr_table": [
+    {
+      "sleeve_id": "fvg-imbalance-fill",
+      "cell_id": "EURUSD-FVGHTF-H1-FillShort-F48-G0p15-TS48",
+      "family": "fvg-imbalance-fill-htf",
+      "session_assigned": "london",
+      "priority": 5,
+      "solo_oos_day_rate": 0.0005506381705230957,
+      "sealed_oos_day_rate": 0.0008189154993193527,
+      "n_is": 126,
+      "n_oos": 73,
+      "e_r_is": 0.07820599456904283,
+      "e_r_oos": 0.12314976587707366,
+      "entry_session_hist": {
+        "asia": 77,
+        "london": 70,
+        "ny": 33,
+        "other": 19
+      },
+      "corr": {
+        "n_days_union": 427,
+        "n_days_active_either": 329,
+        "rho_full": 0.034612226936939716,
+        "rho_active_either": 0.0331564761781126,
+        "rho_used": 0.034612226936939716,
+        "abs_rho_used": 0.034612226936939716,
+        "corr_max": 0.45,
+        "admitted_by_corr": true
+      },
+      "pos_ok": true,
+      "n_is_ok": true,
+      "e_is_ok": true,
+      "admitted": true
+    },
+    {
+      "sleeve_id": "pair-spread-zscore",
+      "cell_id": "XAGUSD_to_XAUUSD-PSZ-H1-L144-Z2p0-TS48",
+      "family": "pair-spread-zscore-meanrev-htf",
+      "session_assigned": "london",
+      "priority": 35,
+      "solo_oos_day_rate": 0.000324654038344001,
+      "sealed_oos_day_rate": 0.00031306615116426896,
+      "n_is": 103,
+      "n_oos": 52,
+      "e_r_is": 0.08474671796801543,
+      "e_r_oos": 0.1067785744702999,
+      "entry_session_hist": {
+        "asia": 95,
+        "london": 13,
+        "ny": 33,
+        "other": 14
+      },
+      "corr": {
+        "n_days_union": 428,
+        "n_days_active_either": 323,
+        "rho_full": 0.02204513169533671,
+        "rho_active_either": 0.020729851030385663,
+        "rho_used": 0.02204513169533671,
+        "abs_rho_used": 0.02204513169533671,
+        "corr_max": 0.45,
+        "admitted_by_corr": true
+      },
+      "pos_ok": true,
+      "n_is_ok": true,
+      "e_is_ok": true,
+      "admitted": true
+    },
+    {
+      "sleeve_id": "inversion-fvg",
+      "cell_id": "XAGUSD-IFVGHTF-H1-InvBoth-I48-R24-G0p15-TS48",
+      "family": "inversion-fvg-htf",
+      "session_assigned": "ny",
+      "priority": 40,
+      "solo_oos_day_rate": 3.37947308651793e-05,
+      "sealed_oos_day_rate": 0.00013859978489822415,
+      "n_is": 104,
+      "n_oos": 59,
+      "e_r_is": 0.006873759843305639,
+      "e_r_oos": 0.009809859376142323,
+      "entry_session_hist": {
+        "asia": 86,
+        "london": 26,
+        "ny": 40,
+        "other": 11
+      },
+      "corr": {
+        "n_days_union": 428,
+        "n_days_active_either": 326,
+        "rho_full": 0.012353477069162979,
+        "rho_active_either": 0.012244274956605312,
+        "rho_used": 0.012353477069162979,
+        "abs_rho_used": 0.012353477069162979,
+        "corr_max": 0.45,
+        "admitted_by_corr": true
+      },
+      "pos_ok": true,
+      "n_is_ok": true,
+      "e_is_ok": false,
+      "admitted": false
+    }
+  ],
+  "admitted_sleeve_ids": [
+    "fvg-imbalance-fill",
+    "pair-spread-zscore"
+  ],
+  "rejected": [
+    {
+      "sleeve_id": "inversion-fvg",
+      "cell_id": "XAGUSD-IFVGHTF-H1-InvBoth-I48-R24-G0p15-TS48",
+      "family": "inversion-fvg-htf",
+      "session_assigned": "ny",
+      "priority": 40,
+      "solo_oos_day_rate": 3.37947308651793e-05,
+      "sealed_oos_day_rate": 0.00013859978489822415,
+      "n_is": 104,
+      "n_oos": 59,
+      "e_r_is": 0.006873759843305639,
+      "e_r_oos": 0.009809859376142323,
+      "entry_session_hist": {
+        "asia": 86,
+        "london": 26,
+        "ny": 40,
+        "other": 11
+      },
+      "corr": {
+        "n_days_union": 428,
+        "n_days_active_either": 326,
+        "rho_full": 0.012353477069162979,
+        "rho_active_either": 0.012244274956605312,
+        "rho_used": 0.012353477069162979,
+        "abs_rho_used": 0.012353477069162979,
+        "corr_max": 0.45,
+        "admitted_by_corr": true
+      },
+      "pos_ok": true,
+      "n_is_ok": true,
+      "e_is_ok": false,
+      "admitted": false
+    }
+  ],
+  "base_session_order": {
+    "oos": {
+      "n_days": 126,
+      "n_active_days": 100,
+      "mean_daily_r_units": 0.2322679164703402,
+      "e_r_active_day": 0.29265757475262866,
+      "day_rate_proxy_1pct_risk": 0.002322679164703402,
+      "mdd_r_units": 10.483947060176373,
+      "mdd_pct_proxy_1pct_risk": 0.1014294966409716,
+      "tpd_active": 0.7936507936507936
+    },
+    "is": {
+      "n_days": 252,
+      "n_active_days": 198,
+      "mean_daily_r_units": 0.2081841979287039,
+      "e_r_active_day": 0.26496170645471406,
+      "day_rate_proxy_1pct_risk": 0.002081841979287039,
+      "mdd_r_units": 23.115773706231266,
+      "mdd_pct_proxy_1pct_risk": 0.2129341528470149,
+      "tpd_active": 0.7857142857142857
+    },
+    "selected_counts": {
+      "overnight-inventory": 96,
+      "one-time-framing": 105,
+      "bracketed-auction": 34,
+      "smt-divergence": 54,
+      "unfinished-auction": 47,
+      "holding-cost-wall": 17,
+      "excess-reclaim": 31,
+      "acceptance-rejection": 27,
+      "volume-imbalance": 10
+    }
+  },
+  "stacked_session_order": {
+    "scheme": "session_order_token",
+    "session_windows_utc": {
+      "asia": {
+        "lo": 0,
+        "hi": 7
+      },
+      "london": {
+        "lo": 7,
+        "hi": 13
+      },
+      "ny": {
+        "lo": 13,
+        "hi": 21
+      }
+    },
+    "note": "Non-overlap Asia/London/NY windows; each session gets one 1% risk token; within-session collision → highest priority sleeve (declared). Day equity move ≈ risk_frac × Σ session R (up to 3 tokens/day). Off-session entries dropped. NOT fake broker leverage.",
+    "off_session_trades_dropped": 1698,
+    "collision_days": 134,
+    "selected_counts": {
+      "overnight-inventory": 96,
+      "one-time-framing": 82,
+      "bracketed-auction": 30,
+      "pair-spread-zscore": 7,
+      "smt-divergence": 55,
+      "unfinished-auction": 47,
+      "holding-cost-wall": 15,
+      "fvg-imbalance-fill": 68,
+      "acceptance-rejection": 20,
+      "volume-imbalance": 10,
+      "excess-reclaim": 23
+    },
+    "n_in_session_trades_indexed": 656,
+    "full": {
+      "n_days": 384,
+      "n_active_days": 309,
+      "mean_daily_r_units": 0.17650797173283075,
+      "e_r_active_day": 0.2193497124446829,
+      "day_rate_proxy_1pct_risk": 0.0017650797173283076,
+      "mdd_r_units": 29.675999448709877,
+      "mdd_pct_proxy_1pct_risk": 0.26258880589832756,
+      "tpd_active": 0.8046875
+    },
+    "is": {
+      "n_days": 256,
+      "n_active_days": 204,
+      "mean_daily_r_units": 0.14527559571574714,
+      "e_r_active_day": 0.18230662991780033,
+      "day_rate_proxy_1pct_risk": 0.0014527559571574714,
+      "mdd_r_units": 29.675999448709877,
+      "mdd_pct_proxy_1pct_risk": 0.26258880589832756,
+      "tpd_active": 0.796875
+    },
+    "oos": {
+      "n_days": 128,
+      "n_active_days": 105,
+      "mean_daily_r_units": 0.238972723766998,
+      "e_r_active_day": 0.29131912992548326,
+      "day_rate_proxy_1pct_risk": 0.00238972723766998,
+      "mdd_r_units": 11.329014415582643,
+      "mdd_pct_proxy_1pct_risk": 0.10895278152861998,
+      "tpd_active": 0.8203125
+    },
+    "max_tokens_per_day": 3,
+    "risk_frac_per_token": 0.01
+  },
+  "stacked_eqw": {
+    "scheme": "eqw_concurrent",
+    "n_sleeves": 11,
+    "weight_each": 0.09090909090909091,
+    "note": "Equal-weight daily R; total risk≈1% split across sleeves. Honest concurrent.",
+    "full": {
+      "n_days": 384,
+      "n_active_days": 384,
+      "mean_daily_r_units": 0.06419662741277318,
+      "e_r_active_day": 0.06419662741277318,
+      "day_rate_proxy_1pct_risk": 0.0006419662741277318,
+      "mdd_r_units": 5.243084549574448,
+      "mdd_pct_proxy_1pct_risk": 0.05121693183187347,
+      "tpd_active": 1.0
+    },
+    "is": {
+      "n_days": 256,
+      "n_active_days": 256,
+      "mean_daily_r_units": 0.06671292283813954,
+      "e_r_active_day": 0.06671292283813954,
+      "day_rate_proxy_1pct_risk": 0.0006671292283813954,
+      "mdd_r_units": 5.243084549574448,
+      "mdd_pct_proxy_1pct_risk": 0.05121693183187347,
+      "tpd_active": 1.0
+    },
+    "oos": {
+      "n_days": 128,
+      "n_active_days": 128,
+      "mean_daily_r_units": 0.05916403656204048,
+      "e_r_active_day": 0.05916403656204048,
+      "day_rate_proxy_1pct_risk": 0.0005916403656204048,
+      "mdd_r_units": 3.315285739915451,
+      "mdd_pct_proxy_1pct_risk": 0.032830751157769116,
+      "tpd_active": 1.0
+    }
+  },
+  "stacked_naive_ub": {
+    "scheme": "naive_sum_ub",
+    "note": "Σ solo OOS day-rate proxies — UPPER BOUND only if zero overlap/correlation. NOT a success claim.",
+    "solo_oos_day_rates": {
+      "overnight-inventory": 0.0002797896900928882,
+      "unfinished-auction": 0.0003577786566972956,
+      "bracketed-auction": 0.0007139033353776842,
+      "holding-cost-wall": 0.0006430337845281198,
+      "one-time-framing": 0.0005597607751797284,
+      "excess-reclaim": 0.00020594520683150363,
+      "acceptance-rejection": 0.0002318601525938212,
+      "volume-imbalance": 0.0005681482959311706,
+      "smt-divergence": 0.0003750690381132083,
+      "fvg-imbalance-fill": 0.0005506381705230957,
+      "pair-spread-zscore": 0.000324654038344001
+    },
+    "sum_oos_day_rate": 0.0048105811442125165,
+    "vs_0p61_gap_x": 1.2701168147534068,
+    "is_success_claim": false
+  },
+  "all_candidates_forced_session_oos_disclosure": 0.0024998440289375275,
+  "all_candidates_forced_note": "Disclosure only: stack base+all candidates ignoring corr gate. NOT a success claim if any failed corr.",
+  "w33_plus_ortho_session": {
+    "scheme": "w33_plus_ortho_session",
+    "note": "W33 sealed + orthogonal-admitted session_order — disclosure proxy only.",
+    "w33_daily": 0.000846,
+    "session_order_oos": 0.00238972723766998,
+    "sum_proxy": 0.00323572723766998,
+    "is_success_claim": false
+  },
+  "primary_scheme": "session_order_token_base_plus_admitted",
+  "primary_oos_day_rate": 0.00238972723766998,
+  "lift_vs_base_oos": 6.704807296657777e-05,
+  "capability_gap_primary": {
+    "best_oos_day_rate": 0.00238972723766998,
+    "target_0p61": 0.00611,
+    "w33_sealed": 0.000846,
+    "gap_vs_0p61_x": 2.556777151670808,
+    "near_0p61": false,
+    "hit_0p61": false
+  },
+  "distance_zh": "ortho session_order OOS≈0.2390%/日（base≈0.2323%；抬升0.0067pp；准入2/3；eqw≈0.0592%；naive_ub≈0.4811%；目標0.61% 差約2.56×）",
+  "next_family": "realized-skew-fade-htf",
+  "next_shortest_step": "Next shortest non-isomorphic after orthogonal-edge-sleeve: realized-skew-fade-htf — fade after extreme signed multi-day return skew (≠ cross-residual iso; ≠ paused meanrev-stat ADF/Hurst/VR/KPSS; ≠ calendar/bar/session-range; ≠ fake leverage; ≠ gate relax)",
+  "ts_hk": "2026-12-10 23:30:24"
+}

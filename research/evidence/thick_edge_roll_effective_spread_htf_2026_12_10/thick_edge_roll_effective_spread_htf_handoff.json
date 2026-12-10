@@ -1,0 +1,20 @@
+{
+  "status": "THICK_EDGE_RESHTF_PASS_BELOW_0P61",
+  "family": "roll-effective-spread-htf",
+  "n_pass": 2,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "n_stack_admitted": 2,
+  "primary_oos_day_rate": 0.0025316850458900098,
+  "base_oos_day_rate": 0.00238972723766998,
+  "lift_vs_base_oos": 0.0001419578082200298,
+  "best_solo_passer_oos": 9.964753561684586e-05,
+  "hit_0p61": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "next_family": "corwin-schultz-spread-htf",
+  "distance_zh": "族 roll-effective-spread-htf：IS-stable 過閘 2／24；袖疊加 session_order OOS≈0.2532%/日（ortho base≈0.2390%；抬升 0.0142pp；准入疊加 2；最佳 solo≈0.0100%；eqw≈0.0521%；naive_ub≈0.5010%）；距 0.61% 差約 2.41×。success_claim=false。ENABLE=false。※ 下一＝`corwin-schultz-spread-htf`。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_roll_effective_spread_htf_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_roll_effective_spread_htf_2026_12_10\\thick_edge_roll_effective_spread_htf_summary.json",
+  "ts_hk": "2026-12-11 00:22:36"
+}
