@@ -1,0 +1,155 @@
+{
+  "family": "volume-imbalance-htf",
+  "status": "THICK_EDGE_VIHTF_PASS_BELOW_0P61",
+  "n_pass": 1,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-VIHTF-H1-ImbBoth-F48-I0.15-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\EURUSD-VIHTF-H1-ImbBoth-F48-I0.15-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-VIHTF-H1-ImbLong-F48-I0.15-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\EURUSD-VIHTF-H1-ImbLong-F48-I0.15-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-VIHTF-H1-ImbShort-F48-I0.15-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\EURUSD-VIHTF-H1-ImbShort-F48-I0.15-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-VIHTF-H4-ImbBoth-F18-I0.15-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\EURUSD-VIHTF-H4-ImbBoth-F18-I0.15-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-VIHTF-H4-ImbLong-F18-I0.15-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\EURUSD-VIHTF-H4-ImbLong-F18-I0.15-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-VIHTF-H4-ImbShort-F18-I0.15-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\EURUSD-VIHTF-H4-ImbShort-F18-I0.15-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-VIHTF-H1-ImbBoth-F48-I0.15-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\GBPUSD-VIHTF-H1-ImbBoth-F48-I0.15-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-VIHTF-H1-ImbLong-F48-I0.15-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\GBPUSD-VIHTF-H1-ImbLong-F48-I0.15-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-VIHTF-H1-ImbShort-F48-I0.15-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\GBPUSD-VIHTF-H1-ImbShort-F48-I0.15-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-VIHTF-H4-ImbBoth-F18-I0.15-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\GBPUSD-VIHTF-H4-ImbBoth-F18-I0.15-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-VIHTF-H4-ImbLong-F18-I0.15-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\GBPUSD-VIHTF-H4-ImbLong-F18-I0.15-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-VIHTF-H4-ImbShort-F18-I0.15-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\GBPUSD-VIHTF-H4-ImbShort-F18-I0.15-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VIHTF-H1-ImbBoth-F48-I0.15-TS48",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\XAUUSD-VIHTF-H1-ImbBoth-F48-I0.15-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VIHTF-H1-ImbLong-F48-I0.15-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\XAUUSD-VIHTF-H1-ImbLong-F48-I0.15-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VIHTF-H1-ImbShort-F48-I0.15-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\XAUUSD-VIHTF-H1-ImbShort-F48-I0.15-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VIHTF-H4-ImbBoth-F18-I0.15-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\XAUUSD-VIHTF-H4-ImbBoth-F18-I0.15-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VIHTF-H4-ImbLong-F18-I0.15-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\XAUUSD-VIHTF-H4-ImbLong-F18-I0.15-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VIHTF-H4-ImbShort-F18-I0.15-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\XAUUSD-VIHTF-H4-ImbShort-F18-I0.15-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-VIHTF-H1-ImbBoth-F48-I0.15-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\XAGUSD-VIHTF-H1-ImbBoth-F48-I0.15-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-VIHTF-H1-ImbLong-F48-I0.15-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\XAGUSD-VIHTF-H1-ImbLong-F48-I0.15-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-VIHTF-H1-ImbShort-F48-I0.15-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\XAGUSD-VIHTF-H1-ImbShort-F48-I0.15-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-VIHTF-H4-ImbBoth-F18-I0.15-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\XAGUSD-VIHTF-H4-ImbBoth-F18-I0.15-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-VIHTF-H4-ImbLong-F18-I0.15-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\XAGUSD-VIHTF-H4-ImbLong-F18-I0.15-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-VIHTF-H4-ImbShort-F18-I0.15-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\lines\\XAGUSD-VIHTF-H4-ImbShort-F18-I0.15-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\thick_edge_volume_imbalance_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volume_imbalance_htf_2026_12_10\\thick_edge_volume_imbalance_htf_scope.json"
+}
