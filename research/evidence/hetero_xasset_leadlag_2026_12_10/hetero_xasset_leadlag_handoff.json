@@ -1,0 +1,156 @@
+{
+  "status": "HETERO_XASSET_LEADLAG_ZERO_EDGE_LIFT_PAUSE",
+  "family": "xasset-leadlag-htf",
+  "n_pass": 0,
+  "n_scanned": 36,
+  "n_declared": 36,
+  "seal_c_candidate": false,
+  "edge_lift_pause": true,
+  "success_claim": false,
+  "ENABLE": false,
+  "closest_nonpass": [
+    {
+      "cell_id": "XAUUSD_to_XAGUSD-XLL-H1-L24-TS48",
+      "leader": "XAUUSD",
+      "lagger": "XAGUSD",
+      "timeframe": "H1",
+      "lookback_bars": 24,
+      "n_is": 292,
+      "e_r_is": 0.09811278016815494,
+      "e_r_oos": -0.32827366194041213,
+      "net_cap": -0.32827366194041213,
+      "is_ratio": null,
+      "oos_keep": -3.3458807443615983,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_oos<=0 (-0.3283)",
+        "OOS_decay oos_keep=-3.346<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 3.8458807443615983
+      },
+      "closeness_score": 3.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD_to_XAGUSD-XLL-H4-L12-TS18",
+      "leader": "XAUUSD",
+      "lagger": "XAGUSD",
+      "timeframe": "H4",
+      "lookback_bars": 12,
+      "n_is": 291,
+      "e_r_is": 0.03250930077983311,
+      "e_r_oos": -0.16285924332152613,
+      "net_cap": -0.16285924332152613,
+      "is_ratio": null,
+      "oos_keep": -5.009619998426868,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "e_oos<=0 (-0.1629)",
+        "OOS_decay oos_keep=-5.010<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 5.509619998426868
+      },
+      "closeness_score": 2.0836433593277706,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD_to_XAGUSD-XLL-H1-L12-TS48",
+      "leader": "XAUUSD",
+      "lagger": "XAGUSD",
+      "timeframe": "H1",
+      "lookback_bars": 12,
+      "n_is": 292,
+      "e_r_is": 0.024320682512817608,
+      "e_r_oos": -0.2165262506451695,
+      "net_cap": -0.2165262506451695,
+      "is_ratio": null,
+      "oos_keep": -8.902967691431142,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0243)",
+        "e_oos<=0 (-0.2165)",
+        "OOS_decay oos_keep=-8.903<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": 0.005679317487182391,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 9.402967691431142
+      },
+      "closeness_score": 1.8106894170939203,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD_to_XAGUSD-XLL-H4-L6-TS18",
+      "leader": "XAUUSD",
+      "lagger": "XAGUSD",
+      "timeframe": "H4",
+      "lookback_bars": 6,
+      "n_is": 291,
+      "e_r_is": 0.01967632932957757,
+      "e_r_oos": -0.14050967521072125,
+      "net_cap": -0.14050967521072125,
+      "is_ratio": null,
+      "oos_keep": -7.141051202040327,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0197)",
+        "e_oos<=0 (-0.1405)",
+        "OOS_decay oos_keep=-7.141<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": 0.01032367067042243,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 7.641051202040327
+      },
+      "closeness_score": 1.6558776443192524,
+      "admitted": false
+    },
+    {
+      "cell_id": "US30_to_EURUSD-XLL-H1-L6-TS48",
+      "leader": "US30",
+      "lagger": "EURUSD",
+      "timeframe": "H1",
+      "lookback_bars": 6,
+      "n_is": 279,
+      "e_r_is": -0.09030283998830853,
+      "e_r_oos": -0.4034141068165457,
+      "net_cap": -0.4034141068165457,
+      "is_ratio": null,
+      "oos_keep": null,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.0903)",
+        "e_oos<=0 (-0.4034)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    }
+  ],
+  "passers": [],
+  "next_shortest_step": "全零 → EDGE_LIFT_PAUSE 維持；下一最短異質候選＝『隔夜／週末缺口延續（非油指數 H1，≠ W30 gap-close 均值回歸）』或改推本金／EquityRiskScale 工程路徑（封印 A 幾何已鎖；邊抬暫停）。仍唔散開問用戶；唔開超短；唔扭已耗盡 knobs。",
+  "distance_zh": "異質族 xasset-leadlag-htf：IS-stable 過閘 0／已掃 36（宣告 36）。0 線過閘。EDGE_LIFT_PAUSE 維持；形態鎖不解散；產品 M5 核保留；封印 C 不開。 success_claim=false。ENABLE=false。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\hetero_xasset_leadlag_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\hetero_xasset_leadlag_2026_12_10\\hetero_xasset_leadlag_summary.json",
+  "ts_hk": "2026-12-10 12:50:04"
+}
