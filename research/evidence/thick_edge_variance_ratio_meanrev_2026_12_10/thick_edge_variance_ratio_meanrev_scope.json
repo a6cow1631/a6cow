@@ -1,0 +1,171 @@
+{
+  "seal": "THICK_EDGE_VARIANCE_RATIO_MEANREV",
+  "title": "thick-edge candidate: Lo–MacKinlay variance-ratio meanrev HTF",
+  "family": "variance-ratio-meanrev-htf",
+  "symbols_candidate": [
+    "EURUSD",
+    "GBPUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "oil_excluded": [
+    "USOIL",
+    "UKOIL",
+    "XNGUSD"
+  ],
+  "oil_linked_fx_skipped": [
+    "USDCAD"
+  ],
+  "valid_symbols": [
+    "EURUSD",
+    "GBPUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "skipped_symbols": [],
+  "specs": [
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "time_stop_bars": 48,
+      "vr_lookback": 48,
+      "vr_q": 4,
+      "impulse_bars": 12,
+      "vr_entry": 0.85,
+      "impulse_atr": 1.0,
+      "mode_name": "FadeBoth",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "time_stop_bars": 48,
+      "vr_lookback": 48,
+      "vr_q": 4,
+      "impulse_bars": 12,
+      "vr_entry": 0.85,
+      "impulse_atr": 1.0,
+      "mode_name": "FadeLong",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "time_stop_bars": 48,
+      "vr_lookback": 48,
+      "vr_q": 4,
+      "impulse_bars": 12,
+      "vr_entry": 0.85,
+      "impulse_atr": 1.0,
+      "mode_name": "FadeShort",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "time_stop_bars": 18,
+      "vr_lookback": 24,
+      "vr_q": 2,
+      "impulse_bars": 6,
+      "vr_entry": 0.85,
+      "impulse_atr": 1.0,
+      "mode_name": "FadeBoth",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "time_stop_bars": 18,
+      "vr_lookback": 24,
+      "vr_q": 2,
+      "impulse_bars": 6,
+      "vr_entry": 0.85,
+      "impulse_atr": 1.0,
+      "mode_name": "FadeLong",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "time_stop_bars": 18,
+      "vr_lookback": 24,
+      "vr_q": 2,
+      "impulse_bars": 6,
+      "vr_entry": 0.85,
+      "impulse_atr": 1.0,
+      "mode_name": "FadeShort",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    }
+  ],
+  "declared_n": 24,
+  "n_books_built": 24,
+  "vr_lookback_h1": 48,
+  "vr_lookback_h4": 24,
+  "vr_q_h1": 4,
+  "vr_q_h4": 2,
+  "vr_entry": 0.85,
+  "impulse_atr": 1.0,
+  "modes": [
+    "FadeBoth",
+    "FadeLong",
+    "FadeShort"
+  ],
+  "source_bars": "cached M5 resample H1/H4; force_fetch=false",
+  "cost_stress_mult": 1.5,
+  "oil_mass": 0.0,
+  "gate": {
+    "n_is_min": 100,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5
+  },
+  "hold_definition": "H1 TS=48 → 48h clock; H4 TS=18 → 72h clock; mid/low frequency over cost wall",
+  "mechanism": "Lo–MacKinlay overlapping VR(q) of simple returns over vr_lookback ending at e-1; impulse = sum of last impulse_bars=lookback//4 returns ending at e; enter meanrev when VR≤0.85 AND |impulse|·close/ATR≥1.0; side=−sign(impulse); mode∈{FadeBoth,FadeLong,FadeShort}; ≠ lag-1 return-autocorr-fade; ≠ bar-pattern WR7/NR7/outside/inside/VCB; ≠ channel-MR; ≠ VRP ratio; ≠ calendar; ≠ session-range; ≠ session-orb; ≠ overlap; ≠ overnight-gap",
+  "success_rule": "≥1 cell passes IS-stable under cost×1.5; then check day-rate proxy vs 0.61%/day",
+  "capability_targets": {
+    "daily_100x": 0.00611,
+    "daily_200x": 0.007033,
+    "w33_daily": 0.000846
+  },
+  "exhausted_context": "W33 Seal-B; ema-trend; xasset-leadlag; overnight-gap; ultrashort; pair-spread-zscore; fx-carry-swap-pinned; commodity-fx-residual; vol-risk-premium; turn-of-month-calendar; weekday-seasonality; holiday-calendar (CALENDAR_PAUSE); session-overlap-liquidity; asia-range-break; london-range-break; ny-range-break (SESSION_RANGE_PAUSE); session-orb; E1–E3; GHI; JKL; atr-expansion; vol-regime-gate; vol-compression-break; inside-bar-break; nr7-break; outside-bar-break; wr7-break (BAR_PATTERN_PAUSE); return-autocorr-fade",
+  "calendar_pause": "THICK_EDGE_CALENDAR_PAUSE",
+  "session_range_pause": "SESSION_RANGE_PAUSE",
+  "bar_pattern_pause": "BAR_PATTERN_PAUSE",
+  "no_calendar_restart": true,
+  "no_session_range_restart": true,
+  "no_bar_pattern_restart": true,
+  "ultrashort_hft": "paused",
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "no_post_hoc_grid": true,
+  "no_gate_relaxation": true,
+  "no_fake_leverage": true,
+  "independent_of_w33_failfade": true,
+  "next_family_if_fail": "hurst-exponent-meanrev-htf",
+  "cost_overlay": {
+    "n_symbols": 24,
+    "archived_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4",
+    "pinned_72ec1d04_present": false,
+    "note": "archived7_sha84905 overlay + wave32 live rows; pin 72ec1d04 ABSENT_ON_DISK"
+  },
+  "ts_hk_declared": "2026-12-10 15:39:53"
+}
