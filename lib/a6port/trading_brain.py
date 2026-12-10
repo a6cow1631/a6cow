@@ -34,7 +34,7 @@ from a6port.product_core_freeze import (
 )
 
 EDGE_LIFT_PAUSE = True
-BRAIN_VERSION = "v1_north_star_2026_12_10"
+BRAIN_VERSION = "v1.1_sentence_progress_2026_12_10"
 
 SUCCESS_NORTH_STAR = (
     "small_to_large",  # 細本→大本
@@ -45,6 +45,12 @@ SUCCESS_NORTH_STAR = (
 S3_LARGE_BAND_FLOOR = 350_000.0
 S4_STABLE_500_EQUITY = 591_017.0
 S5_STABLE_1000_EQUITY = 1_182_033.0
+
+# Capability needles (user hard goal): 3y ≈100–200× — expectation ≠ guarantee.
+# Sealed W33 alone implies ~1.9× / 756d — not a success claim (see store 100x doc).
+TRADING_DAYS_3Y = 252 * 3
+DAILY_RATE_FOR_100X_3Y = 100.0 ** (1.0 / TRADING_DAYS_3Y) - 1.0  # ≈0.006110
+DAILY_RATE_FOR_200X_3Y = 200.0 ** (1.0 / TRADING_DAYS_3Y) - 1.0  # ≈0.007033
 
 
 @dataclass(frozen=True)
@@ -120,6 +126,15 @@ def sentence2_ready(equity: float, expected_daily: float, core_ok: bool, hard_st
         and float(equity) + 1e-9 >= S4_STABLE_500_EQUITY
         and float(expected_daily) + 1e-9 >= 500.0
     )
+
+
+def implied_3y_multiple(daily_rate: float = W33_SEALED_DAILY_RATE) -> float:
+    """Compound multiple over ≈756 trading days at sealed (or given) day-rate."""
+    return round((1.0 + float(daily_rate)) ** TRADING_DAYS_3Y, 6)
+
+
+def gap_daily_rate_to_target(target_rate: float, daily_rate: float = W33_SEALED_DAILY_RATE) -> float:
+    return round(float(target_rate) - float(daily_rate), 8)
 
 
 def equal_weight_alloc(
@@ -237,6 +252,10 @@ def build_brain_tick(
             "sentence1_progress": s1,
             "sentence1_large_band": float(equity) + 1e-9 >= S3_LARGE_BAND_FLOOR,
             "sentence2_ready": s2,
+            "implied_3y_multiple": implied_3y_multiple(),
+            "gap_daily_rate_to_100x": gap_daily_rate_to_target(DAILY_RATE_FOR_100X_3Y),
+            "gap_daily_rate_to_200x": gap_daily_rate_to_target(DAILY_RATE_FOR_200X_3Y),
+            "capability_claim_100x_3y": False,
             "fake_leverage_used": False,
         },
         ENABLE=False,
@@ -286,6 +305,7 @@ def brain_design_pack(profile: RiskScaleProfile = PROD_PROFILE) -> Dict[str, Any
         "success_claim": False,
         "success_claim_capital_scale": False,
         "success_claim_daily_profit": False,
+        "capability_claim_100x_3y": False,
         "fake_leverage_used": False,
         "sealed_daily_rate": W33_SEALED_DAILY_RATE,
         "stages": [asdict(s) for s in CAPITAL_STAGES],

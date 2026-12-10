@@ -5,7 +5,7 @@
 #ifndef A6_PORT_SKEL_TYPES_MQH
 #define A6_PORT_SKEL_TYPES_MQH
 
-#define A6_PORT_SKEL_VERSION       "0.7.0"
+#define A6_PORT_SKEL_VERSION       "0.7.1"
 #define A6_PORT_SKEL_N_LINES       5
 #define A6_PORT_SKEL_MDD_HARD      0.08
 #define A6_PORT_SKEL_ATR_LEN_PIN   14
@@ -263,6 +263,34 @@ struct A6DryRunOutcome
    string              why;
    A6OrderIntent       intent;
    A6RiskScaleSnapshot scale;
+  };
+
+// --- BrainTick sentence-progress mirror (DryRun; ENABLE stays false) ---
+// Mirrors lib/a6port/trading_brain.py serving / sentence1_progress / sentence2_ready.
+
+#define A6_BRAIN_S3_LARGE_BAND_FLOOR   350000.0
+#define A6_BRAIN_S4_STABLE_500_EQUITY  591017.0
+#define A6_BRAIN_S5_STABLE_1000_EQUITY 1182033.0
+#define A6_BRAIN_W33_SEED              10000.0
+#define A6_BRAIN_W33_SEALED_DAILY_RATE 0.000846
+#define A6_BRAIN_VERSION               "v1.1_sentence_progress_2026_12_10"
+
+struct A6BrainTick
+  {
+   string stage_id;
+   string serving;              // compounding | stable_output | neither
+   double equity;
+   double expected_daily_pnl;
+   double sentence1_progress;   // 0..1 toward S3 large-band floor
+   bool   sentence2_ready;      // design flag only — not a success claim
+   bool   core_ok;
+   bool   hard_stop;
+   bool   dry_run;
+   bool   allow_send;
+   bool   ENABLE;
+   bool   success_claim_capital_scale;
+   bool   capability_claim_100x_3y;  // always false until sealed measure
+   string detail;
   };
 
 #endif
