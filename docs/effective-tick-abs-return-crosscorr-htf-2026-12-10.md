@@ -61,6 +61,6 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - handoff sha256：`cff49f4f7902011a71338d62440444d52c2919f65596322ebaf483f17185054c`
 - `lib/a6research/effective_tick_abs_return_crosscorr_htf_v1.py`／`effective_tick_abs_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/effective-tick-abs-return-crosscorr-htf-ba4d`
-- PR：（開 PR 後回填；stack on #323）
+- PR：https://github.com/a6cow1631/a6cow/pull/324（stack on #323）
 - 手交 ts_hk：`2026-12-11 07:57:06`
 - PAUSE：`EFFECTIVE_TICK_ABS_RETURN_CROSSCORR_PAUSE`
