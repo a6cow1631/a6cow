@@ -60,6 +60,6 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - handoff sha256：`e8274a314e14361c7e69d141e053b1043823a29537489a07cbafb4cccb949e99`
 - `lib/a6research/trade_duration_abs_return_crosscorr_htf_v1.py`／`trade_duration_abs_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/trade-duration-abs-return-crosscorr-htf-ba4d`
-- PR：（開 PR 後填）
+- PR：https://github.com/a6cow1631/a6cow/pull/300 （stack on #299）
 - 手交 ts_hk：`2026-12-11 06:46:58`
 - PAUSE：`TRADE_DURATION_ABS_RETURN_CROSSCORR_PAUSE`
