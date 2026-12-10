@@ -60,6 +60,6 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - handoff sha256：`2da67fb13a86b9f25c8f9698e077a4ccd509c2e1ed67ee5056e37b149e23422c`
 - `lib/a6research/impact_term_structure_abs_return_crosscorr_htf_v1.py`／`impact_term_structure_abs_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/impact-term-structure-abs-return-crosscorr-htf-ba4d`
-- PR：（本提交後掛 #292，stack on #291）
+- PR：https://github.com/a6cow1631/a6cow/pull/292 （stack on #291）
 - 手交 ts_hk：`2026-12-11 06:25:50`
 - PAUSE：`IMPACT_TERM_STRUCTURE_ABS_RETURN_CROSSCORR_PAUSE` + `IMPACT_TERM_STRUCTURE_RETURN_CROSSCORR_LATTICE_PAUSE` + `IMPACT_SHARE_GEOMETRY_RETURN_CROSSCORR_LATTICE_PAUSE`
