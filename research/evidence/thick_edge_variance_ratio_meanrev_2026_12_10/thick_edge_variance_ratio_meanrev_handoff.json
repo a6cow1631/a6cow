@@ -1,0 +1,210 @@
+{
+  "status": "THICK_EDGE_VRMR_PASS_BELOW_0P61",
+  "family": "variance-ratio-meanrev-htf",
+  "n_pass": 1,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "near_0p61_claim": false,
+  "edge_lift_pause": true,
+  "calendar_pause": true,
+  "session_range_pause": true,
+  "bar_pattern_pause": true,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 0.00018264664000578574,
+    "best_cell_id": "XAUUSD-VRMR-H1-FadeLong-L48-q4-TS48",
+    "proxy_source": "is_stable_passer_proxy",
+    "gap_daily_to_100x": 0.005927353359994214,
+    "gap_multiple_to_100x_vs_proxy": 33.45257268245642,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "closest_nonpass": [
+    {
+      "cell_id": "EURUSD-VRMR-H4-FadeShort-L24-q2-TS18",
+      "symbol": "EURUSD",
+      "timeframe": "H4",
+      "mode_name": "FadeShort",
+      "vr_lookback": 24,
+      "vr_q": 2,
+      "n_is": 52,
+      "e_r_is": -0.0275930233253027,
+      "e_r_oos": 0.20948423440554503,
+      "net_cap": -0.0275930233253027,
+      "is_ratio": -0.1317188541830063,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": 0.0001667890808128531,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (52)",
+        "e_is<=0 (-0.0276)",
+        "IS≪OOS is_ratio=-0.132<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 48,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.7317188541830063,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 2.300468576361656,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD-VRMR-H4-FadeBoth-L24-q2-TS18",
+      "symbol": "XAGUSD",
+      "timeframe": "H4",
+      "mode_name": "FadeBoth",
+      "vr_lookback": 24,
+      "vr_q": 2,
+      "n_is": 93,
+      "e_r_is": -0.23053438778278293,
+      "e_r_oos": 0.33930182610787074,
+      "net_cap": -0.23053438778278293,
+      "is_ratio": -0.6794375097453543,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": 0.0008322913060919866,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (93)",
+        "e_is<=0 (-0.2305)",
+        "IS≪OOS is_ratio=-0.679<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 7,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 1.2794375097453543,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.7976041504244096,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD-VRMR-H4-FadeShort-L24-q2-TS18",
+      "symbol": "XAGUSD",
+      "timeframe": "H4",
+      "mode_name": "FadeShort",
+      "vr_lookback": 24,
+      "vr_q": 2,
+      "n_is": 56,
+      "e_r_is": -0.37582624663116343,
+      "e_r_oos": 0.6551244735967255,
+      "net_cap": -0.37582624663116343,
+      "is_ratio": -0.5736715109539786,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": 0.000956541249573415,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (56)",
+        "e_is<=0 (-0.3758)",
+        "IS≪OOS is_ratio=-0.574<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 44,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 1.1736715109539786,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.6038808150767023,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-VRMR-H4-FadeBoth-L24-q2-TS18",
+      "symbol": "GBPUSD",
+      "timeframe": "H4",
+      "mode_name": "FadeBoth",
+      "vr_lookback": 24,
+      "vr_q": 2,
+      "n_is": 100,
+      "e_r_is": 0.008739915895053125,
+      "e_r_oos": -0.05531078033264364,
+      "net_cap": -0.05531078033264364,
+      "is_ratio": null,
+      "oos_keep": -6.328525468299994,
+      "day_rate_proxy_oos_1pct_risk": -0.000182864212528332,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0087)",
+        "e_oos<=0 (-0.0553)",
+        "OOS_decay oos_keep=-6.329<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": 0.021260084104946876,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 6.828525468299994
+      },
+      "closeness_score": 1.291330529835104,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-VRMR-H4-FadeShort-L24-q2-TS18",
+      "symbol": "GBPUSD",
+      "timeframe": "H4",
+      "mode_name": "FadeShort",
+      "vr_lookback": 24,
+      "vr_q": 2,
+      "n_is": 53,
+      "e_r_is": 0.014598465313796936,
+      "e_r_oos": -0.0852008682569797,
+      "net_cap": -0.0852008682569797,
+      "is_ratio": null,
+      "oos_keep": -5.8362893924511905,
+      "day_rate_proxy_oos_1pct_risk": -0.00017214052974369367,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (53)",
+        "e_is_knife<0.03 (0.0146)",
+        "e_oos<=0 (-0.0852)",
+        "OOS_decay oos_keep=-5.836<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 47,
+        "e_is_gap": 0.015401534686203063,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 6.3362893924511905
+      },
+      "closeness_score": 1.016615510459898,
+      "admitted": false
+    }
+  ],
+  "passers": [
+    {
+      "cell_id": "XAUUSD-VRMR-H1-FadeLong-L48-q4-TS48",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "mode_name": "FadeLong",
+      "vr_lookback": 48,
+      "vr_q": 4,
+      "n_is": 123,
+      "e_r_is": 0.04318474116995333,
+      "e_r_oos": 0.03809469385215525,
+      "net_cap": 0.03809469385215525,
+      "is_ratio": 1.133615650976287,
+      "oos_keep": 0.8821331984423335,
+      "tpd_oos_measured": 0.4794542796816631,
+      "day_rate_proxy_oos_1pct_risk": 0.00018264664000578574,
+      "clock_hold_hours": 48.0,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_variance_ratio_meanrev_2026_12_10\\lines\\XAUUSD-VRMR-H1-FadeLong-L48-q4-TS48_evidence.json"
+    }
+  ],
+  "next_shortest_step": "有過閘但日率代理遠低於 0.61%/日 → 下一最短非 bar＝`hurst-exponent-meanrev-htf`（Hurst 指數 mean-revert；≠ Lo–MacKinlay VR／lag-1 autocorr fade／bar-range／session-range／日曆／超短；oil_mass=0）；唔放寬閘；唔開日曆；唔再開 session-range／bar-pattern 變體。",
+  "next_family": "hurst-exponent-meanrev-htf",
+  "distance_zh": "厚邊族 variance-ratio-meanrev-htf：過閘 1／24；最佳日率代理≈0.0183%/日，距 0.6110%/日 仲差 ≈0.5927 個百分點／日（約 33.45257268245642×）。success_claim=false。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_variance_ratio_meanrev_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_variance_ratio_meanrev_2026_12_10\\thick_edge_variance_ratio_meanrev_summary.json",
+  "ts_hk": "2026-12-10 15:40:00",
+  "handoff_to": "hurst-exponent-meanrev-htf"
+}
