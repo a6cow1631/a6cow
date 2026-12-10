@@ -1,0 +1,1157 @@
+{
+  "tag": "SEAL_B_HOLD_PERIOD_LIFT_SUMMARY",
+  "claim_id": "SEAL-B-HOLD-LIFT-V1",
+  "ts_hk": "2026-12-10 12:36:57",
+  "tz": "Asia/Hong_Kong",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "oil_mass": 0.0,
+  "cost_stress_mult": 1.5,
+  "status": "SEAL_B_NO_LIFT_WRITEOUT",
+  "edge_lift_pass": false,
+  "success_claim": false,
+  "sealed_experiment": true,
+  "gate_definition": {
+    "n_is_min": 100,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5
+  },
+  "scope": {
+    "seal": "B",
+    "title": "same-source hold-period lift over cost wall",
+    "product_core": [
+      "EURUSD",
+      "XAUUSD",
+      "XAGUSD"
+    ],
+    "family": "W33 FAILFADE champions; locked knobs; bar-count TS fixed",
+    "timeframes": [
+      "M5",
+      "M15",
+      "H1",
+      "H4",
+      "D1"
+    ],
+    "source_bars": "cached M5; higher TF via resample_ohlc; force_fetch=false",
+    "cost_stress_mult": 1.5,
+    "oil_mass": 0.0,
+    "gate": {
+      "n_is_min": 100,
+      "e_is_floor": 0.03,
+      "is_ratio_min": 0.6,
+      "oos_keep_min": 0.5
+    },
+    "hold_lift_definition": "same time_stop_bars on higher TF → clock hold = TS * tf_minutes",
+    "ultrashort_hft": "paused",
+    "ENABLE": false,
+    "AllowSend": false,
+    "production_mdd_gate_unchanged": 0.08,
+    "knobs_locked": {
+      "EURUSD": {
+        "k_beyond_atr": 0.5,
+        "time_stop_bars": 72,
+        "stop_scale": 1.25,
+        "rr_take_over_stop": 2.0,
+        "atr_floor_frac": 0.5,
+        "atr_len": 14
+      },
+      "XAUUSD": {
+        "k_beyond_atr": 0.0,
+        "time_stop_bars": 72,
+        "stop_scale": 1.0,
+        "rr_take_over_stop": 2.5,
+        "atr_floor_frac": null,
+        "atr_len": 14
+      },
+      "XAGUSD": {
+        "k_beyond_atr": 0.0,
+        "time_stop_bars": 72,
+        "rr_overlay": 2.5,
+        "atr_len": 14
+      }
+    },
+    "n_cells_declared": 15,
+    "no_post_hoc_grid": true,
+    "no_gate_relaxation": true
+  },
+  "headline": {
+    "status": "SEAL_B_NO_LIFT_WRITEOUT",
+    "edge_lift_pass": false,
+    "write_out_failfade_htf_sleeve": true,
+    "n_symbol_lift_pass": 0,
+    "n_symbols": 3,
+    "n_scanned": 15,
+    "n_is_stable_pass": 3,
+    "next_shortest_step": "最短下一步：唔放寬閘；另宣告慢趨勢／regime 袖做獨立持倉上移網（唔再扭 W33 FAILFADE knobs／唔開超短）；若連續失敗則 EDGE_LIFT_PAUSE，形態鎖不解散"
+  },
+  "comparison": {
+    "edge_lift_pass": false,
+    "write_out_failfade_htf_sleeve": true,
+    "n_symbols": 3,
+    "n_symbol_lift_pass": 0,
+    "per_symbol": [
+      {
+        "symbol": "EURUSD",
+        "base_cell": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+        "baseline_tf": "M5",
+        "baseline_is_stable_pass": true,
+        "baseline_net_cap": 0.13902564102563228,
+        "baseline_e_r_is": 0.15695597484275253,
+        "baseline_e_r_oos": 0.13902564102563228,
+        "baseline_tpd_oos": 0.3184892178129386,
+        "baseline_clock_hold_hours": 6.0,
+        "lifts": [
+          {
+            "timeframe": "M15",
+            "is_stable_pass": false,
+            "net_cap": 0.016156862745064005,
+            "e_r_is": 0.5296969696969326,
+            "e_r_oos": 0.016156862745064005,
+            "tpd_oos_measured": 0.20824737883073519,
+            "clock_hold_hours": 18.0,
+            "gap_vs_m5_net_cap": -0.12286877828056827,
+            "edge_ge_baseline": false,
+            "lift_pass": false,
+            "fail_reasons": [
+              "n_is<100 (55)",
+              "OOS_decay oos_keep=0.031<0.5"
+            ],
+            "regime_ok_2of3": false
+          },
+          {
+            "timeframe": "H1",
+            "is_stable_pass": false,
+            "net_cap": -0.1440000000000395,
+            "e_r_is": 1.8559999999999572,
+            "e_r_oos": -0.1440000000000395,
+            "tpd_oos_measured": 0.03675031901318587,
+            "clock_hold_hours": 72.0,
+            "gap_vs_m5_net_cap": -0.2830256410256718,
+            "edge_ge_baseline": false,
+            "lift_pass": false,
+            "fail_reasons": [
+              "n_is<100 (2)",
+              "e_oos<=0 (-0.1440)",
+              "OOS_decay oos_keep=-0.078<0.5"
+            ],
+            "regime_ok_2of3": false
+          },
+          {
+            "timeframe": "H4",
+            "is_stable_pass": false,
+            "net_cap": 0.0,
+            "e_r_is": 0.0,
+            "e_r_oos": 0.0,
+            "tpd_oos_measured": 0.0,
+            "clock_hold_hours": 288.0,
+            "gap_vs_m5_net_cap": -0.13902564102563228,
+            "edge_ge_baseline": false,
+            "lift_pass": false,
+            "fail_reasons": [
+              "n_is<100 (0)",
+              "e_is<=0 (0.0000)",
+              "e_oos<=0 (0.0000)"
+            ],
+            "regime_ok_2of3": false
+          },
+          {
+            "timeframe": "D1",
+            "is_stable_pass": false,
+            "net_cap": 0.0,
+            "e_r_is": 0.0,
+            "e_r_oos": 0.0,
+            "tpd_oos_measured": 0.0,
+            "clock_hold_hours": 1728.0,
+            "gap_vs_m5_net_cap": -0.13902564102563228,
+            "edge_ge_baseline": false,
+            "lift_pass": false,
+            "fail_reasons": [
+              "n_is<100 (0)",
+              "e_is<=0 (0.0000)",
+              "e_oos<=0 (0.0000)"
+            ],
+            "regime_ok_2of3": false
+          }
+        ],
+        "best_lift": null,
+        "symbol_lift_pass": false
+      },
+      {
+        "symbol": "XAUUSD",
+        "base_cell": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+        "baseline_tf": "M5",
+        "baseline_is_stable_pass": true,
+        "baseline_net_cap": 0.10716126152706414,
+        "baseline_e_r_is": 0.10716126152706414,
+        "baseline_e_r_oos": 0.11858254792122597,
+        "baseline_tpd_oos": 0.33779119930974977,
+        "baseline_clock_hold_hours": 6.0,
+        "lifts": [
+          {
+            "timeframe": "M15",
+            "is_stable_pass": false,
+            "net_cap": 0.12138124717792616,
+            "e_r_is": 0.12138124717792616,
+            "e_r_oos": 0.255874994741049,
+            "tpd_oos_measured": 0.221314459049545,
+            "clock_hold_hours": 18.0,
+            "gap_vs_m5_net_cap": 0.014219985650862021,
+            "edge_ge_baseline": true,
+            "lift_pass": false,
+            "fail_reasons": [
+              "n_is<100 (76)",
+              "IS≪OOS is_ratio=0.474<0.6"
+            ],
+            "regime_ok_2of3": true
+          },
+          {
+            "timeframe": "H1",
+            "is_stable_pass": false,
+            "net_cap": 0.2627854050512479,
+            "e_r_is": 0.5544520717179183,
+            "e_r_oos": 0.2627854050512479,
+            "tpd_oos_measured": 0.09318880440058241,
+            "clock_hold_hours": 72.0,
+            "gap_vs_m5_net_cap": 0.1556241435241838,
+            "edge_ge_baseline": true,
+            "lift_pass": false,
+            "fail_reasons": [
+              "n_is<100 (24)",
+              "OOS_decay oos_keep=0.474<0.5"
+            ],
+            "regime_ok_2of3": true
+          },
+          {
+            "timeframe": "H4",
+            "is_stable_pass": false,
+            "net_cap": 0.0,
+            "e_r_is": 0.0,
+            "e_r_oos": 0.0,
+            "tpd_oos_measured": 0.0,
+            "clock_hold_hours": 288.0,
+            "gap_vs_m5_net_cap": -0.10716126152706414,
+            "edge_ge_baseline": false,
+            "lift_pass": false,
+            "fail_reasons": [
+              "n_is<100 (0)",
+              "e_is<=0 (0.0000)",
+              "e_oos<=0 (0.0000)"
+            ],
+            "regime_ok_2of3": false
+          },
+          {
+            "timeframe": "D1",
+            "is_stable_pass": false,
+            "net_cap": 0.0,
+            "e_r_is": 0.0,
+            "e_r_oos": 0.0,
+            "tpd_oos_measured": 0.0,
+            "clock_hold_hours": 1728.0,
+            "gap_vs_m5_net_cap": -0.10716126152706414,
+            "edge_ge_baseline": false,
+            "lift_pass": false,
+            "fail_reasons": [
+              "n_is<100 (0)",
+              "e_is<=0 (0.0000)",
+              "e_oos<=0 (0.0000)"
+            ],
+            "regime_ok_2of3": false
+          }
+        ],
+        "best_lift": null,
+        "symbol_lift_pass": false
+      },
+      {
+        "symbol": "XAGUSD",
+        "base_cell": "H-MET-XAGUSD-FAILFADE-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5-20261209-DRAFT",
+        "baseline_tf": "M5",
+        "baseline_is_stable_pass": true,
+        "baseline_net_cap": 0.08523284089096433,
+        "baseline_e_r_is": 0.1659041597737359,
+        "baseline_e_r_oos": 0.08523284089096433,
+        "baseline_tpd_oos": 0.36645908371764224,
+        "baseline_clock_hold_hours": 6.0,
+        "lifts": [
+          {
+            "timeframe": "M15",
+            "is_stable_pass": false,
+            "net_cap": -0.011793822557658883,
+            "e_r_is": 0.0935589023543486,
+            "e_r_oos": -0.011793822557658883,
+            "tpd_oos_measured": 0.24430934539799232,
+            "clock_hold_hours": 18.0,
+            "gap_vs_m5_net_cap": -0.09702666344862322,
+            "edge_ge_baseline": false,
+            "lift_pass": false,
+            "fail_reasons": [
+              "e_oos<=0 (-0.0118)",
+              "OOS_decay oos_keep=-0.126<0.5"
+            ],
+            "regime_ok_2of3": false
+          },
+          {
+            "timeframe": "H1",
+            "is_stable_pass": false,
+            "net_cap": -0.5335585769087381,
+            "e_r_is": 0.042022681972266884,
+            "e_r_oos": -0.5335585769087381,
+            "tpd_oos_measured": 0.10470189045079979,
+            "clock_hold_hours": 72.0,
+            "gap_vs_m5_net_cap": -0.6187914177997025,
+            "edge_ge_baseline": false,
+            "lift_pass": false,
+            "fail_reasons": [
+              "n_is<100 (42)",
+              "e_oos<=0 (-0.5336)",
+              "OOS_decay oos_keep=-12.697<0.5"
+            ],
+            "regime_ok_2of3": false
+          },
+          {
+            "timeframe": "H4",
+            "is_stable_pass": false,
+            "net_cap": 0.0,
+            "e_r_is": 0.0,
+            "e_r_oos": 0.0,
+            "tpd_oos_measured": 0.0,
+            "clock_hold_hours": 288.0,
+            "gap_vs_m5_net_cap": -0.08523284089096433,
+            "edge_ge_baseline": false,
+            "lift_pass": false,
+            "fail_reasons": [
+              "n_is<100 (0)",
+              "e_is<=0 (0.0000)",
+              "e_oos<=0 (0.0000)"
+            ],
+            "regime_ok_2of3": false
+          },
+          {
+            "timeframe": "D1",
+            "is_stable_pass": false,
+            "net_cap": 0.0,
+            "e_r_is": 0.0,
+            "e_r_oos": 0.0,
+            "tpd_oos_measured": 0.0,
+            "clock_hold_hours": 1728.0,
+            "gap_vs_m5_net_cap": -0.08523284089096433,
+            "edge_ge_baseline": false,
+            "lift_pass": false,
+            "fail_reasons": [
+              "n_is<100 (0)",
+              "e_is<=0 (0.0000)",
+              "e_oos<=0 (0.0000)"
+            ],
+            "regime_ok_2of3": false
+          }
+        ],
+        "best_lift": null,
+        "symbol_lift_pass": false
+      }
+    ],
+    "status": "SEAL_B_NO_LIFT_WRITEOUT",
+    "next_shortest_step": "最短下一步：唔放寬閘；另宣告慢趨勢／regime 袖做獨立持倉上移網（唔再扭 W33 FAILFADE knobs／唔開超短）；若連續失敗則 EDGE_LIFT_PAUSE，形態鎖不解散",
+    "success_rule": "TF>M5 ∧ IS-stable ∧ min(e_is,e_oos) >= M5 baseline min(e_is,e_oos); no gate relaxation"
+  },
+  "rows": [
+    {
+      "symbol": "EURUSD",
+      "family": "failfade-champion",
+      "base_cell": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+      "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50-M5",
+      "timeframe": "M5",
+      "tf_role": "baseline",
+      "minutes": 5,
+      "n_is": 106,
+      "n_oos": 52,
+      "e_r_is": 0.15695597484275253,
+      "e_r_oos": 0.13902564102563228,
+      "net_cap": 0.13902564102563228,
+      "is_stable_pass": true,
+      "is_ratio": 1.1289714162426658,
+      "oos_keep": 0.8857620180749163,
+      "fail_reasons": [],
+      "reason_tags": [],
+      "tpd_oos_measured": 0.3184892178129386,
+      "span_days": 489.8125,
+      "clock_hold_minutes": 360.0,
+      "clock_hold_hours": 6.0,
+      "regime_thirds_oos": {
+        "thirds": [
+          {
+            "third": 1,
+            "n": 19,
+            "e_mean": 0.2472982456140431
+          },
+          {
+            "third": 2,
+            "n": 16,
+            "e_mean": -0.2016666666666818
+          },
+          {
+            "third": 3,
+            "n": 17,
+            "e_mean": 0.3386666666666452
+          }
+        ],
+        "n_pos": 2,
+        "ok_2of3": true
+      },
+      "bars_n": 100000,
+      "bars_sha256": "72c380b70cce2b826130f11827afe3077942ccb5eb4f1633cf9c3c79513c5bf1",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\EURUSD_M5_evidence.json",
+      "evidence_sha256": "bee15e164200ad9ab033c074c4ee014c169940fe7e1a745661ee48eed00a4fab",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    },
+    {
+      "symbol": "EURUSD",
+      "family": "failfade-champion",
+      "base_cell": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+      "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50-M15",
+      "timeframe": "M15",
+      "tf_role": "lift",
+      "minutes": 15,
+      "n_is": 55,
+      "n_oos": 34,
+      "e_r_is": 0.5296969696969326,
+      "e_r_oos": 0.016156862745064005,
+      "net_cap": 0.016156862745064005,
+      "is_stable_pass": false,
+      "is_ratio": 32.78464254199086,
+      "oos_keep": 0.030502086418029147,
+      "fail_reasons": [
+        "n_is<100 (55)",
+        "OOS_decay oos_keep=0.031<0.5"
+      ],
+      "reason_tags": [
+        "n_is",
+        "oos_keep"
+      ],
+      "tpd_oos_measured": 0.20824737883073519,
+      "span_days": 489.8020833333333,
+      "clock_hold_minutes": 1080.0,
+      "clock_hold_hours": 18.0,
+      "regime_thirds_oos": {
+        "thirds": [
+          {
+            "third": 1,
+            "n": 14,
+            "e_mean": 0.08914285714281969
+          },
+          {
+            "third": 2,
+            "n": 12,
+            "e_mean": -0.055555555555588
+          },
+          {
+            "third": 3,
+            "n": 8,
+            "e_mean": -0.004000000000030257
+          }
+        ],
+        "n_pos": 1,
+        "ok_2of3": false
+      },
+      "bars_n": 33368,
+      "bars_sha256": "72c380b70cce2b826130f11827afe3077942ccb5eb4f1633cf9c3c79513c5bf1",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\EURUSD_M15_evidence.json",
+      "evidence_sha256": "6bbbb28c68ff062bdde8eea2974b740359a9a7c8ac8b073294afcbabb970e4c6",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    },
+    {
+      "symbol": "EURUSD",
+      "family": "failfade-champion",
+      "base_cell": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+      "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50-H1",
+      "timeframe": "H1",
+      "tf_role": "lift",
+      "minutes": 60,
+      "n_is": 2,
+      "n_oos": 6,
+      "e_r_is": 1.8559999999999572,
+      "e_r_oos": -0.1440000000000395,
+      "net_cap": -0.1440000000000395,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": -0.0775862068965748,
+      "fail_reasons": [
+        "n_is<100 (2)",
+        "e_oos<=0 (-0.1440)",
+        "OOS_decay oos_keep=-0.078<0.5"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_oos_nonpos",
+        "oos_keep"
+      ],
+      "tpd_oos_measured": 0.03675031901318587,
+      "span_days": 489.7916666666667,
+      "clock_hold_minutes": 4320.0,
+      "clock_hold_hours": 72.0,
+      "regime_thirds_oos": {
+        "thirds": [
+          {
+            "third": 1,
+            "n": 1,
+            "e_mean": -1.1440000000000379
+          },
+          {
+            "third": 2,
+            "n": 4,
+            "e_mean": -0.3940000000000391
+          },
+          {
+            "third": 3,
+            "n": 1,
+            "e_mean": 1.8559999999999572
+          }
+        ],
+        "n_pos": 1,
+        "ok_2of3": false
+      },
+      "bars_n": 8344,
+      "bars_sha256": "72c380b70cce2b826130f11827afe3077942ccb5eb4f1633cf9c3c79513c5bf1",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\EURUSD_H1_evidence.json",
+      "evidence_sha256": "21f309db4a7ad065cf5b52a0c1e963b602b9d4e031ae829b18d07100dc10c388",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    },
+    {
+      "symbol": "EURUSD",
+      "family": "failfade-champion",
+      "base_cell": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+      "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50-H4",
+      "timeframe": "H4",
+      "tf_role": "lift",
+      "minutes": 240,
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "tpd_oos_measured": 0.0,
+      "span_days": 489.8333333333333,
+      "clock_hold_minutes": 17280.0,
+      "clock_hold_hours": 288.0,
+      "regime_thirds_oos": {
+        "thirds": [],
+        "n_pos": 0,
+        "ok_2of3": false
+      },
+      "bars_n": 2160,
+      "bars_sha256": "72c380b70cce2b826130f11827afe3077942ccb5eb4f1633cf9c3c79513c5bf1",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\EURUSD_H4_evidence.json",
+      "evidence_sha256": "7e53021f36ec166f5bf4beb2389ecf4481fa98f61a45a3cdd498876a8a1562f2",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    },
+    {
+      "symbol": "EURUSD",
+      "family": "failfade-champion",
+      "base_cell": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+      "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50-D1",
+      "timeframe": "D1",
+      "tf_role": "lift",
+      "minutes": 1440,
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "tpd_oos_measured": 0.0,
+      "span_days": 489.0,
+      "clock_hold_minutes": 103680.0,
+      "clock_hold_hours": 1728.0,
+      "regime_thirds_oos": {
+        "thirds": [],
+        "n_pos": 0,
+        "ok_2of3": false
+      },
+      "bars_n": 420,
+      "bars_sha256": "72c380b70cce2b826130f11827afe3077942ccb5eb4f1633cf9c3c79513c5bf1",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\EURUSD_D1_evidence.json",
+      "evidence_sha256": "222953c5c223b9d1e4c2cf09981a2aa7594ee53f03fd3012532c0db4d2aedd93",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    },
+    {
+      "symbol": "XAUUSD",
+      "family": "failfade-champion",
+      "base_cell": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+      "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA-M5",
+      "timeframe": "M5",
+      "tf_role": "baseline",
+      "minutes": 5,
+      "n_is": 126,
+      "n_oos": 58,
+      "e_r_is": 0.10716126152706414,
+      "e_r_oos": 0.11858254792122597,
+      "net_cap": 0.10716126152706414,
+      "is_stable_pass": true,
+      "is_ratio": 0.9036849300813729,
+      "oos_keep": 1.1065803652495947,
+      "fail_reasons": [],
+      "reason_tags": [],
+      "tpd_oos_measured": 0.33779119930974977,
+      "span_days": 515.1111111111111,
+      "clock_hold_minutes": 360.0,
+      "clock_hold_hours": 6.0,
+      "regime_thirds_oos": {
+        "thirds": [
+          {
+            "third": 1,
+            "n": 20,
+            "e_mean": 0.4420652178576181
+          },
+          {
+            "third": 2,
+            "n": 21,
+            "e_mean": -0.17649926161344376
+          },
+          {
+            "third": 3,
+            "n": 17,
+            "e_mean": 0.10252752448006264
+          }
+        ],
+        "n_pos": 2,
+        "ok_2of3": true
+      },
+      "bars_n": 100000,
+      "bars_sha256": "8f732c95eb3a7b473acaa04aa0ad404760a2c44a158ef989a8b2effeb1fa1b66",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\XAUUSD_M5_evidence.json",
+      "evidence_sha256": "72fcd5c013a1746bbd387cad5de3fcf55c9b39afc0c09919d3590d623abd8dfa",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    },
+    {
+      "symbol": "XAUUSD",
+      "family": "failfade-champion",
+      "base_cell": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+      "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA-M15",
+      "timeframe": "M15",
+      "tf_role": "lift",
+      "minutes": 15,
+      "n_is": 76,
+      "n_oos": 38,
+      "e_r_is": 0.12138124717792616,
+      "e_r_oos": 0.255874994741049,
+      "net_cap": 0.12138124717792616,
+      "is_stable_pass": false,
+      "is_ratio": 0.4743771359947328,
+      "oos_keep": 2.1080273987132117,
+      "fail_reasons": [
+        "n_is<100 (76)",
+        "IS≪OOS is_ratio=0.474<0.6"
+      ],
+      "reason_tags": [
+        "n_is",
+        "is_ratio"
+      ],
+      "tpd_oos_measured": 0.221314459049545,
+      "span_days": 515.1041666666666,
+      "clock_hold_minutes": 1080.0,
+      "clock_hold_hours": 18.0,
+      "regime_thirds_oos": {
+        "thirds": [
+          {
+            "third": 1,
+            "n": 13,
+            "e_mean": 0.2873530774557113
+          },
+          {
+            "third": 2,
+            "n": 14,
+            "e_mean": 0.21344282602554904
+          },
+          {
+            "third": 3,
+            "n": 11,
+            "e_mean": 0.2726782026252664
+          }
+        ],
+        "n_pos": 3,
+        "ok_2of3": true
+      },
+      "bars_n": 33340,
+      "bars_sha256": "8f732c95eb3a7b473acaa04aa0ad404760a2c44a158ef989a8b2effeb1fa1b66",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\XAUUSD_M15_evidence.json",
+      "evidence_sha256": "fe77567df9e56ef85695cf72a245b8138281e79db6b70e0579d08237eb95f747",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    },
+    {
+      "symbol": "XAUUSD",
+      "family": "failfade-champion",
+      "base_cell": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+      "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA-H1",
+      "timeframe": "H1",
+      "tf_role": "lift",
+      "minutes": 60,
+      "n_is": 24,
+      "n_oos": 16,
+      "e_r_is": 0.5544520717179183,
+      "e_r_oos": 0.2627854050512479,
+      "net_cap": 0.2627854050512479,
+      "is_stable_pass": false,
+      "is_ratio": 2.109904359451736,
+      "oos_keep": 0.4739551323832765,
+      "fail_reasons": [
+        "n_is<100 (24)",
+        "OOS_decay oos_keep=0.474<0.5"
+      ],
+      "reason_tags": [
+        "n_is",
+        "oos_keep"
+      ],
+      "tpd_oos_measured": 0.09318880440058241,
+      "span_days": 515.0833333333334,
+      "clock_hold_minutes": 4320.0,
+      "clock_hold_hours": 72.0,
+      "regime_thirds_oos": {
+        "thirds": [
+          {
+            "third": 1,
+            "n": 4,
+            "e_mean": 1.5752854050512468
+          },
+          {
+            "third": 2,
+            "n": 6,
+            "e_mean": -0.4663812616154084
+          },
+          {
+            "third": 3,
+            "n": 6,
+            "e_mean": 0.11695207171790505
+          }
+        ],
+        "n_pos": 2,
+        "ok_2of3": true
+      },
+      "bars_n": 8341,
+      "bars_sha256": "8f732c95eb3a7b473acaa04aa0ad404760a2c44a158ef989a8b2effeb1fa1b66",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\XAUUSD_H1_evidence.json",
+      "evidence_sha256": "1ffc72609a8da45a9a4c96e84f8fba8198bb5c156207944b7be845f62841cba4",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    },
+    {
+      "symbol": "XAUUSD",
+      "family": "failfade-champion",
+      "base_cell": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+      "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA-H4",
+      "timeframe": "H4",
+      "tf_role": "lift",
+      "minutes": 240,
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "tpd_oos_measured": 0.0,
+      "span_days": 515.1666666666666,
+      "clock_hold_minutes": 17280.0,
+      "clock_hold_hours": 288.0,
+      "regime_thirds_oos": {
+        "thirds": [],
+        "n_pos": 0,
+        "ok_2of3": false
+      },
+      "bars_n": 2257,
+      "bars_sha256": "8f732c95eb3a7b473acaa04aa0ad404760a2c44a158ef989a8b2effeb1fa1b66",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\XAUUSD_H4_evidence.json",
+      "evidence_sha256": "09a560f87c9264088d748d329f53ef92c57da3c198c89861eae064b17c8954e6",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    },
+    {
+      "symbol": "XAUUSD",
+      "family": "failfade-champion",
+      "base_cell": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+      "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA-D1",
+      "timeframe": "D1",
+      "tf_role": "lift",
+      "minutes": 1440,
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "tpd_oos_measured": 0.0,
+      "span_days": 515.0,
+      "clock_hold_minutes": 103680.0,
+      "clock_hold_hours": 1728.0,
+      "regime_thirds_oos": {
+        "thirds": [],
+        "n_pos": 0,
+        "ok_2of3": false
+      },
+      "bars_n": 434,
+      "bars_sha256": "8f732c95eb3a7b473acaa04aa0ad404760a2c44a158ef989a8b2effeb1fa1b66",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\XAUUSD_D1_evidence.json",
+      "evidence_sha256": "1e01931b9a5d1c045c8acbc54d2f7df364c5478768f6b0f17bbd0e98dce06a65",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    },
+    {
+      "symbol": "XAGUSD",
+      "family": "failfade-ukfix",
+      "base_cell": "H-MET-XAGUSD-FAILFADE-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5-20261209-DRAFT",
+      "cell_id": "XAGUSD-SISTER-K0p00-TS72-RR2p500-M5",
+      "timeframe": "M5",
+      "tf_role": "baseline",
+      "minutes": 5,
+      "n_is": 141,
+      "n_oos": 63,
+      "e_r_is": 0.1659041597737359,
+      "e_r_oos": 0.08523284089096433,
+      "net_cap": 0.08523284089096433,
+      "is_stable_pass": true,
+      "is_ratio": 1.9464816382921206,
+      "oos_keep": 0.5137474612282593,
+      "fail_reasons": [],
+      "reason_tags": [],
+      "tpd_oos_measured": 0.36645908371764224,
+      "span_days": 515.7465277777778,
+      "clock_hold_minutes": 360.0,
+      "clock_hold_hours": 6.0,
+      "regime_thirds_oos": {
+        "thirds": [
+          {
+            "third": 1,
+            "n": 24,
+            "e_mean": 0.29670259173704794
+          },
+          {
+            "third": 2,
+            "n": 21,
+            "e_mean": 0.22309248872753318
+          },
+          {
+            "third": 3,
+            "n": 18,
+            "e_mean": -0.3575630827131442
+          }
+        ],
+        "n_pos": 2,
+        "ok_2of3": true
+      },
+      "bars_n": 100000,
+      "bars_sha256": "4cb787a88cf40777c81b6aeb8d6605f1e2be0f62bc75330b2b9eb5b32ea76153",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\XAGUSD_M5_evidence.json",
+      "evidence_sha256": "6b7d6d56e4e5cc7f254dfcab4ac43b5baf7d80cdfe97a1a0d541af9f6042b628",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    },
+    {
+      "symbol": "XAGUSD",
+      "family": "failfade-ukfix",
+      "base_cell": "H-MET-XAGUSD-FAILFADE-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5-20261209-DRAFT",
+      "cell_id": "XAGUSD-SISTER-K0p00-TS72-RR2p500-M15",
+      "timeframe": "M15",
+      "tf_role": "lift",
+      "minutes": 15,
+      "n_is": 103,
+      "n_oos": 42,
+      "e_r_is": 0.0935589023543486,
+      "e_r_oos": -0.011793822557658883,
+      "net_cap": -0.011793822557658883,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": -0.12605772685308453,
+      "fail_reasons": [
+        "e_oos<=0 (-0.0118)",
+        "OOS_decay oos_keep=-0.126<0.5"
+      ],
+      "reason_tags": [
+        "e_oos_nonpos",
+        "oos_keep"
+      ],
+      "tpd_oos_measured": 0.24430934539799232,
+      "span_days": 515.7395833333334,
+      "clock_hold_minutes": 1080.0,
+      "clock_hold_hours": 18.0,
+      "regime_thirds_oos": {
+        "thirds": [
+          {
+            "third": 1,
+            "n": 16,
+            "e_mean": -0.135028378951799
+          },
+          {
+            "third": 2,
+            "n": 13,
+            "e_mean": 0.46620411627411823
+          },
+          {
+            "third": 3,
+            "n": 13,
+            "e_mean": -0.33811846121203265
+          }
+        ],
+        "n_pos": 1,
+        "ok_2of3": false
+      },
+      "bars_n": 33367,
+      "bars_sha256": "4cb787a88cf40777c81b6aeb8d6605f1e2be0f62bc75330b2b9eb5b32ea76153",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\XAGUSD_M15_evidence.json",
+      "evidence_sha256": "ffe49b27fde2d751688b5d70a4ac719db7b6b4011c47bdf5dc1539d4b7b393b0",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    },
+    {
+      "symbol": "XAGUSD",
+      "family": "failfade-ukfix",
+      "base_cell": "H-MET-XAGUSD-FAILFADE-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5-20261209-DRAFT",
+      "cell_id": "XAGUSD-SISTER-K0p00-TS72-RR2p500-H1",
+      "timeframe": "H1",
+      "tf_role": "lift",
+      "minutes": 60,
+      "n_is": 42,
+      "n_oos": 18,
+      "e_r_is": 0.042022681972266884,
+      "e_r_oos": -0.5335585769087381,
+      "net_cap": -0.5335585769087381,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": -12.696918708350486,
+      "fail_reasons": [
+        "n_is<100 (42)",
+        "e_oos<=0 (-0.5336)",
+        "OOS_decay oos_keep=-12.697<0.5"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_oos_nonpos",
+        "oos_keep"
+      ],
+      "tpd_oos_measured": 0.10470189045079979,
+      "span_days": 515.75,
+      "clock_hold_minutes": 4320.0,
+      "clock_hold_hours": 72.0,
+      "regime_thirds_oos": {
+        "thirds": [
+          {
+            "third": 1,
+            "n": 9,
+            "e_mean": -0.36779814645077885
+          },
+          {
+            "third": 2,
+            "n": 4,
+            "e_mean": -0.27057592422855437
+          },
+          {
+            "third": 3,
+            "n": 5,
+            "e_mean": -1.0423134738772117
+          }
+        ],
+        "n_pos": 0,
+        "ok_2of3": false
+      },
+      "bars_n": 8349,
+      "bars_sha256": "4cb787a88cf40777c81b6aeb8d6605f1e2be0f62bc75330b2b9eb5b32ea76153",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\XAGUSD_H1_evidence.json",
+      "evidence_sha256": "f4eeede826cd5cbc3900079f2f41a05393c0761e41149b394b8972c910e9b929",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    },
+    {
+      "symbol": "XAGUSD",
+      "family": "failfade-ukfix",
+      "base_cell": "H-MET-XAGUSD-FAILFADE-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5-20261209-DRAFT",
+      "cell_id": "XAGUSD-SISTER-K0p00-TS72-RR2p500-H4",
+      "timeframe": "H4",
+      "tf_role": "lift",
+      "minutes": 240,
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "tpd_oos_measured": 0.0,
+      "span_days": 515.6666666666666,
+      "clock_hold_minutes": 17280.0,
+      "clock_hold_hours": 288.0,
+      "regime_thirds_oos": {
+        "thirds": [],
+        "n_pos": 0,
+        "ok_2of3": false
+      },
+      "bars_n": 2260,
+      "bars_sha256": "4cb787a88cf40777c81b6aeb8d6605f1e2be0f62bc75330b2b9eb5b32ea76153",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\XAGUSD_H4_evidence.json",
+      "evidence_sha256": "3807b6b0db7f3e00aabb89580c1e63447759a264a1f5742c8f15665482aab97d",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    },
+    {
+      "symbol": "XAGUSD",
+      "family": "failfade-ukfix",
+      "base_cell": "H-MET-XAGUSD-FAILFADE-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5-20261209-DRAFT",
+      "cell_id": "XAGUSD-SISTER-K0p00-TS72-RR2p500-D1",
+      "timeframe": "D1",
+      "tf_role": "lift",
+      "minutes": 1440,
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "tpd_oos_measured": 0.0,
+      "span_days": 515.0,
+      "clock_hold_minutes": 103680.0,
+      "clock_hold_hours": 1728.0,
+      "regime_thirds_oos": {
+        "thirds": [],
+        "n_pos": 0,
+        "ok_2of3": false
+      },
+      "bars_n": 415,
+      "bars_sha256": "4cb787a88cf40777c81b6aeb8d6605f1e2be0f62bc75330b2b9eb5b32ea76153",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines\\XAGUSD_D1_evidence.json",
+      "evidence_sha256": "2cacafd05a656db955bf4a638dd09f762927e2bdfa84ae3e32784cfc5cc6cc9c",
+      "scanned": true,
+      "oil": false,
+      "cost_stress_mult": 1.5,
+      "source": "seal_b_same_source_tf_lift"
+    }
+  ],
+  "cost_meta": {
+    "n_symbols": 24,
+    "archived_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4",
+    "pinned_72ec1d04_present": false,
+    "note": "archived7_sha84905 overlay + wave32 live rows; pin 72ec1d04 ABSENT_ON_DISK"
+  },
+  "eur_atr_by_tf": {
+    "M5": 0.0002885714285714158,
+    "M15": 0.0005171428571430729,
+    "H1": 0.001097857142857198,
+    "H4": 0.0022378571428571803,
+    "D1": 0.005356428571428595
+  },
+  "eur_m5_sha256": "72c380b70cce2b826130f11827afe3077942ccb5eb4f1633cf9c3c79513c5bf1",
+  "upstream": {
+    "final_form_lock": "docs/final-evolution-form-lock-2026-12-10.md",
+    "product_stable_lock": "docs/product-line-stable-lock-2026-12-09.md",
+    "wave33_evidence": "C:\\workspace\\a6cow\\research\\evidence\\wave33_is_stable_2026_12_09"
+  },
+  "red_lines": {
+    "no_ultrashort_restart": true,
+    "no_gate_relaxation": true,
+    "no_oil_mass": true,
+    "expectation_ne_guarantee": true
+  }
+}

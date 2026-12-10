@@ -1,0 +1,78 @@
+{
+  "kind": "SEAL_B_HOLD_PERIOD_LIFT_COARSE_WF",
+  "symbol": "EURUSD",
+  "family": "failfade-champion",
+  "base_cell": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+  "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50-M15",
+  "timeframe": "M15",
+  "tf_role": "lift",
+  "knobs": {
+    "k_beyond_atr": 0.5,
+    "time_stop_bars": 72,
+    "stop_scale": 1.25,
+    "rr_take_over_stop": 2.0,
+    "atr_floor_frac": 0.5,
+    "atr_len": 14
+  },
+  "n_is": 55,
+  "n_oos": 34,
+  "e_r_is": 0.5296969696969326,
+  "e_r_oos": 0.016156862745064005,
+  "net_cap": 0.016156862745064005,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": 0.5296969696969326,
+    "e_r_oos": 0.016156862745064005,
+    "n_is": 55,
+    "is_ratio": 32.78464254199086,
+    "oos_keep": 0.030502086418029147,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "n_is<100 (55)",
+      "OOS_decay oos_keep=0.031<0.5"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "tpd_oos_measured": 0.20824737883073519,
+  "span_days": 489.8020833333333,
+  "clock_hold_minutes": 1080.0,
+  "clock_hold_hours": 18.0,
+  "regime_thirds_oos": {
+    "thirds": [
+      {
+        "third": 1,
+        "n": 14,
+        "e_mean": 0.08914285714281969
+      },
+      {
+        "third": 2,
+        "n": 12,
+        "e_mean": -0.055555555555588
+      },
+      {
+        "third": 3,
+        "n": 8,
+        "e_mean": -0.004000000000030257
+      }
+    ],
+    "n_pos": 1,
+    "ok_2of3": false
+  },
+  "bars_n": 33368,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "72c380b70cce2b826130f11827afe3077942ccb5eb4f1633cf9c3c79513c5bf1",
+    "m5_n": 100000,
+    "m5_t0": 1754445600,
+    "m5_t1": 1796765400
+  },
+  "cost_stress_mult": 1.5,
+  "method": "run_champion_line_knob_mutate",
+  "daily_n": 76,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "wave": "SEAL_B"
+}

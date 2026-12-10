@@ -1,0 +1,58 @@
+{
+  "seal": "B",
+  "title": "same-source hold-period lift over cost wall",
+  "product_core": [
+    "EURUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "family": "W33 FAILFADE champions; locked knobs; bar-count TS fixed",
+  "timeframes": [
+    "M5",
+    "M15",
+    "H1",
+    "H4",
+    "D1"
+  ],
+  "source_bars": "cached M5; higher TF via resample_ohlc; force_fetch=false",
+  "cost_stress_mult": 1.5,
+  "oil_mass": 0.0,
+  "gate": {
+    "n_is_min": 100,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5
+  },
+  "hold_lift_definition": "same time_stop_bars on higher TF → clock hold = TS * tf_minutes",
+  "ultrashort_hft": "paused",
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "knobs_locked": {
+    "EURUSD": {
+      "k_beyond_atr": 0.5,
+      "time_stop_bars": 72,
+      "stop_scale": 1.25,
+      "rr_take_over_stop": 2.0,
+      "atr_floor_frac": 0.5,
+      "atr_len": 14
+    },
+    "XAUUSD": {
+      "k_beyond_atr": 0.0,
+      "time_stop_bars": 72,
+      "stop_scale": 1.0,
+      "rr_take_over_stop": 2.5,
+      "atr_floor_frac": null,
+      "atr_len": 14
+    },
+    "XAGUSD": {
+      "k_beyond_atr": 0.0,
+      "time_stop_bars": 72,
+      "rr_overlay": 2.5,
+      "atr_len": 14
+    }
+  },
+  "n_cells_declared": 15,
+  "no_post_hoc_grid": true,
+  "no_gate_relaxation": true
+}
