@@ -14,11 +14,15 @@ from a6port.trading_brain import (  # noqa: E402
     CAPITAL_STAGES,
     EDGE_LIFT_PAUSE,
     S3_LARGE_BAND_FLOOR,
+    S4_STABLE_500_EQUITY,
     brain_design_pack,
     build_brain_tick,
     classify_stage,
     equal_weight_alloc,
+    implied_3y_multiple,
     sentence1_progress,
+    sentence2_ready,
+    serving_mode,
     stage_ladder_ticks,
 )
 
@@ -57,6 +61,10 @@ class TestBrainTick(unittest.TestCase):
         self.assertAlmostEqual(tick.kpi["expected_daily_pnl"], 8.46, places=2)
         self.assertAlmostEqual(tick.kpi["sentence1_progress"], 0.0, places=6)
         self.assertFalse(tick.kpi["sentence2_ready"])
+        self.assertAlmostEqual(tick.kpi["implied_3y_multiple"], implied_3y_multiple(), places=4)
+        self.assertLess(tick.kpi["implied_3y_multiple"], 2.0)  # W33 ≪ 100×
+        self.assertGreater(tick.kpi["gap_daily_rate_to_100x"], 0.005)
+        self.assertFalse(tick.kpi["capability_claim_100x_3y"])
         self.assertFalse(tick.kpi["fake_leverage_used"])
 
     def test_s3_enters_large_band(self) -> None:
@@ -87,6 +95,33 @@ class TestBrainTick(unittest.TestCase):
         mid = (10_000.0 + S3_LARGE_BAND_FLOOR) / 2.0
         self.assertAlmostEqual(sentence1_progress(mid), 0.5, places=5)
 
+    def test_hard_stop_serving_neither_blocks_sentence2(self) -> None:
+        """HARD_STOP → serving=neither; sentence2_ready stays design-false."""
+        equity = S4_STABLE_500_EQUITY
+        peak = equity / 0.91  # ~9% MDD → prod 8% HARD_STOP
+        tick = build_brain_tick(equity, peak_equity=peak)
+        self.assertTrue(tick.risk["hard_stop"])
+        self.assertEqual(tick.serving, "neither")
+        self.assertFalse(tick.kpi["sentence2_ready"])
+        self.assertFalse(tick.success_claim_capital_scale)
+        self.assertFalse(tick.ENABLE)
+        self.assertTrue(tick.exec["dry_run"])
+        self.assertFalse(tick.exec["allow_send"])
+
+    def test_sentence2_ready_helpers_match_lock(self) -> None:
+        stage_s4 = classify_stage(S4_STABLE_500_EQUITY)
+        self.assertEqual(serving_mode(stage_s4, hard_stop=False), "stable_output")
+        self.assertEqual(serving_mode(stage_s4, hard_stop=True), "neither")
+        self.assertTrue(
+            sentence2_ready(S4_STABLE_500_EQUITY, 500.0, core_ok=True, hard_stop=False)
+        )
+        self.assertFalse(
+            sentence2_ready(S4_STABLE_500_EQUITY, 500.0, core_ok=True, hard_stop=True)
+        )
+        self.assertFalse(
+            sentence2_ready(S3_LARGE_BAND_FLOOR, 296.1, core_ok=True, hard_stop=False)
+        )
+
     def test_design_pack_north_star(self) -> None:
         pack = brain_design_pack()
         self.assertEqual(pack["recommendation"], "YES_MINIMAL_ORCHESTRATOR")
@@ -97,6 +132,7 @@ class TestBrainTick(unittest.TestCase):
         )
         self.assertFalse(pack["ENABLE"])
         self.assertFalse(pack["success_claim_capital_scale"])
+        self.assertFalse(pack["capability_claim_100x_3y"])
         self.assertTrue(pack["EDGE_LIFT_PAUSE"])
         self.assertEqual(len(pack["stage_ladder"]), 6)
         self.assertEqual(len(stage_ladder_ticks()), 6)
