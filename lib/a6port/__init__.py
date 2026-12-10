@@ -10,6 +10,12 @@ from a6port.equity_risk_scale import (
 )
 from a6port.paper_equity_sim import build_paper_equity_pack, simulate_smooth_paper
 from a6port.product_core_freeze import freeze_summary, load_freeze, validate_freeze
+from a6port.trading_brain import (
+    CAPITAL_STAGES,
+    brain_design_pack,
+    build_brain_tick,
+    classify_stage,
+)
 
 __all__ = [
     "PROD_PROFILE",
@@ -23,4 +29,8 @@ __all__ = [
     "freeze_summary",
     "load_freeze",
     "validate_freeze",
+    "CAPITAL_STAGES",
+    "brain_design_pack",
+    "build_brain_tick",
+    "classify_stage",
 ]
