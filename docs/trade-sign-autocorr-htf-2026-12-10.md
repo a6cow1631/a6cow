@@ -57,5 +57,5 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - `research/evidence/thick_edge_trade_sign_autocorr_htf_2026_12_10/`
 - `lib/a6research/trade_sign_autocorr_htf_v1.py`／`trade_sign_autocorr_htf_strats_v1.py`
 - 分支：`cursor/trade-sign-autocorr-htf-0b4f`
-- PR：（開立後補）
+- PR：https://github.com/a6cow1631/a6cow/pull/236
 - 手交 ts_hk：`2026-12-11 03:05:25`
