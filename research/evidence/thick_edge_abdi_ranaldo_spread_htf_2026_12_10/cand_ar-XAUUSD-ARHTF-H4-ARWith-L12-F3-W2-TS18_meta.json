@@ -1,0 +1,50 @@
+{
+  "sleeve_id": "ar-XAUUSD-ARHTF-H4-ARWith-L12-F3-W2-TS18",
+  "family": "abdi-ranaldo-spread-htf",
+  "cell_id": "XAUUSD-ARHTF-H4-ARWith-L12-F3-W2-TS18",
+  "symbol": "XAUUSD",
+  "session_assigned": "london",
+  "priority": 45,
+  "n_is": 189,
+  "n_oos": 82,
+  "e_r_is": 0.12129165797224627,
+  "e_r_oos": 0.10214469531381902,
+  "day_rate_proxy_oos_1pct_risk": 0.0004898166675867344,
+  "t_cut": 1782100800,
+  "m5": {
+    "npz_path": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars\\XAUUSD_M5_d9213a8896ae.npz",
+    "bars_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+    "m5_n": 100000
+  },
+  "is_base": false,
+  "is_ar_passer": true,
+  "ENABLE": false,
+  "n_trades_persisted": 271,
+  "corr_pack": {
+    "cell_id": "XAUUSD-ARHTF-H4-ARWith-L12-F3-W2-TS18",
+    "sleeve_id": "ar-XAUUSD-ARHTF-H4-ARWith-L12-F3-W2-TS18",
+    "symbol": "XAUUSD",
+    "mode_name": "ARWith",
+    "solo_oos_day_rate": 0.0004898166675867344,
+    "screen_proxy_oos": 0.0004898166675867344,
+    "n_is": 189,
+    "e_r_is": 0.12129165797224627,
+    "e_r_oos": 0.10214469531381902,
+    "corr": {
+      "n_days_union": 434,
+      "n_days_active_either": 355,
+      "rho_full": 0.009319364602946698,
+      "rho_active_either": 0.007853248647843663,
+      "rho_used": 0.009319364602946698,
+      "abs_rho_used": 0.009319364602946698,
+      "corr_max": 0.45,
+      "admitted_by_corr": true
+    },
+    "pos_ok": true,
+    "n_is_ok": true,
+    "e_is_ok": true,
+    "admitted": true,
+    "session_assigned": "london",
+    "priority": 45
+  }
+}
