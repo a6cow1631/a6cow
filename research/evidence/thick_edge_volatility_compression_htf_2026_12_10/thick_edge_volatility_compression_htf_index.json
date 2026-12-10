@@ -1,0 +1,155 @@
+{
+  "family": "volatility-compression-htf",
+  "status": "THICK_EDGE_VOLCOMPHTF_ZERO_FAMILY_EXHAUSTED",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-VOLCOMPHTF-H1-VcFade-RT48-Cmin6-Box12-E0.20-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\EURUSD-VOLCOMPHTF-H1-VcFade-RT48-Cmin6-Box12-E0.20-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-VOLCOMPHTF-H1-VcBreak-RT48-Cmin6-Box12-E0.20-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\EURUSD-VOLCOMPHTF-H1-VcBreak-RT48-Cmin6-Box12-E0.20-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-VOLCOMPHTF-H1-VcBoth-RT48-Cmin6-Box12-E0.20-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\EURUSD-VOLCOMPHTF-H1-VcBoth-RT48-Cmin6-Box12-E0.20-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-VOLCOMPHTF-H4-VcFade-RT18-Cmin3-Box6-E0.20-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\EURUSD-VOLCOMPHTF-H4-VcFade-RT18-Cmin3-Box6-E0.20-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-VOLCOMPHTF-H4-VcBreak-RT18-Cmin3-Box6-E0.20-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\EURUSD-VOLCOMPHTF-H4-VcBreak-RT18-Cmin3-Box6-E0.20-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-VOLCOMPHTF-H4-VcBoth-RT18-Cmin3-Box6-E0.20-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\EURUSD-VOLCOMPHTF-H4-VcBoth-RT18-Cmin3-Box6-E0.20-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-VOLCOMPHTF-H1-VcFade-RT48-Cmin6-Box12-E0.20-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\GBPUSD-VOLCOMPHTF-H1-VcFade-RT48-Cmin6-Box12-E0.20-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-VOLCOMPHTF-H1-VcBreak-RT48-Cmin6-Box12-E0.20-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\GBPUSD-VOLCOMPHTF-H1-VcBreak-RT48-Cmin6-Box12-E0.20-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-VOLCOMPHTF-H1-VcBoth-RT48-Cmin6-Box12-E0.20-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\GBPUSD-VOLCOMPHTF-H1-VcBoth-RT48-Cmin6-Box12-E0.20-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-VOLCOMPHTF-H4-VcFade-RT18-Cmin3-Box6-E0.20-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\GBPUSD-VOLCOMPHTF-H4-VcFade-RT18-Cmin3-Box6-E0.20-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-VOLCOMPHTF-H4-VcBreak-RT18-Cmin3-Box6-E0.20-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\GBPUSD-VOLCOMPHTF-H4-VcBreak-RT18-Cmin3-Box6-E0.20-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-VOLCOMPHTF-H4-VcBoth-RT18-Cmin3-Box6-E0.20-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\GBPUSD-VOLCOMPHTF-H4-VcBoth-RT18-Cmin3-Box6-E0.20-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VOLCOMPHTF-H1-VcFade-RT48-Cmin6-Box12-E0.20-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\XAUUSD-VOLCOMPHTF-H1-VcFade-RT48-Cmin6-Box12-E0.20-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VOLCOMPHTF-H1-VcBreak-RT48-Cmin6-Box12-E0.20-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\XAUUSD-VOLCOMPHTF-H1-VcBreak-RT48-Cmin6-Box12-E0.20-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VOLCOMPHTF-H1-VcBoth-RT48-Cmin6-Box12-E0.20-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\XAUUSD-VOLCOMPHTF-H1-VcBoth-RT48-Cmin6-Box12-E0.20-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VOLCOMPHTF-H4-VcFade-RT18-Cmin3-Box6-E0.20-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\XAUUSD-VOLCOMPHTF-H4-VcFade-RT18-Cmin3-Box6-E0.20-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VOLCOMPHTF-H4-VcBreak-RT18-Cmin3-Box6-E0.20-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\XAUUSD-VOLCOMPHTF-H4-VcBreak-RT18-Cmin3-Box6-E0.20-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VOLCOMPHTF-H4-VcBoth-RT18-Cmin3-Box6-E0.20-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\XAUUSD-VOLCOMPHTF-H4-VcBoth-RT18-Cmin3-Box6-E0.20-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-VOLCOMPHTF-H1-VcFade-RT48-Cmin6-Box12-E0.20-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\XAGUSD-VOLCOMPHTF-H1-VcFade-RT48-Cmin6-Box12-E0.20-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-VOLCOMPHTF-H1-VcBreak-RT48-Cmin6-Box12-E0.20-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\XAGUSD-VOLCOMPHTF-H1-VcBreak-RT48-Cmin6-Box12-E0.20-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-VOLCOMPHTF-H1-VcBoth-RT48-Cmin6-Box12-E0.20-Fade6-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\XAGUSD-VOLCOMPHTF-H1-VcBoth-RT48-Cmin6-Box12-E0.20-Fade6-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-VOLCOMPHTF-H4-VcFade-RT18-Cmin3-Box6-E0.20-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\XAGUSD-VOLCOMPHTF-H4-VcFade-RT18-Cmin3-Box6-E0.20-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-VOLCOMPHTF-H4-VcBreak-RT18-Cmin3-Box6-E0.20-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\XAGUSD-VOLCOMPHTF-H4-VcBreak-RT18-Cmin3-Box6-E0.20-Fade3-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-VOLCOMPHTF-H4-VcBoth-RT18-Cmin3-Box6-E0.20-Fade3-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\lines\\XAGUSD-VOLCOMPHTF-H4-VcBoth-RT18-Cmin3-Box6-E0.20-Fade3-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\thick_edge_volatility_compression_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_volatility_compression_htf_2026_12_10\\thick_edge_volatility_compression_htf_scope.json"
+}
