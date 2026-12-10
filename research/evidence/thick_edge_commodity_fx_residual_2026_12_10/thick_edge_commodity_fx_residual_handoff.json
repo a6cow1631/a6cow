@@ -1,0 +1,183 @@
+{
+  "status": "THICK_EDGE_CFR_ZERO_FAMILY_EXHAUSTED",
+  "family": "commodity-fx-residual-htf",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "near_0p61_claim": false,
+  "edge_lift_pause": true,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 0.00033416487900506987,
+    "best_cell_id": "XAUUSD_to_AUDUSD-CFR-H4-L60-Z2p5-TS18",
+    "proxy_source": "closest_nonpass_proxy_not_admitted",
+    "gap_daily_to_100x": 0.00577583512099493,
+    "gap_multiple_to_100x_vs_proxy": 18.284387091161967,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "closest_nonpass": [
+    {
+      "cell_id": "XAUUSD_to_AUDUSD-CFR-H4-L60-Z2p5-TS18",
+      "commodity": "XAUUSD",
+      "traded": "AUDUSD",
+      "timeframe": "H4",
+      "lookback_bars": 60,
+      "z_entry": 2.5,
+      "n_is": 30,
+      "e_r_is": -0.18428747034249732,
+      "e_r_oos": 0.36362089426551686,
+      "net_cap": -0.18428747034249732,
+      "is_ratio": -0.506812103618914,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": 0.00033416487900506987,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (30)",
+        "e_is<=0 (-0.1843)",
+        "IS≪OOS is_ratio=-0.507<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 70,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 1.106812103618914,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.455313160635143,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD_to_AUDUSD-CFR-H1-L48-Z2p0-TS48",
+      "commodity": "XAUUSD",
+      "traded": "AUDUSD",
+      "timeframe": "H1",
+      "lookback_bars": 48,
+      "z_entry": 2.0,
+      "n_is": 154,
+      "e_r_is": -0.32220885973179964,
+      "e_r_oos": -0.05497225826092705,
+      "net_cap": -0.32220885973179964,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.00024916392344893174,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.3222)",
+        "e_oos<=0 (-0.0550)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD_to_AUDUSD-CFR-H1-L96-Z2p0-TS48",
+      "commodity": "XAUUSD",
+      "traded": "AUDUSD",
+      "timeframe": "H1",
+      "lookback_bars": 96,
+      "z_entry": 2.0,
+      "n_is": 128,
+      "e_r_is": -0.19626399370450912,
+      "e_r_oos": -0.14155744918036484,
+      "net_cap": -0.19626399370450912,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0005115576725803401,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.1963)",
+        "e_oos<=0 (-0.1416)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD_to_AUDUSD-CFR-H1-L144-Z2p0-TS48",
+      "commodity": "XAUUSD",
+      "traded": "AUDUSD",
+      "timeframe": "H1",
+      "lookback_bars": 144,
+      "z_entry": 2.0,
+      "n_is": 105,
+      "e_r_is": -0.2603662180048893,
+      "e_r_oos": -0.24283262522469892,
+      "net_cap": -0.2603662180048893,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0008329231347562619,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.2604)",
+        "e_oos<=0 (-0.2428)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD_to_AUDUSD-CFR-H1-L48-Z2p0-TS48",
+      "commodity": "XAGUSD",
+      "traded": "AUDUSD",
+      "timeframe": "H1",
+      "lookback_bars": 48,
+      "z_entry": 2.0,
+      "n_is": 146,
+      "e_r_is": -0.42325113742765924,
+      "e_r_oos": -0.33014561320836266,
+      "net_cap": -0.42325113742765924,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0015166195757764,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.4233)",
+        "e_oos<=0 (-0.3301)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    }
+  ],
+  "passers": [],
+  "next_shortest_step": "全零 → FAMILY_EXHAUSTED；下一厚邊族＝`vol-risk-premium-htf`（波動風險溢價／中低頻；≠超短；oil_mass=0）。唔開超短；唔假槓桿；唔放寬閘；唔問用戶。",
+  "next_family": "vol-risk-premium-htf",
+  "distance_zh": "厚邊族 commodity-fx-residual-htf：IS-stable 過閘 0／已掃 24（宣告 24）。相對 W33 仍要 ≈7.22× 邊抬先到 0.61%/日；本族無密封過閘線。success_claim_3y_100x=false。ENABLE=false。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_commodity_fx_residual_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_commodity_fx_residual_2026_12_10\\thick_edge_commodity_fx_residual_summary.json",
+  "ts_hk": "2026-12-10 14:41:19",
+  "handoff_to": "vol-risk-premium-htf"
+}
