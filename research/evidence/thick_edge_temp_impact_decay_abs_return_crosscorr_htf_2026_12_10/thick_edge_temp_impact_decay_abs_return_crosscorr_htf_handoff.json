@@ -1,0 +1,20 @@
+{
+  "status": "THICK_EDGE_TIDARCHTF_PASS_BELOW_0P61",
+  "family": "temp-impact-decay-abs-return-crosscorr-htf",
+  "n_pass": 1,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "n_stack_admitted": 1,
+  "primary_oos_day_rate": 0.002554986805684622,
+  "base_oos_day_rate": 0.0025653811269791466,
+  "lift_vs_base_oos": -1.0394321294524781e-05,
+  "best_solo_passer_oos": 0.0006426651776990384,
+  "hit_0p61": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "next_family": "perm-temp-impact-share-return-crosscorr-htf",
+  "distance_zh": "族 temp-impact-decay-abs-return-crosscorr-htf：IS-stable 過閘 1／24；袖疊加 session_order OOS≈0.2555%/日（ortho base≈0.2565%；抬升 -0.0010pp；准入疊加 1；最佳 solo≈0.0643%；eqw≈0.0629%；naive_ub≈0.5943%）；距 0.61% 差約 2.39×。success_claim=false。ENABLE=false。※ 下一＝`perm-temp-impact-share-return-crosscorr-htf`。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_temp_impact_decay_abs_return_crosscorr_htf_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_temp_impact_decay_abs_return_crosscorr_htf_2026_12_10\\thick_edge_temp_impact_decay_abs_return_crosscorr_htf_summary.json",
+  "ts_hk": "2026-12-11 06:03:57"
+}
