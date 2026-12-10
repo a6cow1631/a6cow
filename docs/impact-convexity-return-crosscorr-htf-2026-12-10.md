@@ -60,6 +60,6 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - handoff sha256：`58bf4384172926b5592ed26198f9cd5e83621ef51a57a3c2aae70a4305750d88`
 - `lib/a6research/impact_convexity_return_crosscorr_htf_v1.py`／`impact_convexity_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/impact-convexity-return-crosscorr-htf-ba4d`
-- PR：（本提交後掛 #289，stack on #288）
+- PR：https://github.com/a6cow1631/a6cow/pull/289 （stack on #288）
 - 手交 ts_hk：`2026-12-11 06:18:08`
 - PAUSE：`IMPACT_CONVEXITY_RETURN_CROSSCORR_PAUSE`
