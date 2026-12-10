@@ -52,5 +52,5 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - `research/evidence/thick_edge_large_trade_share_htf_2026_12_10/`
 - `lib/a6research/large_trade_share_htf_v1.py`／`large_trade_share_htf_strats_v1.py`
 - 分支：`cursor/large-trade-share-htf-9f77`
-- PR：（push 後補）
+- PR：https://github.com/a6cow1631/a6cow/pull/223
 - 手交 ts_hk：`2026-12-11 02:21:24`
