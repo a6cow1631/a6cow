@@ -1,0 +1,99 @@
+{
+  "family": "pass-below-sleeve-stack-htf",
+  "ENABLE": false,
+  "AllowSend": false,
+  "cost_mult": 1.5,
+  "oil_mass": 0.0,
+  "cross_residual_iso_pause": true,
+  "no_cross_rank": true,
+  "no_fake_leverage": true,
+  "ultrashort_paused": true,
+  "n_frozen_sleeves": 10,
+  "sleeves": [
+    {
+      "sleeve_id": "overnight-inventory",
+      "cell_id": "XAUUSD-OVNINVHTF-H1-InvWith-RT48-Ready4-B0.10-I0.35-D0.50-TS48",
+      "session": "asia",
+      "priority": 10
+    },
+    {
+      "sleeve_id": "unfinished-auction",
+      "cell_id": "XAUUSD-UAHTF-H4-AucBoth-F18-W0.15-TS18",
+      "session": "asia",
+      "priority": 20
+    },
+    {
+      "sleeve_id": "bracketed-auction",
+      "cell_id": "XAUUSD-BRKAUCHTF-H1-BrkBreak-RT48-Ready4-B0.10-LB5-D0.50-TS48",
+      "session": "london",
+      "priority": 10
+    },
+    {
+      "sleeve_id": "holding-cost-wall",
+      "cell_id": "XAUUSD-HOLDINGCOSTWALLHTF-H1-HcwBoth-RT48-Hmin3-Look12-W10.00-E0.50-Fade6-TS48",
+      "session": "london",
+      "priority": 20
+    },
+    {
+      "sleeve_id": "one-time-framing",
+      "cell_id": "XAUUSD-OTFHTF-H1-OtfBoth-RT48-Ready4-Run3-B0.10-TS48",
+      "session": "london",
+      "priority": 30
+    },
+    {
+      "sleeve_id": "excess-reclaim",
+      "cell_id": "EURUSD-EXHTF-H1-ExShort-RT48-BIN0.05-EX2-D0.50-B0.10-TS48",
+      "session": "london",
+      "priority": 40
+    },
+    {
+      "sleeve_id": "acceptance-rejection",
+      "cell_id": "XAUUSD-ACCREJHTF-H1-ArAccept-RT48-Ready4-E0.35-A3-TS48",
+      "session": "london",
+      "priority": 50
+    },
+    {
+      "sleeve_id": "volume-imbalance",
+      "cell_id": "XAUUSD-VIHTF-H1-ImbBoth-F48-I0.15-TS48",
+      "session": "ny",
+      "priority": 10
+    },
+    {
+      "sleeve_id": "cross-beta-shock",
+      "cell_id": "XAUUSD-CBSHTF-H1-CbsFail-L24-M2-R48-TS48-REFUSTEC",
+      "session": "ny",
+      "priority": 20
+    },
+    {
+      "sleeve_id": "smt-divergence",
+      "cell_id": "XAUUSD-SMTHTF-H1-SmtBoth-SW5-E48-S48-TS48-REFXAGUSD",
+      "session": "ny",
+      "priority": 30
+    }
+  ],
+  "session_windows_utc": {
+    "asia": {
+      "lo": 0,
+      "hi": 7
+    },
+    "london": {
+      "lo": 7,
+      "hi": 13
+    },
+    "ny": {
+      "lo": 13,
+      "hi": 21
+    }
+  },
+  "schemes": [
+    "solo_sleeve",
+    "eqw_concurrent",
+    "session_order_token",
+    "naive_sum_ub",
+    "w33_plus_session_order"
+  ],
+  "target_daily_100x": 0.00611,
+  "w33_daily": 0.000846,
+  "ts_hk_declared": "2026-12-10 23:19:09",
+  "next_family_if_below": "regime-vol-budget-htf"
+}

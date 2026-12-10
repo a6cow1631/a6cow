@@ -1,0 +1,50 @@
+{
+  "sleeve_id": "klp-XAUUSD-KLHTF-H4-KyleFade-L12-F3-W4-TS18",
+  "family": "kyle-lambda-proxy-htf",
+  "cell_id": "XAUUSD-KLHTF-H4-KyleFade-L12-F3-W4-TS18",
+  "symbol": "XAUUSD",
+  "session_assigned": "london",
+  "priority": 44,
+  "n_is": 137,
+  "n_oos": 73,
+  "e_r_is": 0.12006339143460858,
+  "e_r_oos": 0.12506531831536805,
+  "day_rate_proxy_oos_1pct_risk": 0.0005339045752644365,
+  "t_cut": 1782100800,
+  "m5": {
+    "npz_path": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars\\XAUUSD_M5_d9213a8896ae.npz",
+    "bars_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+    "m5_n": 100000
+  },
+  "is_base": false,
+  "is_klp_passer": true,
+  "ENABLE": false,
+  "n_trades_persisted": 210,
+  "corr_pack": {
+    "cell_id": "XAUUSD-KLHTF-H4-KyleFade-L12-F3-W4-TS18",
+    "sleeve_id": "klp-XAUUSD-KLHTF-H4-KyleFade-L12-F3-W4-TS18",
+    "symbol": "XAUUSD",
+    "mode_name": "KyleFade",
+    "solo_oos_day_rate": 0.0005339045752644365,
+    "screen_proxy_oos": 0.0005339045752644365,
+    "n_is": 137,
+    "e_r_is": 0.12006339143460858,
+    "e_r_oos": 0.12506531831536805,
+    "corr": {
+      "n_days_union": 432,
+      "n_days_active_either": 337,
+      "rho_full": -0.049629433372585054,
+      "rho_active_either": -0.051653447201986474,
+      "rho_used": -0.049629433372585054,
+      "abs_rho_used": 0.049629433372585054,
+      "corr_max": 0.45,
+      "admitted_by_corr": true
+    },
+    "pos_ok": true,
+    "n_is_ok": true,
+    "e_is_ok": true,
+    "admitted": true,
+    "session_assigned": "london",
+    "priority": 44
+  }
+}
