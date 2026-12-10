@@ -1,0 +1,183 @@
+{
+  "status": "THICK_EDGE_CALENDAR_PAUSE",
+  "family": "holiday-calendar-htf",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "near_0p61_claim": false,
+  "edge_lift_pause": true,
+  "calendar_pause": true,
+  "calendar_series_prior_zeros": [
+    "turn-of-month-calendar-htf",
+    "weekday-seasonality-htf"
+  ],
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 4.144571355295613e-05,
+    "best_cell_id": "XAGUSD-HOL-H1-Post1-TS48",
+    "proxy_source": "closest_nonpass_proxy_not_admitted",
+    "gap_daily_to_100x": 0.0060685542864470435,
+    "gap_multiple_to_100x_vs_proxy": 147.42175912095504,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "closest_nonpass": [
+    {
+      "cell_id": "XAGUSD-HOL-H1-Post1-TS48",
+      "symbol": "XAGUSD",
+      "timeframe": "H1",
+      "offset_days": 1,
+      "offset_name": "Post1",
+      "n_is": 7,
+      "e_r_is": 0.6933289746104393,
+      "e_r_oos": 0.35490770404270966,
+      "net_cap": 0.35490770404270966,
+      "is_ratio": 1.9535472651419366,
+      "oos_keep": 0.5118893296535337,
+      "day_rate_proxy_oos_1pct_risk": 4.144571355295613e-05,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (7)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 93,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 6.593778659307068,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD-HOL-H4-Pre2-TS18",
+      "symbol": "XAGUSD",
+      "timeframe": "H4",
+      "offset_days": -2,
+      "offset_name": "Pre2",
+      "n_is": 5,
+      "e_r_is": 0.19976567227368042,
+      "e_r_oos": 0.35209968752381904,
+      "net_cap": 0.19976567227368042,
+      "is_ratio": 0.5673554375425753,
+      "oos_keep": 1.7625635251357896,
+      "day_rate_proxy_oos_1pct_risk": 4.1127802566052835e-05,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (5)",
+        "IS≪OOS is_ratio=0.567<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 95,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.03264456245742464,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 6.495592395904292,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-HOL-H1-Pre2-TS48",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "offset_days": -2,
+      "offset_name": "Pre2",
+      "n_is": 5,
+      "e_r_is": 0.031344327836077615,
+      "e_r_oos": 1.8313443278360917,
+      "net_cap": 0.031344327836077615,
+      "is_ratio": 0.017115474878017033,
+      "oos_keep": 58.426658163273714,
+      "day_rate_proxy_oos_1pct_risk": 0.00022422717728798328,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (5)",
+        "IS≪OOS is_ratio=0.017<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 95,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.582884525121983,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 4.623336719332616,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-HOL-H4-Pre1-TS18",
+      "symbol": "XAUUSD",
+      "timeframe": "H4",
+      "offset_days": -1,
+      "offset_name": "Pre1",
+      "n_is": 9,
+      "e_r_is": 0.3225734618131909,
+      "e_r_oos": -0.4857234242030321,
+      "net_cap": -0.4857234242030321,
+      "is_ratio": null,
+      "oos_keep": -1.5057761462234758,
+      "day_rate_proxy_oos_1pct_risk": -8.521463582509334e-05,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (9)",
+        "e_oos<=0 (-0.4857)",
+        "OOS_decay oos_keep=-1.506<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 91,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 2.005776146223476
+      },
+      "closeness_score": 2.09,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD-HOL-H4-Pre1-TS18",
+      "symbol": "XAGUSD",
+      "timeframe": "H4",
+      "offset_days": -1,
+      "offset_name": "Pre1",
+      "n_is": 9,
+      "e_r_is": 0.1468362451523082,
+      "e_r_oos": -0.13942320474422873,
+      "net_cap": -0.13942320474422873,
+      "is_ratio": null,
+      "oos_keep": -0.9495149143837738,
+      "day_rate_proxy_oos_1pct_risk": -2.4428465464595558e-05,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (9)",
+        "e_oos<=0 (-0.1394)",
+        "OOS_decay oos_keep=-0.950<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 91,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 1.4495149143837738
+      },
+      "closeness_score": 2.09,
+      "admitted": false
+    }
+  ],
+  "passers": [],
+  "next_shortest_step": "日曆系連續失敗（ToM 0／24 → weekday 0／24 → holiday 0／24）→ `THICK_EDGE_CALENDAR_PAUSE`；下一＝非日曆機制 `session-overlap-liquidity-htf`（London／NY session 重疊流動性溢價；中低頻；≠超短／日曆；oil_mass=0）。唔再開 ToM／星期／假日變體；唔假槓桿；唔放寬閘；唔問用戶。",
+  "next_family": "session-overlap-liquidity-htf",
+  "distance_zh": "厚邊族 holiday-calendar-htf：IS-stable 過閘 0／已掃 24（宣告 24）。日曆三連零 → CALENDAR_PAUSE；相對 W33 仍要 ≈7.22× 邊抬先到 0.61%/日；本族無密封過閘線。success_claim_3y_100x=false。ENABLE=false。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holiday_calendar_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holiday_calendar_2026_12_10\\thick_edge_holiday_calendar_summary.json",
+  "ts_hk": "2026-12-10 14:58:36",
+  "handoff_to": "session-overlap-liquidity-htf"
+}

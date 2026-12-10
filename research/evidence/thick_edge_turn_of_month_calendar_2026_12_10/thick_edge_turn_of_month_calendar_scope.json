@@ -1,0 +1,124 @@
+{
+  "seal": "THICK_EDGE_TURN_OF_MONTH_CALENDAR",
+  "title": "thick-edge candidate: turn-of-month calendar premium HTF",
+  "family": "turn-of-month-calendar-htf",
+  "symbols_candidate": [
+    "EURUSD",
+    "GBPUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "oil_excluded": [
+    "USOIL",
+    "UKOIL",
+    "XNGUSD"
+  ],
+  "oil_linked_fx_skipped": [
+    "USDCAD"
+  ],
+  "valid_symbols": [
+    "EURUSD",
+    "GBPUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "skipped_symbols": [],
+  "specs": [
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "time_stop_bars": 48,
+      "window_days": 2,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "time_stop_bars": 48,
+      "window_days": 3,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "time_stop_bars": 48,
+      "window_days": 4,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "time_stop_bars": 18,
+      "window_days": 2,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "time_stop_bars": 18,
+      "window_days": 3,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "time_stop_bars": 18,
+      "window_days": 4,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    }
+  ],
+  "declared_n": 24,
+  "n_books_built": 24,
+  "source_bars": "cached M5 resample H1/H4; force_fetch=false",
+  "cost_stress_mult": 1.5,
+  "oil_mass": 0.0,
+  "gate": {
+    "n_is_min": 100,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5
+  },
+  "hold_definition": "H1 TS=48 → 48h clock; H4 TS=18 → 72h clock; mid/low frequency over cost wall",
+  "mechanism": "UTC last-W + first-W calendar days → LONG classic ToM premium; ≠ overnight-gap; ≠ VRP; ≠ residual/carry",
+  "success_rule": "≥1 cell passes IS-stable under cost×1.5; then check day-rate proxy vs 0.61%/day",
+  "capability_targets": {
+    "daily_100x": 0.00611,
+    "daily_200x": 0.007033,
+    "w33_daily": 0.000846
+  },
+  "exhausted_context": "W33 Seal-B; ema-trend; xasset-leadlag; overnight-gap; ultrashort; pair-spread-zscore; fx-carry-swap-pinned; commodity-fx-residual; vol-risk-premium; E1–E3; GHI; JKL; atr-expansion; vol-regime-gate",
+  "ultrashort_hft": "paused",
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "no_post_hoc_grid": true,
+  "no_gate_relaxation": true,
+  "no_fake_leverage": true,
+  "independent_of_w33_failfade": true,
+  "next_family_if_fail": "weekday-seasonality-htf",
+  "cost_overlay": {
+    "n_symbols": 24,
+    "archived_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4",
+    "pinned_72ec1d04_present": false,
+    "note": "archived7_sha84905 overlay + wave32 live rows; pin 72ec1d04 ABSENT_ON_DISK"
+  },
+  "ts_hk_declared": "2026-12-10 14:50:23"
+}
