@@ -1,0 +1,109 @@
+{
+  "ledger_sha256": "524856c547bda6c720ab2351d243d735fec01a9abbd2afce5f931494e1a32cbd",
+  "claim_id": "G-DEMO-TWO-WEEK-PLAN-2026-12-09-V1",
+  "version": "0.1.0-gdemo-plan",
+  "tick_stamp_utc": "20261209T091734Z",
+  "tick_ts_hk": "2026-12-09 17:17:34",
+  "account": {
+    "login": 277892818,
+    "login_mask": "27*****18",
+    "name": "Standard",
+    "server": "Exness-MT5Trial5",
+    "company": "Exness Technologies Ltd",
+    "currency": "USD",
+    "balance": 4992.44,
+    "equity": 4992.44,
+    "trade_mode": 0,
+    "trade_mode_name": "demo"
+  },
+  "session": {
+    "clock_start_ts_hk": "2026-12-09 01:37:33",
+    "mode": "oneshot_allowed",
+    "counting_active": true
+  },
+  "magics_tracked": [
+    260120909,
+    261209001,
+    261209002,
+    261209003,
+    261209004,
+    261209005,
+    261209090
+  ],
+  "deals": [],
+  "trade_counts_closed": {
+    "EURUSD": 0,
+    "USTEC": 0,
+    "XAUUSD": 0,
+    "US30": 0,
+    "XAGUSD": 0,
+    "_unscoped": 0
+  },
+  "slippage": {
+    "n_known": 0,
+    "n_unknown": 0,
+    "adverse_med": null,
+    "adverse_p90": null,
+    "per_strategy": {
+      "EURUSD": {
+        "n_known": 0,
+        "adverse_med": null,
+        "adverse_p90": null
+      },
+      "USTEC": {
+        "n_known": 0,
+        "adverse_med": null,
+        "adverse_p90": null
+      },
+      "XAUUSD": {
+        "n_known": 0,
+        "adverse_med": null,
+        "adverse_p90": null
+      },
+      "US30": {
+        "n_known": 0,
+        "adverse_med": null,
+        "adverse_p90": null
+      },
+      "XAGUSD": {
+        "n_known": 0,
+        "adverse_med": null,
+        "adverse_p90": null
+      }
+    }
+  },
+  "sums": {
+    "commission": 0.0,
+    "fee": 0.0,
+    "profit": 0.0
+  },
+  "status_snapshot": {
+    "days_elapsed": 0.652801,
+    "days_ok": false,
+    "g_demo_pass_eligible": false,
+    "g_demo_pass": false,
+    "honest_state": "IN_PROGRESS"
+  },
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "ADAPT_ENABLE": false,
+    "real_money": false,
+    "portfolio_ea_enable_forbidden": true,
+    "min_days": 14,
+    "min_trades_per_strategy": 30,
+    "auto_enable": false,
+    "forbidden": [
+      "ENABLE_TRUE",
+      "ALLOW_SEND_TRUE",
+      "ADAPT_ENABLE_TRUE",
+      "CLAIM_TWO_WEEKS_DONE_WITHOUT_THRESHOLDS",
+      "SHORTEN_14D_OR_30_TRADES"
+    ],
+    "note": "G-DEMO plan/ledger only; NEVER ENABLE Portfolio; plan ≠ completed two weeks"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "note": "auto ledger tick — plan ≠ completed two weeks; never ENABLE",
+  "sha256_body": "524856c547bda6c720ab2351d243d735fec01a9abbd2afce5f931494e1a32cbd"
+}
