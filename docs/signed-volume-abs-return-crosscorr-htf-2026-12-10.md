@@ -57,5 +57,5 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - `research/evidence/thick_edge_signed_volume_abs_return_crosscorr_htf_2026_12_10/`
 - `lib/a6research/signed_volume_abs_return_crosscorr_htf_v1.py`／`signed_volume_abs_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/signed-volume-abs-return-crosscorr-htf-ba4d`
-- PR：（本票，stack on #241）
+- PR：https://github.com/a6cow1631/a6cow/pull/242
 - 手交 ts_hk：`2026-12-11 03:20:12`
