@@ -1,0 +1,20 @@
+{
+  "status": "THICK_EDGE_RVOLHTF_PASS_BELOW_0P61",
+  "family": "relative-volume-thrust-htf",
+  "n_pass": 2,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "n_stack_admitted": 2,
+  "primary_oos_day_rate": 0.002031197583645548,
+  "base_oos_day_rate": 0.00238972723766998,
+  "lift_vs_base_oos": -0.00035852965402443206,
+  "best_solo_passer_oos": 0.00047760880692578034,
+  "hit_0p61": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "next_family": "amihud-illiquidity-thrust-htf",
+  "distance_zh": "族 relative-volume-thrust-htf：IS-stable 過閘 2／24；袖疊加 session_order OOS≈0.2031%/日（ortho base≈0.2390%；抬升 -0.0359pp；准入疊加 2；最佳 solo≈0.0478%；eqw≈0.0613%；naive_ub≈0.5766%）；距 0.61% 差約 3.01×。success_claim=false。ENABLE=false。※ 下一＝`amihud-illiquidity-thrust-htf`。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_relative_volume_thrust_htf_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_relative_volume_thrust_htf_2026_12_10\\thick_edge_relative_volume_thrust_htf_summary.json",
+  "ts_hk": "2026-12-10 23:53:09"
+}
