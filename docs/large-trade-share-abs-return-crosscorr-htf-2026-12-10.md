@@ -61,6 +61,6 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - handoff sha256：`e813e13b354fb93a8d647d65e075cc6d78c8acddf43ac1b05f5534ecfd0fd7fd`
 - `lib/a6research/large_trade_share_abs_return_crosscorr_htf_v1.py`／`large_trade_share_abs_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/large-trade-share-abs-return-crosscorr-htf-ba4d`
-- PR：（開 PR 後填）
+- PR：https://github.com/a6cow1631/a6cow/pull/304 （stack on #303）
 - 手交 ts_hk：`2026-12-11 07:01:07`
 - PAUSE：`LARGE_TRADE_SHARE_ABS_RETURN_CROSSCORR_PAUSE`
