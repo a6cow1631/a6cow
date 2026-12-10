@@ -1,0 +1,542 @@
+{
+  "claim_id": "EQUITY_RISK_SCALE_PATH_2026_12_10",
+  "ENABLE": false,
+  "AllowSend": false,
+  "edge_lift_pause": true,
+  "fake_leverage_used": false,
+  "success_claim": false,
+  "w33_sealed": {
+    "daily_rate": 0.000846,
+    "daily_rate_pct": 0.0846,
+    "approx_monthly_pct": 1.7917108743977783,
+    "seed_usd": 10000.0,
+    "p50_3y_usd": 18946.0,
+    "source": "final-evolution-form-lock / product lock; wave33 best_c15_p50≈18946"
+  },
+  "now_at_10k": {
+    "equity_usd": 10000.0,
+    "expected_daily_pnl_usd": 8.46,
+    "gap_to_daily_500_usd": 491.54,
+    "gap_to_daily_1000_usd": 991.54,
+    "capital_multiple_to_daily_500": 59.1
+  },
+  "capital_requirements_w33": [
+    {
+      "daily_profit_usd": 500.0,
+      "required_equity_usd": 591016.55,
+      "daily_rate": 0.000846,
+      "daily_rate_pct": 0.0846,
+      "fake_leverage_used": false
+    },
+    {
+      "daily_profit_usd": 1000.0,
+      "required_equity_usd": 1182033.1,
+      "daily_rate": 0.000846,
+      "daily_rate_pct": 0.0846,
+      "fake_leverage_used": false
+    }
+  ],
+  "compound_path_from_10k_w33": [
+    {
+      "daily_profit_usd": 500.0,
+      "start_equity_usd": 10000.0,
+      "required_equity_usd": 591016.55,
+      "trading_days": 4823.9,
+      "calendar_years_approx_252td": 19.142295246225675,
+      "assumes_constant_sealed_rate": true,
+      "fake_leverage_used": false,
+      "note": "Constant W33 sealed equity day-rate; scale does not inflate rate here."
+    },
+    {
+      "daily_profit_usd": 1000.0,
+      "start_equity_usd": 10000.0,
+      "required_equity_usd": 1182033.1,
+      "trading_days": 5643.5,
+      "calendar_years_approx_252td": 22.39495172720762,
+      "assumes_constant_sealed_rate": true,
+      "fake_leverage_used": false,
+      "note": "Constant W33 sealed equity day-rate; scale does not inflate rate here."
+    }
+  ],
+  "equity_checkpoint_daily_pnl_w33": [
+    {
+      "equity_usd": 10000.0,
+      "expected_daily_pnl_usd": 8.46,
+      "hits_daily_500": false,
+      "hits_daily_1000": false,
+      "daily_rate": 0.000846
+    },
+    {
+      "equity_usd": 50000.0,
+      "expected_daily_pnl_usd": 42.3,
+      "hits_daily_500": false,
+      "hits_daily_1000": false,
+      "daily_rate": 0.000846
+    },
+    {
+      "equity_usd": 100000.0,
+      "expected_daily_pnl_usd": 84.6,
+      "hits_daily_500": false,
+      "hits_daily_1000": false,
+      "daily_rate": 0.000846
+    },
+    {
+      "equity_usd": 350000.0,
+      "expected_daily_pnl_usd": 296.1,
+      "hits_daily_500": false,
+      "hits_daily_1000": false,
+      "daily_rate": 0.000846
+    },
+    {
+      "equity_usd": 525000.0,
+      "expected_daily_pnl_usd": 444.15,
+      "hits_daily_500": false,
+      "hits_daily_1000": false,
+      "daily_rate": 0.000846
+    },
+    {
+      "equity_usd": 591000.0,
+      "expected_daily_pnl_usd": 499.99,
+      "hits_daily_500": false,
+      "hits_daily_1000": false,
+      "daily_rate": 0.000846
+    },
+    {
+      "equity_usd": 700000.0,
+      "expected_daily_pnl_usd": 592.2,
+      "hits_daily_500": true,
+      "hits_daily_1000": false,
+      "daily_rate": 0.000846
+    },
+    {
+      "equity_usd": 1000000.0,
+      "expected_daily_pnl_usd": 846.0,
+      "hits_daily_500": true,
+      "hits_daily_1000": false,
+      "daily_rate": 0.000846
+    },
+    {
+      "equity_usd": 1182000.0,
+      "expected_daily_pnl_usd": 999.97,
+      "hits_daily_500": true,
+      "hits_daily_1000": false,
+      "daily_rate": 0.000846
+    }
+  ],
+  "rate_band_capital_table": [
+    {
+      "band": "1pct_per_month_lock",
+      "monthly_pct": 0.01,
+      "daily_rate": 0.000476,
+      "daily_profit_usd": 500.0,
+      "required_equity_usd": 1050420.17,
+      "source": "final_form_lock_table",
+      "fake_leverage_used": false
+    },
+    {
+      "band": "1pct_per_month_lock",
+      "monthly_pct": 0.01,
+      "daily_rate": 0.000476,
+      "daily_profit_usd": 1000.0,
+      "required_equity_usd": 2100840.34,
+      "source": "final_form_lock_table",
+      "fake_leverage_used": false
+    },
+    {
+      "band": "2pct_per_month_lock",
+      "monthly_pct": 0.02,
+      "daily_rate": 0.000952,
+      "daily_profit_usd": 500.0,
+      "required_equity_usd": 525210.08,
+      "source": "final_form_lock_table",
+      "fake_leverage_used": false
+    },
+    {
+      "band": "2pct_per_month_lock",
+      "monthly_pct": 0.02,
+      "daily_rate": 0.000952,
+      "daily_profit_usd": 1000.0,
+      "required_equity_usd": 1050420.17,
+      "source": "final_form_lock_table",
+      "fake_leverage_used": false
+    },
+    {
+      "band": "3pct_per_month_lock",
+      "monthly_pct": 0.03,
+      "daily_rate": 0.001429,
+      "daily_profit_usd": 500.0,
+      "required_equity_usd": 349895.03,
+      "source": "final_form_lock_table",
+      "fake_leverage_used": false
+    },
+    {
+      "band": "3pct_per_month_lock",
+      "monthly_pct": 0.03,
+      "daily_rate": 0.001429,
+      "daily_profit_usd": 1000.0,
+      "required_equity_usd": 699790.06,
+      "source": "final_form_lock_table",
+      "fake_leverage_used": false
+    },
+    {
+      "band": "w33_sealed_smooth",
+      "monthly_pct": null,
+      "daily_rate": 0.000846,
+      "daily_profit_usd": 500.0,
+      "required_equity_usd": 591016.55,
+      "source": "wave33_is_stable / product lock; cost×1.5 oil_mass=0",
+      "fake_leverage_used": false
+    },
+    {
+      "band": "w33_sealed_smooth",
+      "monthly_pct": null,
+      "daily_rate": 0.000846,
+      "daily_profit_usd": 1000.0,
+      "required_equity_usd": 1182033.1,
+      "source": "wave33_is_stable / product lock; cost×1.5 oil_mass=0",
+      "fake_leverage_used": false
+    }
+  ],
+  "risk_budget_ladder_prod8": [
+    {
+      "equity_usd": 10000.0,
+      "profile": "prod_mdd8",
+      "target_scale": 1.0,
+      "scale_factor": 1.0,
+      "effective_risk": 0.01,
+      "risk_budget_money": 100.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 50000.0,
+      "profile": "prod_mdd8",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 1500.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 100000.0,
+      "profile": "prod_mdd8",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 3000.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 350000.0,
+      "profile": "prod_mdd8",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 10500.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 525000.0,
+      "profile": "prod_mdd8",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 15750.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 591000.0,
+      "profile": "prod_mdd8",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 17730.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 700000.0,
+      "profile": "prod_mdd8",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 21000.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 1000000.0,
+      "profile": "prod_mdd8",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 30000.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 1182000.0,
+      "profile": "prod_mdd8",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 35460.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    }
+  ],
+  "risk_budget_ladder_research40": [
+    {
+      "equity_usd": 10000.0,
+      "profile": "research_mdd40",
+      "target_scale": 1.0,
+      "scale_factor": 1.0,
+      "effective_risk": 0.01,
+      "risk_budget_money": 100.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 50000.0,
+      "profile": "research_mdd40",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 1500.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 100000.0,
+      "profile": "research_mdd40",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 3000.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 350000.0,
+      "profile": "research_mdd40",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 10500.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 525000.0,
+      "profile": "research_mdd40",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 15750.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 591000.0,
+      "profile": "research_mdd40",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 17730.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 700000.0,
+      "profile": "research_mdd40",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 21000.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 1000000.0,
+      "profile": "research_mdd40",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 30000.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    },
+    {
+      "equity_usd": 1182000.0,
+      "profile": "research_mdd40",
+      "target_scale": 3.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 35460.0,
+      "mdd_pct": 0.0,
+      "note": "risk_budget = base_risk × scale × equity; NOT broker leverage"
+    }
+  ],
+  "mdd_degrade_demo_prod8": [
+    {
+      "phase": "flat_mdd0",
+      "mdd_pct": 0.0,
+      "scale": 2.0,
+      "event": "RISK_SCALE_UP",
+      "detail": "SCALE_UP_EQUITY_GROWTH"
+    },
+    {
+      "phase": "mdd_path",
+      "mdd_pct": 0.059,
+      "scale": 1.75,
+      "event": "RISK_SCALE_DOWN",
+      "detail": "SCALE_DOWN",
+      "hard_stop": false,
+      "block_new_entries": true
+    },
+    {
+      "phase": "mdd_path",
+      "mdd_pct": 0.06,
+      "scale": 1.75,
+      "event": "RISK_SCALE_DOWN",
+      "detail": "SCALE_DOWN_MDD_DEGRADE",
+      "hard_stop": false,
+      "block_new_entries": true
+    },
+    {
+      "phase": "mdd_path",
+      "mdd_pct": 0.07,
+      "scale": 1.125,
+      "event": "RISK_SCALE_DOWN",
+      "detail": "SCALE_DOWN_MDD_DEGRADE",
+      "hard_stop": false,
+      "block_new_entries": true
+    },
+    {
+      "phase": "mdd_path",
+      "mdd_pct": 0.079999,
+      "scale": 0.500063,
+      "event": "RISK_SCALE_DOWN",
+      "detail": "SCALE_DOWN_MDD_DEGRADE",
+      "hard_stop": false,
+      "block_new_entries": true
+    },
+    {
+      "phase": "mdd_path",
+      "mdd_pct": 0.08,
+      "scale": 0.5,
+      "event": "RISK_SCALE_HARD_STOP",
+      "detail": "HARD_STOP_MDD_8PCT_SCALE_FLOOR",
+      "hard_stop": true,
+      "block_new_entries": true
+    },
+    {
+      "phase": "mdd_path",
+      "mdd_pct": 0.09,
+      "scale": 0.5,
+      "event": "RISK_SCALE_HARD_STOP",
+      "detail": "HARD_STOP_MDD_8PCT_SCALE_FLOOR",
+      "hard_stop": true,
+      "block_new_entries": true
+    }
+  ],
+  "mdd_degrade_demo_research40": [
+    {
+      "phase": "flat_mdd0",
+      "mdd_pct": 0.0,
+      "scale": 2.0,
+      "event": "RISK_SCALE_UP",
+      "detail": "SCALE_UP_EQUITY_GROWTH"
+    },
+    {
+      "phase": "mdd_path",
+      "mdd_pct": 0.299,
+      "scale": 1.25,
+      "event": "RISK_SCALE_DOWN",
+      "detail": "SCALE_DOWN",
+      "hard_stop": false,
+      "block_new_entries": true
+    },
+    {
+      "phase": "mdd_path",
+      "mdd_pct": 0.3,
+      "scale": 1.25,
+      "event": "RISK_SCALE_DOWN",
+      "detail": "SCALE_DOWN_MDD_DEGRADE",
+      "hard_stop": false,
+      "block_new_entries": true
+    },
+    {
+      "phase": "mdd_path",
+      "mdd_pct": 0.35,
+      "scale": 0.875,
+      "event": "RISK_SCALE_DOWN",
+      "detail": "SCALE_DOWN_MDD_DEGRADE",
+      "hard_stop": false,
+      "block_new_entries": true
+    },
+    {
+      "phase": "mdd_path",
+      "mdd_pct": 0.399999,
+      "scale": 0.500005,
+      "event": "RISK_SCALE_DOWN",
+      "detail": "SCALE_DOWN_MDD_DEGRADE",
+      "hard_stop": false,
+      "block_new_entries": true
+    },
+    {
+      "phase": "mdd_path",
+      "mdd_pct": 0.4,
+      "scale": 0.5,
+      "event": "RISK_SCALE_HARD_STOP",
+      "detail": "HARD_STOP_MDD_40PCT_SCALE_FLOOR",
+      "hard_stop": true,
+      "block_new_entries": true
+    },
+    {
+      "phase": "mdd_path",
+      "mdd_pct": 0.41,
+      "scale": 0.5,
+      "event": "RISK_SCALE_HARD_STOP",
+      "detail": "HARD_STOP_MDD_40PCT_SCALE_FLOOR",
+      "hard_stop": true,
+      "block_new_entries": true
+    }
+  ],
+  "red_lines": {
+    "prod_mdd_hard": 0.08,
+    "research_mdd_hard": 0.4,
+    "research_does_not_rewrite_prod_events": true,
+    "ultrashort_paused": true,
+    "is_gates_unchanged": true
+  },
+  "expectation_not_guarantee": true,
+  "generated_at_hk": "2026-12-10 12:55:19 HKT",
+  "profiles": {
+    "prod": {
+      "name": "prod_mdd8",
+      "mdd_hard": 0.08,
+      "mdd_degrade_start": 0.06,
+      "max_scale": 3.0,
+      "base_risk": 0.01
+    },
+    "research_40": {
+      "name": "research_mdd40",
+      "mdd_hard": 0.4,
+      "mdd_degrade_start": 0.3,
+      "max_scale": 3.0,
+      "base_risk": 0.01,
+      "note": "RESEARCH_ONLY explosive track; does NOT rewrite production 8% EVENTS."
+    }
+  },
+  "unit_tests": {
+    "ran": true,
+    "errors": 0,
+    "failures": 0,
+    "tests_run": 10
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "claim_id": "PRODUCT_CORE_FREEZE_PAPER_EQUITY_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\product_core_freeze_paper_equity_2026_12_10\\product_core_freeze_paper_equity_summary.json",
+  "sha256": "60a77e8a222f4f1e7d578853baff13c90805d86682ee37ad837c4850e9177d00",
+  "product_core_symbols": [
+    "EURUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "product_core_cells": [
+    "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+    "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+    "XAGUSD-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5"
+  ],
+  "now_daily_pnl_at_10k": 8.46,
+  "gap_to_daily_500": 491.54,
+  "gap_to_daily_1000": 991.54,
+  "equity_for_daily_500": 591016.55,
+  "equity_for_daily_1000": 1182033.1,
+  "days_10k_to_daily_500": 4824,
+  "mdd_prod_hard_at_8": true,
+  "mdd_research40_hard_at_8": false,
+  "mdd_research40_hard_at_40": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "success_claim": false,
+  "edge_lift_pause": true,
+  "no_new_edge_families": true,
+  "unit_tests_run": 15,
+  "unit_tests_ok": true
+}

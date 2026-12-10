@@ -1,0 +1,133 @@
+{
+  "claim_id": "PRODUCT_CORE_FREEZE_2026_12_10",
+  "frozen_at_hk": "2026-12-10",
+  "status": "PRODUCT_CORE_FROZEN",
+  "timeframe": "M5",
+  "oil_mass": 0,
+  "cost_multiplier_main": 1.5,
+  "ENABLE": false,
+  "AllowSend": false,
+  "RESEARCH_PRODUCT": true,
+  "edge_lift_pause": true,
+  "seal_c_paused": true,
+  "no_new_edge_families": true,
+  "success_claim_daily_profit": false,
+  "success_claim_100k": false,
+  "production_mdd_hard": 0.08,
+  "research_mdd_hard_sim_only": 0.4,
+  "gates": {
+    "n_is_min": 100,
+    "e_is_min": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5
+  },
+  "deliverable_core": [
+    {
+      "symbol": "EURUSD",
+      "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+      "family": "failfade-champion",
+      "role": "product_line",
+      "e_is": 0.157,
+      "e_oos": 0.139,
+      "oos_keep": 0.89,
+      "source": "wave33_is_stable / product-line-stable-lock"
+    },
+    {
+      "symbol": "XAUUSD",
+      "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+      "family": "failfade-champion",
+      "role": "product_line",
+      "e_is": 0.107,
+      "e_oos": 0.119,
+      "oos_keep": 1.11,
+      "source": "wave33_is_stable / product-line-stable-lock"
+    },
+    {
+      "symbol": "XAGUSD",
+      "cell_id": "XAGUSD-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+      "family": "failfade-ukfix",
+      "role": "product_line",
+      "e_is": 0.166,
+      "e_oos": 0.085,
+      "oos_keep": 0.51,
+      "source": "wave33_is_stable / product-line-stable-lock"
+    }
+  ],
+  "portfolio": {
+    "slots": "equal_weight_daily_3",
+    "oil_mass": 0,
+    "honest_ceiling_p50_c15_usd": 18946,
+    "sealed_smooth_daily_rate": 0.000846
+  },
+  "system_modules": [
+    {
+      "name": "EquityRiskScale",
+      "role": "risk_fraction_x_equity_x_scale",
+      "prod_mdd_hard": 0.08,
+      "prod_mdd_degrade": 0.06,
+      "research_mdd_hard": 0.4,
+      "research_mdd_degrade": 0.3,
+      "seed_equity": 10000,
+      "base_risk": 0.01,
+      "scale_range": [
+        0.5,
+        3.0
+      ],
+      "ENABLE": false
+    },
+    {
+      "name": "OrderGate_DryRun",
+      "role": "paper_validate_fill_reject",
+      "AllowSend": false
+    }
+  ],
+  "excluded_from_product_claim": [
+    {
+      "symbol": "USTEC",
+      "reason": "wave33 oos_keep≈0.006"
+    },
+    {
+      "symbol": "US30",
+      "reason": "wave33 oos_keep≈0.39 < 0.50"
+    },
+    {
+      "item": "oil_oos_tilt",
+      "reason": "oil_mass>0 / OOS premium fake leverage"
+    },
+    {
+      "item": "wave34_donchian",
+      "reason": "fold/seal fail; median below product baseline"
+    },
+    {
+      "item": "ultrashort_m1_hft",
+      "reason": "EDGE_LIFT_PAUSE; infeasible under measured edge"
+    },
+    {
+      "item": "new_edge_families",
+      "reason": "no new sleeves while EDGE_LIFT_PAUSE; seal C paused"
+    }
+  ],
+  "exhausted_edge_families_not_in_core": [
+    "seal_b_hold_period_lift",
+    "ema-trend-vol-regime",
+    "xasset-leadlag-htf",
+    "overnight-gap-continuation-htf",
+    "wave39-46_ultrashort"
+  ],
+  "upstream_docs": [
+    "docs/product-line-stable-lock-2026-12-09.md",
+    "docs/final-evolution-form-lock-2026-12-10.md",
+    "docs/equity-risk-scale-path-2026-12-10.md",
+    "docs/overnight-gap-continuation-sleeve-2026-12-10.md"
+  ],
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "production_mdd_8pct_unchanged": true,
+    "research_40pct_does_not_rewrite_prod_events": true,
+    "no_fake_leverage": true,
+    "no_new_edge_families": true,
+    "expectation_not_guarantee": true
+  },
+  "note": "Freeze = deliverable core list only. RESEARCH_PRODUCT≠ENABLE. Paper equity path next; live send forbidden."
+}
