@@ -1,0 +1,155 @@
+{
+  "family": "smt-divergence-htf",
+  "status": "THICK_EDGE_SMTHTF_PASS_BELOW_0P61",
+  "n_pass": 1,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-SMTHTF-H1-SmtBoth-SW5-E48-S48-TS48-REFGBPUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\EURUSD-SMTHTF-H1-SmtBoth-SW5-E48-S48-TS48-REFGBPUSD_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SMTHTF-H1-SmtLong-SW5-E48-S48-TS48-REFGBPUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\EURUSD-SMTHTF-H1-SmtLong-SW5-E48-S48-TS48-REFGBPUSD_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SMTHTF-H1-SmtShort-SW5-E48-S48-TS48-REFGBPUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\EURUSD-SMTHTF-H1-SmtShort-SW5-E48-S48-TS48-REFGBPUSD_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SMTHTF-H4-SmtBoth-SW5-E18-S18-TS18-REFGBPUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\EURUSD-SMTHTF-H4-SmtBoth-SW5-E18-S18-TS18-REFGBPUSD_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SMTHTF-H4-SmtLong-SW5-E18-S18-TS18-REFGBPUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\EURUSD-SMTHTF-H4-SmtLong-SW5-E18-S18-TS18-REFGBPUSD_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SMTHTF-H4-SmtShort-SW5-E18-S18-TS18-REFGBPUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\EURUSD-SMTHTF-H4-SmtShort-SW5-E18-S18-TS18-REFGBPUSD_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-SMTHTF-H1-SmtBoth-SW5-E48-S48-TS48-REFEURUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\GBPUSD-SMTHTF-H1-SmtBoth-SW5-E48-S48-TS48-REFEURUSD_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-SMTHTF-H1-SmtLong-SW5-E48-S48-TS48-REFEURUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\GBPUSD-SMTHTF-H1-SmtLong-SW5-E48-S48-TS48-REFEURUSD_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-SMTHTF-H1-SmtShort-SW5-E48-S48-TS48-REFEURUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\GBPUSD-SMTHTF-H1-SmtShort-SW5-E48-S48-TS48-REFEURUSD_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-SMTHTF-H4-SmtBoth-SW5-E18-S18-TS18-REFEURUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\GBPUSD-SMTHTF-H4-SmtBoth-SW5-E18-S18-TS18-REFEURUSD_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-SMTHTF-H4-SmtLong-SW5-E18-S18-TS18-REFEURUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\GBPUSD-SMTHTF-H4-SmtLong-SW5-E18-S18-TS18-REFEURUSD_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-SMTHTF-H4-SmtShort-SW5-E18-S18-TS18-REFEURUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\GBPUSD-SMTHTF-H4-SmtShort-SW5-E18-S18-TS18-REFEURUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SMTHTF-H1-SmtBoth-SW5-E48-S48-TS48-REFXAGUSD",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\XAUUSD-SMTHTF-H1-SmtBoth-SW5-E48-S48-TS48-REFXAGUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SMTHTF-H1-SmtLong-SW5-E48-S48-TS48-REFXAGUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\XAUUSD-SMTHTF-H1-SmtLong-SW5-E48-S48-TS48-REFXAGUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SMTHTF-H1-SmtShort-SW5-E48-S48-TS48-REFXAGUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\XAUUSD-SMTHTF-H1-SmtShort-SW5-E48-S48-TS48-REFXAGUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SMTHTF-H4-SmtBoth-SW5-E18-S18-TS18-REFXAGUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\XAUUSD-SMTHTF-H4-SmtBoth-SW5-E18-S18-TS18-REFXAGUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SMTHTF-H4-SmtLong-SW5-E18-S18-TS18-REFXAGUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\XAUUSD-SMTHTF-H4-SmtLong-SW5-E18-S18-TS18-REFXAGUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SMTHTF-H4-SmtShort-SW5-E18-S18-TS18-REFXAGUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\XAUUSD-SMTHTF-H4-SmtShort-SW5-E18-S18-TS18-REFXAGUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-SMTHTF-H1-SmtBoth-SW5-E48-S48-TS48-REFXAUUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\XAGUSD-SMTHTF-H1-SmtBoth-SW5-E48-S48-TS48-REFXAUUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-SMTHTF-H1-SmtLong-SW5-E48-S48-TS48-REFXAUUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\XAGUSD-SMTHTF-H1-SmtLong-SW5-E48-S48-TS48-REFXAUUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-SMTHTF-H1-SmtShort-SW5-E48-S48-TS48-REFXAUUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\XAGUSD-SMTHTF-H1-SmtShort-SW5-E48-S48-TS48-REFXAUUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-SMTHTF-H4-SmtBoth-SW5-E18-S18-TS18-REFXAUUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\XAGUSD-SMTHTF-H4-SmtBoth-SW5-E18-S18-TS18-REFXAUUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-SMTHTF-H4-SmtLong-SW5-E18-S18-TS18-REFXAUUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\XAGUSD-SMTHTF-H4-SmtLong-SW5-E18-S18-TS18-REFXAUUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-SMTHTF-H4-SmtShort-SW5-E18-S18-TS18-REFXAUUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\lines\\XAGUSD-SMTHTF-H4-SmtShort-SW5-E18-S18-TS18-REFXAUUSD_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\thick_edge_smt_divergence_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_smt_divergence_htf_2026_12_10\\thick_edge_smt_divergence_htf_scope.json"
+}
