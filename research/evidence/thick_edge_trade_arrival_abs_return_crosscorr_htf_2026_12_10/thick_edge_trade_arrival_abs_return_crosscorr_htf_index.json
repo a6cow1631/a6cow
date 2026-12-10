@@ -1,0 +1,156 @@
+{
+  "family": "trade-arrival-abs-return-crosscorr-htf",
+  "status": "THICK_EDGE_TAARCHTF_FAMILY_EXHAUSTED",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "primary_oos_day_rate": 0.0025653811269791466,
+  "cells": [
+    {
+      "cell_id": "EURUSD-TAARCHTF-H1-TaarcFade-L24-F6-W24-Rf1.0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\EURUSD-TAARCHTF-H1-TaarcFade-L24-F6-W24-Rf1.0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TAARCHTF-H1-TaarcWith-L24-F6-W24-Rf1.0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\EURUSD-TAARCHTF-H1-TaarcWith-L24-F6-W24-Rf1.0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TAARCHTF-H1-TaarcBoth-L24-F6-W24-Rf1.0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\EURUSD-TAARCHTF-H1-TaarcBoth-L24-F6-W24-Rf1.0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TAARCHTF-H4-TaarcFade-L12-F3-W24-Rf1.0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\EURUSD-TAARCHTF-H4-TaarcFade-L12-F3-W24-Rf1.0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TAARCHTF-H4-TaarcWith-L12-F3-W24-Rf1.0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\EURUSD-TAARCHTF-H4-TaarcWith-L12-F3-W24-Rf1.0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TAARCHTF-H4-TaarcBoth-L12-F3-W24-Rf1.0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\EURUSD-TAARCHTF-H4-TaarcBoth-L12-F3-W24-Rf1.0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-TAARCHTF-H1-TaarcFade-L24-F6-W24-Rf1.0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\GBPUSD-TAARCHTF-H1-TaarcFade-L24-F6-W24-Rf1.0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-TAARCHTF-H1-TaarcWith-L24-F6-W24-Rf1.0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\GBPUSD-TAARCHTF-H1-TaarcWith-L24-F6-W24-Rf1.0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-TAARCHTF-H1-TaarcBoth-L24-F6-W24-Rf1.0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\GBPUSD-TAARCHTF-H1-TaarcBoth-L24-F6-W24-Rf1.0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-TAARCHTF-H4-TaarcFade-L12-F3-W24-Rf1.0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\GBPUSD-TAARCHTF-H4-TaarcFade-L12-F3-W24-Rf1.0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-TAARCHTF-H4-TaarcWith-L12-F3-W24-Rf1.0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\GBPUSD-TAARCHTF-H4-TaarcWith-L12-F3-W24-Rf1.0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-TAARCHTF-H4-TaarcBoth-L12-F3-W24-Rf1.0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\GBPUSD-TAARCHTF-H4-TaarcBoth-L12-F3-W24-Rf1.0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TAARCHTF-H1-TaarcFade-L24-F6-W24-Rf1.0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\XAUUSD-TAARCHTF-H1-TaarcFade-L24-F6-W24-Rf1.0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TAARCHTF-H1-TaarcWith-L24-F6-W24-Rf1.0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\XAUUSD-TAARCHTF-H1-TaarcWith-L24-F6-W24-Rf1.0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TAARCHTF-H1-TaarcBoth-L24-F6-W24-Rf1.0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\XAUUSD-TAARCHTF-H1-TaarcBoth-L24-F6-W24-Rf1.0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TAARCHTF-H4-TaarcFade-L12-F3-W24-Rf1.0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\XAUUSD-TAARCHTF-H4-TaarcFade-L12-F3-W24-Rf1.0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TAARCHTF-H4-TaarcWith-L12-F3-W24-Rf1.0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\XAUUSD-TAARCHTF-H4-TaarcWith-L12-F3-W24-Rf1.0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TAARCHTF-H4-TaarcBoth-L12-F3-W24-Rf1.0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\XAUUSD-TAARCHTF-H4-TaarcBoth-L12-F3-W24-Rf1.0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-TAARCHTF-H1-TaarcFade-L24-F6-W24-Rf1.0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\XAGUSD-TAARCHTF-H1-TaarcFade-L24-F6-W24-Rf1.0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-TAARCHTF-H1-TaarcWith-L24-F6-W24-Rf1.0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\XAGUSD-TAARCHTF-H1-TaarcWith-L24-F6-W24-Rf1.0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-TAARCHTF-H1-TaarcBoth-L24-F6-W24-Rf1.0-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\XAGUSD-TAARCHTF-H1-TaarcBoth-L24-F6-W24-Rf1.0-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-TAARCHTF-H4-TaarcFade-L12-F3-W24-Rf1.0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\XAGUSD-TAARCHTF-H4-TaarcFade-L12-F3-W24-Rf1.0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-TAARCHTF-H4-TaarcWith-L12-F3-W24-Rf1.0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\XAGUSD-TAARCHTF-H4-TaarcWith-L12-F3-W24-Rf1.0-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-TAARCHTF-H4-TaarcBoth-L12-F3-W24-Rf1.0-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\lines\\XAGUSD-TAARCHTF-H4-TaarcBoth-L12-F3-W24-Rf1.0-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\thick_edge_trade_arrival_abs_return_crosscorr_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_arrival_abs_return_crosscorr_htf_2026_12_10\\thick_edge_trade_arrival_abs_return_crosscorr_htf_scope.json"
+}
