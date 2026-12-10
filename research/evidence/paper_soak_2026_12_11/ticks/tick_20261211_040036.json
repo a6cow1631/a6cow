@@ -1,0 +1,84 @@
+{
+  "ts_hk": "2026-12-11 04:00:36",
+  "tz": "Asia/Hong_Kong",
+  "module": "paper_soak",
+  "claim_id": "PAPER-SOAK-REARM-2026-12-11-V1",
+  "version": "0.1.0-skeleton",
+  "verdict": "WARN",
+  "checks": {
+    "health_not_fail": true,
+    "watchdog_not_fail": true,
+    "ENABLE_false": true,
+    "AllowSend_false": true,
+    "no_live_positions": true,
+    "no_pending_orders": true,
+    "no_forbidden_events": true,
+    "dryrun_or_ea_heartbeat_seen": false,
+    "mt5_up": true,
+    "ea_ex5_present": true
+  },
+  "soft_fail": [
+    "dryrun_or_ea_heartbeat_seen"
+  ],
+  "dryrun_tag_counts_24h": {
+    "PORT_EA_DRYRUN_INIT": 0,
+    "PORT_EA_DRYRUN_DEINIT": 0,
+    "PORT_EA_PAPER_FILL": 0,
+    "PORT_EA_EXEC_REJECT": 0,
+    "PORT_EA_SIGNAL": 0,
+    "PORT_EA_MDD_OK": 0,
+    "RISK_SCALE_INIT": 0,
+    "RISK_SCALE_UP": 0,
+    "RISK_SCALE_DOWN": 0,
+    "RISK_SCALE_FREEZE": 0,
+    "RISK_SCALE_HARD_STOP": 0,
+    "ADAPT_PROPOSE": 6662,
+    "ADAPT_REJECT": 0
+  },
+  "forbidden_tag_counts_24h": {
+    "ORDER_SEND": 0,
+    "ORDER_SEND_OK": 0,
+    "BROKER_FILL": 0,
+    "LIVE_FILL": 0,
+    "ENABLE_TRUE": 0,
+    "ALLOW_SEND_TRUE": 0
+  },
+  "snapshot": {
+    "path": "C:\\Users\\USER\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\a6cow\\snapshot.json",
+    "positions": 0,
+    "orders": 0,
+    "flags": {
+      "ENABLE": false,
+      "AllowSend": false,
+      "console_trade": false
+    },
+    "note": "Seed snapshot for WinForms v1 build verify. Live account fields filled when A6ConsoleBridge.mq5 runs. NOT ENABLE."
+  },
+  "health_verdict": "PASS",
+  "watchdog_verdict": "PASS",
+  "session": {
+    "started_ts_hk": null,
+    "planned_end_ts_hk": null,
+    "soak_hours": null,
+    "mode": null,
+    "elapsed_sec": null,
+    "remaining_sec": null
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "ADAPT_ENABLE": false,
+  "g_11_14_pass": true,
+  "g_port_pass": false,
+  "mdd_8pct_binding": 0.08,
+  "bars_11_14_immutable": true,
+  "auto_enable": false,
+  "forbidden": [
+    "ENABLE_TRUE",
+    "ALLOW_SEND_TRUE",
+    "ADAPT_ENABLE_TRUE",
+    "ORDER_SEND",
+    "AUTO_APPLY_LIVE_KNOBS"
+  ],
+  "note": "paper soak tick — monitor only; NEVER ENABLE; NEVER OrderSend",
+  "paper_fill_is_not_broker": true
+}

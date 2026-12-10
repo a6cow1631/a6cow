@@ -1,0 +1,92 @@
+{
+  "ts_hk": "2026-12-11 04:04:56",
+  "tz": "Asia/Hong_Kong",
+  "module": "health",
+  "version": "0.1.0-skeleton",
+  "verdict": "PASS",
+  "checks": {
+    "mt5_terminal_running": true,
+    "ea_ex5_present": true,
+    "ea_mq5_present": true,
+    "ea_chart_mounted": true,
+    "events_authority_present": true,
+    "events_mirror_present": true,
+    "events_heartbeat_fresh": true,
+    "mdd_proxy_below_hard": true,
+    "ENABLE_false": true,
+    "AllowSend_false": true
+  },
+  "soft_fail": [],
+  "mt5_processes": [
+    {
+      "name": "terminal64.exe",
+      "pid": 11304,
+      "create_time": 1796807852.518292
+    }
+  ],
+  "ea": {
+    "ex5": "C:\\Users\\USER\\AppData\\Roaming\\MetaQuotes\\Terminal\\53785E099C927DB68A545C249CDBCE06\\MQL5\\Experts\\A6PortSkel\\A6PortfolioSkeleton.ex5",
+    "ex5_exists": true,
+    "mq5_exists": true,
+    "mounts": [
+      {
+        "chart": "C:\\Users\\USER\\AppData\\Roaming\\MetaQuotes\\Terminal\\53785E099C927DB68A545C249CDBCE06\\MQL5\\Profiles\\Charts\\A6COW_DRY\\chart02.chr",
+        "name": "A6PortfolioSkeleton",
+        "path": "Experts\\A6PortSkel\\A6PortfolioSkeleton.ex5",
+        "expertmode": 1
+      },
+      {
+        "chart": "C:\\Users\\USER\\AppData\\Roaming\\MetaQuotes\\Terminal\\53785E099C927DB68A545C249CDBCE06\\MQL5\\Profiles\\Charts\\_bak_multi5_20261209\\A6COW_DRY\\chart02.chr",
+        "name": "A6PortfolioSkeleton",
+        "path": "Experts\\A6PortSkel\\A6PortfolioSkeleton.ex5",
+        "expertmode": 1
+      }
+    ]
+  },
+  "events": {
+    "authority": "C:\\workspace\\loop\\EVENTS.jsonl",
+    "mirror": "C:\\Users\\USER\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\a6cow\\EVENTS.jsonl",
+    "heartbeat": {
+      "ts_hk": "2026-12-11 03:24:55",
+      "tag": "ADAPT_PROPOSE",
+      "event": "ADAPT_PROPOSE",
+      "actor": "A6PortfolioSkeleton",
+      "age_sec": 2401.571939
+    },
+    "heartbeat_max_age_sec": 21600
+  },
+  "mdd_proxy": {
+    "peak_equity": 0.0,
+    "equity": 0.0,
+    "mdd_pct_proxy": 0.0,
+    "hard_stop": 0.08,
+    "updated_ts_hk": "2026-12-11 04:04:56",
+    "ENABLE": false,
+    "AllowSend": false,
+    "note": "proxy only; ENABLE=false skeleton",
+    "tier": "OK",
+    "binding_unchanged": true,
+    "latched_for_trading": false
+  },
+  "snapshot_flags": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "console_trade": false
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "ADAPT_ENABLE": false,
+  "g_11_14_pass": true,
+  "g_port_pass": false,
+  "mdd_8pct_binding": 0.08,
+  "bars_11_14_immutable": true,
+  "auto_enable": false,
+  "forbidden": [
+    "ENABLE_TRUE",
+    "ALLOW_SEND_TRUE",
+    "ADAPT_ENABLE_TRUE",
+    "ORDER_SEND",
+    "AUTO_APPLY_LIVE_KNOBS"
+  ],
+  "note": "autonomy skeleton monitor-only; NEVER ENABLE"
+}

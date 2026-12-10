@@ -1,0 +1,11 @@
+{
+    "bak_ticks":  "C:\\Users\\USER\\AppData\\Local\\Temp\\a6autonomy_restore_bak\\paper_soak_2026_12_10\\ticks",
+    "tz":  "Asia/Hong_Kong",
+    "retired_at_hk":  "2026-12-11 04:00:08",
+    "wall_clock_ge_24h":  true,
+    "not_a_24h_PASS":  true,
+    "reason":  "FAIL at 24h check 2026-12-11: continuous verifiable ticks only ~1.5min; live lib/a6autonomy missing during soak",
+    "continuous_ticks_approx":  "1.5min (02:52:46-\u003e02:54:16 HKT 2026-12-10)",
+    "claim_id":  "PAPER-SOAK-REARM-2026-12-10-V1",
+    "status":  "retired_incomplete"
+}

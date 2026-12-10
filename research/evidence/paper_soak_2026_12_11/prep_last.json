@@ -1,0 +1,32 @@
+{
+  "claim_id": "PAPER-SOAK-REARM-2026-12-11-V1",
+  "ENABLE": false,
+  "AllowSend": false,
+  "ADAPT_ENABLE": false,
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\paper_soak_2026_12_11",
+  "note": "paper soak prep — never open live positions; never ENABLE",
+  "tick": {
+    "verdict": "WARN",
+    "health_verdict": "PASS",
+    "tick_path": "C:\\workspace\\a6cow\\research\\evidence\\paper_soak_2026_12_11\\ticks\\tick_20261211_040036.json",
+    "positions": 0
+  },
+  "verdict": "WARN",
+  "session": {
+    "claim_id": "PAPER-SOAK-REARM-2026-12-11-V1",
+    "mode": "prep_24h",
+    "started_ts_hk": "2026-12-11 04:00:36",
+    "planned_end_ts_hk": "2026-12-12 04:00:36",
+    "soak_hours": 24.0,
+    "tick_minutes": 15,
+    "tz": "Asia/Hong_Kong",
+    "ENABLE": false,
+    "AllowSend": false,
+    "ADAPT_ENABLE": false,
+    "open_positions_forbidden": true,
+    "order_send_forbidden": true,
+    "note": "prep session ready; install_paper_soak_scheduler.ps1 to arm ticks; ENABLE=false",
+    "version": "0.1.0-skeleton"
+  },
+  "start_session_requested": true
+}

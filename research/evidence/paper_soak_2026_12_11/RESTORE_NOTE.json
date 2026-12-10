@@ -1,0 +1,17 @@
+{
+    "AllowSend":  false,
+    "claim_id":  "PAPER-SOAK-REARM-2026-12-11-V1",
+    "scheduler_start_hk":  "2026-12-11 04:01:46",
+    "retired_evidence":  "paper_soak_2026_12_10 (retired_incomplete; continuous ticks ~1.5min; NOT 24h PASS)",
+    "restored_at_hk":  "2026-12-11 04:00:47",
+    "session_start_hk":  "2026-12-11 04:00:36",
+    "planned_end_hk":  "2026-12-12 04:00:36",
+    "source":  "Temp a6autonomy_restore_bak + PR#37 branch cursor/paper-soak-restore-rearm-83bb; heartbeat tag .get fix",
+    "host":  "DESKTOP-PKSLKH3",
+    "scheduler_end_hk":  "2026-12-12 05:01:46",
+    "tz":  "Asia/Hong_Kong",
+    "new_evidence":  "C:\\workspace\\a6cow\\research\\evidence\\paper_soak_2026_12_11",
+    "note":  "New window only — prior wall-clock soak NOT claimed PASS; ENABLE=false",
+    "scheduler_duration_h":  25,
+    "ENABLE":  false
+}

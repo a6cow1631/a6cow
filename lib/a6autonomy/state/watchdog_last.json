@@ -1,0 +1,46 @@
+{
+  "ts_hk": "2026-12-11 04:04:56",
+  "tz": "Asia/Hong_Kong",
+  "module": "watchdog",
+  "version": "0.1.0-skeleton",
+  "verdict": "PASS",
+  "checks": {
+    "mt5_terminal_running": true,
+    "ea_ex5_present": true,
+    "events_authority_present": true,
+    "python_available": true,
+    "scripts_dir_present": true,
+    "ENABLE_false": true,
+    "AllowSend_false": true
+  },
+  "missing": [],
+  "mt5_processes": [
+    {
+      "name": "terminal64.exe",
+      "pid": 11304,
+      "create_time": 1796807852.518292
+    }
+  ],
+  "python_error": null,
+  "scheduler_hint": "C:\\workspace\\a6cow\\lib\\a6autonomy\\scripts\\install_task_scheduler.ps1",
+  "readme_hint": "C:\\workspace\\a6cow\\lib\\a6autonomy\\scripts\\README_TASK_SCHEDULER.md",
+  "workspace": "C:\\workspace\\a6cow",
+  "auto_restart_trading": false,
+  "auto_enable": false,
+  "ENABLE": false,
+  "AllowSend": false,
+  "ADAPT_ENABLE": false,
+  "g_11_14_pass": true,
+  "g_port_pass": false,
+  "mdd_8pct_binding": 0.08,
+  "bars_11_14_immutable": true,
+  "forbidden": [
+    "ENABLE_TRUE",
+    "ALLOW_SEND_TRUE",
+    "ADAPT_ENABLE_TRUE",
+    "ORDER_SEND",
+    "AUTO_APPLY_LIVE_KNOBS"
+  ],
+  "note": "Watchdog observes processes only. Never ENABLE. Never OrderSend.",
+  "alerted": false
+}
