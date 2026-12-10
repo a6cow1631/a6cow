@@ -1,0 +1,175 @@
+{
+  "status": "THICK_EDGE_WR7_ZERO_BAR_PATTERN_PAUSE",
+  "family": "wr7-break-htf",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "near_0p61_claim": false,
+  "edge_lift_pause": true,
+  "calendar_pause": true,
+  "session_range_pause": true,
+  "bar_pattern_pause": true,
+  "bar_pattern_pause_status": "BAR_PATTERN_PAUSE",
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 0.00018367338034208067,
+    "best_cell_id": "XAUUSD-WR7-H4-BreakBoth-N7-TS18",
+    "proxy_source": "closest_nonpass_proxy_not_admitted",
+    "gap_daily_to_100x": 0.00592632661965792,
+    "gap_multiple_to_100x_vs_proxy": 33.265571682845334,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "closest_nonpass": [
+    {
+      "cell_id": "XAUUSD-WR7-H4-BreakBoth-N7-TS18",
+      "symbol": "XAUUSD",
+      "timeframe": "H4",
+      "mode_name": "BreakBoth",
+      "n_is": 57,
+      "e_r_is": 0.2576969812678617,
+      "e_r_oos": 0.11217195728034214,
+      "net_cap": 0.11217195728034214,
+      "is_ratio": 2.297338724542542,
+      "oos_keep": 0.43528626811404364,
+      "day_rate_proxy_oos_1pct_risk": 0.00018367338034208067,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (57)",
+        "OOS_decay oos_keep=0.435<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 43,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.06471373188595636
+      },
+      "closeness_score": 6.940572536228087,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-WR7-H4-BreakShort-N7-TS18",
+      "symbol": "XAUUSD",
+      "timeframe": "H4",
+      "mode_name": "BreakShort",
+      "n_is": 21,
+      "e_r_is": 0.06641302347863479,
+      "e_r_oos": 0.15421732194097226,
+      "net_cap": 0.06641302347863479,
+      "is_ratio": 0.43064568002325204,
+      "oos_keep": 2.322094581201898,
+      "day_rate_proxy_oos_1pct_risk": 0.00010822268206384015,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (21)",
+        "IS≪OOS is_ratio=0.431<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 79,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.16935431997674794,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 6.427742800038754,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-WR7-H4-BreakLong-N7-TS18",
+      "symbol": "XAUUSD",
+      "timeframe": "H4",
+      "mode_name": "BreakLong",
+      "n_is": 36,
+      "e_r_is": 0.36927928997824405,
+      "e_r_oos": 0.08063793378486957,
+      "net_cap": 0.08063793378486957,
+      "is_ratio": 4.579473613044553,
+      "oos_keep": 0.21836570848481734,
+      "day_rate_proxy_oos_1pct_risk": 7.545069827824052e-05,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (36)",
+        "OOS_decay oos_keep=0.218<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 64,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.28163429151518266
+      },
+      "closeness_score": 6.296731416969634,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD-WR7-H4-BreakLong-N7-TS18",
+      "symbol": "XAGUSD",
+      "timeframe": "H4",
+      "mode_name": "BreakLong",
+      "n_is": 34,
+      "e_r_is": 0.40526495337805973,
+      "e_r_oos": 0.07963121206919081,
+      "net_cap": 0.07963121206919081,
+      "is_ratio": 5.089272696564367,
+      "oos_keep": 0.1964917306700962,
+      "day_rate_proxy_oos_1pct_risk": 6.511053030965634e-05,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (34)",
+        "OOS_decay oos_keep=0.196<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 66,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.3035082693299038
+      },
+      "closeness_score": 6.232983461340193,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-WR7-H1-BreakBoth-N7-TS48",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakBoth",
+      "n_is": 188,
+      "e_r_is": 0.12282199514347164,
+      "e_r_oos": 0.013683537246609302,
+      "net_cap": 0.013683537246609302,
+      "is_ratio": 8.975895116148143,
+      "oos_keep": 0.11140950145472883,
+      "day_rate_proxy_oos_1pct_risk": 8.240791962063875e-05,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "OOS_decay oos_keep=0.111<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.38859049854527117
+      },
+      "closeness_score": 5.178936911129768,
+      "admitted": false
+    }
+  ],
+  "passers": [],
+  "next_shortest_step": "本族 IS-stable 0 → `FAMILY_EXHAUSTED`；bar-range 系（VCB／inside／NR7／outside／WR7）再零 → `BAR_PATTERN_PAUSE`；下一最短非 bar＝`return-autocorr-fade-htf`（報酬自相關消退 mean-revert；≠ bar-range／session-range／日曆／超短；中低頻；oil_mass=0）。日曆系維持 `THICK_EDGE_CALENDAR_PAUSE`；session-range 維持 `SESSION_RANGE_PAUSE`；唔假槓桿；唔放寬閘；唔問用戶。",
+  "next_family": "return-autocorr-fade-htf",
+  "distance_zh": "厚邊族 wr7-break-htf：IS-stable 過閘 0／已掃 24（宣告 24）。相對 W33 仍要 ≈7.22× 邊抬先到 0.61%/日；本族無密封過閘線；`BAR_PATTERN_PAUSE`。success_claim_3y_100x=false。ENABLE=false。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_wr7_break_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_wr7_break_2026_12_10\\thick_edge_wr7_break_summary.json",
+  "ts_hk": "2026-12-10 15:31:51",
+  "handoff_to": "return-autocorr-fade-htf"
+}
