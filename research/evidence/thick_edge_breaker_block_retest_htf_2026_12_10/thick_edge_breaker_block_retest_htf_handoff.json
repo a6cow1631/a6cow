@@ -1,0 +1,189 @@
+{
+  "status": "THICK_EDGE_BBRHTF_ZERO_FAMILY_EXHAUSTED",
+  "family": "breaker-block-retest-htf",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "near_0p61_claim": false,
+  "edge_lift_pause": true,
+  "calendar_pause": true,
+  "session_range_pause": true,
+  "bar_pattern_pause": true,
+  "meanrev_stat_pause": true,
+  "mq_exhausted": true,
+  "bo_retest_exhausted": true,
+  "failed_bo_fade_exhausted": true,
+  "lsr_exhausted": true,
+  "fvg_pass_below": true,
+  "ob_exhausted": true,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 0.0006779102502238433,
+    "best_cell_id": "XAUUSD-BBRHTF-H4-BrkShort-B18-R18-G0p5-TS18",
+    "proxy_source": "best_positive_oos_proxy_nonpass_not_admitted",
+    "gap_daily_to_100x": 0.005432089749776157,
+    "gap_multiple_to_100x_vs_proxy": 9.012992498612467,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "closest_nonpass": [
+    {
+      "cell_id": "GBPUSD-BBRHTF-H1-BrkShort-B48-R48-G0p5-TS48",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "mode_name": "BrkShort",
+      "break_max": 48,
+      "retest_max": 48,
+      "n_is": 83,
+      "e_r_is": 0.08081112821461782,
+      "e_r_oos": 0.0937386468139919,
+      "net_cap": 0.08081112821461782,
+      "is_ratio": 0.8620897672544122,
+      "oos_keep": 1.1599720098578656,
+      "day_rate_proxy_oos_1pct_risk": 0.0002639761910109184,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (83)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 17,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 7.766816278757354,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-BBRHTF-H4-BrkBoth-B18-R18-G0p5-TS18",
+      "symbol": "XAUUSD",
+      "timeframe": "H4",
+      "mode_name": "BrkBoth",
+      "break_max": 18,
+      "retest_max": 18,
+      "n_is": 25,
+      "e_r_is": 0.27489874573026357,
+      "e_r_oos": 0.2928478715842924,
+      "net_cap": 0.27489874573026357,
+      "is_ratio": 0.9387083615908666,
+      "oos_keep": 1.0652935894863662,
+      "day_rate_proxy_oos_1pct_risk": 0.0003938889500841359,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (25)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 75,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 7.25,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-BBRHTF-H4-BrkShort-B18-R18-G0p5-TS18",
+      "symbol": "GBPUSD",
+      "timeframe": "H4",
+      "mode_name": "BrkShort",
+      "break_max": 18,
+      "retest_max": 18,
+      "n_is": 28,
+      "e_r_is": 0.13219402948252512,
+      "e_r_oos": 0.0751548440473529,
+      "net_cap": 0.0751548440473529,
+      "is_ratio": 1.7589555424961494,
+      "oos_keep": 0.5685192012192026,
+      "day_rate_proxy_oos_1pct_risk": 7.362107171985589e-05,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (28)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 72,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 6.917038402438406,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-BBRHTF-H4-BrkLong-B18-R18-G0p5-TS18",
+      "symbol": "XAUUSD",
+      "timeframe": "H4",
+      "mode_name": "BrkLong",
+      "break_max": 18,
+      "retest_max": 18,
+      "n_is": 22,
+      "e_r_is": 0.1676684455545404,
+      "e_r_oos": 0.25858387054616844,
+      "net_cap": 0.1676684455545404,
+      "is_ratio": 0.6484103018506111,
+      "oos_keep": 1.5422333623416005,
+      "day_rate_proxy_oos_1pct_risk": 0.00013609677397166756,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (22)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 78,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 6.800683836417686,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-BBRHTF-H1-BrkBoth-B48-R48-G0p5-TS48",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "mode_name": "BrkBoth",
+      "break_max": 48,
+      "retest_max": 48,
+      "n_is": 92,
+      "e_r_is": 0.06563112363881946,
+      "e_r_oos": -0.14688340599757158,
+      "net_cap": -0.14688340599757158,
+      "is_ratio": null,
+      "oos_keep": -2.238014494554426,
+      "day_rate_proxy_oos_1pct_risk": -0.00037766807221890686,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (92)",
+        "e_oos<=0 (-0.1469)",
+        "OOS_decay oos_keep=-2.238<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 8,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 2.738014494554426
+      },
+      "closeness_score": 2.92,
+      "admitted": false
+    }
+  ],
+  "passers": [],
+  "next_shortest_step": "本族 IS-stable 0 → `FAMILY_EXHAUSTED`；下一最短非 meanrev／非 MQ／非 BO-retest／非 FBF／非 LSR／非 FVG／非 OB／非 breaker＝`displacement-leg-reclaim-htf`（displacement-leg 收復；≠ breaker／OB-mitigation／FVG／LSR／failed-BO-fade／BO-retest／Kaufman ER／meanrev-stat／bar-range／session-range／日曆／超短；中低頻；oil_mass=0）。日曆系維持 `THICK_EDGE_CALENDAR_PAUSE`；session-range 維持 `SESSION_RANGE_PAUSE`；bar-pattern 維持 `BAR_PATTERN_PAUSE`；meanrev-stat 維持 `MEANREV_STAT_PAUSE`；MQ／BO-retest／FBF／LSR／OB 維持 `FAMILY_EXHAUSTED`；FVG 維持 `PASS_BELOW_0P61`；唔假槓桿；唔放寬閘；唔問用戶。",
+  "next_family": "displacement-leg-reclaim-htf",
+  "distance_zh": "厚邊族 breaker-block-retest-htf：IS-stable 過閘 0／已掃 24（宣告 24）。近失代理≈0.0678%/日 ≪0.6110%/日；相對 W33 仍要 ≈7.22× 邊抬先到 0.61%/日；本族無密封過閘線。success_claim_3y_100x=false。ENABLE=false。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_breaker_block_retest_htf_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_breaker_block_retest_htf_2026_12_10\\thick_edge_breaker_block_retest_htf_summary.json",
+  "ts_hk": "2026-12-10 16:28:42",
+  "handoff_to": "displacement-leg-reclaim-htf"
+}
