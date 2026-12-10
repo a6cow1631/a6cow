@@ -1,0 +1,34 @@
+{
+  "sleeve_id": "one-time-framing",
+  "family": "one-time-framing-htf",
+  "cell_id": "XAUUSD-OTFHTF-H1-OtfBoth-RT48-Ready4-Run3-B0.10-TS48",
+  "symbol": "XAUUSD",
+  "ref_symbol": null,
+  "timeframe": "H1",
+  "session_assigned": "london",
+  "priority": 30,
+  "n_is": 192,
+  "n_oos": 105,
+  "n_full": 297,
+  "e_r_is": 0.09792240460342301,
+  "e_r_oos": 0.09117584901538593,
+  "tpd_oos": 0.6139353581289588,
+  "day_rate_proxy_oos_1pct_risk": 0.0005597607751797284,
+  "day_rate_proxy_is_1pct_risk": 0.0005496505283570407,
+  "span_days": 513.0833333333334,
+  "t_cut": 1782105600,
+  "entry_session_hist": {
+    "asia": 84,
+    "london": 136,
+    "ny": 66,
+    "other": 11
+  },
+  "prior_sealed_day_rate": 0.0005363621568360388,
+  "m5": {
+    "npz_path": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars\\XAUUSD_M5_d9213a8896ae.npz",
+    "bars_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+    "m5_n": 100000
+  },
+  "ENABLE": false,
+  "n_trades_persisted": 297
+}

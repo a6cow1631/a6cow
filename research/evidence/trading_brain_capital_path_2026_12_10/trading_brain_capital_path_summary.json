@@ -1,0 +1,694 @@
+{
+  "brain_version": "v1_north_star_2026_12_10",
+  "status": "CAPITAL_SCALE_DESIGN_COMPLETE",
+  "success_north_star": [
+    "small_to_large",
+    "large_stable_output"
+  ],
+  "success_north_star_zh": [
+    "細本可變成大本",
+    "大本要穩定輸出資金"
+  ],
+  "recommendation": "YES_MINIMAL_ORCHESTRATOR",
+  "recommendation_reason": "Sentences 1+2 need one control plane for stage, risk budget, frozen core, and dry-run reconcile; not a strategy marketplace.",
+  "EDGE_LIFT_PAUSE": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "success_claim": false,
+  "success_claim_capital_scale": false,
+  "success_claim_daily_profit": false,
+  "fake_leverage_used": false,
+  "sealed_daily_rate": 0.000846,
+  "stages": [
+    {
+      "stage_id": "S0",
+      "name": "seed_paper",
+      "target_equity": 10000.0,
+      "serves": "compounding",
+      "note": "sentence1 start; ~$8.46/day"
+    },
+    {
+      "stage_id": "S1",
+      "name": "small_compound",
+      "target_equity": 50000.0,
+      "serves": "compounding",
+      "note": "sentence1 climb; ~$42/day"
+    },
+    {
+      "stage_id": "S2",
+      "name": "hundred_k",
+      "target_equity": 100000.0,
+      "serves": "compounding",
+      "note": "sentence1 mid; ~$85/day"
+    },
+    {
+      "stage_id": "S3",
+      "name": "feasible_band_floor",
+      "target_equity": 350000.0,
+      "serves": "compounding",
+      "note": "sentence1 enters large-band floor"
+    },
+    {
+      "stage_id": "S4",
+      "name": "daily_500_boundary",
+      "target_equity": 591017.0,
+      "serves": "stable_output",
+      "note": "sentence2 needle ~$500/day"
+    },
+    {
+      "stage_id": "S5",
+      "name": "daily_1000_boundary",
+      "target_equity": 1182033.0,
+      "serves": "stable_output",
+      "note": "sentence2 needle ~$1000/day"
+    }
+  ],
+  "seed_tick": {
+    "success_north_star": [
+      "small_to_large",
+      "large_stable_output"
+    ],
+    "stage_id": "S0",
+    "stage_name": "seed_paper",
+    "serving": "compounding",
+    "equity": 10000.0,
+    "peak_equity": 10000.0,
+    "mdd_pct": 0.0,
+    "core_ok": true,
+    "core_symbols": [
+      "EURUSD",
+      "XAUUSD",
+      "XAGUSD"
+    ],
+    "regime_mode": "CORE_ONLY",
+    "session_mode": "SESSION_PAUSED",
+    "edge_lift_pause": true,
+    "alloc": [
+      {
+        "symbol": "EURUSD",
+        "weight": 0.333333,
+        "line_risk_money": 33.3333
+      },
+      {
+        "symbol": "XAUUSD",
+        "weight": 0.333333,
+        "line_risk_money": 33.3333
+      },
+      {
+        "symbol": "XAGUSD",
+        "weight": 0.333333,
+        "line_risk_money": 33.3333
+      }
+    ],
+    "risk": {
+      "equity": 10000.0,
+      "peak_equity": 10000.0,
+      "seed_equity": 10000.0,
+      "mdd_pct": 0.0,
+      "base_risk": 0.01,
+      "scale_factor": 1.0,
+      "target_scale": 1.0,
+      "effective_risk": 0.01,
+      "risk_budget_money": 100.0,
+      "min_scale": 0.5,
+      "max_scale": 3.0,
+      "freeze": false,
+      "hard_stop": false,
+      "block_new_entries": true,
+      "event": "RISK_SCALE_NONE",
+      "detail": "HOLD",
+      "profile": "prod_mdd8",
+      "model": "risk_fraction_x_equity_NOT_broker_leverage",
+      "ENABLE": false,
+      "AllowSend": false
+    },
+    "exec": {
+      "dry_run": true,
+      "allow_send": false,
+      "order_send": false,
+      "last_reconcile": "paper_intent_only",
+      "block_new_entries": true
+    },
+    "kpi": {
+      "sealed_daily_rate": 0.000846,
+      "expected_daily_pnl": 8.46,
+      "gap_to_500": 491.54,
+      "gap_to_1000": 991.54,
+      "hits_500": false,
+      "hits_1000": false,
+      "sentence1_progress": 0.0,
+      "sentence1_large_band": false,
+      "sentence2_ready": false,
+      "fake_leverage_used": false
+    },
+    "ENABLE": false,
+    "AllowSend": false,
+    "success_claim": false,
+    "success_claim_capital_scale": false,
+    "brain_version": "v1_north_star_2026_12_10",
+    "detail": "S0/compounding; s1=0.000; s2_ready=False; core_ok=True",
+    "core_errors": []
+  },
+  "stage_ladder": [
+    {
+      "success_north_star": [
+        "small_to_large",
+        "large_stable_output"
+      ],
+      "stage_id": "S0",
+      "stage_name": "seed_paper",
+      "serving": "compounding",
+      "equity": 10000.0,
+      "peak_equity": 10000.0,
+      "mdd_pct": 0.0,
+      "core_ok": true,
+      "core_symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "XAGUSD"
+      ],
+      "regime_mode": "CORE_ONLY",
+      "session_mode": "SESSION_PAUSED",
+      "edge_lift_pause": true,
+      "alloc": [
+        {
+          "symbol": "EURUSD",
+          "weight": 0.333333,
+          "line_risk_money": 33.3333
+        },
+        {
+          "symbol": "XAUUSD",
+          "weight": 0.333333,
+          "line_risk_money": 33.3333
+        },
+        {
+          "symbol": "XAGUSD",
+          "weight": 0.333333,
+          "line_risk_money": 33.3333
+        }
+      ],
+      "risk": {
+        "equity": 10000.0,
+        "peak_equity": 10000.0,
+        "seed_equity": 10000.0,
+        "mdd_pct": 0.0,
+        "base_risk": 0.01,
+        "scale_factor": 1.0,
+        "target_scale": 1.0,
+        "effective_risk": 0.01,
+        "risk_budget_money": 100.0,
+        "min_scale": 0.5,
+        "max_scale": 3.0,
+        "freeze": false,
+        "hard_stop": false,
+        "block_new_entries": true,
+        "event": "RISK_SCALE_NONE",
+        "detail": "HOLD",
+        "profile": "prod_mdd8",
+        "model": "risk_fraction_x_equity_NOT_broker_leverage",
+        "ENABLE": false,
+        "AllowSend": false
+      },
+      "exec": {
+        "dry_run": true,
+        "allow_send": false,
+        "order_send": false,
+        "last_reconcile": "paper_intent_only",
+        "block_new_entries": true
+      },
+      "kpi": {
+        "sealed_daily_rate": 0.000846,
+        "expected_daily_pnl": 8.46,
+        "gap_to_500": 491.54,
+        "gap_to_1000": 991.54,
+        "hits_500": false,
+        "hits_1000": false,
+        "sentence1_progress": 0.0,
+        "sentence1_large_band": false,
+        "sentence2_ready": false,
+        "fake_leverage_used": false
+      },
+      "ENABLE": false,
+      "AllowSend": false,
+      "success_claim": false,
+      "success_claim_capital_scale": false,
+      "brain_version": "v1_north_star_2026_12_10",
+      "detail": "S0/compounding; s1=0.000; s2_ready=False; core_ok=True",
+      "core_errors": []
+    },
+    {
+      "success_north_star": [
+        "small_to_large",
+        "large_stable_output"
+      ],
+      "stage_id": "S1",
+      "stage_name": "small_compound",
+      "serving": "compounding",
+      "equity": 50000.0,
+      "peak_equity": 50000.0,
+      "mdd_pct": 0.0,
+      "core_ok": true,
+      "core_symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "XAGUSD"
+      ],
+      "regime_mode": "CORE_ONLY",
+      "session_mode": "SESSION_PAUSED",
+      "edge_lift_pause": true,
+      "alloc": [
+        {
+          "symbol": "EURUSD",
+          "weight": 0.333333,
+          "line_risk_money": 500.0
+        },
+        {
+          "symbol": "XAUUSD",
+          "weight": 0.333333,
+          "line_risk_money": 500.0
+        },
+        {
+          "symbol": "XAGUSD",
+          "weight": 0.333333,
+          "line_risk_money": 500.0
+        }
+      ],
+      "risk": {
+        "equity": 50000.0,
+        "peak_equity": 50000.0,
+        "seed_equity": 10000.0,
+        "mdd_pct": 0.0,
+        "base_risk": 0.01,
+        "scale_factor": 3.0,
+        "target_scale": 3.0,
+        "effective_risk": 0.03,
+        "risk_budget_money": 1500.0,
+        "min_scale": 0.5,
+        "max_scale": 3.0,
+        "freeze": false,
+        "hard_stop": false,
+        "block_new_entries": true,
+        "event": "RISK_SCALE_UP",
+        "detail": "SCALE_UP_EQUITY_GROWTH",
+        "profile": "prod_mdd8",
+        "model": "risk_fraction_x_equity_NOT_broker_leverage",
+        "ENABLE": false,
+        "AllowSend": false
+      },
+      "exec": {
+        "dry_run": true,
+        "allow_send": false,
+        "order_send": false,
+        "last_reconcile": "paper_intent_only",
+        "block_new_entries": true
+      },
+      "kpi": {
+        "sealed_daily_rate": 0.000846,
+        "expected_daily_pnl": 42.3,
+        "gap_to_500": 457.7,
+        "gap_to_1000": 957.7,
+        "hits_500": false,
+        "hits_1000": false,
+        "sentence1_progress": 0.117647,
+        "sentence1_large_band": false,
+        "sentence2_ready": false,
+        "fake_leverage_used": false
+      },
+      "ENABLE": false,
+      "AllowSend": false,
+      "success_claim": false,
+      "success_claim_capital_scale": false,
+      "brain_version": "v1_north_star_2026_12_10",
+      "detail": "S1/compounding; s1=0.118; s2_ready=False; core_ok=True",
+      "core_errors": []
+    },
+    {
+      "success_north_star": [
+        "small_to_large",
+        "large_stable_output"
+      ],
+      "stage_id": "S2",
+      "stage_name": "hundred_k",
+      "serving": "compounding",
+      "equity": 100000.0,
+      "peak_equity": 100000.0,
+      "mdd_pct": 0.0,
+      "core_ok": true,
+      "core_symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "XAGUSD"
+      ],
+      "regime_mode": "CORE_ONLY",
+      "session_mode": "SESSION_PAUSED",
+      "edge_lift_pause": true,
+      "alloc": [
+        {
+          "symbol": "EURUSD",
+          "weight": 0.333333,
+          "line_risk_money": 1000.0
+        },
+        {
+          "symbol": "XAUUSD",
+          "weight": 0.333333,
+          "line_risk_money": 1000.0
+        },
+        {
+          "symbol": "XAGUSD",
+          "weight": 0.333333,
+          "line_risk_money": 1000.0
+        }
+      ],
+      "risk": {
+        "equity": 100000.0,
+        "peak_equity": 100000.0,
+        "seed_equity": 10000.0,
+        "mdd_pct": 0.0,
+        "base_risk": 0.01,
+        "scale_factor": 3.0,
+        "target_scale": 3.0,
+        "effective_risk": 0.03,
+        "risk_budget_money": 3000.0,
+        "min_scale": 0.5,
+        "max_scale": 3.0,
+        "freeze": false,
+        "hard_stop": false,
+        "block_new_entries": true,
+        "event": "RISK_SCALE_UP",
+        "detail": "SCALE_UP_EQUITY_GROWTH",
+        "profile": "prod_mdd8",
+        "model": "risk_fraction_x_equity_NOT_broker_leverage",
+        "ENABLE": false,
+        "AllowSend": false
+      },
+      "exec": {
+        "dry_run": true,
+        "allow_send": false,
+        "order_send": false,
+        "last_reconcile": "paper_intent_only",
+        "block_new_entries": true
+      },
+      "kpi": {
+        "sealed_daily_rate": 0.000846,
+        "expected_daily_pnl": 84.6,
+        "gap_to_500": 415.4,
+        "gap_to_1000": 915.4,
+        "hits_500": false,
+        "hits_1000": false,
+        "sentence1_progress": 0.264706,
+        "sentence1_large_band": false,
+        "sentence2_ready": false,
+        "fake_leverage_used": false
+      },
+      "ENABLE": false,
+      "AllowSend": false,
+      "success_claim": false,
+      "success_claim_capital_scale": false,
+      "brain_version": "v1_north_star_2026_12_10",
+      "detail": "S2/compounding; s1=0.265; s2_ready=False; core_ok=True",
+      "core_errors": []
+    },
+    {
+      "success_north_star": [
+        "small_to_large",
+        "large_stable_output"
+      ],
+      "stage_id": "S3",
+      "stage_name": "feasible_band_floor",
+      "serving": "compounding",
+      "equity": 350000.0,
+      "peak_equity": 350000.0,
+      "mdd_pct": 0.0,
+      "core_ok": true,
+      "core_symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "XAGUSD"
+      ],
+      "regime_mode": "CORE_ONLY",
+      "session_mode": "SESSION_PAUSED",
+      "edge_lift_pause": true,
+      "alloc": [
+        {
+          "symbol": "EURUSD",
+          "weight": 0.333333,
+          "line_risk_money": 3500.0
+        },
+        {
+          "symbol": "XAUUSD",
+          "weight": 0.333333,
+          "line_risk_money": 3500.0
+        },
+        {
+          "symbol": "XAGUSD",
+          "weight": 0.333333,
+          "line_risk_money": 3500.0
+        }
+      ],
+      "risk": {
+        "equity": 350000.0,
+        "peak_equity": 350000.0,
+        "seed_equity": 10000.0,
+        "mdd_pct": 0.0,
+        "base_risk": 0.01,
+        "scale_factor": 3.0,
+        "target_scale": 3.0,
+        "effective_risk": 0.03,
+        "risk_budget_money": 10500.0,
+        "min_scale": 0.5,
+        "max_scale": 3.0,
+        "freeze": false,
+        "hard_stop": false,
+        "block_new_entries": true,
+        "event": "RISK_SCALE_UP",
+        "detail": "SCALE_UP_EQUITY_GROWTH",
+        "profile": "prod_mdd8",
+        "model": "risk_fraction_x_equity_NOT_broker_leverage",
+        "ENABLE": false,
+        "AllowSend": false
+      },
+      "exec": {
+        "dry_run": true,
+        "allow_send": false,
+        "order_send": false,
+        "last_reconcile": "paper_intent_only",
+        "block_new_entries": true
+      },
+      "kpi": {
+        "sealed_daily_rate": 0.000846,
+        "expected_daily_pnl": 296.1,
+        "gap_to_500": 203.9,
+        "gap_to_1000": 703.9,
+        "hits_500": false,
+        "hits_1000": false,
+        "sentence1_progress": 1.0,
+        "sentence1_large_band": true,
+        "sentence2_ready": false,
+        "fake_leverage_used": false
+      },
+      "ENABLE": false,
+      "AllowSend": false,
+      "success_claim": false,
+      "success_claim_capital_scale": false,
+      "brain_version": "v1_north_star_2026_12_10",
+      "detail": "S3/compounding; s1=1.000; s2_ready=False; core_ok=True",
+      "core_errors": []
+    },
+    {
+      "success_north_star": [
+        "small_to_large",
+        "large_stable_output"
+      ],
+      "stage_id": "S4",
+      "stage_name": "daily_500_boundary",
+      "serving": "stable_output",
+      "equity": 591017.0,
+      "peak_equity": 591017.0,
+      "mdd_pct": 0.0,
+      "core_ok": true,
+      "core_symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "XAGUSD"
+      ],
+      "regime_mode": "CORE_ONLY",
+      "session_mode": "SESSION_PAUSED",
+      "edge_lift_pause": true,
+      "alloc": [
+        {
+          "symbol": "EURUSD",
+          "weight": 0.333333,
+          "line_risk_money": 5910.17
+        },
+        {
+          "symbol": "XAUUSD",
+          "weight": 0.333333,
+          "line_risk_money": 5910.17
+        },
+        {
+          "symbol": "XAGUSD",
+          "weight": 0.333333,
+          "line_risk_money": 5910.17
+        }
+      ],
+      "risk": {
+        "equity": 591017.0,
+        "peak_equity": 591017.0,
+        "seed_equity": 10000.0,
+        "mdd_pct": 0.0,
+        "base_risk": 0.01,
+        "scale_factor": 3.0,
+        "target_scale": 3.0,
+        "effective_risk": 0.03,
+        "risk_budget_money": 17730.51,
+        "min_scale": 0.5,
+        "max_scale": 3.0,
+        "freeze": false,
+        "hard_stop": false,
+        "block_new_entries": true,
+        "event": "RISK_SCALE_UP",
+        "detail": "SCALE_UP_EQUITY_GROWTH",
+        "profile": "prod_mdd8",
+        "model": "risk_fraction_x_equity_NOT_broker_leverage",
+        "ENABLE": false,
+        "AllowSend": false
+      },
+      "exec": {
+        "dry_run": true,
+        "allow_send": false,
+        "order_send": false,
+        "last_reconcile": "paper_intent_only",
+        "block_new_entries": true
+      },
+      "kpi": {
+        "sealed_daily_rate": 0.000846,
+        "expected_daily_pnl": 500.0004,
+        "gap_to_500": -0.0004,
+        "gap_to_1000": 499.9996,
+        "hits_500": true,
+        "hits_1000": false,
+        "sentence1_progress": 1.0,
+        "sentence1_large_band": true,
+        "sentence2_ready": true,
+        "fake_leverage_used": false
+      },
+      "ENABLE": false,
+      "AllowSend": false,
+      "success_claim": false,
+      "success_claim_capital_scale": false,
+      "brain_version": "v1_north_star_2026_12_10",
+      "detail": "S4/stable_output; s1=1.000; s2_ready=True; core_ok=True",
+      "core_errors": []
+    },
+    {
+      "success_north_star": [
+        "small_to_large",
+        "large_stable_output"
+      ],
+      "stage_id": "S5",
+      "stage_name": "daily_1000_boundary",
+      "serving": "stable_output",
+      "equity": 1182033.0,
+      "peak_equity": 1182033.0,
+      "mdd_pct": 0.0,
+      "core_ok": true,
+      "core_symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "XAGUSD"
+      ],
+      "regime_mode": "CORE_ONLY",
+      "session_mode": "SESSION_PAUSED",
+      "edge_lift_pause": true,
+      "alloc": [
+        {
+          "symbol": "EURUSD",
+          "weight": 0.333333,
+          "line_risk_money": 11820.33
+        },
+        {
+          "symbol": "XAUUSD",
+          "weight": 0.333333,
+          "line_risk_money": 11820.33
+        },
+        {
+          "symbol": "XAGUSD",
+          "weight": 0.333333,
+          "line_risk_money": 11820.33
+        }
+      ],
+      "risk": {
+        "equity": 1182033.0,
+        "peak_equity": 1182033.0,
+        "seed_equity": 10000.0,
+        "mdd_pct": 0.0,
+        "base_risk": 0.01,
+        "scale_factor": 3.0,
+        "target_scale": 3.0,
+        "effective_risk": 0.03,
+        "risk_budget_money": 35460.99,
+        "min_scale": 0.5,
+        "max_scale": 3.0,
+        "freeze": false,
+        "hard_stop": false,
+        "block_new_entries": true,
+        "event": "RISK_SCALE_UP",
+        "detail": "SCALE_UP_EQUITY_GROWTH",
+        "profile": "prod_mdd8",
+        "model": "risk_fraction_x_equity_NOT_broker_leverage",
+        "ENABLE": false,
+        "AllowSend": false
+      },
+      "exec": {
+        "dry_run": true,
+        "allow_send": false,
+        "order_send": false,
+        "last_reconcile": "paper_intent_only",
+        "block_new_entries": true
+      },
+      "kpi": {
+        "sealed_daily_rate": 0.000846,
+        "expected_daily_pnl": 999.9999,
+        "gap_to_500": -499.9999,
+        "gap_to_1000": 0.0001,
+        "hits_500": true,
+        "hits_1000": false,
+        "sentence1_progress": 1.0,
+        "sentence1_large_band": true,
+        "sentence2_ready": true,
+        "fake_leverage_used": false
+      },
+      "ENABLE": false,
+      "AllowSend": false,
+      "success_claim": false,
+      "success_claim_capital_scale": false,
+      "brain_version": "v1_north_star_2026_12_10",
+      "detail": "S5/stable_output; s1=1.000; s2_ready=True; core_ok=True",
+      "core_errors": []
+    }
+  ],
+  "service_map": {
+    "product_core_freeze": "compound engine for sentence1; edge source for sentence2",
+    "equity_risk_scale": "risk_budget follows equity (s1); MDD brake (s2)",
+    "stage_table": "measure s1 climb / s2 needles",
+    "trading_brain": "single truth source for both sentences"
+  },
+  "red_lines": {
+    "prod_mdd_hard": 0.08,
+    "research_mdd_hard_sim_only": 0.4,
+    "oil_mass": 0,
+    "no_new_edge_families": true,
+    "regime_shell_only": true,
+    "session_shell_paused": true
+  },
+  "aligned_layers": {
+    "research": "consume frozen core only; reject new-sleeve proposals while paused",
+    "portfolio": "equal-weight 3 symbols; session token reserved/paused",
+    "risk": "EquityRiskScale prod 8% / research 40% sim",
+    "execution": "DryRun only; AllowSend=false"
+  },
+  "expectation_not_guarantee": true,
+  "generated_at_hk": "2026-12-10 14:15:10 HKT",
+  "claim_id": "trading_brain_capital_path_v1",
+  "design_doc": "docs/capital-scale-trading-brain-design-2026-12-10.md (project store; AC-147)"
+}

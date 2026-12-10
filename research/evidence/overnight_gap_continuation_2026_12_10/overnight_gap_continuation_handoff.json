@@ -1,0 +1,156 @@
+{
+  "status": "OVERNIGHT_GAP_CONTINUATION_ZERO_EDGE_LIFT_PAUSE",
+  "family": "overnight-gap-continuation-htf",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "seal_c_candidate": false,
+  "edge_lift_pause": true,
+  "success_claim": false,
+  "ENABLE": false,
+  "closest_nonpass": [
+    {
+      "cell_id": "USTEC-OGC-H1-overnight-G0p25-TS48",
+      "symbol": "USTEC",
+      "timeframe": "H1",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.25,
+      "n_is": 4,
+      "e_r_is": 0.4055832366391451,
+      "e_r_oos": 0.4055832366391401,
+      "net_cap": 0.4055832366391401,
+      "is_ratio": 1.0000000000000122,
+      "oos_keep": 0.9999999999999877,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (4)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 96,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 7.04,
+      "admitted": false
+    },
+    {
+      "cell_id": "US30-OGC-H1-overnight-G0p25-TS48",
+      "symbol": "US30",
+      "timeframe": "H1",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.25,
+      "n_is": 6,
+      "e_r_is": 0.4241896843291986,
+      "e_r_oos": 1.9241896843291852,
+      "net_cap": 0.4241896843291986,
+      "is_ratio": 0.2204510749557835,
+      "oos_keep": 4.536153884486945,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (6)",
+        "IS≪OOS is_ratio=0.220<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 94,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.37954892504421645,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 5.927418458259639,
+      "admitted": false
+    },
+    {
+      "cell_id": "US30-OGC-H1-overnight-G0p5-TS48",
+      "symbol": "US30",
+      "timeframe": "H1",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.5,
+      "n_is": 3,
+      "e_r_is": 0.9241896843291881,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_ratio": null,
+      "oos_keep": 0.0,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (3)",
+        "e_oos<=0 (0.0000)",
+        "OOS_decay oos_keep=0.000<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 97,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 0.5
+      },
+      "closeness_score": 2.03,
+      "admitted": false
+    },
+    {
+      "cell_id": "USTEC-OGC-H1-overnight-G0p5-TS48",
+      "symbol": "USTEC",
+      "timeframe": "H1",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.5,
+      "n_is": 3,
+      "e_r_is": 0.9055832366391446,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_ratio": null,
+      "oos_keep": 0.0,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (3)",
+        "e_oos<=0 (0.0000)",
+        "OOS_decay oos_keep=0.000<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 97,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 0.5
+      },
+      "closeness_score": 2.03,
+      "admitted": false
+    },
+    {
+      "cell_id": "USTEC-OGC-H4-weekend-G0p5-TS18",
+      "symbol": "USTEC",
+      "timeframe": "H4",
+      "gap_kind": "weekend",
+      "min_gap_atr": 0.5,
+      "n_is": 16,
+      "e_r_is": -0.30522012009913063,
+      "e_r_oos": 0.5734404179477416,
+      "net_cap": -0.30522012009913063,
+      "is_ratio": -0.5322612612335006,
+      "oos_keep": null,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (16)",
+        "e_is<=0 (-0.3052)",
+        "IS≪OOS is_ratio=-0.532<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 84,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 1.1322612612335006,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.2728978979441656,
+      "admitted": false
+    }
+  ],
+  "passers": [],
+  "next_shortest_step": "全零 → EDGE_LIFT_PAUSE 維持；唔放寬閘；唔開超短；唔扭已耗盡 knobs。下一最短步＝停攻邊族掃網，改推本金／EquityRiskScale 紙倉對照＋產品核凍穩（封印 A 幾何已鎖；邊抬暫停）；封印 C 仍唔開。仍唔散開問用戶。",
+  "distance_zh": "異質族 overnight-gap-continuation-htf：IS-stable 過閘 0／已掃 24（宣告 24）。0 線過閘。EDGE_LIFT_PAUSE 維持；形態鎖不解散；產品 M5 核保留；封印 C 不開。 success_claim=false。ENABLE=false。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\overnight_gap_continuation_summary.json",
+  "ts_hk": "2026-12-10 13:00:32"
+}

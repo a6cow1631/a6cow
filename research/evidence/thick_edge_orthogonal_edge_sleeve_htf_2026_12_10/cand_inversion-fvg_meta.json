@@ -1,0 +1,69 @@
+{
+  "sleeve_id": "inversion-fvg",
+  "family": "inversion-fvg-htf",
+  "cell_id": "XAGUSD-IFVGHTF-H1-InvBoth-I48-R24-G0p15-TS48",
+  "symbol": "XAGUSD",
+  "peer": null,
+  "timeframe": "H1",
+  "session_assigned": "ny",
+  "priority": 40,
+  "n_is": 104,
+  "n_oos": 59,
+  "n_full": 163,
+  "e_r_is": 0.006873759843305639,
+  "e_r_oos": 0.009809859376142323,
+  "tpd_oos": 0.3444976076555024,
+  "day_rate_proxy_oos_1pct_risk": 3.37947308651793e-05,
+  "day_rate_proxy_is_1pct_risk": 2.0870454021033428e-05,
+  "span_days": 513.7916666666666,
+  "t_cut": 1782085200,
+  "entry_session_hist": {
+    "asia": 86,
+    "london": 26,
+    "ny": 40,
+    "other": 11
+  },
+  "prior_sealed_day_rate": 0.00013859978489822415,
+  "m5": {
+    "npz_path": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars\\XAGUSD_M5_ca2670432792.npz",
+    "bars_sha256": "6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27",
+    "m5_n": 100000
+  },
+  "is_base": false,
+  "is_orthogonal_candidate": true,
+  "ENABLE": false,
+  "n_trades_persisted": 163,
+  "corr_pack": {
+    "sleeve_id": "inversion-fvg",
+    "cell_id": "XAGUSD-IFVGHTF-H1-InvBoth-I48-R24-G0p15-TS48",
+    "family": "inversion-fvg-htf",
+    "session_assigned": "ny",
+    "priority": 40,
+    "solo_oos_day_rate": 3.37947308651793e-05,
+    "sealed_oos_day_rate": 0.00013859978489822415,
+    "n_is": 104,
+    "n_oos": 59,
+    "e_r_is": 0.006873759843305639,
+    "e_r_oos": 0.009809859376142323,
+    "entry_session_hist": {
+      "asia": 86,
+      "london": 26,
+      "ny": 40,
+      "other": 11
+    },
+    "corr": {
+      "n_days_union": 428,
+      "n_days_active_either": 326,
+      "rho_full": 0.012353477069162979,
+      "rho_active_either": 0.012244274956605312,
+      "rho_used": 0.012353477069162979,
+      "abs_rho_used": 0.012353477069162979,
+      "corr_max": 0.45,
+      "admitted_by_corr": true
+    },
+    "pos_ok": true,
+    "n_is_ok": true,
+    "e_is_ok": false,
+    "admitted": false
+  }
+}
