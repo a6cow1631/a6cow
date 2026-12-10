@@ -1,0 +1,156 @@
+{
+  "family": "trade-duration-return-crosscorr-htf",
+  "status": "THICK_EDGE_TDRCHTF_FAMILY_EXHAUSTED",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "primary_oos_day_rate": 0.0025653811269791466,
+  "cells": [
+    {
+      "cell_id": "EURUSD-TDRCHTF-H1-TdrcFade-L24-F6-W24-I24-VF-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\EURUSD-TDRCHTF-H1-TdrcFade-L24-F6-W24-I24-VF-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TDRCHTF-H1-TdrcWith-L24-F6-W24-I24-VF-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\EURUSD-TDRCHTF-H1-TdrcWith-L24-F6-W24-I24-VF-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TDRCHTF-H1-TdrcBoth-L24-F6-W24-I24-VF-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\EURUSD-TDRCHTF-H1-TdrcBoth-L24-F6-W24-I24-VF-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TDRCHTF-H4-TdrcFade-L12-F3-W24-I24-VF-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\EURUSD-TDRCHTF-H4-TdrcFade-L12-F3-W24-I24-VF-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TDRCHTF-H4-TdrcWith-L12-F3-W24-I24-VF-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\EURUSD-TDRCHTF-H4-TdrcWith-L12-F3-W24-I24-VF-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TDRCHTF-H4-TdrcBoth-L12-F3-W24-I24-VF-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\EURUSD-TDRCHTF-H4-TdrcBoth-L12-F3-W24-I24-VF-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-TDRCHTF-H1-TdrcFade-L24-F6-W24-I24-VF-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\GBPUSD-TDRCHTF-H1-TdrcFade-L24-F6-W24-I24-VF-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-TDRCHTF-H1-TdrcWith-L24-F6-W24-I24-VF-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\GBPUSD-TDRCHTF-H1-TdrcWith-L24-F6-W24-I24-VF-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-TDRCHTF-H1-TdrcBoth-L24-F6-W24-I24-VF-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\GBPUSD-TDRCHTF-H1-TdrcBoth-L24-F6-W24-I24-VF-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-TDRCHTF-H4-TdrcFade-L12-F3-W24-I24-VF-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\GBPUSD-TDRCHTF-H4-TdrcFade-L12-F3-W24-I24-VF-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-TDRCHTF-H4-TdrcWith-L12-F3-W24-I24-VF-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\GBPUSD-TDRCHTF-H4-TdrcWith-L12-F3-W24-I24-VF-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-TDRCHTF-H4-TdrcBoth-L12-F3-W24-I24-VF-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\GBPUSD-TDRCHTF-H4-TdrcBoth-L12-F3-W24-I24-VF-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TDRCHTF-H1-TdrcFade-L24-F6-W24-I24-VF-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\XAUUSD-TDRCHTF-H1-TdrcFade-L24-F6-W24-I24-VF-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TDRCHTF-H1-TdrcWith-L24-F6-W24-I24-VF-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\XAUUSD-TDRCHTF-H1-TdrcWith-L24-F6-W24-I24-VF-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TDRCHTF-H1-TdrcBoth-L24-F6-W24-I24-VF-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\XAUUSD-TDRCHTF-H1-TdrcBoth-L24-F6-W24-I24-VF-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TDRCHTF-H4-TdrcFade-L12-F3-W24-I24-VF-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\XAUUSD-TDRCHTF-H4-TdrcFade-L12-F3-W24-I24-VF-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TDRCHTF-H4-TdrcWith-L12-F3-W24-I24-VF-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\XAUUSD-TDRCHTF-H4-TdrcWith-L12-F3-W24-I24-VF-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TDRCHTF-H4-TdrcBoth-L12-F3-W24-I24-VF-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\XAUUSD-TDRCHTF-H4-TdrcBoth-L12-F3-W24-I24-VF-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-TDRCHTF-H1-TdrcFade-L24-F6-W24-I24-VF-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\XAGUSD-TDRCHTF-H1-TdrcFade-L24-F6-W24-I24-VF-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-TDRCHTF-H1-TdrcWith-L24-F6-W24-I24-VF-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\XAGUSD-TDRCHTF-H1-TdrcWith-L24-F6-W24-I24-VF-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-TDRCHTF-H1-TdrcBoth-L24-F6-W24-I24-VF-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\XAGUSD-TDRCHTF-H1-TdrcBoth-L24-F6-W24-I24-VF-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-TDRCHTF-H4-TdrcFade-L12-F3-W24-I24-VF-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\XAGUSD-TDRCHTF-H4-TdrcFade-L12-F3-W24-I24-VF-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-TDRCHTF-H4-TdrcWith-L12-F3-W24-I24-VF-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\XAGUSD-TDRCHTF-H4-TdrcWith-L12-F3-W24-I24-VF-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-TDRCHTF-H4-TdrcBoth-L12-F3-W24-I24-VF-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\lines\\XAGUSD-TDRCHTF-H4-TdrcBoth-L12-F3-W24-I24-VF-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\thick_edge_trade_duration_return_crosscorr_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_trade_duration_return_crosscorr_htf_2026_12_10\\thick_edge_trade_duration_return_crosscorr_htf_scope.json"
+}
