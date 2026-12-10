@@ -1,0 +1,176 @@
+{
+  "status": "THICK_EDGE_VCB_ZERO_FAMILY_EXHAUSTED",
+  "family": "vol-compression-break-htf",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "near_0p61_claim": false,
+  "edge_lift_pause": true,
+  "calendar_pause": true,
+  "session_range_pause": true,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 0.0002474713556385946,
+    "best_cell_id": "XAUUSD-VCB-H1-BreakShort-C24-Q0p25-TS48",
+    "proxy_source": "closest_nonpass_proxy_not_admitted",
+    "gap_daily_to_100x": 0.005862528644361405,
+    "gap_multiple_to_100x_vs_proxy": 24.68972614722732,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "closest_nonpass": [
+    {
+      "cell_id": "XAUUSD-VCB-H1-BreakShort-C24-Q0p25-TS48",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakShort",
+      "n_is": 24,
+      "e_r_is": 0.29687319344420454,
+      "e_r_oos": 0.21162238009261491,
+      "net_cap": 0.21162238009261491,
+      "is_ratio": 1.402844034332665,
+      "oos_keep": 0.7128376181003625,
+      "day_rate_proxy_oos_1pct_risk": 0.0002474713556385946,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (24)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 76,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 7.165675236200725,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD-VCB-H1-BreakShort-C24-Q0p25-TS48",
+      "symbol": "XAGUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakShort",
+      "n_is": 23,
+      "e_r_is": 0.25966722076819637,
+      "e_r_oos": 0.024979258168003657,
+      "net_cap": 0.024979258168003657,
+      "is_ratio": 10.39531354461152,
+      "oos_keep": 0.09619719460201916,
+      "day_rate_proxy_oos_1pct_risk": 2.479491687424903e-05,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (23)",
+        "OOS_decay oos_keep=0.096<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 77,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.40380280539798086
+      },
+      "closeness_score": 4.755036328137493,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD-VCB-H4-BreakLong-C20-Q0p25-TS18",
+      "symbol": "XAGUSD",
+      "timeframe": "H4",
+      "mode_name": "BreakLong",
+      "n_is": 16,
+      "e_r_is": 0.014491558345665834,
+      "e_r_oos": 1.0971110309991525,
+      "net_cap": 0.014491558345665834,
+      "is_ratio": 0.013208834781715934,
+      "oos_keep": 75.7069050015093,
+      "day_rate_proxy_oos_1pct_risk": 0.00012815054223221767,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (16)",
+        "e_is_knife<0.03 (0.0145)",
+        "IS≪OOS is_ratio=0.013<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 84,
+        "e_is_gap": 0.015508441654334165,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.586791165218284,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 4.165066669491721,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-VCB-H1-BreakShort-C24-Q0p25-TS48",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakShort",
+      "n_is": 34,
+      "e_r_is": 0.027864719922998795,
+      "e_r_oos": 0.002413964260957635,
+      "net_cap": 0.002413964260957635,
+      "is_ratio": 11.543136894638483,
+      "oos_keep": 0.08663156377054461,
+      "day_rate_proxy_oos_1pct_risk": 2.8092752947597143e-06,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (34)",
+        "e_is_knife<0.03 (0.0279)",
+        "OOS_decay oos_keep=0.087<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 66,
+        "e_is_gap": 0.002135280077001204,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.4133684362294554
+      },
+      "closeness_score": 3.022552600339637,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD-VCB-H1-BreakBoth-C24-Q0p25-TS48",
+      "symbol": "XAGUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakBoth",
+      "n_is": 75,
+      "e_r_is": 0.2911915456333365,
+      "e_r_oos": -0.15068985238255056,
+      "net_cap": -0.15068985238255056,
+      "is_ratio": null,
+      "oos_keep": -0.5174939130008146,
+      "day_rate_proxy_oos_1pct_risk": -0.0002815582028135565,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (75)",
+        "e_oos<=0 (-0.1507)",
+        "OOS_decay oos_keep=-0.517<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 25,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 1.0174939130008145
+      },
+      "closeness_score": 2.75,
+      "admitted": false
+    }
+  ],
+  "passers": [],
+  "next_shortest_step": "本族 IS-stable 0 → `FAMILY_EXHAUSTED`；下一最短非日曆非 session-range＝`inside-bar-break-htf`（連續 inside-bar 後突破；≠ vol-compression／atr-expansion／session-range／ORB／日曆；中低頻；oil_mass=0）。日曆系維持 `THICK_EDGE_CALENDAR_PAUSE`；session-range 維持 `SESSION_RANGE_PAUSE`；唔假槓桿；唔放寬閘；唔問用戶。",
+  "next_family": "inside-bar-break-htf",
+  "distance_zh": "厚邊族 vol-compression-break-htf：IS-stable 過閘 0／已掃 24（宣告 24）。相對 W33 仍要 ≈7.22× 邊抬先到 0.61%/日；本族無密封過閘線。success_claim_3y_100x=false。ENABLE=false。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_vol_compression_break_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_vol_compression_break_2026_12_10\\thick_edge_vol_compression_break_summary.json",
+  "ts_hk": "2026-12-10 15:17:48",
+  "handoff_to": "inside-bar-break-htf"
+}
