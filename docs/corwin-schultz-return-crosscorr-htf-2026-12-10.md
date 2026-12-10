@@ -61,6 +61,6 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - handoff sha256：`587410cc3816e14479b001998db902520f0e477f41aab9cbc5e5895798131ccb`
 - `lib/a6research/corwin_schultz_return_crosscorr_htf_v1.py`／`corwin_schultz_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/corwin-schultz-return-crosscorr-htf-ba4d`
-- PR：（開 PR 後回填；stack on #314）
+- PR：https://github.com/a6cow1631/a6cow/pull/315 （stack on #314）
 - 手交 ts_hk：`2026-12-11 07:35:15`
 - PAUSE：`CORWIN_SCHULTZ_RETURN_CROSSCORR_PAUSE`
