@@ -428,7 +428,7 @@ def run_book(
             "ENABLE": False,
             "AllowSend": False,
             "oil_mass": 0.0,
-            "wave": "THICK_EDGE_VAI",
+            "wave": "THICK_EDGE_SVAI",
             "not_meanrev_stat_adf_hurst_vr_kpss": True,
             "not_cross_residual_iso": True,
             "not_return_autocorr_fade": True,
@@ -880,7 +880,7 @@ def main() -> Dict[str, Any]:
     books = build_books(universe["valid_symbols"])
 
     scope = {
-        "seal": "THICK_EDGE_VAI",
+        "seal": "THICK_EDGE_SVAI",
         "title": "thick-edge candidate: signed-volume-arrival-intensity HTF + ortho/AR stack lift",
         "family": FAMILY,
         "symbols_candidate": list(SYMBOLS_CANDIDATE),
@@ -1028,7 +1028,7 @@ def main() -> Dict[str, Any]:
     for i, book in enumerate(books):
         hid = f"H-SVAI-{book['cell_id']}-20261210-DRAFT"
         w19.ACTIVE_CANDIDATES[hid] = {
-            "role": "THICK_EDGE_VAI",
+            "role": "THICK_EDGE_SVAI",
             "symbol_key": book["symbol"],
             "family": book["family"],
             "counts_for_stop_line": True,
