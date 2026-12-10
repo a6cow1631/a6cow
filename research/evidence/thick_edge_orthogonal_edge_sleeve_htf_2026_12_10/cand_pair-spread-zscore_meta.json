@@ -1,0 +1,69 @@
+{
+  "sleeve_id": "pair-spread-zscore",
+  "family": "pair-spread-zscore-meanrev-htf",
+  "cell_id": "XAGUSD_to_XAUUSD-PSZ-H1-L144-Z2p0-TS48",
+  "symbol": "XAUUSD",
+  "peer": "XAGUSD",
+  "timeframe": "H1",
+  "session_assigned": "london",
+  "priority": 35,
+  "n_is": 103,
+  "n_oos": 52,
+  "n_full": 155,
+  "e_r_is": 0.08474671796801543,
+  "e_r_oos": 0.1067785744702999,
+  "tpd_oos": 0.30404417735910344,
+  "day_rate_proxy_oos_1pct_risk": 0.000324654038344001,
+  "day_rate_proxy_is_1pct_risk": 0.00025518988973964693,
+  "span_days": 513.0833333333334,
+  "t_cut": 1782105600,
+  "entry_session_hist": {
+    "asia": 95,
+    "london": 13,
+    "ny": 33,
+    "other": 14
+  },
+  "prior_sealed_day_rate": 0.00031306615116426896,
+  "m5": {
+    "npz_path": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars\\XAUUSD_M5_d9213a8896ae.npz",
+    "bars_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+    "m5_n": 100000
+  },
+  "is_base": false,
+  "is_orthogonal_candidate": true,
+  "ENABLE": false,
+  "n_trades_persisted": 155,
+  "corr_pack": {
+    "sleeve_id": "pair-spread-zscore",
+    "cell_id": "XAGUSD_to_XAUUSD-PSZ-H1-L144-Z2p0-TS48",
+    "family": "pair-spread-zscore-meanrev-htf",
+    "session_assigned": "london",
+    "priority": 35,
+    "solo_oos_day_rate": 0.000324654038344001,
+    "sealed_oos_day_rate": 0.00031306615116426896,
+    "n_is": 103,
+    "n_oos": 52,
+    "e_r_is": 0.08474671796801543,
+    "e_r_oos": 0.1067785744702999,
+    "entry_session_hist": {
+      "asia": 95,
+      "london": 13,
+      "ny": 33,
+      "other": 14
+    },
+    "corr": {
+      "n_days_union": 428,
+      "n_days_active_either": 323,
+      "rho_full": 0.02204513169533671,
+      "rho_active_either": 0.020729851030385663,
+      "rho_used": 0.02204513169533671,
+      "abs_rho_used": 0.02204513169533671,
+      "corr_max": 0.45,
+      "admitted_by_corr": true
+    },
+    "pos_ok": true,
+    "n_is_ok": true,
+    "e_is_ok": true,
+    "admitted": true
+  }
+}
