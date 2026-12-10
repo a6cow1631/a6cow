@@ -1,0 +1,184 @@
+{
+  "status": "MEANREV_STAT_PAUSE",
+  "family": "kpss-confirm-zscore-meanrev-htf",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "near_0p61_claim": false,
+  "edge_lift_pause": true,
+  "calendar_pause": true,
+  "session_range_pause": true,
+  "bar_pattern_pause": true,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 0.0003568887437391792,
+    "best_cell_id": "EURUSD-KPSSZ-H1-FadeShort-L48-TS48",
+    "proxy_source": "best_positive_oos_proxy_nonpass_not_admitted",
+    "gap_daily_to_100x": 0.005753111256260821,
+    "gap_multiple_to_100x_vs_proxy": 17.120181309123325,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "closest_nonpass": [
+    {
+      "cell_id": "EURUSD-KPSSZ-H1-FadeLong-L48-TS48",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode_name": "FadeLong",
+      "kpss_lookback": 48,
+      "n_is": 47,
+      "e_r_is": 0.04834660006297384,
+      "e_r_oos": 0.048588200780699295,
+      "net_cap": 0.04834660006297384,
+      "is_ratio": 0.9950275846019507,
+      "oos_keep": 1.0049972638698639,
+      "day_rate_proxy_oos_1pct_risk": 6.844922202708466e-05,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (47)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 53,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 6.7011600281224375,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-KPSSZ-H4-FadeLong-L24-TS18",
+      "symbol": "XAUUSD",
+      "timeframe": "H4",
+      "mode_name": "FadeLong",
+      "kpss_lookback": 24,
+      "n_is": 26,
+      "e_r_is": 0.010365410087016703,
+      "e_r_oos": 0.08026586420694627,
+      "net_cap": 0.010365410087016703,
+      "is_ratio": 0.12913845990983142,
+      "oos_keep": 7.743626497468158,
+      "day_rate_proxy_oos_1pct_risk": 6.102083243802932e-05,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (26)",
+        "e_is_knife<0.03 (0.0104)",
+        "IS≪OOS is_ratio=0.129<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 74,
+        "e_is_gap": 0.019634589912983294,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.47086154009016856,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 4.320744436083609,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD-KPSSZ-H1-FadeLong-L48-TS48",
+      "symbol": "XAGUSD",
+      "timeframe": "H1",
+      "mode_name": "FadeLong",
+      "kpss_lookback": 48,
+      "n_is": 38,
+      "e_r_is": 0.07584624754932677,
+      "e_r_oos": -0.11011849782559066,
+      "net_cap": -0.11011849782559066,
+      "is_ratio": null,
+      "oos_keep": -1.4518648105033127,
+      "day_rate_proxy_oos_1pct_risk": -0.00018003316163846467,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (38)",
+        "e_oos<=0 (-0.1101)",
+        "OOS_decay oos_keep=-1.452<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 62,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 1.9518648105033127
+      },
+      "closeness_score": 2.38,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-KPSSZ-H1-FadeShort-L48-TS48",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "mode_name": "FadeShort",
+      "kpss_lookback": 48,
+      "n_is": 51,
+      "e_r_is": -0.0931710630799005,
+      "e_r_oos": 0.21989424542577066,
+      "net_cap": -0.0931710630799005,
+      "is_ratio": -0.42370850996804327,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": 0.0001928583604513824,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (51)",
+        "e_is<=0 (-0.0932)",
+        "IS≪OOS is_ratio=-0.424<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 49,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 1.0237085099680432,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.803819150053261,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-KPSSZ-H4-FadeShort-L24-TS18",
+      "symbol": "GBPUSD",
+      "timeframe": "H4",
+      "mode_name": "FadeShort",
+      "kpss_lookback": 24,
+      "n_is": 30,
+      "e_r_is": 0.022407142274621,
+      "e_r_oos": -0.22335197055784098,
+      "net_cap": -0.22335197055784098,
+      "is_ratio": null,
+      "oos_keep": -9.967891836471093,
+      "day_rate_proxy_oos_1pct_risk": -0.0002461429879617023,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (30)",
+        "e_is_knife<0.03 (0.0224)",
+        "e_oos<=0 (-0.2234)",
+        "OOS_decay oos_keep=-9.968<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 70,
+        "e_is_gap": 0.007592857725378998,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 10.467891836471093
+      },
+      "closeness_score": 1.0469047424873668,
+      "admitted": false
+    }
+  ],
+  "passers": [],
+  "next_shortest_step": "本族 IS-stable 0 → `FAMILY_EXHAUSTED`；meanrev-stat 近失仍≪0.61% → 標 `MEANREV_STAT_PAUSE`；下一最短非 meanrev-stat＝`momentum-quality-htf`（動量品質閘＋延續；≠ KPSS／ADF／HL／Hurst／VR／RACF meanrev-stat／bar-range／session-range／日曆／超短；中低頻；oil_mass=0）。日曆系維持 `THICK_EDGE_CALENDAR_PAUSE`；session-range 維持 `SESSION_RANGE_PAUSE`；bar-pattern 維持 `BAR_PATTERN_PAUSE`；唔假槓桿；唔放寬閘；唔問用戶。",
+  "next_family": "momentum-quality-htf",
+  "distance_zh": "厚邊族 kpss-confirm-zscore-meanrev-htf：IS-stable 過閘 0／已掃 24（宣告 24）。近失代理≈0.0357%/日 ≪0.6110%/日；相對 W33 仍要 ≈7.22× 邊抬先到 0.61%/日；本族無密封過閘線。success_claim_3y_100x=false。ENABLE=false。 MEANREV_STAT_PAUSE。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_kpss_confirm_zscore_meanrev_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_kpss_confirm_zscore_meanrev_2026_12_10\\thick_edge_kpss_confirm_zscore_meanrev_summary.json",
+  "ts_hk": "2026-12-10 15:58:40",
+  "handoff_to": "momentum-quality-htf"
+}
