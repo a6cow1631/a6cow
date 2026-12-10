@@ -1,0 +1,232 @@
+{
+  "seal": "THICK_EDGE_FX_CARRY_SWAP_PINNED",
+  "title": "thick-edge candidate: FX carry with broker swap pins",
+  "family": "fx-carry-swap-pinned",
+  "symbols_candidate": [
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY"
+  ],
+  "oil_excluded": [
+    "USOIL",
+    "UKOIL",
+    "XNGUSD"
+  ],
+  "valid_symbols": [
+    {
+      "symbol": "EURUSD",
+      "carry_side": -1
+    },
+    {
+      "symbol": "GBPUSD",
+      "carry_side": -1
+    }
+  ],
+  "skipped_symbols": [
+    {
+      "symbol": "USDJPY",
+      "reason": "no_m5_cache"
+    }
+  ],
+  "pins": {
+    "EURUSD": {
+      "swap_long_points": -5.9,
+      "swap_short_points": 0.0,
+      "n_snapshots": 3,
+      "snapshot_utc_latest": "20261208T110706Z",
+      "multi_snapshot_agree": true,
+      "swap_enforceable": true,
+      "swap_boundary_status": "ACCEPTED_BY_INDEPENDENT_REVIEW_RATE_AND_WINTER_CLOCK",
+      "swap_accruals_dst": "PENDING_NOT_CLAIMED_AS_VERIFIED_CASH_MODEL",
+      "live_sha256": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6",
+      "carry_side": -1,
+      "carry_side_swap_points": 0.0
+    },
+    "GBPUSD": {
+      "swap_long_points": -1.6,
+      "swap_short_points": -1.0,
+      "n_snapshots": 3,
+      "snapshot_utc_latest": "20261208T110706Z",
+      "multi_snapshot_agree": true,
+      "swap_enforceable": true,
+      "swap_boundary_status": "ACCEPTED_BY_INDEPENDENT_REVIEW_RATE_AND_WINTER_CLOCK",
+      "swap_accruals_dst": "PENDING_NOT_CLAIMED_AS_VERIFIED_CASH_MODEL",
+      "live_sha256": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6",
+      "carry_side": -1,
+      "carry_side_swap_points": -1.0
+    }
+  },
+  "specs": [
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "mode": "carry_hold",
+      "lookback_bars": 1,
+      "time_stop_bars": 48,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "mode": "carry_hold",
+      "lookback_bars": 1,
+      "time_stop_bars": 96,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "mode": "carry_hold",
+      "lookback_bars": 1,
+      "time_stop_bars": 144,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "mode": "carry_hold",
+      "lookback_bars": 1,
+      "time_stop_bars": 18,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "mode": "carry_hold",
+      "lookback_bars": 1,
+      "time_stop_bars": 30,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "mode": "carry_hold",
+      "lookback_bars": 1,
+      "time_stop_bars": 42,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "mode": "carry_trend",
+      "lookback_bars": 48,
+      "time_stop_bars": 96,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "mode": "carry_trend",
+      "lookback_bars": 96,
+      "time_stop_bars": 96,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "mode": "carry_trend",
+      "lookback_bars": 144,
+      "time_stop_bars": 96,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "mode": "carry_trend",
+      "lookback_bars": 20,
+      "time_stop_bars": 30,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "mode": "carry_trend",
+      "lookback_bars": 40,
+      "time_stop_bars": 30,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "mode": "carry_trend",
+      "lookback_bars": 60,
+      "time_stop_bars": 30,
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    }
+  ],
+  "declared_n": 24,
+  "n_books_built": 24,
+  "source_bars": "cached M5 resample H1/H4; force_fetch=false",
+  "cost_stress_mult": 1.5,
+  "oil_mass": 0.0,
+  "gate": {
+    "n_is_min": 100,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5
+  },
+  "swap_model": "a6cost SymbolInfo points (≥3 snapshots, Review ACCEPTED rate+winter clock); charge at NY 17:00; Wed×rollover3days; DST via zoneinfo; accruals/DST cash burn PENDING — PROVISIONAL not VERIFIED cash model",
+  "mechanism": "carry-best side from swap_long vs swap_short; carry_hold daily / carry_trend SMA filter; multi-day HTF hold",
+  "success_rule": "≥1 cell passes IS-stable under cost×1.5 + swap pin; then check day-rate proxy vs 0.61%/day",
+  "capability_targets": {
+    "daily_100x": 0.00611,
+    "daily_200x": 0.007033,
+    "w33_daily": 0.000846,
+    "prior_psz_daily": 0.000313
+  },
+  "ultrashort_hft": "paused",
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "no_post_hoc_grid": true,
+  "no_gate_relaxation": true,
+  "no_fake_leverage": true,
+  "cost_overlay": {
+    "live_params_path": "C:\\workspace\\a6cow\\lib\\a6cost\\exness_cost_params_v1.json",
+    "live_params_sha256_content": "28657a59e121e87b366f6a223fa8cf8c9a072abf5d21c6282bacef6087a58318",
+    "live_params_sha256_sidecar": "72ec1d04a0b896438fd971793b48c4d0632c57febf7cda0df8c19cb0f2f040a6",
+    "sidecar_mismatch": true,
+    "G6": "CLOSED",
+    "ENABLE": false,
+    "AllowSend": false,
+    "sha_prefix_ok_72ec": true,
+    "note": "G6-CLOSED live sibling file for swap-pinned carry; not wave33 archive/WINDOW overlay; sidecar sha drifted — using content sha + JSON G6 CLOSED"
+  },
+  "ts_hk_declared": "2026-12-10 14:35:09"
+}

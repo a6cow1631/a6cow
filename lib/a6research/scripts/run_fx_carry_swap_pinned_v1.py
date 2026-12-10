@@ -1,0 +1,35 @@
+"""CLI: thick-edge FX carry with broker swap pins — IS-stable scan."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO / "lib"))
+
+from a6research.fx_carry_swap_pinned_v1 import main  # noqa: E402
+
+
+if __name__ == "__main__":
+    summary = main()
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "status": summary.get("status"),
+                "n_pass": (summary.get("headline") or {}).get("n_pass"),
+                "n_scanned": (summary.get("headline") or {}).get("n_scanned"),
+                "near_0p61_claim": summary.get("near_0p61_claim"),
+                "success_claim_3y_100x": summary.get("success_claim_3y_100x"),
+                "ENABLE": summary.get("ENABLE"),
+                "capability_gap": summary.get("capability_gap"),
+                "distance_zh": summary.get("distance_zh"),
+                "next_shortest_step": summary.get("next_shortest_step"),
+                "next_family": summary.get("next_family"),
+                "fallback_family": summary.get("fallback_family"),
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
