@@ -1,0 +1,1459 @@
+{
+  "status": "THICK_EDGE_LRB_ZERO_FAMILY_EXHAUSTED",
+  "family": "london-range-break-htf",
+  "sleeve_is_stable_pass": false,
+  "near_0p61_claim": false,
+  "edge_lift_pause": true,
+  "calendar_pause": true,
+  "calendar_pause_status": "THICK_EDGE_CALENDAR_PAUSE",
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "cost_stress_mult": 1.5,
+  "production_mdd_gate_unchanged": 0.08,
+  "gate_relaxed": false,
+  "headline": {
+    "n_pass": 0,
+    "n_scanned": 24,
+    "n_declared": 24,
+    "n_skipped_runtime": 0,
+    "n_books": 24
+  },
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": -0.001096106278742797,
+    "best_cell_id": "XAUUSD-LRB-H1-BreakLong-TS48",
+    "proxy_source": "closest_nonpass_proxy_not_admitted",
+    "gap_daily_to_100x": 0.0072061062787427965,
+    "gap_multiple_to_100x_vs_proxy": null,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "by_tf": {
+    "H1": {
+      "scanned": 12,
+      "pass": 0
+    },
+    "H4": {
+      "scanned": 12,
+      "pass": 0
+    }
+  },
+  "by_symbol": {
+    "EURUSD": {
+      "scanned": 6,
+      "pass": 0
+    },
+    "GBPUSD": {
+      "scanned": 6,
+      "pass": 0
+    },
+    "XAUUSD": {
+      "scanned": 6,
+      "pass": 0
+    },
+    "XAGUSD": {
+      "scanned": 6,
+      "pass": 0
+    }
+  },
+  "by_mode": {
+    "BreakBoth": {
+      "scanned": 8,
+      "pass": 0
+    },
+    "BreakLong": {
+      "scanned": 8,
+      "pass": 0
+    },
+    "BreakShort": {
+      "scanned": 8,
+      "pass": 0
+    }
+  },
+  "reason_tag_counts": {
+    "e_is_nonpos": 23,
+    "e_oos_nonpos": 24,
+    "n_is": 12,
+    "oos_keep": 1
+  },
+  "passers": [],
+  "closest_nonpass": [
+    {
+      "cell_id": "XAUUSD-LRB-H1-BreakLong-TS48",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakLong",
+      "n_is": 156,
+      "e_r_is": 0.07393797930819036,
+      "e_r_oos": -0.24666397508111845,
+      "net_cap": -0.24666397508111845,
+      "is_ratio": null,
+      "oos_keep": -3.336092998335358,
+      "day_rate_proxy_oos_1pct_risk": -0.001096106278742797,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_oos<=0 (-0.2467)",
+        "OOS_decay oos_keep=-3.336<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 3.836092998335358
+      },
+      "closeness_score": 3.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-LRB-H1-BreakBoth-TS48",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakBoth",
+      "n_is": 217,
+      "e_r_is": -0.24083292132140788,
+      "e_r_oos": -0.4190914460606843,
+      "net_cap": -0.4190914460606843,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0027466444070195755,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.2408)",
+        "e_oos<=0 (-0.4191)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-LRB-H1-BreakLong-TS48",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakLong",
+      "n_is": 133,
+      "e_r_is": -0.3245210692387855,
+      "e_r_oos": -0.6278195884416923,
+      "net_cap": -0.6278195884416923,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0020765313142163326,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.3245)",
+        "e_oos<=0 (-0.6278)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-LRB-H1-BreakShort-TS48",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakShort",
+      "n_is": 126,
+      "e_r_is": -0.16521618250364975,
+      "e_r_oos": -0.24760919629947128,
+      "net_cap": -0.24760919629947128,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0010616336447038155,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.1652)",
+        "e_oos<=0 (-0.2476)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-LRB-H1-BreakBoth-TS48",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakBoth",
+      "n_is": 215,
+      "e_r_is": -0.3177636359190781,
+      "e_r_oos": -0.3213559530047972,
+      "net_cap": -0.3213559530047972,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0021640499513629736,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.3178)",
+        "e_oos<=0 (-0.3214)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-LRB-H1-BreakLong-TS48",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakLong",
+      "n_is": 135,
+      "e_r_is": -0.49402394937600574,
+      "e_r_oos": -0.5171677434262513,
+      "net_cap": -0.5171677434262513,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.002089602173932102,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.4940)",
+        "e_oos<=0 (-0.5172)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-LRB-H1-BreakShort-TS48",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakShort",
+      "n_is": 115,
+      "e_r_is": -0.2380997593350461,
+      "e_r_oos": -0.291788265069233,
+      "net_cap": -0.291788265069233,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0012861409455989317,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.2381)",
+        "e_oos<=0 (-0.2918)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-LRB-H1-BreakBoth-TS48",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakBoth",
+      "n_is": 227,
+      "e_r_is": -0.07188151265448305,
+      "e_r_oos": -0.27995719188043067,
+      "net_cap": -0.27995719188043067,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0019970310000631012,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.0719)",
+        "e_oos<=0 (-0.2800)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-LRB-H1-BreakShort-TS48",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakShort",
+      "n_is": 129,
+      "e_r_is": -0.16608887374110312,
+      "e_r_oos": -0.3402267712431217,
+      "net_cap": -0.3402267712431217,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.001551659531672382,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.1661)",
+        "e_oos<=0 (-0.3402)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD-LRB-H1-BreakBoth-TS48",
+      "symbol": "XAGUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakBoth",
+      "n_is": 227,
+      "e_r_is": -0.20654046223112144,
+      "e_r_oos": -0.32086749268599596,
+      "net_cap": -0.32086749268599596,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0022482322089100682,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.2065)",
+        "e_oos<=0 (-0.3209)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    }
+  ],
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\thick_edge_london_range_break_scope.json",
+  "ts_hk": "2026-12-10 15:10:12",
+  "red_lines": {
+    "ENABLE_false": true,
+    "AllowSend_false": true,
+    "production_8pct_unchanged": true,
+    "oil_mass_0": true,
+    "cost_x1_5": true,
+    "no_gate_relax": true,
+    "no_ultrashort_restart": true,
+    "no_failfade_knob_retune": true,
+    "no_fake_leverage": true,
+    "no_calendar_restart": true
+  },
+  "next_family": "ny-range-break-htf",
+  "next_shortest_step": "本族 IS-stable 0 → `FAMILY_EXHAUSTED`；下一最短非日曆＝`ny-range-break-htf`（NY session range break into late-NY／Asia handoff；≠ london-range／asia-range／session-orb／overlap／日曆；中低頻；oil_mass=0）。日曆系維持 `THICK_EDGE_CALENDAR_PAUSE`；唔假槓桿；唔放寬閘；唔問用戶。",
+  "distance_zh": "厚邊族 london-range-break-htf：IS-stable 過閘 0／已掃 24（宣告 24）。相對 W33 仍要 ≈7.22× 邊抬先到 0.61%/日；本族無密封過閘線。success_claim_3y_100x=false。ENABLE=false。",
+  "rows": [
+    {
+      "symbol": "EURUSD",
+      "cell_id": "EURUSD-LRB-H1-BreakBoth-TS48",
+      "family": "london-range-break-htf",
+      "timeframe": "H1",
+      "mode_name": "BreakBoth",
+      "n_is": 217,
+      "n_oos": 107,
+      "e_r_is": -0.24083292132140788,
+      "e_r_oos": -0.4190914460606843,
+      "net_cap": -0.4190914460606843,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.2408)",
+        "e_oos<=0 (-0.4191)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 489.7916666666667,
+      "tpd_oos_measured": 0.6553806890684813,
+      "clock_hold_hours": 48.0,
+      "day_rate_proxy_is_1pct_risk": -0.001600499175978595,
+      "day_rate_proxy_oos_1pct_risk": -0.0027466444070195755,
+      "bars_n": 8344,
+      "bars_sha256": "d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\EURUSD-LRB-H1-BreakBoth-TS48_evidence.json",
+      "evidence_sha256": "e24d5e16f227674912d8eb45a42edba93502afd2fbd466ffef6b86d6d6a96110",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "EURUSD",
+      "cell_id": "EURUSD-LRB-H1-BreakLong-TS48",
+      "family": "london-range-break-htf",
+      "timeframe": "H1",
+      "mode_name": "BreakLong",
+      "n_is": 133,
+      "n_oos": 54,
+      "e_r_is": -0.3245210692387855,
+      "e_r_oos": -0.6278195884416923,
+      "net_cap": -0.6278195884416923,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.3245)",
+        "e_oos<=0 (-0.6278)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 489.7916666666667,
+      "tpd_oos_measured": 0.33075287111867285,
+      "clock_hold_hours": 48.0,
+      "day_rate_proxy_is_1pct_risk": -0.001321826354330332,
+      "day_rate_proxy_oos_1pct_risk": -0.0020765313142163326,
+      "bars_n": 8344,
+      "bars_sha256": "d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\EURUSD-LRB-H1-BreakLong-TS48_evidence.json",
+      "evidence_sha256": "afa17e59ca1abc914008de0841457461d1099fe581dda6ddc2597d990aeb88e1",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "EURUSD",
+      "cell_id": "EURUSD-LRB-H1-BreakShort-TS48",
+      "family": "london-range-break-htf",
+      "timeframe": "H1",
+      "mode_name": "BreakShort",
+      "n_is": 126,
+      "n_oos": 70,
+      "e_r_is": -0.16521618250364975,
+      "e_r_oos": -0.24760919629947128,
+      "net_cap": -0.24760919629947128,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1652)",
+        "e_oos<=0 (-0.2476)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 489.7916666666667,
+      "tpd_oos_measured": 0.42875372182050187,
+      "clock_hold_hours": 48.0,
+      "day_rate_proxy_is_1pct_risk": -0.0006375334783807361,
+      "day_rate_proxy_oos_1pct_risk": -0.0010616336447038155,
+      "bars_n": 8344,
+      "bars_sha256": "d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\EURUSD-LRB-H1-BreakShort-TS48_evidence.json",
+      "evidence_sha256": "d9cf57a47134e8d0dccb9554f14bde010e4cc1e0c0983fc806bb99c5dd0a2007",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "EURUSD",
+      "cell_id": "EURUSD-LRB-H4-BreakBoth-TS18",
+      "family": "london-range-break-htf",
+      "timeframe": "H4",
+      "mode_name": "BreakBoth",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 489.8333333333333,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "day_rate_proxy_is_1pct_risk": 0.0,
+      "day_rate_proxy_oos_1pct_risk": 0.0,
+      "bars_n": 2160,
+      "bars_sha256": "d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\EURUSD-LRB-H4-BreakBoth-TS18_evidence.json",
+      "evidence_sha256": "c2bc1a2ca5166787c532b03abb32894d7f06dcb17f18a9411b8f1352417da1c7",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "EURUSD",
+      "cell_id": "EURUSD-LRB-H4-BreakLong-TS18",
+      "family": "london-range-break-htf",
+      "timeframe": "H4",
+      "mode_name": "BreakLong",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 489.8333333333333,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "day_rate_proxy_is_1pct_risk": 0.0,
+      "day_rate_proxy_oos_1pct_risk": 0.0,
+      "bars_n": 2160,
+      "bars_sha256": "d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\EURUSD-LRB-H4-BreakLong-TS18_evidence.json",
+      "evidence_sha256": "117c4c5b51d6e8fcd2dd36b5e6e686a9b51eb8cc6be2dc2abd07cacd29e85558",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "EURUSD",
+      "cell_id": "EURUSD-LRB-H4-BreakShort-TS18",
+      "family": "london-range-break-htf",
+      "timeframe": "H4",
+      "mode_name": "BreakShort",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 489.8333333333333,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "day_rate_proxy_is_1pct_risk": 0.0,
+      "day_rate_proxy_oos_1pct_risk": 0.0,
+      "bars_n": 2160,
+      "bars_sha256": "d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\EURUSD-LRB-H4-BreakShort-TS18_evidence.json",
+      "evidence_sha256": "4e50af9ce1db2e7fb1beb22632b53eaed0e01f5ec68c0a8804d0f6d78ef4dd32",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "GBPUSD",
+      "cell_id": "GBPUSD-LRB-H1-BreakBoth-TS48",
+      "family": "london-range-break-htf",
+      "timeframe": "H1",
+      "mode_name": "BreakBoth",
+      "n_is": 215,
+      "n_oos": 110,
+      "e_r_is": -0.3177636359190781,
+      "e_r_oos": -0.3213559530047972,
+      "net_cap": -0.3213559530047972,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.3178)",
+        "e_oos<=0 (-0.3214)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 490.0416666666667,
+      "tpd_oos_measured": 0.6734121248193179,
+      "clock_hold_hours": 48.0,
+      "day_rate_proxy_is_1pct_risk": -0.0020912256968061084,
+      "day_rate_proxy_oos_1pct_risk": -0.0021640499513629736,
+      "bars_n": 8350,
+      "bars_sha256": "331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\GBPUSD-LRB-H1-BreakBoth-TS48_evidence.json",
+      "evidence_sha256": "e540372479cdabf1d48733513c03f0a23531f9713d1275bab1a601510cde3880",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "GBPUSD",
+      "cell_id": "GBPUSD-LRB-H1-BreakLong-TS48",
+      "family": "london-range-break-htf",
+      "timeframe": "H1",
+      "mode_name": "BreakLong",
+      "n_is": 135,
+      "n_oos": 66,
+      "e_r_is": -0.49402394937600574,
+      "e_r_oos": -0.5171677434262513,
+      "net_cap": -0.5171677434262513,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.4940)",
+        "e_oos<=0 (-0.5172)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 490.0416666666667,
+      "tpd_oos_measured": 0.40404727489159076,
+      "clock_hold_hours": 48.0,
+      "day_rate_proxy_is_1pct_risk": -0.0020414559935102356,
+      "day_rate_proxy_oos_1pct_risk": -0.002089602173932102,
+      "bars_n": 8350,
+      "bars_sha256": "331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\GBPUSD-LRB-H1-BreakLong-TS48_evidence.json",
+      "evidence_sha256": "b5326c4efffb6601f74d65d7ec0c766c7b798415f9f9dd375f42165944b860b2",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "GBPUSD",
+      "cell_id": "GBPUSD-LRB-H1-BreakShort-TS48",
+      "family": "london-range-break-htf",
+      "timeframe": "H1",
+      "mode_name": "BreakShort",
+      "n_is": 115,
+      "n_oos": 72,
+      "e_r_is": -0.2380997593350461,
+      "e_r_oos": -0.291788265069233,
+      "net_cap": -0.291788265069233,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.2381)",
+        "e_oos<=0 (-0.2918)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 490.0416666666667,
+      "tpd_oos_measured": 0.4407788453362808,
+      "clock_hold_hours": 48.0,
+      "day_rate_proxy_is_1pct_risk": -0.0008381370662759041,
+      "day_rate_proxy_oos_1pct_risk": -0.0012861409455989317,
+      "bars_n": 8350,
+      "bars_sha256": "331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\GBPUSD-LRB-H1-BreakShort-TS48_evidence.json",
+      "evidence_sha256": "e64fb4061019beceb4304beda4058d9e696eca99d8cbddd87095778e410c4a6a",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "GBPUSD",
+      "cell_id": "GBPUSD-LRB-H4-BreakBoth-TS18",
+      "family": "london-range-break-htf",
+      "timeframe": "H4",
+      "mode_name": "BreakBoth",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 490.0,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "day_rate_proxy_is_1pct_risk": 0.0,
+      "day_rate_proxy_oos_1pct_risk": 0.0,
+      "bars_n": 2161,
+      "bars_sha256": "331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\GBPUSD-LRB-H4-BreakBoth-TS18_evidence.json",
+      "evidence_sha256": "c15b5b0a95d4f45e8dded9f9b20f8506abdf67aa9a1750886395a7a367da2371",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "GBPUSD",
+      "cell_id": "GBPUSD-LRB-H4-BreakLong-TS18",
+      "family": "london-range-break-htf",
+      "timeframe": "H4",
+      "mode_name": "BreakLong",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 490.0,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "day_rate_proxy_is_1pct_risk": 0.0,
+      "day_rate_proxy_oos_1pct_risk": 0.0,
+      "bars_n": 2161,
+      "bars_sha256": "331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\GBPUSD-LRB-H4-BreakLong-TS18_evidence.json",
+      "evidence_sha256": "0cd84fa45cf621d851a529aa10a13c1f78d1698d60437ef85a4dd915c7270a42",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "GBPUSD",
+      "cell_id": "GBPUSD-LRB-H4-BreakShort-TS18",
+      "family": "london-range-break-htf",
+      "timeframe": "H4",
+      "mode_name": "BreakShort",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 490.0,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "day_rate_proxy_is_1pct_risk": 0.0,
+      "day_rate_proxy_oos_1pct_risk": 0.0,
+      "bars_n": 2161,
+      "bars_sha256": "331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\GBPUSD-LRB-H4-BreakShort-TS18_evidence.json",
+      "evidence_sha256": "d7d070c99eb4985d346fe00b9c970baed85d036d194b9221d8e36173128ae6bd",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "XAUUSD",
+      "cell_id": "XAUUSD-LRB-H1-BreakBoth-TS48",
+      "family": "london-range-break-htf",
+      "timeframe": "H1",
+      "mode_name": "BreakBoth",
+      "n_is": 227,
+      "n_oos": 122,
+      "e_r_is": -0.07188151265448305,
+      "e_r_oos": -0.27995719188043067,
+      "net_cap": -0.27995719188043067,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.0719)",
+        "e_oos<=0 (-0.2800)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 513.0833333333334,
+      "tpd_oos_measured": 0.7133344161117426,
+      "clock_hold_hours": 48.0,
+      "day_rate_proxy_is_1pct_risk": -0.0004770307953649792,
+      "day_rate_proxy_oos_1pct_risk": -0.0019970310000631012,
+      "bars_n": 8341,
+      "bars_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\XAUUSD-LRB-H1-BreakBoth-TS48_evidence.json",
+      "evidence_sha256": "cfbfceaeb16c169ea6418e69fdee78fd708e4b56238bacde1e6c40c0214b8e62",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "XAUUSD",
+      "cell_id": "XAUUSD-LRB-H1-BreakLong-TS48",
+      "family": "london-range-break-htf",
+      "timeframe": "H1",
+      "mode_name": "BreakLong",
+      "n_is": 156,
+      "n_oos": 76,
+      "e_r_is": 0.07393797930819036,
+      "e_r_oos": -0.24666397508111845,
+      "net_cap": -0.24666397508111845,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": -3.336092998335358,
+      "fail_reasons": [
+        "e_oos<=0 (-0.2467)",
+        "OOS_decay oos_keep=-3.336<0.5"
+      ],
+      "reason_tags": [
+        "e_oos_nonpos",
+        "oos_keep"
+      ],
+      "span_days": 513.0833333333334,
+      "tpd_oos_measured": 0.4443722592171512,
+      "clock_hold_hours": 48.0,
+      "day_rate_proxy_is_1pct_risk": 0.0003372061814152973,
+      "day_rate_proxy_oos_1pct_risk": -0.001096106278742797,
+      "bars_n": 8341,
+      "bars_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\XAUUSD-LRB-H1-BreakLong-TS48_evidence.json",
+      "evidence_sha256": "5d5fac91a5ac839146b56ee4f53909618072a5567b7db93da7999404db38174d",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 3.836092998335358
+      }
+    },
+    {
+      "symbol": "XAUUSD",
+      "cell_id": "XAUUSD-LRB-H1-BreakShort-TS48",
+      "family": "london-range-break-htf",
+      "timeframe": "H1",
+      "mode_name": "BreakShort",
+      "n_is": 129,
+      "n_oos": 78,
+      "e_r_is": -0.16608887374110312,
+      "e_r_oos": -0.3402267712431217,
+      "net_cap": -0.3402267712431217,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1661)",
+        "e_oos<=0 (-0.3402)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 513.0833333333334,
+      "tpd_oos_measured": 0.45606626603865513,
+      "clock_hold_hours": 48.0,
+      "day_rate_proxy_is_1pct_risk": -0.0006263738262576603,
+      "day_rate_proxy_oos_1pct_risk": -0.001551659531672382,
+      "bars_n": 8341,
+      "bars_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\XAUUSD-LRB-H1-BreakShort-TS48_evidence.json",
+      "evidence_sha256": "dc56cb08956ccf0f532f4348d74037ef48bcc64a5192d6be262a9cdd56ec3697",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "XAUUSD",
+      "cell_id": "XAUUSD-LRB-H4-BreakBoth-TS18",
+      "family": "london-range-break-htf",
+      "timeframe": "H4",
+      "mode_name": "BreakBoth",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 513.0,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "day_rate_proxy_is_1pct_risk": 0.0,
+      "day_rate_proxy_oos_1pct_risk": 0.0,
+      "bars_n": 2255,
+      "bars_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\XAUUSD-LRB-H4-BreakBoth-TS18_evidence.json",
+      "evidence_sha256": "0d6205202aa753e9efd56aa8914e08cf15c22265384c7b97067ddf69a197ec35",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "XAUUSD",
+      "cell_id": "XAUUSD-LRB-H4-BreakLong-TS18",
+      "family": "london-range-break-htf",
+      "timeframe": "H4",
+      "mode_name": "BreakLong",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 513.0,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "day_rate_proxy_is_1pct_risk": 0.0,
+      "day_rate_proxy_oos_1pct_risk": 0.0,
+      "bars_n": 2255,
+      "bars_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\XAUUSD-LRB-H4-BreakLong-TS18_evidence.json",
+      "evidence_sha256": "7bb895340346772250640a43177f0e4d0ddfaf3dc2d54677db2022d94d361f60",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "XAUUSD",
+      "cell_id": "XAUUSD-LRB-H4-BreakShort-TS18",
+      "family": "london-range-break-htf",
+      "timeframe": "H4",
+      "mode_name": "BreakShort",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 513.0,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "day_rate_proxy_is_1pct_risk": 0.0,
+      "day_rate_proxy_oos_1pct_risk": 0.0,
+      "bars_n": 2255,
+      "bars_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\XAUUSD-LRB-H4-BreakShort-TS18_evidence.json",
+      "evidence_sha256": "8935da71758e0b92e14a3622191caf598cac8790c4fa0c522fc811aa0db6b513",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "XAGUSD",
+      "cell_id": "XAGUSD-LRB-H1-BreakBoth-TS48",
+      "family": "london-range-break-htf",
+      "timeframe": "H1",
+      "mode_name": "BreakBoth",
+      "n_is": 227,
+      "n_oos": 120,
+      "e_r_is": -0.20654046223112144,
+      "e_r_oos": -0.32086749268599596,
+      "net_cap": -0.32086749268599596,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.2065)",
+        "e_oos<=0 (-0.3209)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 513.7916666666666,
+      "tpd_oos_measured": 0.700673100316276,
+      "clock_hold_hours": 48.0,
+      "day_rate_proxy_is_1pct_risk": -0.0013687848976990712,
+      "day_rate_proxy_oos_1pct_risk": -0.0022482322089100682,
+      "bars_n": 8349,
+      "bars_sha256": "6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\XAGUSD-LRB-H1-BreakBoth-TS48_evidence.json",
+      "evidence_sha256": "cb8191924fdce2efc5f941bcba501ec505b3dd977ad17973d51cbd348dfcad24",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "XAGUSD",
+      "cell_id": "XAGUSD-LRB-H1-BreakLong-TS48",
+      "family": "london-range-break-htf",
+      "timeframe": "H1",
+      "mode_name": "BreakLong",
+      "n_is": 155,
+      "n_oos": 73,
+      "e_r_is": -0.13380963197498483,
+      "e_r_oos": -0.4947800806780734,
+      "net_cap": -0.4947800806780734,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.1338)",
+        "e_oos<=0 (-0.4948)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 513.7916666666666,
+      "tpd_oos_measured": 0.4262428026924013,
+      "clock_hold_hours": 48.0,
+      "day_rate_proxy_is_1pct_risk": -0.0006055127292355977,
+      "day_rate_proxy_oos_1pct_risk": -0.002108964483045944,
+      "bars_n": 8349,
+      "bars_sha256": "6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\XAGUSD-LRB-H1-BreakLong-TS48_evidence.json",
+      "evidence_sha256": "602f5a5a7374741842db70da438dbe968e2e53e4c2fc934101a668242481a684",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "XAGUSD",
+      "cell_id": "XAGUSD-LRB-H1-BreakShort-TS48",
+      "family": "london-range-break-htf",
+      "timeframe": "H1",
+      "mode_name": "BreakShort",
+      "n_is": 138,
+      "n_oos": 80,
+      "e_r_is": -0.28107452813530875,
+      "e_r_oos": -0.10643783459280794,
+      "net_cap": -0.28107452813530875,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "e_is<=0 (-0.2811)",
+        "e_oos<=0 (-0.1064)"
+      ],
+      "reason_tags": [
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 513.7916666666666,
+      "tpd_oos_measured": 0.4671154002108507,
+      "clock_hold_hours": 48.0,
+      "day_rate_proxy_is_1pct_risk": -0.0011324128260288818,
+      "day_rate_proxy_oos_1pct_risk": -0.000497187517033958,
+      "bars_n": 8349,
+      "bars_sha256": "6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\XAGUSD-LRB-H1-BreakShort-TS48_evidence.json",
+      "evidence_sha256": "094c5af51802f446becc75bdedb066c62ba080eda7ea23aff49f9ebc4cf035b7",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "XAGUSD",
+      "cell_id": "XAGUSD-LRB-H4-BreakBoth-TS18",
+      "family": "london-range-break-htf",
+      "timeframe": "H4",
+      "mode_name": "BreakBoth",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 513.6666666666666,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "day_rate_proxy_is_1pct_risk": 0.0,
+      "day_rate_proxy_oos_1pct_risk": 0.0,
+      "bars_n": 2259,
+      "bars_sha256": "6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\XAGUSD-LRB-H4-BreakBoth-TS18_evidence.json",
+      "evidence_sha256": "7edb61ae8b94a12b4edb9be6ec0f803c1d34eab142d7be7a5cb39e6b037d6535",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "XAGUSD",
+      "cell_id": "XAGUSD-LRB-H4-BreakLong-TS18",
+      "family": "london-range-break-htf",
+      "timeframe": "H4",
+      "mode_name": "BreakLong",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 513.6666666666666,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "day_rate_proxy_is_1pct_risk": 0.0,
+      "day_rate_proxy_oos_1pct_risk": 0.0,
+      "bars_n": 2259,
+      "bars_sha256": "6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\XAGUSD-LRB-H4-BreakLong-TS18_evidence.json",
+      "evidence_sha256": "689ac45d950e2b2240bdb899e172019d16637d90742ed0f40263a1e131037153",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "XAGUSD",
+      "cell_id": "XAGUSD-LRB-H4-BreakShort-TS18",
+      "family": "london-range-break-htf",
+      "timeframe": "H4",
+      "mode_name": "BreakShort",
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 513.6666666666666,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "day_rate_proxy_is_1pct_risk": 0.0,
+      "day_rate_proxy_oos_1pct_risk": 0.0,
+      "bars_n": 2259,
+      "bars_sha256": "6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\lines\\XAGUSD-LRB-H4-BreakShort-TS18_evidence.json",
+      "evidence_sha256": "077964bbd81e616b28795030809ad7afad07608edd3937bac11a7761bde3a073",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "london_range_break_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    }
+  ]
+}

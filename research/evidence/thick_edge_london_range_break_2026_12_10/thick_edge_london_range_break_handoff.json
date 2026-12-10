@@ -1,0 +1,173 @@
+{
+  "status": "THICK_EDGE_LRB_ZERO_FAMILY_EXHAUSTED",
+  "family": "london-range-break-htf",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "near_0p61_claim": false,
+  "edge_lift_pause": true,
+  "calendar_pause": true,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": -0.001096106278742797,
+    "best_cell_id": "XAUUSD-LRB-H1-BreakLong-TS48",
+    "proxy_source": "closest_nonpass_proxy_not_admitted",
+    "gap_daily_to_100x": 0.0072061062787427965,
+    "gap_multiple_to_100x_vs_proxy": null,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "closest_nonpass": [
+    {
+      "cell_id": "XAUUSD-LRB-H1-BreakLong-TS48",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakLong",
+      "n_is": 156,
+      "e_r_is": 0.07393797930819036,
+      "e_r_oos": -0.24666397508111845,
+      "net_cap": -0.24666397508111845,
+      "is_ratio": null,
+      "oos_keep": -3.336092998335358,
+      "day_rate_proxy_oos_1pct_risk": -0.001096106278742797,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_oos<=0 (-0.2467)",
+        "OOS_decay oos_keep=-3.336<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 3.836092998335358
+      },
+      "closeness_score": 3.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-LRB-H1-BreakBoth-TS48",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakBoth",
+      "n_is": 217,
+      "e_r_is": -0.24083292132140788,
+      "e_r_oos": -0.4190914460606843,
+      "net_cap": -0.4190914460606843,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0027466444070195755,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.2408)",
+        "e_oos<=0 (-0.4191)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-LRB-H1-BreakLong-TS48",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakLong",
+      "n_is": 133,
+      "e_r_is": -0.3245210692387855,
+      "e_r_oos": -0.6278195884416923,
+      "net_cap": -0.6278195884416923,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0020765313142163326,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.3245)",
+        "e_oos<=0 (-0.6278)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-LRB-H1-BreakShort-TS48",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakShort",
+      "n_is": 126,
+      "e_r_is": -0.16521618250364975,
+      "e_r_oos": -0.24760919629947128,
+      "net_cap": -0.24760919629947128,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0010616336447038155,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.1652)",
+        "e_oos<=0 (-0.2476)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    },
+    {
+      "cell_id": "GBPUSD-LRB-H1-BreakBoth-TS48",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "mode_name": "BreakBoth",
+      "n_is": 215,
+      "e_r_is": -0.3177636359190781,
+      "e_r_oos": -0.3213559530047972,
+      "net_cap": -0.3213559530047972,
+      "is_ratio": null,
+      "oos_keep": null,
+      "day_rate_proxy_oos_1pct_risk": -0.0021640499513629736,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "e_is<=0 (-0.3178)",
+        "e_oos<=0 (-0.3214)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 0,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.0,
+      "admitted": false
+    }
+  ],
+  "passers": [],
+  "next_shortest_step": "本族 IS-stable 0 → `FAMILY_EXHAUSTED`；下一最短非日曆＝`ny-range-break-htf`（NY session range break into late-NY／Asia handoff；≠ london-range／asia-range／session-orb／overlap／日曆；中低頻；oil_mass=0）。日曆系維持 `THICK_EDGE_CALENDAR_PAUSE`；唔假槓桿；唔放寬閘；唔問用戶。",
+  "next_family": "ny-range-break-htf",
+  "distance_zh": "厚邊族 london-range-break-htf：IS-stable 過閘 0／已掃 24（宣告 24）。相對 W33 仍要 ≈7.22× 邊抬先到 0.61%/日；本族無密封過閘線。success_claim_3y_100x=false。ENABLE=false。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_london_range_break_2026_12_10\\thick_edge_london_range_break_summary.json",
+  "ts_hk": "2026-12-10 15:10:12",
+  "handoff_to": "ny-range-break-htf"
+}
