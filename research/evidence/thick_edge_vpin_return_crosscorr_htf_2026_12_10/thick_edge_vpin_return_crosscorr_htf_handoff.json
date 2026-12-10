@@ -1,0 +1,20 @@
+{
+  "status": "THICK_EDGE_VPINRCHTF_FAMILY_EXHAUSTED",
+  "family": "vpin-return-crosscorr-htf",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "n_stack_admitted": 0,
+  "primary_oos_day_rate": 0.0025653811269791466,
+  "base_oos_day_rate": 0.0025653811269791466,
+  "lift_vs_base_oos": 0.0,
+  "best_solo_passer_oos": 0.0,
+  "hit_0p61": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "next_family": "vpin-abs-return-crosscorr-htf",
+  "distance_zh": "族 vpin-return-crosscorr-htf：IS-stable 過閘 0／已掃 24（宣告 24）。ortho base≈0.2565%/日維持；本族無過閘線可疊加。距 0.61% 仍約 2.38×。success_claim_3y_100x=false。ENABLE=false。※ 下一＝`vpin-abs-return-crosscorr-htf`。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_vpin_return_crosscorr_htf_2026_12_10",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_vpin_return_crosscorr_htf_2026_12_10\\thick_edge_vpin_return_crosscorr_htf_summary.json",
+  "ts_hk": "2026-12-11 04:17:54"
+}
