@@ -1,0 +1,346 @@
+{
+  "kind": "PASS_BELOW_SLEEVE_STACK_HTF",
+  "family": "pass-below-sleeve-stack-htf",
+  "status": "THICK_EDGE_PBSLEEVESTACK_PASS_BELOW_0P61",
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "cost_mult": 1.5,
+  "success_claim_3y_100x": false,
+  "near_0p61_claim": false,
+  "cross_residual_iso_pause_honored": true,
+  "no_cross_rank": true,
+  "no_fake_leverage": true,
+  "ultrashort_paused": true,
+  "n_sleeves_ok": 9,
+  "n_sleeves_declared": 10,
+  "n_sealed_only": 1,
+  "sealed_only": [
+    {
+      "sleeve_id": "cross-beta-shock",
+      "cell_id": "XAUUSD-CBSHTF-H1-CbsFail-L24-M2-R48-TS48-REFUSTEC",
+      "missing_m5": [
+        "USTEC"
+      ],
+      "day_rate_proxy_oos_1pct_risk": 0.0005933988942807469,
+      "e_r_oos": 0.09574310775908175,
+      "tpd_oos": 0.6197823615397108,
+      "session_assigned": "ny",
+      "note": "sealed_metrics_only_no_trade_stack"
+    }
+  ],
+  "errors": [],
+  "solos": [
+    {
+      "sleeve_id": "overnight-inventory",
+      "cell_id": "XAUUSD-OVNINVHTF-H1-InvWith-RT48-Ready4-B0.10-I0.35-D0.50-TS48",
+      "symbol": "XAUUSD",
+      "session_assigned": "asia",
+      "n_is": 117,
+      "n_oos": 55,
+      "e_r_is": 0.09028375019964245,
+      "e_r_oos": 0.08700328898494508,
+      "day_rate_proxy_oos_1pct_risk": 0.0002797896900928882,
+      "entry_session_hist": {
+        "asia": 96,
+        "london": 38,
+        "ny": 34,
+        "other": 4
+      },
+      "prior_sealed_day_rate": 0.00026753327096047934
+    },
+    {
+      "sleeve_id": "unfinished-auction",
+      "cell_id": "XAUUSD-UAHTF-H4-AucBoth-F18-W0.15-TS18",
+      "symbol": "XAUUSD",
+      "session_assigned": "asia",
+      "n_is": 117,
+      "n_oos": 64,
+      "e_r_is": 0.1614550039263159,
+      "e_r_oos": 0.09559398483630868,
+      "day_rate_proxy_oos_1pct_risk": 0.0003577786566972956,
+      "entry_session_hist": {
+        "asia": 77,
+        "london": 72,
+        "ny": 32,
+        "other": 0
+      },
+      "prior_sealed_day_rate": 0.0003431315522359739
+    },
+    {
+      "sleeve_id": "bracketed-auction",
+      "cell_id": "XAUUSD-BRKAUCHTF-H1-BrkBreak-RT48-Ready4-B0.10-LB5-D0.50-TS48",
+      "symbol": "XAUUSD",
+      "session_assigned": "london",
+      "n_is": 105,
+      "n_oos": 47,
+      "e_r_is": 0.23557511839070155,
+      "e_r_oos": 0.25978149148465735,
+      "day_rate_proxy_oos_1pct_risk": 0.0007139033353776842,
+      "entry_session_hist": {
+        "asia": 68,
+        "london": 34,
+        "ny": 46,
+        "other": 4
+      },
+      "prior_sealed_day_rate": 0.0007034296681190803
+    },
+    {
+      "sleeve_id": "holding-cost-wall",
+      "cell_id": "XAUUSD-HOLDINGCOSTWALLHTF-H1-HcwBoth-RT48-Hmin3-Look12-W10.00-E0.50-Fade6-TS48",
+      "symbol": "XAUUSD",
+      "session_assigned": "london",
+      "n_is": 275,
+      "n_oos": 137,
+      "e_r_is": 0.0997430881269598,
+      "e_r_oos": 0.08027491912691877,
+      "day_rate_proxy_oos_1pct_risk": 0.0006430337845281198,
+      "entry_session_hist": {
+        "asia": 328,
+        "london": 21,
+        "ny": 12,
+        "other": 51
+      },
+      "prior_sealed_day_rate": 0.0006430337845281198
+    },
+    {
+      "sleeve_id": "one-time-framing",
+      "cell_id": "XAUUSD-OTFHTF-H1-OtfBoth-RT48-Ready4-Run3-B0.10-TS48",
+      "symbol": "XAUUSD",
+      "session_assigned": "london",
+      "n_is": 192,
+      "n_oos": 105,
+      "e_r_is": 0.09792240460342301,
+      "e_r_oos": 0.09117584901538593,
+      "day_rate_proxy_oos_1pct_risk": 0.0005597607751797284,
+      "entry_session_hist": {
+        "asia": 84,
+        "london": 136,
+        "ny": 66,
+        "other": 11
+      },
+      "prior_sealed_day_rate": 0.0005363621568360388
+    },
+    {
+      "sleeve_id": "excess-reclaim",
+      "cell_id": "EURUSD-EXHTF-H1-ExShort-RT48-BIN0.05-EX2-D0.50-B0.10-TS48",
+      "symbol": "EURUSD",
+      "session_assigned": "london",
+      "n_is": 121,
+      "n_oos": 54,
+      "e_r_is": 0.11677018633893085,
+      "e_r_oos": 0.06226558400988491,
+      "day_rate_proxy_oos_1pct_risk": 0.00020594520683150363,
+      "entry_session_hist": {
+        "asia": 77,
+        "london": 60,
+        "ny": 36,
+        "other": 2
+      },
+      "prior_sealed_day_rate": 0.0004043969295027075
+    },
+    {
+      "sleeve_id": "acceptance-rejection",
+      "cell_id": "XAUUSD-ACCREJHTF-H1-ArAccept-RT48-Ready4-E0.35-A3-TS48",
+      "symbol": "XAUUSD",
+      "session_assigned": "london",
+      "n_is": 166,
+      "n_oos": 88,
+      "e_r_is": 0.07204985968797047,
+      "e_r_oos": 0.04506196210606557,
+      "day_rate_proxy_oos_1pct_risk": 0.0002318601525938212,
+      "entry_session_hist": {
+        "asia": 82,
+        "london": 81,
+        "ny": 85,
+        "other": 6
+      },
+      "prior_sealed_day_rate": 0.00021224988198196697
+    },
+    {
+      "sleeve_id": "volume-imbalance",
+      "cell_id": "XAUUSD-VIHTF-H1-ImbBoth-F48-I0.15-TS48",
+      "symbol": "XAUUSD",
+      "session_assigned": "ny",
+      "n_is": 116,
+      "n_oos": 50,
+      "e_r_is": 0.20771493388830647,
+      "e_r_oos": 0.19433828100267878,
+      "day_rate_proxy_oos_1pct_risk": 0.0005681482959311706,
+      "entry_session_hist": {
+        "asia": 147,
+        "london": 9,
+        "ny": 10,
+        "other": 0
+      },
+      "prior_sealed_day_rate": 0.0005570060967198899
+    },
+    {
+      "sleeve_id": "smt-divergence",
+      "cell_id": "XAUUSD-SMTHTF-H1-SmtBoth-SW5-E48-S48-TS48-REFXAGUSD",
+      "symbol": "XAUUSD",
+      "session_assigned": "ny",
+      "n_is": 125,
+      "n_oos": 66,
+      "e_r_is": 0.16235287377778526,
+      "e_r_oos": 0.0971927637905313,
+      "day_rate_proxy_oos_1pct_risk": 0.0003750690381132083,
+      "entry_session_hist": {
+        "asia": 69,
+        "london": 43,
+        "ny": 58,
+        "other": 21
+      },
+      "prior_sealed_day_rate": 0.00036036133515431767
+    }
+  ],
+  "eqw_concurrent": {
+    "scheme": "eqw_concurrent",
+    "n_sleeves": 9,
+    "weight_each": 0.1111111111111111,
+    "note": "Equal-weight daily R; total risk≈1% split across sleeves. Honest concurrent.",
+    "full": {
+      "n_days": 378,
+      "n_active_days": 378,
+      "mean_daily_r_units": 0.06997097829031951,
+      "e_r_active_day": 0.06997097829031951,
+      "day_rate_proxy_1pct_risk": 0.000699709782903195,
+      "mdd_r_units": 5.170669265401482,
+      "mdd_pct_proxy_1pct_risk": 0.0505440915231886,
+      "tpd_active": 1.0
+    },
+    "is": {
+      "n_days": 252,
+      "n_active_days": 252,
+      "mean_daily_r_units": 0.07587586351829446,
+      "e_r_active_day": 0.07587586351829446,
+      "day_rate_proxy_1pct_risk": 0.0007587586351829447,
+      "mdd_r_units": 5.170669265401482,
+      "mdd_pct_proxy_1pct_risk": 0.0505440915231886,
+      "tpd_active": 1.0
+    },
+    "oos": {
+      "n_days": 126,
+      "n_active_days": 126,
+      "mean_daily_r_units": 0.05816120783436957,
+      "e_r_active_day": 0.05816120783436957,
+      "day_rate_proxy_1pct_risk": 0.0005816120783436957,
+      "mdd_r_units": 3.7898510526989098,
+      "mdd_pct_proxy_1pct_risk": 0.0375712725845255,
+      "tpd_active": 1.0
+    }
+  },
+  "session_order_token": {
+    "scheme": "session_order_token",
+    "session_windows_utc": {
+      "asia": {
+        "lo": 0,
+        "hi": 7
+      },
+      "london": {
+        "lo": 7,
+        "hi": 13
+      },
+      "ny": {
+        "lo": 13,
+        "hi": 21
+      }
+    },
+    "note": "Non-overlap Asia/London/NY windows; each session gets one 1% risk token; within-session collision → highest priority sleeve (declared). Day equity move ≈ risk_frac × Σ session R (up to 3 tokens/day). Off-session entries dropped. NOT fake broker leverage.",
+    "off_session_trades_dropped": 1427,
+    "collision_days": 113,
+    "selected_counts": {
+      "overnight-inventory": 96,
+      "one-time-framing": 105,
+      "bracketed-auction": 34,
+      "smt-divergence": 54,
+      "unfinished-auction": 47,
+      "holding-cost-wall": 17,
+      "excess-reclaim": 31,
+      "acceptance-rejection": 27,
+      "volume-imbalance": 10
+    },
+    "n_in_session_trades_indexed": 573,
+    "full": {
+      "n_days": 378,
+      "n_active_days": 298,
+      "mean_daily_r_units": 0.21621210410924935,
+      "e_r_active_day": 0.274255621990927,
+      "day_rate_proxy_1pct_risk": 0.0021621210410924935,
+      "mdd_r_units": 23.115773706231266,
+      "mdd_pct_proxy_1pct_risk": 0.2129341528470149,
+      "tpd_active": 0.7883597883597884
+    },
+    "is": {
+      "n_days": 252,
+      "n_active_days": 198,
+      "mean_daily_r_units": 0.2081841979287039,
+      "e_r_active_day": 0.26496170645471406,
+      "day_rate_proxy_1pct_risk": 0.002081841979287039,
+      "mdd_r_units": 23.115773706231266,
+      "mdd_pct_proxy_1pct_risk": 0.2129341528470149,
+      "tpd_active": 0.7857142857142857
+    },
+    "oos": {
+      "n_days": 126,
+      "n_active_days": 100,
+      "mean_daily_r_units": 0.2322679164703402,
+      "e_r_active_day": 0.29265757475262866,
+      "day_rate_proxy_1pct_risk": 0.002322679164703402,
+      "mdd_r_units": 10.483947060176373,
+      "mdd_pct_proxy_1pct_risk": 0.1014294966409716,
+      "tpd_active": 0.7936507936507936
+    },
+    "max_tokens_per_day": 3,
+    "risk_frac_per_token": 0.01
+  },
+  "naive_sum_ub": {
+    "scheme": "naive_sum_ub",
+    "note": "Σ solo OOS day-rate proxies — UPPER BOUND only if zero overlap/correlation. NOT a success claim.",
+    "solo_oos_day_rates": {
+      "overnight-inventory": 0.0002797896900928882,
+      "unfinished-auction": 0.0003577786566972956,
+      "bracketed-auction": 0.0007139033353776842,
+      "holding-cost-wall": 0.0006430337845281198,
+      "one-time-framing": 0.0005597607751797284,
+      "excess-reclaim": 0.00020594520683150363,
+      "acceptance-rejection": 0.0002318601525938212,
+      "volume-imbalance": 0.0005681482959311706,
+      "smt-divergence": 0.0003750690381132083,
+      "cross-beta-shock": 0.0005933988942807469
+    },
+    "sum_oos_day_rate": 0.004528687829626166,
+    "vs_0p61_gap_x": 1.349176677630343,
+    "is_success_claim": false
+  },
+  "w33_plus_session_order": {
+    "scheme": "w33_plus_session_order",
+    "note": "W33 sealed smooth day-rate + session_order OOS proxy. Portfolio additive proxy only; may double-count correlated XAU risk; ≠ ENABLE; ≠ sealed product claim.",
+    "w33_daily": 0.000846,
+    "session_order_oos": 0.002322679164703402,
+    "sum_proxy": 0.003168679164703402,
+    "is_success_claim": false
+  },
+  "primary_scheme": "session_order_token",
+  "primary_oos_day_rate": 0.002322679164703402,
+  "capability_gap_primary": {
+    "best_oos_day_rate": 0.002322679164703402,
+    "target_0p61": 0.00611,
+    "w33_sealed": 0.000846,
+    "gap_vs_0p61_x": 2.630582860022437,
+    "near_0p61": false,
+    "hit_0p61": false
+  },
+  "capability_gap_w33_plus": {
+    "best_oos_day_rate": 0.003168679164703402,
+    "target_0p61": 0.00611,
+    "w33_sealed": 0.000846,
+    "gap_vs_0p61_x": 1.928248232910609,
+    "near_0p61": false,
+    "hit_0p61": false
+  },
+  "distance_zh": "session_order OOS≈0.2323%/日；eqw≈0.0582%/日；naive_sum_ub≈0.4529%/日（非宣稱）；W33+session≈0.3169%/日（組合代理）；目標0.61% 差約2.63×",
+  "next_family": "regime-vol-budget-htf",
+  "next_shortest_step": "Next shortest non-isomorphic mechanism after sleeve-stack: regime-conditional volatility budget / risk-parity across markets (≠ cross residual iso; ≠ session-range; ≠ bar geom; ≠ paused)",
+  "ts_hk": "2026-12-10 23:19:11"
+}
