@@ -1,0 +1,50 @@
+{
+  "sleeve_id": "tidarc-XAUUSD-TIDARCHTF-H1-TidarcWith-L24-F6-W24-I24-M12-TS48",
+  "family": "temp-impact-decay-abs-return-crosscorr-htf",
+  "cell_id": "XAUUSD-TIDARCHTF-H1-TidarcWith-L24-F6-W24-I24-M12-TS48",
+  "symbol": "XAUUSD",
+  "session_assigned": "london",
+  "priority": 43,
+  "n_is": 121,
+  "n_oos": 65,
+  "e_r_is": 0.25983895756062425,
+  "e_r_oos": 0.16909784184158033,
+  "day_rate_proxy_oos_1pct_risk": 0.0006426651776990384,
+  "t_cut": 1782105600,
+  "m5": {
+    "npz_path": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars\\XAUUSD_M5_d9213a8896ae.npz",
+    "bars_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+    "m5_n": 100000
+  },
+  "is_base": false,
+  "is_esrc_passer": true,
+  "ENABLE": false,
+  "n_trades_persisted": 186,
+  "corr_pack": {
+    "cell_id": "XAUUSD-TIDARCHTF-H1-TidarcWith-L24-F6-W24-I24-M12-TS48",
+    "sleeve_id": "tidarc-XAUUSD-TIDARCHTF-H1-TidarcWith-L24-F6-W24-I24-M12-TS48",
+    "symbol": "XAUUSD",
+    "mode_name": "TidarcWith",
+    "solo_oos_day_rate": 0.0006426651776990384,
+    "screen_proxy_oos": 0.0006426651776990384,
+    "n_is": 121,
+    "e_r_is": 0.25983895756062425,
+    "e_r_oos": 0.16909784184158033,
+    "corr": {
+      "n_days_union": 436,
+      "n_days_active_either": 342,
+      "rho_full": -0.0048616994837345755,
+      "rho_active_either": -0.007895327404138603,
+      "rho_used": -0.0048616994837345755,
+      "abs_rho_used": 0.0048616994837345755,
+      "corr_max": 0.45,
+      "admitted_by_corr": true
+    },
+    "pos_ok": true,
+    "n_is_ok": true,
+    "e_is_ok": true,
+    "admitted": true,
+    "session_assigned": "london",
+    "priority": 43
+  }
+}
