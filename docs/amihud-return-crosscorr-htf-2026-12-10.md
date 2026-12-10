@@ -1,4 +1,4 @@
-# 百倍所需厚邊搜尋 — amihud-return-crosscorr-htf — 2026-12-10
+﻿# 百倍所需厚邊搜尋 — amihud-return-crosscorr-htf — 2026-12-10
 
 整理時間：2026-12-11 07:25（香港時間 UTC+8）  
 Tracker：**AC-392**（父 **AC-131**；SLTCSARC 耗盡後最短未暫停非同構）  
@@ -64,6 +64,6 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - handoff sha256：`3d7f4812dde6a1da66e212ae611824e020d882552f21c3b726cc682a20d214cd`
 - `lib/a6research/amihud_return_crosscorr_htf_v1.py`／`amihud_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/amihud-return-crosscorr-htf-ba4d`
-- PR：（開 PR 後回填）
+- PR：https://github.com/a6cow1631/a6cow/pull/311 （stack on #310）
 - 手交 ts_hk：`2026-12-11 07:24:06`
 - PAUSE：`AMIHUD_RETURN_CROSSCORR_PAUSE`
