@@ -1,0 +1,155 @@
+{
+  "family": "open-test-drive-htf",
+  "status": "THICK_EDGE_OTDHTF_ZERO_FAMILY_EXHAUSTED",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-OTDHTF-H1-OtdBoth-RT48-T0.25-D0.50-B0.10-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\EURUSD-OTDHTF-H1-OtdBoth-RT48-T0.25-D0.50-B0.10-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-OTDHTF-H1-OtdLong-RT48-T0.25-D0.50-B0.10-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\EURUSD-OTDHTF-H1-OtdLong-RT48-T0.25-D0.50-B0.10-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-OTDHTF-H1-OtdShort-RT48-T0.25-D0.50-B0.10-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\EURUSD-OTDHTF-H1-OtdShort-RT48-T0.25-D0.50-B0.10-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-OTDHTF-H4-OtdBoth-RT18-T0.25-D0.50-B0.10-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\EURUSD-OTDHTF-H4-OtdBoth-RT18-T0.25-D0.50-B0.10-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-OTDHTF-H4-OtdLong-RT18-T0.25-D0.50-B0.10-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\EURUSD-OTDHTF-H4-OtdLong-RT18-T0.25-D0.50-B0.10-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-OTDHTF-H4-OtdShort-RT18-T0.25-D0.50-B0.10-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\EURUSD-OTDHTF-H4-OtdShort-RT18-T0.25-D0.50-B0.10-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-OTDHTF-H1-OtdBoth-RT48-T0.25-D0.50-B0.10-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\GBPUSD-OTDHTF-H1-OtdBoth-RT48-T0.25-D0.50-B0.10-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-OTDHTF-H1-OtdLong-RT48-T0.25-D0.50-B0.10-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\GBPUSD-OTDHTF-H1-OtdLong-RT48-T0.25-D0.50-B0.10-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-OTDHTF-H1-OtdShort-RT48-T0.25-D0.50-B0.10-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\GBPUSD-OTDHTF-H1-OtdShort-RT48-T0.25-D0.50-B0.10-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-OTDHTF-H4-OtdBoth-RT18-T0.25-D0.50-B0.10-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\GBPUSD-OTDHTF-H4-OtdBoth-RT18-T0.25-D0.50-B0.10-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-OTDHTF-H4-OtdLong-RT18-T0.25-D0.50-B0.10-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\GBPUSD-OTDHTF-H4-OtdLong-RT18-T0.25-D0.50-B0.10-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-OTDHTF-H4-OtdShort-RT18-T0.25-D0.50-B0.10-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\GBPUSD-OTDHTF-H4-OtdShort-RT18-T0.25-D0.50-B0.10-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OTDHTF-H1-OtdBoth-RT48-T0.25-D0.50-B0.10-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\XAUUSD-OTDHTF-H1-OtdBoth-RT48-T0.25-D0.50-B0.10-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OTDHTF-H1-OtdLong-RT48-T0.25-D0.50-B0.10-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\XAUUSD-OTDHTF-H1-OtdLong-RT48-T0.25-D0.50-B0.10-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OTDHTF-H1-OtdShort-RT48-T0.25-D0.50-B0.10-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\XAUUSD-OTDHTF-H1-OtdShort-RT48-T0.25-D0.50-B0.10-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OTDHTF-H4-OtdBoth-RT18-T0.25-D0.50-B0.10-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\XAUUSD-OTDHTF-H4-OtdBoth-RT18-T0.25-D0.50-B0.10-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OTDHTF-H4-OtdLong-RT18-T0.25-D0.50-B0.10-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\XAUUSD-OTDHTF-H4-OtdLong-RT18-T0.25-D0.50-B0.10-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OTDHTF-H4-OtdShort-RT18-T0.25-D0.50-B0.10-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\XAUUSD-OTDHTF-H4-OtdShort-RT18-T0.25-D0.50-B0.10-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-OTDHTF-H1-OtdBoth-RT48-T0.25-D0.50-B0.10-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\XAGUSD-OTDHTF-H1-OtdBoth-RT48-T0.25-D0.50-B0.10-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-OTDHTF-H1-OtdLong-RT48-T0.25-D0.50-B0.10-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\XAGUSD-OTDHTF-H1-OtdLong-RT48-T0.25-D0.50-B0.10-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-OTDHTF-H1-OtdShort-RT48-T0.25-D0.50-B0.10-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\XAGUSD-OTDHTF-H1-OtdShort-RT48-T0.25-D0.50-B0.10-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-OTDHTF-H4-OtdBoth-RT18-T0.25-D0.50-B0.10-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\XAGUSD-OTDHTF-H4-OtdBoth-RT18-T0.25-D0.50-B0.10-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-OTDHTF-H4-OtdLong-RT18-T0.25-D0.50-B0.10-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\XAGUSD-OTDHTF-H4-OtdLong-RT18-T0.25-D0.50-B0.10-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-OTDHTF-H4-OtdShort-RT18-T0.25-D0.50-B0.10-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\lines\\XAGUSD-OTDHTF-H4-OtdShort-RT18-T0.25-D0.50-B0.10-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\thick_edge_open_test_drive_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_open_test_drive_htf_2026_12_10\\thick_edge_open_test_drive_htf_scope.json"
+}
