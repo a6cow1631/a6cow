@@ -1,0 +1,49 @@
+"""CLI: thick-edge UTC-day MP Market Profile Open Drive initiative continuation IS-stable scan."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO / "lib"))
+
+from a6research.open_drive_htf_v1 import main  # noqa: E402
+
+
+if __name__ == "__main__":
+    summary = main()
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "status": summary.get("status"),
+                "n_pass": summary.get("headline", {}).get("n_pass"),
+                "n_scanned": summary.get("headline", {}).get("n_scanned"),
+                "near_0p61_claim": summary.get("near_0p61_claim"),
+                "success_claim_3y_100x": summary.get("success_claim_3y_100x"),
+                "ENABLE": summary.get("ENABLE"),
+                "capability_gap": summary.get("capability_gap"),
+                "distance_zh": summary.get("distance_zh"),
+                "next_shortest_step": summary.get("next_shortest_step"),
+                "next_family": summary.get("next_family"),
+                "ib_exhausted": summary.get("ib_exhausted"),
+                "sp_exhausted": summary.get("sp_exhausted"),
+                "halfback_exhausted": summary.get("halfback_exhausted"),
+                "excess_pass_below": summary.get("excess_pass_below"),
+                "range_extension_exhausted": summary.get("range_extension_exhausted"),
+                "hvn_lvn_exhausted": summary.get("hvn_lvn_exhausted"),
+                "vah_val_exhausted": summary.get("vah_val_exhausted"),
+                "poc_exhausted": summary.get("poc_exhausted"),
+                "vwap_exhausted": summary.get("vwap_exhausted"),
+                "nyog_exhausted": summary.get("nyog_exhausted"),
+                "nmog_exhausted": summary.get("nmog_exhausted"),
+                "ndog_exhausted": summary.get("ndog_exhausted"),
+                "opening_gap_pause": summary.get("opening_gap_pause"),
+                "nwog_exhausted": summary.get("nwog_exhausted"),
+                "session_range_pause": summary.get("session_range_pause"),
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
