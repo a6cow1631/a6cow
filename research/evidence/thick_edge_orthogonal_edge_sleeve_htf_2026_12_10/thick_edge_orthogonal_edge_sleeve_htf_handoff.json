@@ -1,0 +1,17 @@
+{
+  "family": "orthogonal-edge-sleeve-htf",
+  "status": "THICK_EDGE_ORTHOSLEEVE_PASS_BELOW_0P61",
+  "primary_oos_day_rate": 0.00238972723766998,
+  "base_oos_day_rate": 0.002322679164703402,
+  "n_admitted": 2,
+  "admitted_sleeve_ids": [
+    "fvg-imbalance-fill",
+    "pair-spread-zscore"
+  ],
+  "hit_0p61": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "next_family": "realized-skew-fade-htf",
+  "distance_zh": "ortho session_order OOS≈0.2390%/日（base≈0.2323%；抬升0.0067pp；准入2/3；eqw≈0.0592%；naive_ub≈0.4811%；目標0.61% 差約2.56×）",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_orthogonal_edge_sleeve_htf_2026_12_10"
+}

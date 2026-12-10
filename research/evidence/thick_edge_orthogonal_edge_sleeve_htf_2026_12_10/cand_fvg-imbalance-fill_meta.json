@@ -1,0 +1,69 @@
+{
+  "sleeve_id": "fvg-imbalance-fill",
+  "family": "fvg-imbalance-fill-htf",
+  "cell_id": "EURUSD-FVGHTF-H1-FillShort-F48-G0p15-TS48",
+  "symbol": "EURUSD",
+  "peer": null,
+  "timeframe": "H1",
+  "session_assigned": "london",
+  "priority": 5,
+  "n_is": 126,
+  "n_oos": 73,
+  "n_full": 199,
+  "e_r_is": 0.07820599456904283,
+  "e_r_oos": 0.12314976587707366,
+  "tpd_oos": 0.4471288813270948,
+  "day_rate_proxy_oos_1pct_risk": 0.0005506381705230957,
+  "day_rate_proxy_is_1pct_risk": 0.00030178000116135966,
+  "span_days": 489.7916666666667,
+  "t_cut": 1782776400,
+  "entry_session_hist": {
+    "asia": 77,
+    "london": 70,
+    "ny": 33,
+    "other": 19
+  },
+  "prior_sealed_day_rate": 0.0008189154993193527,
+  "m5": {
+    "npz_path": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars\\EURUSD_M5_6c37ad6319af.npz",
+    "bars_sha256": "d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12",
+    "m5_n": 100000
+  },
+  "is_base": false,
+  "is_orthogonal_candidate": true,
+  "ENABLE": false,
+  "n_trades_persisted": 199,
+  "corr_pack": {
+    "sleeve_id": "fvg-imbalance-fill",
+    "cell_id": "EURUSD-FVGHTF-H1-FillShort-F48-G0p15-TS48",
+    "family": "fvg-imbalance-fill-htf",
+    "session_assigned": "london",
+    "priority": 5,
+    "solo_oos_day_rate": 0.0005506381705230957,
+    "sealed_oos_day_rate": 0.0008189154993193527,
+    "n_is": 126,
+    "n_oos": 73,
+    "e_r_is": 0.07820599456904283,
+    "e_r_oos": 0.12314976587707366,
+    "entry_session_hist": {
+      "asia": 77,
+      "london": 70,
+      "ny": 33,
+      "other": 19
+    },
+    "corr": {
+      "n_days_union": 427,
+      "n_days_active_either": 329,
+      "rho_full": 0.034612226936939716,
+      "rho_active_either": 0.0331564761781126,
+      "rho_used": 0.034612226936939716,
+      "abs_rho_used": 0.034612226936939716,
+      "corr_max": 0.45,
+      "admitted_by_corr": true
+    },
+    "pos_ok": true,
+    "n_is_ok": true,
+    "e_is_ok": true,
+    "admitted": true
+  }
+}
