@@ -1,0 +1,156 @@
+{
+  "family": "signed-jump-asymmetry-htf",
+  "status": "THICK_EDGE_SJAHTF_FAMILY_EXHAUSTED",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "primary_oos_day_rate": 0.00238972723766998,
+  "cells": [
+    {
+      "cell_id": "EURUSD-SJAHTF-H1-AsymFade-L96-A0p55-Z2p5-Mj5-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\EURUSD-SJAHTF-H1-AsymFade-L96-A0p55-Z2p5-Mj5-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SJAHTF-H1-AsymWith-L96-A0p55-Z2p5-Mj5-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\EURUSD-SJAHTF-H1-AsymWith-L96-A0p55-Z2p5-Mj5-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SJAHTF-H1-AsymBoth-L96-A0p55-Z2p5-Mj5-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\EURUSD-SJAHTF-H1-AsymBoth-L96-A0p55-Z2p5-Mj5-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SJAHTF-H4-AsymFade-L40-A0p55-Z2p5-Mj5-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\EURUSD-SJAHTF-H4-AsymFade-L40-A0p55-Z2p5-Mj5-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SJAHTF-H4-AsymWith-L40-A0p55-Z2p5-Mj5-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\EURUSD-SJAHTF-H4-AsymWith-L40-A0p55-Z2p5-Mj5-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SJAHTF-H4-AsymBoth-L40-A0p55-Z2p5-Mj5-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\EURUSD-SJAHTF-H4-AsymBoth-L40-A0p55-Z2p5-Mj5-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-SJAHTF-H1-AsymFade-L96-A0p55-Z2p5-Mj5-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\GBPUSD-SJAHTF-H1-AsymFade-L96-A0p55-Z2p5-Mj5-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-SJAHTF-H1-AsymWith-L96-A0p55-Z2p5-Mj5-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\GBPUSD-SJAHTF-H1-AsymWith-L96-A0p55-Z2p5-Mj5-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-SJAHTF-H1-AsymBoth-L96-A0p55-Z2p5-Mj5-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\GBPUSD-SJAHTF-H1-AsymBoth-L96-A0p55-Z2p5-Mj5-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-SJAHTF-H4-AsymFade-L40-A0p55-Z2p5-Mj5-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\GBPUSD-SJAHTF-H4-AsymFade-L40-A0p55-Z2p5-Mj5-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-SJAHTF-H4-AsymWith-L40-A0p55-Z2p5-Mj5-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\GBPUSD-SJAHTF-H4-AsymWith-L40-A0p55-Z2p5-Mj5-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-SJAHTF-H4-AsymBoth-L40-A0p55-Z2p5-Mj5-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\GBPUSD-SJAHTF-H4-AsymBoth-L40-A0p55-Z2p5-Mj5-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SJAHTF-H1-AsymFade-L96-A0p55-Z2p5-Mj5-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\XAUUSD-SJAHTF-H1-AsymFade-L96-A0p55-Z2p5-Mj5-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SJAHTF-H1-AsymWith-L96-A0p55-Z2p5-Mj5-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\XAUUSD-SJAHTF-H1-AsymWith-L96-A0p55-Z2p5-Mj5-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SJAHTF-H1-AsymBoth-L96-A0p55-Z2p5-Mj5-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\XAUUSD-SJAHTF-H1-AsymBoth-L96-A0p55-Z2p5-Mj5-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SJAHTF-H4-AsymFade-L40-A0p55-Z2p5-Mj5-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\XAUUSD-SJAHTF-H4-AsymFade-L40-A0p55-Z2p5-Mj5-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SJAHTF-H4-AsymWith-L40-A0p55-Z2p5-Mj5-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\XAUUSD-SJAHTF-H4-AsymWith-L40-A0p55-Z2p5-Mj5-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SJAHTF-H4-AsymBoth-L40-A0p55-Z2p5-Mj5-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\XAUUSD-SJAHTF-H4-AsymBoth-L40-A0p55-Z2p5-Mj5-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-SJAHTF-H1-AsymFade-L96-A0p55-Z2p5-Mj5-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\XAGUSD-SJAHTF-H1-AsymFade-L96-A0p55-Z2p5-Mj5-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-SJAHTF-H1-AsymWith-L96-A0p55-Z2p5-Mj5-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\XAGUSD-SJAHTF-H1-AsymWith-L96-A0p55-Z2p5-Mj5-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-SJAHTF-H1-AsymBoth-L96-A0p55-Z2p5-Mj5-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\XAGUSD-SJAHTF-H1-AsymBoth-L96-A0p55-Z2p5-Mj5-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-SJAHTF-H4-AsymFade-L40-A0p55-Z2p5-Mj5-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\XAGUSD-SJAHTF-H4-AsymFade-L40-A0p55-Z2p5-Mj5-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-SJAHTF-H4-AsymWith-L40-A0p55-Z2p5-Mj5-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\XAGUSD-SJAHTF-H4-AsymWith-L40-A0p55-Z2p5-Mj5-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-SJAHTF-H4-AsymBoth-L40-A0p55-Z2p5-Mj5-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\lines\\XAGUSD-SJAHTF-H4-AsymBoth-L40-A0p55-Z2p5-Mj5-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\thick_edge_signed_jump_asymmetry_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_signed_jump_asymmetry_htf_2026_12_10\\thick_edge_signed_jump_asymmetry_htf_scope.json"
+}
