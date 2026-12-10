@@ -1,0 +1,169 @@
+{
+  "seal": "THICK_EDGE_BREAKOUT_RETEST_HTF",
+  "title": "thick-edge candidate: structure breakout + retest reclaim continuation HTF",
+  "family": "breakout-retest-htf",
+  "symbols_candidate": [
+    "EURUSD",
+    "GBPUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "oil_excluded": [
+    "USOIL",
+    "UKOIL",
+    "XNGUSD"
+  ],
+  "oil_linked_fx_skipped": [
+    "USDCAD"
+  ],
+  "valid_symbols": [
+    "EURUSD",
+    "GBPUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "skipped_symbols": [],
+  "specs": [
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "time_stop_bars": 48,
+      "lookback": 48,
+      "retest_max": 12,
+      "retest_tol_atr": 0.25,
+      "fail_buf_atr": 0.5,
+      "mode_name": "ContBoth",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "time_stop_bars": 48,
+      "lookback": 48,
+      "retest_max": 12,
+      "retest_tol_atr": 0.25,
+      "fail_buf_atr": 0.5,
+      "mode_name": "ContLong",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "time_stop_bars": 48,
+      "lookback": 48,
+      "retest_max": 12,
+      "retest_tol_atr": 0.25,
+      "fail_buf_atr": 0.5,
+      "mode_name": "ContShort",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "time_stop_bars": 18,
+      "lookback": 24,
+      "retest_max": 6,
+      "retest_tol_atr": 0.25,
+      "fail_buf_atr": 0.5,
+      "mode_name": "ContBoth",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "time_stop_bars": 18,
+      "lookback": 24,
+      "retest_max": 6,
+      "retest_tol_atr": 0.25,
+      "fail_buf_atr": 0.5,
+      "mode_name": "ContLong",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "time_stop_bars": 18,
+      "lookback": 24,
+      "retest_max": 6,
+      "retest_tol_atr": 0.25,
+      "fail_buf_atr": 0.5,
+      "mode_name": "ContShort",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    }
+  ],
+  "declared_n": 24,
+  "n_books_built": 24,
+  "lookback_h1": 48,
+  "lookback_h4": 24,
+  "retest_max_h1": 12,
+  "retest_max_h4": 6,
+  "retest_tol_atr": 0.25,
+  "fail_buf_atr": 0.5,
+  "modes": [
+    "ContBoth",
+    "ContLong",
+    "ContShort"
+  ],
+  "source_bars": "cached M5 resample H1/H4; force_fetch=false",
+  "cost_stress_mult": 1.5,
+  "oil_mass": 0.0,
+  "gate": {
+    "n_is_min": 100,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5
+  },
+  "hold_definition": "H1 TS=48 → 48h clock; H4 TS=18 → 72h clock; mid/low frequency over cost wall",
+  "mechanism": "Donchian prior high/low over lookback L ending exclusive of setup; close breakout arms pending; within retest_max bars price must touch level within 0.25·ATR without failing 0.5·ATR; reclaim close beyond level → continuation entry; mode∈{ContBoth,ContLong,ContShort}; ≠ MQ Kaufman ER; ≠ KPSS/ADF/HL/Hurst/VR/RACF meanrev-stat; ≠ bar-pattern; ≠ channel-MR; ≠ VRP; ≠ calendar; ≠ session-range; ≠ session-orb; ≠ overlap; ≠ overnight-gap; ≠ xs-mom; ≠ Donchian-immediate",
+  "success_rule": "≥1 cell passes IS-stable under cost×1.5; then check day-rate proxy vs 0.61%/day",
+  "capability_targets": {
+    "daily_100x": 0.00611,
+    "daily_200x": 0.007033,
+    "w33_daily": 0.000846
+  },
+  "exhausted_context": "W33 Seal-B; ema-trend; xasset-leadlag; overnight-gap; ultrashort; pair-spread-zscore; fx-carry-swap-pinned; commodity-fx-residual; vol-risk-premium; turn-of-month-calendar; weekday-seasonality; holiday-calendar (CALENDAR_PAUSE); session-overlap-liquidity; asia-range-break; london-range-break; ny-range-break (SESSION_RANGE_PAUSE); session-orb; E1–E3; GHI; JKL; atr-expansion; vol-regime-gate; vol-compression-break; inside-bar-break; nr7-break; outside-bar-break; wr7-break (BAR_PATTERN_PAUSE); return-autocorr-fade; variance-ratio-meanrev; hurst-exponent-meanrev; half-life-zscore-meanrev; adf-gated-zscore-meanrev; kpss-confirm-zscore-meanrev (MEANREV_STAT_PAUSE); momentum-quality-htf (FAMILY_EXHAUSTED)",
+  "calendar_pause": "THICK_EDGE_CALENDAR_PAUSE",
+  "session_range_pause": "SESSION_RANGE_PAUSE",
+  "bar_pattern_pause": "BAR_PATTERN_PAUSE",
+  "meanrev_stat_pause": "MEANREV_STAT_PAUSE",
+  "mq_status": "FAMILY_EXHAUSTED",
+  "no_calendar_restart": true,
+  "no_session_range_restart": true,
+  "no_bar_pattern_restart": true,
+  "no_meanrev_stat_restart": true,
+  "no_mq_restart": true,
+  "ultrashort_hft": "paused",
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "no_post_hoc_grid": true,
+  "no_gate_relaxation": true,
+  "no_fake_leverage": true,
+  "independent_of_w33_failfade": true,
+  "next_family_if_fail": "failed-breakout-fade-htf",
+  "cost_overlay": {
+    "n_symbols": 24,
+    "archived_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4",
+    "pinned_72ec1d04_present": false,
+    "note": "archived7_sha84905 overlay + wave32 live rows; pin 72ec1d04 ABSENT_ON_DISK"
+  },
+  "ts_hk_declared": "2026-12-10 16:07:43"
+}
