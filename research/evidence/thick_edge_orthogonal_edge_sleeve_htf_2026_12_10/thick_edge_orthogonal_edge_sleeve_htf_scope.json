@@ -1,0 +1,41 @@
+{
+  "family": "orthogonal-edge-sleeve-htf",
+  "ENABLE": false,
+  "AllowSend": false,
+  "cost_mult": 1.5,
+  "oil_mass": 0.0,
+  "cross_residual_iso_pause": true,
+  "no_fake_leverage": true,
+  "ultrashort_paused": true,
+  "paused_families_not_reopened": true,
+  "corr_max": 0.45,
+  "base_sleeves_n": 10,
+  "candidates": [
+    {
+      "sleeve_id": "fvg-imbalance-fill",
+      "cell_id": "EURUSD-FVGHTF-H1-FillShort-F48-G0p15-TS48",
+      "session": "london",
+      "priority": 5,
+      "sealed_day_rate_oos": 0.0008189154993193527
+    },
+    {
+      "sleeve_id": "pair-spread-zscore",
+      "cell_id": "XAGUSD_to_XAUUSD-PSZ-H1-L144-Z2p0-TS48",
+      "session": "london",
+      "priority": 35,
+      "sealed_day_rate_oos": 0.00031306615116426896
+    },
+    {
+      "sleeve_id": "inversion-fvg",
+      "cell_id": "XAGUSD-IFVGHTF-H1-InvBoth-I48-R24-G0p15-TS48",
+      "session": "ny",
+      "priority": 40,
+      "sealed_day_rate_oos": 0.00013859978489822415
+    }
+  ],
+  "target_daily_100x": 0.00611,
+  "w33_daily": 0.000846,
+  "ts_hk_declared": "2026-12-10 23:30:24",
+  "next_family_if_below": "realized-skew-fade-htf",
+  "note": "Admit IS-stable PASS_BELOW sleeves outside current stack iff |ρ|≤0.45 vs base session_order daily R; then restack."
+}
