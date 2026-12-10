@@ -1,0 +1,24 @@
+{
+  "tag": "WAVE37_I_BASKET_RESID_MOM_INDEX",
+  "ts_hk": "2026-12-09 20:25:49",
+  "files": {
+    "declared_scope": "C:\\workspace\\a6cow\\research\\evidence\\wave37_basket_resid_mom_2026_12_09\\declared_scope.json",
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave37_basket_resid_mom_2026_12_09\\wave37_basket_resid_mom_calibration.json",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave37_basket_resid_mom_2026_12_09\\wave37_basket_resid_mom_summary.json",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave37_basket_resid_mom_2026_12_09\\wave37_basket_resid_mom_handoff.json"
+  },
+  "sha256": {
+    "declared_scope": "9d5d80fd55eb048ac27fc86fe177800663fe43f746c013ca9ab56d19d014eba3",
+    "calibration": "cac90a3b1fa0889363cec5cfb791940d0724dd51eceaa417cb8b0339b77d4116",
+    "summary": "cd71866927793634b1656ae7716d254000505ce76919d4a113d9312c492597f0",
+    "handoff": "b38eba9b98d7db5f5a55425ded7382659a683bb38bd2d581a59f5621173416b4"
+  },
+  "status": "I_BASKET_RESID_MOM_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "RESEARCH_LINE_PAUSE": true,
+  "n_scanned": 6,
+  "n_pass": 0,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

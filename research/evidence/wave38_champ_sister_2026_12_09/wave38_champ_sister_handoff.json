@@ -1,0 +1,415 @@
+{
+  "handoff_id": "WAVE38-J-CHAMP-SISTER-DESKTOP",
+  "ts_hk": "2026-12-09 20:33:46",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "J_CHAMP_SISTER_FAMILY_EXHAUSTED_FOLD_FAIL",
+  "success_claim": false,
+  "upgrade_shiwan_claim": false,
+  "oil_mass": 0.0,
+  "search_scope": {
+    "experiment": "J_champ_sister",
+    "family": "champ-sister",
+    "not_families": [
+      "pullback-trend",
+      "range-meanrev-htf",
+      "basket-resid-mom",
+      "donchian-trend-htf",
+      "oil-tilt"
+    ],
+    "source_bars": "cached M5; force_fetch=false",
+    "n_books_declared": 26,
+    "declared_scope_path": "C:\\workspace\\a6cow\\research\\evidence\\wave38_champ_sister_2026_12_09\\declared_scope.json",
+    "oil_mass": 0.0,
+    "corr_soft_max": 0.55,
+    "forbid_post_hoc_ghi_grid_expand": true,
+    "RESEARCH_LINE_PAUSE_lifted": true
+  },
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "reasons": [
+      "declared_scope_complete",
+      "joint_stress_fail_and_best_x15_not_above_w33_deoil(14133.9<=18900.0)"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": 14133.889630934595,
+    "n_seal": 0,
+    "next": "open_K_slow_trend_w1",
+    "forbid_post_hoc_grid_expand": true,
+    "forbid_post_hoc_ghi_grid_expand": true
+  },
+  "n_scanned": 26,
+  "n_pass": 11,
+  "n_skipped": 0,
+  "reason_tag_counts": {
+    "is_ratio": 6,
+    "n_is": 3,
+    "oos_keep": 6,
+    "e_is_knife": 1,
+    "e_is_nonpos": 4,
+    "e_oos_nonpos": 3
+  },
+  "passers": [
+    {
+      "cell_id": "EURUSD-K0p50-TS96-SS1p25-RR2p000-AF0p50",
+      "e_r_is": 0.15728301886789847,
+      "e_r_oos": 0.14866666666663908,
+      "n_is": 106,
+      "is_ratio": 1.0579575260174505,
+      "oos_keep": 0.9452175303902564,
+      "max_abs_corr_vs_w33": 0.8992975548369609,
+      "low_corr_vs_w33": false
+    },
+    {
+      "cell_id": "EURUSD-K0p50-TS72-SS1p00-RR2p000-AF0p50",
+      "e_r_is": 0.16037735849053916,
+      "e_r_oos": 0.20871794871793037,
+      "n_is": 106,
+      "is_ratio": 0.7683927495247638,
+      "oos_keep": 1.3014177978884898,
+      "max_abs_corr_vs_w33": 0.9299138988502198,
+      "low_corr_vs_w33": false
+    },
+    {
+      "cell_id": "EURUSD-K0p50-TS72-SS1p50-RR2p000-AF0p50",
+      "e_r_is": 0.12389937106917241,
+      "e_r_oos": 0.07803418803418352,
+      "n_is": 106,
+      "is_ratio": 1.587757548203068,
+      "oos_keep": 0.6298190810881309,
+      "max_abs_corr_vs_w33": 0.9343219227990067,
+      "low_corr_vs_w33": false
+    },
+    {
+      "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR1p500-AF0p50",
+      "e_r_is": 0.11534591194969086,
+      "e_r_oos": 0.1381025641025698,
+      "n_is": 106,
+      "is_ratio": 0.8352191916148827,
+      "oos_keep": 1.1972904957637722,
+      "max_abs_corr_vs_w33": 0.9668279998708729,
+      "low_corr_vs_w33": false
+    },
+    {
+      "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p500-AF0p50",
+      "e_r_is": 0.12579874213835426,
+      "e_r_oos": 0.11007692307691713,
+      "n_is": 106,
+      "is_ratio": 1.1428257496846217,
+      "oos_keep": 0.8750240360579585,
+      "max_abs_corr_vs_w33": 0.966368468383685,
+      "low_corr_vs_w33": false
+    },
+    {
+      "cell_id": "XAUUSD-K0p00-TS48-SS1p00-RR2p500-AFNA",
+      "e_r_is": 0.08876903586547133,
+      "e_r_oos": 0.14094777146905535,
+      "n_is": 126,
+      "is_ratio": 0.6298009180298413,
+      "oos_keep": 1.5878033381218697,
+      "max_abs_corr_vs_w33": 0.8513154947643039,
+      "low_corr_vs_w33": false
+    },
+    {
+      "cell_id": "XAUUSD-K0p00-TS96-SS1p00-RR2p500-AFNA",
+      "e_r_is": 0.0819300449700401,
+      "e_r_oos": 0.05108990319365479,
+      "n_is": 126,
+      "is_ratio": 1.6036445530046641,
+      "oos_keep": 0.62357958197554,
+      "max_abs_corr_vs_w33": 0.9282539422205637,
+      "low_corr_vs_w33": false
+    },
+    {
+      "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p000-AFNA",
+      "e_r_is": 0.09461529564215186,
+      "e_r_oos": 0.09474447403068502,
+      "n_is": 126,
+      "is_ratio": 0.9986365601808996,
+      "oos_keep": 1.0013653013252923,
+      "max_abs_corr_vs_w33": 0.9656338238801173,
+      "low_corr_vs_w33": false
+    },
+    {
+      "cell_id": "XAGUSD-SISTER-K0p15-TS72-RR2p500",
+      "e_r_is": 0.08731491916858554,
+      "e_r_oos": 0.09462663587365604,
+      "n_is": 125,
+      "is_ratio": 0.9227308818752367,
+      "oos_keep": 1.0837396034342448,
+      "max_abs_corr_vs_w33": 0.9641422359405628,
+      "low_corr_vs_w33": false
+    },
+    {
+      "cell_id": "XAGUSD-SISTER-K0p30-TS72-RR2p500",
+      "e_r_is": 0.10946641229039189,
+      "e_r_oos": 0.11851774091944794,
+      "n_is": 115,
+      "is_ratio": 0.9236289136222408,
+      "oos_keep": 1.0826858982556653,
+      "max_abs_corr_vs_w33": 0.9437871180359194,
+      "low_corr_vs_w33": false
+    },
+    {
+      "cell_id": "XAGUSD-SISTER-K0p00-TS48-RR2p500",
+      "e_r_is": 0.05606025365934532,
+      "e_r_oos": 0.08031917103502029,
+      "n_is": 141,
+      "is_ratio": 0.6979685290190839,
+      "oos_keep": 1.432729354438641,
+      "max_abs_corr_vs_w33": 0.9032878301821339,
+      "low_corr_vs_w33": false
+    }
+  ],
+  "corr_matrix": {
+    "soft_max": 0.55,
+    "passers": [
+      {
+        "cell_id": "EURUSD-K0p50-TS96-SS1p25-RR2p000-AF0p50",
+        "corr_vs_w33": {
+          "EURUSD": 0.8992975548369609,
+          "XAUUSD": 0.07232388212687688,
+          "XAGUSD": -0.4010154106109032
+        },
+        "max_abs_corr_vs_w33": 0.8992975548369609,
+        "low_corr_vs_w33": false
+      },
+      {
+        "cell_id": "EURUSD-K0p50-TS72-SS1p00-RR2p000-AF0p50",
+        "corr_vs_w33": {
+          "EURUSD": 0.9299138988502198,
+          "XAUUSD": 0.16912451880415605,
+          "XAGUSD": -0.3232220484281137
+        },
+        "max_abs_corr_vs_w33": 0.9299138988502198,
+        "low_corr_vs_w33": false
+      },
+      {
+        "cell_id": "EURUSD-K0p50-TS72-SS1p50-RR2p000-AF0p50",
+        "corr_vs_w33": {
+          "EURUSD": 0.9343219227990067,
+          "XAUUSD": -0.0027194412029691046,
+          "XAGUSD": -0.35632870909202974
+        },
+        "max_abs_corr_vs_w33": 0.9343219227990067,
+        "low_corr_vs_w33": false
+      },
+      {
+        "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR1p500-AF0p50",
+        "corr_vs_w33": {
+          "EURUSD": 0.9668279998708729,
+          "XAUUSD": 0.10892762272749947,
+          "XAGUSD": -0.3405129192465211
+        },
+        "max_abs_corr_vs_w33": 0.9668279998708729,
+        "low_corr_vs_w33": false
+      },
+      {
+        "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p500-AF0p50",
+        "corr_vs_w33": {
+          "EURUSD": 0.966368468383685,
+          "XAUUSD": 0.03684529644950553,
+          "XAGUSD": -0.3345971271265263
+        },
+        "max_abs_corr_vs_w33": 0.966368468383685,
+        "low_corr_vs_w33": false
+      },
+      {
+        "cell_id": "XAUUSD-K0p00-TS48-SS1p00-RR2p500-AFNA",
+        "corr_vs_w33": {
+          "EURUSD": 0.12005832866861883,
+          "XAUUSD": 0.8513154947643039,
+          "XAGUSD": 0.3239472259098592
+        },
+        "max_abs_corr_vs_w33": 0.8513154947643039,
+        "low_corr_vs_w33": false
+      },
+      {
+        "cell_id": "XAUUSD-K0p00-TS96-SS1p00-RR2p500-AFNA",
+        "corr_vs_w33": {
+          "EURUSD": 0.11263482163676328,
+          "XAUUSD": 0.9282539422205637,
+          "XAGUSD": 0.3191312145701369
+        },
+        "max_abs_corr_vs_w33": 0.9282539422205637,
+        "low_corr_vs_w33": false
+      },
+      {
+        "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p000-AFNA",
+        "corr_vs_w33": {
+          "EURUSD": 0.06411081909100015,
+          "XAUUSD": 0.9656338238801173,
+          "XAGUSD": 0.3279406942484499
+        },
+        "max_abs_corr_vs_w33": 0.9656338238801173,
+        "low_corr_vs_w33": false
+      },
+      {
+        "cell_id": "XAGUSD-SISTER-K0p15-TS72-RR2p500",
+        "corr_vs_w33": {
+          "EURUSD": -0.32088070496804455,
+          "XAUUSD": 0.359411825568714,
+          "XAGUSD": 0.9641422359405628
+        },
+        "max_abs_corr_vs_w33": 0.9641422359405628,
+        "low_corr_vs_w33": false
+      },
+      {
+        "cell_id": "XAGUSD-SISTER-K0p30-TS72-RR2p500",
+        "corr_vs_w33": {
+          "EURUSD": -0.4116367253469813,
+          "XAUUSD": 0.2793684477815678,
+          "XAGUSD": 0.9437871180359194
+        },
+        "max_abs_corr_vs_w33": 0.9437871180359194,
+        "low_corr_vs_w33": false
+      },
+      {
+        "cell_id": "XAGUSD-SISTER-K0p00-TS48-RR2p500",
+        "corr_vs_w33": {
+          "EURUSD": -0.2662784486407981,
+          "XAUUSD": 0.3779542446415648,
+          "XAGUSD": 0.9032878301821339
+        },
+        "max_abs_corr_vs_w33": 0.9032878301821339,
+        "low_corr_vs_w33": false
+      }
+    ]
+  },
+  "closest_nonpassers_not_admitted": [
+    {
+      "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR3p000-AFNA",
+      "symbol": "XAUUSD",
+      "n_is": 126,
+      "e_r_is": 0.0845544421074773,
+      "e_r_oos": 0.14759228178640402,
+      "is_ratio": 0.5728920312367332,
+      "oos_keep": 1.7455296032679064,
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.573<0.6"
+      ],
+      "closeness_score": 0.954820052061222,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-K0p00-TS72-SS0p75-RR2p500-AFNA",
+      "symbol": "XAUUSD",
+      "n_is": 126,
+      "e_r_is": 0.06740629611380033,
+      "e_r_oos": 0.129816346675869,
+      "is_ratio": 0.5192435147023761,
+      "oos_keep": 1.9258786517019622,
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.519<0.6"
+      ],
+      "closeness_score": 0.8654058578372935,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-K0p00-TS72-SS1p25-RR2p500-AFNA",
+      "symbol": "XAUUSD",
+      "n_is": 126,
+      "e_r_is": 0.06955266392414376,
+      "e_r_oos": 0.13674988230841312,
+      "is_ratio": 0.5086122397332751,
+      "oos_keep": 1.966134359103149,
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.509<0.6"
+      ],
+      "closeness_score": 0.8476870662221252,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-K0p25-TS72-SS1p25-RR2p000-AF0p50",
+      "symbol": "EURUSD",
+      "n_is": 124,
+      "e_r_is": 0.06978494623654434,
+      "e_r_oos": 0.15567213114753564,
+      "is_ratio": 0.4482815628084826,
+      "oos_keep": 2.230740862361153,
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.448<0.6"
+      ],
+      "closeness_score": 0.7471359380141377,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD-SISTER-K0p00-TS72-RR2p000",
+      "symbol": "XAGUSD",
+      "n_is": 141,
+      "e_r_is": 0.12745308720841528,
+      "e_r_oos": 0.037714236836581275,
+      "is_ratio": 3.379442298161287,
+      "oos_keep": 0.2959068129507901,
+      "fail_reasons": [
+        "OOS_decay oos_keep=0.296<0.5"
+      ],
+      "closeness_score": 0.5918136259015802,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-K0p50-TS48-SS1p25-RR2p000-AF0p50",
+      "symbol": "EURUSD",
+      "n_is": 106,
+      "e_r_is": 0.02719496855344892,
+      "e_r_oos": 0.08682051282050142,
+      "is_ratio": 0.3132320654414197,
+      "oos_keep": 3.1925211698577485,
+      "fail_reasons": [
+        "e_is_knife<0.03 (0.0272)",
+        "IS≪OOS is_ratio=0.313<0.6"
+      ],
+      "closeness_score": 0.5220534424023662,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-K0p15-TS72-SS1p00-RR2p500-AFNA",
+      "symbol": "XAUUSD",
+      "n_is": 109,
+      "e_r_is": 0.13599172288667827,
+      "e_r_oos": 0.03514331976398704,
+      "is_ratio": 3.8696322316719542,
+      "oos_keep": 0.258422490854623,
+      "fail_reasons": [
+        "OOS_decay oos_keep=0.258<0.5"
+      ],
+      "closeness_score": 0.516844981709246,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAGUSD-SISTER-K0p00-TS72-RR3p000",
+      "symbol": "XAGUSD",
+      "n_is": 141,
+      "e_r_is": 0.1569243116635531,
+      "e_r_oos": 0.02648753009005008,
+      "is_ratio": 5.9244599677680405,
+      "oos_keep": 0.16879175577866826,
+      "fail_reasons": [
+        "OOS_decay oos_keep=0.169<0.5"
+      ],
+      "closeness_score": 0.3375835115573365,
+      "admitted": false
+    }
+  ],
+  "fold": {
+    "executed": true,
+    "note": "executed: frozen W30 process; oil_mass=0; no scale micro-search",
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "best_id": "stable3_plus_champ_sister_eq3",
+    "best_x15": 14133.889630934595
+  },
+  "distance_summary_zh": "champ-sister 穩態新書 11／26。摺入聯合=0 密封=0 雙過=0。最佳×1.5≈14134。未同時過閘 → success_claim=false。唔報十萬。",
+  "gates": {
+    "line_pass": true,
+    "joint_stress_pass": false,
+    "seal_core_pass": false,
+    "oil_mass_zero": true,
+    "success_claim": false,
+    "upgrade_shiwan_claim": false
+  },
+  "next_experiment": "open_K_slow_trend_w1"
+}

@@ -1,0 +1,50 @@
+{
+  "handoff_id": "SEAL-B-HOLD-LIFT-V1",
+  "ts_hk": "2026-12-10 12:36:57",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "status": "SEAL_B_NO_LIFT_WRITEOUT",
+  "edge_lift_pass": false,
+  "success_claim": false,
+  "write_out_failfade_htf_sleeve": true,
+  "headline": {
+    "status": "SEAL_B_NO_LIFT_WRITEOUT",
+    "edge_lift_pass": false,
+    "write_out_failfade_htf_sleeve": true,
+    "n_symbol_lift_pass": 0,
+    "n_symbols": 3,
+    "n_scanned": 15,
+    "n_is_stable_pass": 3,
+    "next_shortest_step": "最短下一步：唔放寬閘；另宣告慢趨勢／regime 袖做獨立持倉上移網（唔再扭 W33 FAILFADE knobs／唔開超短）；若連續失敗則 EDGE_LIFT_PAUSE，形態鎖不解散"
+  },
+  "comparison": {
+    "n_symbol_lift_pass": 0,
+    "per_symbol": [
+      {
+        "symbol": "EURUSD",
+        "symbol_lift_pass": false,
+        "baseline_net_cap": 0.13902564102563228,
+        "baseline_is_stable_pass": true,
+        "best_lift": null
+      },
+      {
+        "symbol": "XAUUSD",
+        "symbol_lift_pass": false,
+        "baseline_net_cap": 0.10716126152706414,
+        "baseline_is_stable_pass": true,
+        "best_lift": null
+      },
+      {
+        "symbol": "XAGUSD",
+        "symbol_lift_pass": false,
+        "baseline_net_cap": 0.08523284089096433,
+        "baseline_is_stable_pass": true,
+        "best_lift": null
+      }
+    ],
+    "next_shortest_step": "最短下一步：唔放寬閘；另宣告慢趨勢／regime 袖做獨立持倉上移網（唔再扭 W33 FAILFADE knobs／唔開超短）；若連續失敗則 EDGE_LIFT_PAUSE，形態鎖不解散",
+    "success_rule": "TF>M5 ∧ IS-stable ∧ min(e_is,e_oos) >= M5 baseline min(e_is,e_oos); no gate relaxation"
+  },
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10"
+}

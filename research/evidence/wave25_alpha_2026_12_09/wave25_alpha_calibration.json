@@ -1,0 +1,818 @@
+{
+  "tag": "WAVE25_ALPHA_CALIBRATION",
+  "claim_id": "AC118-WAVE25-ALPHA-V1",
+  "ts_hk": "2026-12-09 03:21:09",
+  "RESEARCH_ONLY": true,
+  "production_mdd_gate_unchanged": 0.08,
+  "ENABLE": false,
+  "AllowSend": false,
+  "demo_two_week_continues": true,
+  "status": "SUCCESS_LEVER_PROVEN",
+  "success_claim": true,
+  "handoff_status": "PRESENT_WITH_PASSERS",
+  "handoff_path": "C:\\workspace\\a6cow\\research\\evidence\\wave25_alpha_2026_12_09\\wave25_alpha_handoff.json",
+  "handoff_sha256": "cad6e9bc51d9a2b81a197ded3a562eb1c05dfd37d48444ac04a33dbe3ce61f54",
+  "angle": {
+    "not_wave24_failfade_scan": true,
+    "new_families": [
+      "session-orb-continuation",
+      "atr-band-meanrev"
+    ],
+    "portfolio_layer": [
+      "early_mdd_degrade",
+      "vol_shrink_path",
+      "risk_taper_before_hard",
+      "corr_aware_discrete_weights"
+    ]
+  },
+  "upstream": {
+    "ac113_scan": "C:\\workspace\\a6cow\\research\\evidence\\relaxed_mdd_100k_theory_2026_12_09\\relaxed_mdd_100k_theory_scan.json",
+    "ac113_scan_sha256": "a0e6cf24bd3d0d2d18ea4b71de83e77278385a7ac8405b49b1245aea5e6796ce",
+    "ac115_summary_sha256": "2a60b123447025f2418e5e74b70865ef1f2d637317c7d800ede7061d9a305512",
+    "wave23_summary_sha256": "07a6544ce30942ea349487a972c73e9094177e1917d169134859749dc6c8acff",
+    "wave24_summary_sha256": "700b7e3751f8af0818dc6347958d5eaeed8b6b806b33f228676b556fde61f277"
+  },
+  "proxy": {
+    "e_r_combo_daily_oos": 0.03981980631437031,
+    "lines": [
+      {
+        "symbol": "EURUSD",
+        "cell_id": "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+        "n_is": 100,
+        "n_oos": 46,
+        "e_r_oos": 0.14330434782608242,
+        "e_r_is": 0.13394666666665256,
+        "trades_per_day_oos": 0.37398373983739835,
+        "trades_per_day_is": 0.4065040650406504
+      },
+      {
+        "symbol": "USTEC",
+        "cell_id": "USTEC-K0p15-TS120-SS1p25-RR1p800-AFNA",
+        "n_is": 108,
+        "n_oos": 37,
+        "e_r_oos": 0.04486062209757592,
+        "e_r_is": 0.16561980581790617,
+        "trades_per_day_oos": 0.3008130081300813,
+        "trades_per_day_is": 0.43902439024390244
+      },
+      {
+        "symbol": "XAUUSD",
+        "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+        "n_is": 127,
+        "n_oos": 57,
+        "e_r_oos": 0.10735535706669698,
+        "e_r_is": 0.10633517349454549,
+        "trades_per_day_oos": 0.4634146341463415,
+        "trades_per_day_is": 0.516260162601626
+      },
+      {
+        "symbol": "US30",
+        "cell_id": "US30-FRANK-LONG-N12-N14-SHORT-K0-ATRSTOP",
+        "n_is": 118,
+        "n_oos": 67,
+        "e_r_oos": 0.06635024935224397,
+        "e_r_is": 0.1650217003975145,
+        "trades_per_day_oos": 0.5447154471544715,
+        "trades_per_day_is": 0.4796747967479675
+      },
+      {
+        "symbol": "XAGUSD",
+        "cell_id": "XAGUSD-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5",
+        "n_is": 141,
+        "n_oos": 63,
+        "e_r_oos": 0.05490951525595981,
+        "e_r_is": 0.13558083413863573,
+        "trades_per_day_oos": 0.5121951219512195,
+        "trades_per_day_is": 0.573170731707317
+      }
+    ],
+    "scheme": "EQUAL_WEIGHT_1_OVER_5"
+  },
+  "first_principles": {
+    "start": 10000.0,
+    "target": 100000.0,
+    "multiple": 10.0,
+    "trading_days": 756,
+    "required_cagr_approx": 1.1544346900318838,
+    "required_daily_log_return": 0.003045747477505352,
+    "required_daily_arith_return": 0.0030503904789602743,
+    "locked_e_r_daily_oos": 0.03981980631437031,
+    "locked_e_r_daily_full": 0.057263683212682055,
+    "required_base_risk_x_scale_at_oos_er": 0.07660485475187856,
+    "required_base_risk_x_scale_at_full_er": 0.053269197994667436,
+    "interpretation": "At locked OOS E_R, need ~base_risk×scale ≈ 0.077 every day with no hard-stop drag to hit 10× in expectation; MDD budget must absorb the path vol of that leverage."
+  },
+  "wave23_pin": {
+    "combo_e_r_oos": 0.05068315887823341,
+    "usoil_e_r_oos": 0.10499992169754892,
+    "usoil_cell": "USOIL-CONTROL-FAILFADE-UKFIX-TS72-RR2p5",
+    "under_40pct_risk5": {
+      "p_hit_100k": 0.17016666666666666,
+      "final_p10": 9344.633159322335,
+      "final_p50": 21175.260512745015
+    },
+    "mc_confirm_default_layer": {
+      "scenario": "baseline",
+      "mdd_hard": 0.4,
+      "base_risk": 0.05,
+      "max_scale": 3.0,
+      "er_mult": 1.2728127926614927,
+      "mdd_degrade_frac": 0.75,
+      "vol_shrink": 1.0,
+      "risk_taper_start_frac": 1.0,
+      "risk_taper_floor": 0.35,
+      "n_paths": 6000,
+      "proxy_kind": "moment_matched_portfolio_layer",
+      "summary": {
+        "p_hit_100k": 0.17283333333333334,
+        "final_p10": 9065.873128611925,
+        "final_p50": 21053.30497563195,
+        "final_p90": 96210.13898997681,
+        "p_hard_stop": 0.9746666666666667,
+        "mdd_p50": 0.4062810088709985,
+        "mdd_p95": 0.45110580062039285
+      },
+      "p_hit_100k": 0.17283333333333334,
+      "final_p10": 9065.873128611925,
+      "final_p50": 21053.30497563195,
+      "final_p90": 96210.13898997681,
+      "p_hard_stop": 0.9746666666666667,
+      "implied_combo_e_r_oos": 0.05068315887823341,
+      "label": "WAVE23_USOIL_EQUAL_1_6_DEFAULT_LAYER"
+    },
+    "pin_p": 0.17016666666666666,
+    "pin_p50": 21175.260512745015
+  },
+  "schemes": [
+    {
+      "id": "EQUAL_LOCKED_5",
+      "combo_e_r_oos": 0.03981980631437031,
+      "label": "AC115_BASE"
+    },
+    {
+      "id": "EQUAL_1_OVER_6_W23_USOIL",
+      "n_parts": 6,
+      "locked_slots": 5,
+      "passer_slots": 1,
+      "parts_e_r_oos": [
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.10499992169754892
+      ],
+      "combo_e_r_oos": 0.05068315887823341,
+      "accounting": "(5*e5 + sum(passers))/6",
+      "label": "WAVE23_PIN",
+      "usoil_cell": "USOIL-CONTROL-FAILFADE-UKFIX-TS72-RR2p5"
+    },
+    {
+      "id": "CORR_AWARE_6",
+      "ok": true,
+      "weights": {
+        "EURUSD": 0.22,
+        "XAUUSD": 0.2,
+        "XAGUSD": 0.16,
+        "USOIL": 0.18,
+        "US30": 0.12,
+        "USTEC": 0.12
+      },
+      "combo_e_r_oos": 0.0940288408555683,
+      "label": "DISCRETE_CORR_BOOK_NOT_OPTIMIZED",
+      "note": "Downweight US30/USTEC cluster; lift EUR/XAU/XAG/USOIL"
+    },
+    {
+      "id": "EQUAL_1_OVER_6_VOLSCALE_MC",
+      "combo_e_r_oos": 0.05068315887823341,
+      "mc_vol_shrink": 0.8,
+      "label": "VOL_SHRINK_PATH_LAYER"
+    },
+    {
+      "id": "EQUAL_1_OVER_6_NEW_FAMILY",
+      "n_parts": 6,
+      "locked_slots": 5,
+      "passer_slots": 1,
+      "parts_e_r_oos": [
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.16188762268167078
+      ],
+      "combo_e_r_oos": 0.06016444237558705,
+      "accounting": "(5*e5 + sum(passers))/6",
+      "label": "NEW_FAMILY_SEVENTH_OR_REPLACE",
+      "cell_id": "USOIL-MEANREV-LOND-Z2-M48-TS72-RR2p5",
+      "family": "atr-band-meanrev",
+      "note": "Replace USOIL slot with best new-family passer (1/6 accounting)"
+    },
+    {
+      "id": "EQUAL_1_OVER_7_USOIL_PLUS_NEW_FAMILY",
+      "n_parts": 7,
+      "locked_slots": 5,
+      "passer_slots": 2,
+      "parts_e_r_oos": [
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.03981980631437031,
+        0.10499992169754892,
+        0.16188762268167078
+      ],
+      "combo_e_r_oos": 0.06656951085015303,
+      "accounting": "(5*e5 + sum(passers))/7",
+      "label": "SEVENTH_LINE_NEW_FAMILY",
+      "cell_id": "USOIL-MEANREV-LOND-Z2-M48-TS72-RR2p5"
+    }
+  ],
+  "portfolio_layer_specs": [
+    {
+      "id": "W23_BASE_LAYER",
+      "mdd_degrade_frac": 0.75,
+      "vol_shrink": 1.0,
+      "risk_taper_start_frac": 1.0,
+      "risk_taper_floor": 0.35,
+      "note": "Match default simulate_batch degrade"
+    },
+    {
+      "id": "EARLY_DEGRADE_0p55",
+      "mdd_degrade_frac": 0.55,
+      "vol_shrink": 1.0,
+      "risk_taper_start_frac": 1.0,
+      "risk_taper_floor": 0.35,
+      "note": "Start scale degrade earlier (55% of MDD hard)"
+    },
+    {
+      "id": "EARLY_DEGRADE_0p45",
+      "mdd_degrade_frac": 0.45,
+      "vol_shrink": 1.0,
+      "risk_taper_start_frac": 1.0,
+      "risk_taper_floor": 0.35,
+      "note": "Aggressive early degrade"
+    },
+    {
+      "id": "VOL_SHRINK_0p85",
+      "mdd_degrade_frac": 0.75,
+      "vol_shrink": 0.85,
+      "risk_taper_start_frac": 1.0,
+      "risk_taper_floor": 0.35,
+      "note": "Path residual ×0.85 (hypothesized diversification)"
+    },
+    {
+      "id": "VOL_SHRINK_0p70",
+      "mdd_degrade_frac": 0.75,
+      "vol_shrink": 0.7,
+      "risk_taper_start_frac": 1.0,
+      "risk_taper_floor": 0.35,
+      "note": "Path residual ×0.70"
+    },
+    {
+      "id": "TAPER_BEFORE_HARD_0p60",
+      "mdd_degrade_frac": 0.75,
+      "vol_shrink": 1.0,
+      "risk_taper_start_frac": 0.6,
+      "risk_taper_floor": 0.35,
+      "note": "Linear risk taper from 60% MDD-hard toward floor"
+    },
+    {
+      "id": "COMBO_EARLY_VOL_TAPER",
+      "mdd_degrade_frac": 0.55,
+      "vol_shrink": 0.85,
+      "risk_taper_start_frac": 0.55,
+      "risk_taper_floor": 0.4,
+      "note": "Stack early degrade + mild vol shrink + taper"
+    },
+    {
+      "id": "COMBO_HARD_STACK",
+      "mdd_degrade_frac": 0.45,
+      "vol_shrink": 0.7,
+      "risk_taper_start_frac": 0.5,
+      "risk_taper_floor": 0.3,
+      "note": "Aggressive stack — honesty: vol_shrink is hypothesized not measured"
+    }
+  ],
+  "new_family_passers": [
+    {
+      "symbol": "USOIL",
+      "cell_id": "USOIL-MEANREV-LOND-Z2-M48-TS72-RR2p5",
+      "family": "atr-band-meanrev",
+      "role": "passer",
+      "n_is": 243,
+      "n_oos": 123,
+      "e_r_is": 0.03227004469034147,
+      "e_r_oos": 0.16188762268167078,
+      "pf_stress": 1.0653111471965728,
+      "pass": true,
+      "bars_sha256": "c6ee2555c2c75a7f853a602bc05a6ada1842fede8b9283a2e3e336824a113758",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave25_alpha_2026_12_09\\lines\\USOIL-MEANREV-LOND-Z2-M48-TS72-RR2p5_evidence.json",
+      "evidence_sha256": "4d04d11908a2288e76ba7cca21781461f3f62f883ed47cde0696ac826a4025e9",
+      "fail_reason": null,
+      "hypothesis": "Near-miss2: USOIL LOND meanrev z=2 TS72 RR2.5",
+      "runner": "atr_band_meanrev"
+    },
+    {
+      "symbol": "USOIL",
+      "cell_id": "USOIL-MEANREV-LOND-Z1p5-M96-TS48-RR2",
+      "family": "atr-band-meanrev",
+      "role": "passer",
+      "n_is": 244,
+      "n_oos": 123,
+      "e_r_is": 0.03186595270278919,
+      "e_r_oos": 0.10264631568088033,
+      "pf_stress": 1.0808908630190017,
+      "pass": true,
+      "bars_sha256": "c6ee2555c2c75a7f853a602bc05a6ada1842fede8b9283a2e3e336824a113758",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\wave25_alpha_2026_12_09\\lines\\USOIL-MEANREV-LOND-Z1p5-M96-TS48-RR2_evidence.json",
+      "evidence_sha256": "3b0ead66a7d16ff304564f5f560efb9f95c504e3bd68c58b8b197c4581e1d480",
+      "fail_reason": null,
+      "hypothesis": "Near-miss2: USOIL LOND meanrev mid96",
+      "runner": "atr_band_meanrev"
+    }
+  ],
+  "fail_table": [
+    {
+      "cell_id": "EURUSD-ORB-LOND-BOTH-N6-TS72-RR2p5",
+      "symbol": "EURUSD",
+      "family": "session-orb-continuation",
+      "n_is": 231,
+      "e_r_is": -0.2225396825397071,
+      "e_r_oos": -0.07811965811968197,
+      "fail_reason": "e_r_is<=0 (-0.2225)"
+    },
+    {
+      "cell_id": "EURUSD-ORB-NY-BOTH-N6-TS72-RR2p5",
+      "symbol": "EURUSD",
+      "family": "session-orb-continuation",
+      "n_is": 231,
+      "e_r_is": -0.35456399376932196,
+      "e_r_oos": -0.40812865497077616,
+      "fail_reason": "e_r_is<=0 (-0.3546)"
+    },
+    {
+      "cell_id": "XAUUSD-ORB-LOND-BOTH-N6-TS72-RR2p5",
+      "symbol": "XAUUSD",
+      "family": "session-orb-continuation",
+      "n_is": 242,
+      "e_r_is": -0.19426853790516432,
+      "e_r_oos": -0.049469705056687484,
+      "fail_reason": "e_r_is<=0 (-0.1943)"
+    },
+    {
+      "cell_id": "US30-ORB-NY-BOTH-N6-TS48-RR2p5",
+      "symbol": "US30",
+      "family": "session-orb-continuation",
+      "n_is": 240,
+      "e_r_is": -0.10006733811507552,
+      "e_r_oos": -0.05989919820826505,
+      "fail_reason": "e_r_is<=0 (-0.1001)"
+    },
+    {
+      "cell_id": "USTEC-ORB-NY-BOTH-N6-TS48-RR2p5",
+      "symbol": "USTEC",
+      "family": "session-orb-continuation",
+      "n_is": 243,
+      "e_r_is": 0.006814232639260139,
+      "e_r_oos": -0.147390491972031,
+      "fail_reason": "e_r_oos<=0 (-0.1474)"
+    },
+    {
+      "cell_id": "XAGUSD-ORB-LOND-BOTH-N6-TS72-RR2p5",
+      "symbol": "XAGUSD",
+      "family": "session-orb-continuation",
+      "n_is": 242,
+      "e_r_is": -0.2707798412156018,
+      "e_r_oos": -0.15854124862753824,
+      "fail_reason": "e_r_is<=0 (-0.2708)"
+    },
+    {
+      "cell_id": "USOIL-ORB-LOND-BOTH-N6-TS72-RR2p5",
+      "symbol": "USOIL",
+      "family": "session-orb-continuation",
+      "n_is": 243,
+      "e_r_is": -0.06094767199946546,
+      "e_r_oos": -0.020024178254483747,
+      "fail_reason": "e_r_is<=0 (-0.0609)"
+    },
+    {
+      "cell_id": "USOIL-ORB-NY-BOTH-N6-TS72-RR2p5",
+      "symbol": "USOIL",
+      "family": "session-orb-continuation",
+      "n_is": 243,
+      "e_r_is": -0.1962663289904874,
+      "e_r_oos": -0.13888953636681448,
+      "fail_reason": "e_r_is<=0 (-0.1963)"
+    },
+    {
+      "cell_id": "EURUSD-MEANREV-LOND-Z1p5-M48-TS48-RR2",
+      "symbol": "EURUSD",
+      "family": "atr-band-meanrev",
+      "n_is": 231,
+      "e_r_is": -0.23913419913421724,
+      "e_r_oos": -0.37937321937323926,
+      "fail_reason": "e_r_is<=0 (-0.2391)"
+    },
+    {
+      "cell_id": "EURUSD-MEANREV-NY-Z2-M48-TS48-RR2",
+      "symbol": "EURUSD",
+      "family": "atr-band-meanrev",
+      "n_is": 226,
+      "e_r_is": -0.2807079646017917,
+      "e_r_oos": -0.24194690265489188,
+      "fail_reason": "e_r_is<=0 (-0.2807)"
+    },
+    {
+      "cell_id": "XAUUSD-MEANREV-LOND-Z1p5-M48-TS48-RR2",
+      "symbol": "XAUUSD",
+      "family": "atr-band-meanrev",
+      "n_is": 242,
+      "e_r_is": -0.0873070448249554,
+      "e_r_oos": -0.07680978695140826,
+      "fail_reason": "e_r_is<=0 (-0.0873)"
+    },
+    {
+      "cell_id": "US30-MEANREV-NY-Z1p5-M48-TS36-RR2",
+      "symbol": "US30",
+      "family": "atr-band-meanrev",
+      "n_is": 243,
+      "e_r_is": -0.1888633274050328,
+      "e_r_oos": 0.022065892940846307,
+      "fail_reason": "e_r_is<=0 (-0.1889)"
+    },
+    {
+      "cell_id": "XAGUSD-MEANREV-LOND-Z1p5-M48-TS48-RR2",
+      "symbol": "XAGUSD",
+      "family": "atr-band-meanrev",
+      "n_is": 243,
+      "e_r_is": -0.23729627412040233,
+      "e_r_oos": -0.18886432186173385,
+      "fail_reason": "e_r_is<=0 (-0.2373)"
+    },
+    {
+      "cell_id": "USOIL-MEANREV-LOND-Z1p5-M48-TS48-RR2",
+      "symbol": "USOIL",
+      "family": "atr-band-meanrev",
+      "n_is": 244,
+      "e_r_is": 0.06959992606200249,
+      "e_r_oos": -0.00559205211504661,
+      "fail_reason": "e_r_oos<=0 (-0.0056)"
+    },
+    {
+      "cell_id": "USOIL-MEANREV-NY-Z2-M48-TS48-RR2",
+      "symbol": "USOIL",
+      "family": "atr-band-meanrev",
+      "n_is": 237,
+      "e_r_is": -0.0003772193527810108,
+      "e_r_oos": -0.08342436473131466,
+      "fail_reason": "e_r_is<=0 (-0.0004)"
+    },
+    {
+      "cell_id": "USOIL-MEANREV-LOND-Z1p5-M48-TS48-LONG",
+      "symbol": "USOIL",
+      "family": "atr-band-meanrev",
+      "n_is": 211,
+      "e_r_is": -0.017102224716042346,
+      "e_r_oos": -0.038698126504215516,
+      "fail_reason": "e_r_is<=0 (-0.0171)"
+    },
+    {
+      "cell_id": "USTEC-ORB-NY-LONG-N6-TS72-RR2p5",
+      "symbol": "USTEC",
+      "family": "session-orb-continuation",
+      "n_is": 165,
+      "e_r_is": 0.038386987868516624,
+      "e_r_oos": -0.1317808378327307,
+      "fail_reason": "e_r_oos<=0 (-0.1318)"
+    }
+  ],
+  "primary_baseline_40pct": {
+    "pack": "MDD40% / risk5% / scale≤3 / er×1",
+    "p_hit_100k": 0.139,
+    "final_p10": 9161.506317121995,
+    "final_p50": 20575.658712028977,
+    "source": "AC-115 primary"
+  },
+  "mc": {
+    "n_paths": 6000,
+    "rng_seed": 2026120925,
+    "wave23_foldin_default_layer": {
+      "scenario": "baseline",
+      "mdd_hard": 0.4,
+      "base_risk": 0.05,
+      "max_scale": 3.0,
+      "er_mult": 1.2728127926614927,
+      "mdd_degrade_frac": 0.75,
+      "vol_shrink": 1.0,
+      "risk_taper_start_frac": 1.0,
+      "risk_taper_floor": 0.35,
+      "n_paths": 6000,
+      "proxy_kind": "moment_matched_portfolio_layer",
+      "summary": {
+        "p_hit_100k": 0.17283333333333334,
+        "final_p10": 9065.873128611925,
+        "final_p50": 21053.30497563195,
+        "final_p90": 96210.13898997681,
+        "p_hard_stop": 0.9746666666666667,
+        "mdd_p50": 0.4062810088709985,
+        "mdd_p95": 0.45110580062039285
+      },
+      "p_hit_100k": 0.17283333333333334,
+      "final_p10": 9065.873128611925,
+      "final_p50": 21053.30497563195,
+      "final_p90": 96210.13898997681,
+      "p_hard_stop": 0.9746666666666667,
+      "implied_combo_e_r_oos": 0.05068315887823341,
+      "label": "WAVE23_USOIL_EQUAL_1_6_DEFAULT_LAYER"
+    },
+    "wave25_best_measured_risk5": {
+      "scenario": "baseline",
+      "mdd_hard": 0.4,
+      "base_risk": 0.05,
+      "max_scale": 3.0,
+      "er_mult": 1.2728127926614927,
+      "mdd_degrade_frac": 0.45,
+      "vol_shrink": 1.0,
+      "risk_taper_start_frac": 1.0,
+      "risk_taper_floor": 0.35,
+      "n_paths": 6000,
+      "proxy_kind": "moment_matched_portfolio_layer",
+      "summary": {
+        "p_hit_100k": 0.20333333333333334,
+        "final_p10": 10537.454452123067,
+        "final_p50": 23938.541765460803,
+        "final_p90": 121165.40828529336,
+        "p_hard_stop": 0.9101666666666667,
+        "mdd_p50": 0.40442133711881845,
+        "mdd_p95": 0.42639731858731306
+      },
+      "p_hit_100k": 0.20333333333333334,
+      "final_p10": 10537.454452123067,
+      "final_p50": 23938.541765460803,
+      "final_p90": 121165.40828529336,
+      "p_hard_stop": 0.9101666666666667,
+      "implied_combo_e_r_oos": 0.05068315887823341,
+      "layer_id": "EARLY_DEGRADE_0p45",
+      "layer_note": "Aggressive early degrade",
+      "label": "LAYER_EARLY_DEGRADE_0p45",
+      "vol_shrink_hypothesized": false
+    },
+    "wave25_best_including_hyp_volshrink": {
+      "scenario": "baseline",
+      "mdd_hard": 0.4,
+      "base_risk": 0.05,
+      "max_scale": 3.0,
+      "er_mult": 1.2728127926614927,
+      "mdd_degrade_frac": 0.45,
+      "vol_shrink": 0.7,
+      "risk_taper_start_frac": 0.5,
+      "risk_taper_floor": 0.3,
+      "n_paths": 6000,
+      "proxy_kind": "moment_matched_portfolio_layer",
+      "summary": {
+        "p_hit_100k": 0.7638333333333334,
+        "final_p10": 38550.79355573735,
+        "final_p50": 222652.87089264966,
+        "final_p90": 1738083.7839378528,
+        "p_hard_stop": 0.026333333333333334,
+        "mdd_p50": 0.36196564100090345,
+        "mdd_p95": 0.39550841355147415
+      },
+      "p_hit_100k": 0.7638333333333334,
+      "final_p10": 38550.79355573735,
+      "final_p50": 222652.87089264966,
+      "final_p90": 1738083.7839378528,
+      "p_hard_stop": 0.026333333333333334,
+      "implied_combo_e_r_oos": 0.05068315887823341,
+      "layer_id": "COMBO_HARD_STACK",
+      "layer_note": "Aggressive stack — honesty: vol_shrink is hypothesized not measured",
+      "label": "LAYER_COMBO_HARD_STACK",
+      "vol_shrink_hypothesized": true
+    },
+    "layer_mcs_risk5": [
+      {
+        "layer_id": "W23_BASE_LAYER",
+        "vol_shrink": 1.0,
+        "mdd_degrade_frac": 0.75,
+        "risk_taper_start_frac": 1.0,
+        "p_hit_100k": 0.16416666666666666,
+        "final_p50": 21205.043604500926,
+        "p_hard_stop": 0.974,
+        "vol_shrink_hypothesized": false
+      },
+      {
+        "layer_id": "EARLY_DEGRADE_0p55",
+        "vol_shrink": 1.0,
+        "mdd_degrade_frac": 0.55,
+        "risk_taper_start_frac": 1.0,
+        "p_hit_100k": 0.19266666666666668,
+        "final_p50": 23036.356922436382,
+        "p_hard_stop": 0.9383333333333334,
+        "vol_shrink_hypothesized": false
+      },
+      {
+        "layer_id": "EARLY_DEGRADE_0p45",
+        "vol_shrink": 1.0,
+        "mdd_degrade_frac": 0.45,
+        "risk_taper_start_frac": 1.0,
+        "p_hit_100k": 0.20333333333333334,
+        "final_p50": 23938.541765460803,
+        "p_hard_stop": 0.9101666666666667,
+        "vol_shrink_hypothesized": false
+      },
+      {
+        "layer_id": "VOL_SHRINK_0p85",
+        "vol_shrink": 0.85,
+        "mdd_degrade_frac": 0.75,
+        "risk_taper_start_frac": 1.0,
+        "p_hit_100k": 0.3285,
+        "final_p50": 34817.89030441576,
+        "p_hard_stop": 0.9188333333333333,
+        "vol_shrink_hypothesized": true
+      },
+      {
+        "layer_id": "VOL_SHRINK_0p70",
+        "vol_shrink": 0.7,
+        "mdd_degrade_frac": 0.75,
+        "risk_taper_start_frac": 1.0,
+        "p_hit_100k": 0.6178333333333333,
+        "final_p50": 108036.35581982759,
+        "p_hard_stop": 0.7011666666666667,
+        "vol_shrink_hypothesized": true
+      },
+      {
+        "layer_id": "TAPER_BEFORE_HARD_0p60",
+        "vol_shrink": 1.0,
+        "mdd_degrade_frac": 0.75,
+        "risk_taper_start_frac": 0.6,
+        "p_hit_100k": 0.192,
+        "final_p50": 24157.62234671541,
+        "p_hard_stop": 0.8623333333333333,
+        "vol_shrink_hypothesized": false
+      },
+      {
+        "layer_id": "COMBO_EARLY_VOL_TAPER",
+        "vol_shrink": 0.85,
+        "mdd_degrade_frac": 0.55,
+        "risk_taper_start_frac": 0.55,
+        "p_hit_100k": 0.44733333333333336,
+        "final_p50": 54306.90547260351,
+        "p_hard_stop": 0.48983333333333334,
+        "vol_shrink_hypothesized": true
+      },
+      {
+        "layer_id": "COMBO_HARD_STACK",
+        "vol_shrink": 0.7,
+        "mdd_degrade_frac": 0.45,
+        "risk_taper_start_frac": 0.5,
+        "p_hit_100k": 0.7638333333333334,
+        "final_p50": 222652.87089264966,
+        "p_hard_stop": 0.026333333333333334,
+        "vol_shrink_hypothesized": true
+      }
+    ],
+    "scheme_mcs_risk5": [
+      {
+        "scheme_id": "EQUAL_LOCKED_5",
+        "combo_e_r_oos": 0.03981980631437031,
+        "er_mult": 1.0,
+        "vol_shrink": 1.0,
+        "p_hit_100k": 0.13166666666666665,
+        "final_p50": 19469.585171255407,
+        "p_hard_stop": 0.87
+      },
+      {
+        "scheme_id": "EQUAL_1_OVER_6_W23_USOIL",
+        "combo_e_r_oos": 0.05068315887823341,
+        "er_mult": 1.2728127926614927,
+        "vol_shrink": 1.0,
+        "p_hit_100k": 0.16016666666666668,
+        "final_p50": 21015.92954177997,
+        "p_hard_stop": 0.973
+      },
+      {
+        "scheme_id": "CORR_AWARE_6",
+        "combo_e_r_oos": 0.0940288408555683,
+        "er_mult": 2.3613585689801524,
+        "vol_shrink": 1.0,
+        "p_hit_100k": 0.13033333333333333,
+        "final_p50": 17104.77740731534,
+        "p_hard_stop": 1.0
+      },
+      {
+        "scheme_id": "EQUAL_1_OVER_6_VOLSCALE_MC",
+        "combo_e_r_oos": 0.05068315887823341,
+        "er_mult": 1.2728127926614927,
+        "vol_shrink": 0.8,
+        "p_hit_100k": 0.41233333333333333,
+        "final_p50": 43843.57912818443,
+        "p_hard_stop": 0.8751666666666666
+      },
+      {
+        "scheme_id": "EQUAL_1_OVER_6_NEW_FAMILY",
+        "combo_e_r_oos": 0.06016444237558705,
+        "er_mult": 1.5109175042339347,
+        "vol_shrink": 1.0,
+        "p_hit_100k": 0.1675,
+        "final_p50": 21024.640580701904,
+        "p_hard_stop": 0.9946666666666667
+      },
+      {
+        "scheme_id": "EQUAL_1_OVER_7_USOIL_PLUS_NEW_FAMILY",
+        "combo_e_r_oos": 0.06656951085015303,
+        "er_mult": 1.671768825910366,
+        "vol_shrink": 1.0,
+        "p_hit_100k": 0.15833333333333333,
+        "final_p50": 20151.68584103271,
+        "p_hard_stop": 0.9988333333333334
+      }
+    ]
+  },
+  "deltas_vs_wave23": {
+    "delta_p_hit_100k_risk5_vs_pin_measured": 0.03316666666666668,
+    "delta_p50_risk5_vs_pin_measured": 2763.2812527157876,
+    "delta_p_hit_100k_risk5_vs_pin_incl_hyp": 0.5936666666666667,
+    "delta_p50_risk5_vs_pin_incl_hyp": 201477.61037990465,
+    "wave23_pin_p": 0.17016666666666666,
+    "wave23_pin_p50": 21175.260512745015,
+    "this_run_w23_equal_p": 0.16016666666666668,
+    "this_run_w23_equal_p50": 21015.92954177997,
+    "pack_lift_measured": true,
+    "family_lever": false,
+    "layer_lever": true,
+    "has_new_family": true,
+    "equal_new_family": {
+      "scheme_id": "EQUAL_1_OVER_6_NEW_FAMILY",
+      "p_hit_100k": 0.1675,
+      "final_p50": 21024.640580701904,
+      "combo_e_r_oos": 0.06016444237558705
+    },
+    "equal_1_over_7": {
+      "scheme_id": "EQUAL_1_OVER_7_USOIL_PLUS_NEW_FAMILY",
+      "p_hit_100k": 0.15833333333333333,
+      "final_p50": 20151.68584103271,
+      "combo_e_r_oos": 0.06656951085015303
+    },
+    "note": "success_claim only if equal-weight new-family OR vol=1 early-degrade/taper beats BOTH Wave23 headline pin AND this-run equal W23 MC. CORR_AWARE / vol_shrink<1 excluded (toys / hypothesized)."
+  },
+  "next_lever_proven": {
+    "kind": "portfolio_layer_early_degrade",
+    "best_scheme": {
+      "id": "EARLY_DEGRADE_0p45",
+      "label": "PORTFOLIO_LAYER",
+      "combo_e_r_oos": 0.05068315887823341
+    },
+    "under_40pct_risk5": {
+      "p_hit_100k": 0.20333333333333334,
+      "final_p10": 10537.454452123067,
+      "final_p50": 23938.541765460803,
+      "p_hard_stop": 0.9101666666666667,
+      "layer": {
+        "mdd_degrade_frac": 0.45,
+        "vol_shrink": 1.0,
+        "risk_taper_start_frac": 1.0
+      }
+    },
+    "vs_this_run_w23_equal": {
+      "p_hit_100k": 0.16016666666666668,
+      "final_p50": 21015.92954177997,
+      "delta_p": 0.04316666666666666,
+      "delta_p50": 2922.6122236808333
+    },
+    "new_family_passers": [
+      {
+        "symbol": "USOIL",
+        "cell_id": "USOIL-MEANREV-LOND-Z2-M48-TS72-RR2p5",
+        "family": "atr-band-meanrev",
+        "e_r_oos": 0.16188762268167078
+      },
+      {
+        "symbol": "USOIL",
+        "cell_id": "USOIL-MEANREV-LOND-Z1p5-M96-TS48-RR2",
+        "family": "atr-band-meanrev",
+        "e_r_oos": 0.10264631568088033
+      }
+    ],
+    "family_lever": false,
+    "layer_lever": true
+  },
+  "one_liner_zh": "Wave25：對照 Wave23 針 P≈17.0%/p50≈21175。 新族 passer=2。 更大槓桿：portfolio_layer_early_degrade → 同包 P≈20.3%、p50≈23939。",
+  "honesty": [
+    "RESEARCH_ONLY — 唔改生產 Portfolio MDD 8%／LOCKFILE／EVENTS",
+    "唔假造新市場／新族粗切 WF 數字",
+    "vol_shrink<1 = 假想分散化，唔等於已測 corr；單獨唔當成功",
+    "MC er_mult／layer＝會計＋moment-matched；≠密封 OOS／G-PORT",
+    "ENABLE=false；AllowSend=false；Demo 兩週繼續",
+    "expectation ≠ guarantee",
+    "達標先報：要有比 Wave23 針更大嘅可重播槓桿先 success_claim",
+    "中位未到 100k 唔報中位達標",
+    "唔重複 Wave24 FAILFADE 同族掃市"
+  ],
+  "gaps_remaining": [
+    "p50≥100k 未達",
+    "密封 E_R／G-11-14／G-PORT 未因本波重裁",
+    "vol_shrink 未用真實多線日 R 共變異數校準",
+    "新族若 0 passer → 組合層單獨未夠"
+  ]
+}

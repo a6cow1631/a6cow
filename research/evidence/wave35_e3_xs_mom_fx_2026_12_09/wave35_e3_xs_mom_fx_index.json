@@ -1,0 +1,24 @@
+{
+  "tag": "WAVE35_E3_XS_MOM_FX_INDEX",
+  "ts_hk": "2026-12-09 17:24:55",
+  "files": {
+    "declared_scope": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e3_xs_mom_fx_2026_12_09\\declared_scope.json",
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e3_xs_mom_fx_2026_12_09\\wave35_e3_xs_mom_fx_calibration.json",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e3_xs_mom_fx_2026_12_09\\wave35_e3_xs_mom_fx_summary.json",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave35_e3_xs_mom_fx_2026_12_09\\wave35_e3_xs_mom_fx_handoff.json"
+  },
+  "sha256": {
+    "declared_scope": "00ae1a345069c21f261ecd03acde83e1433ea7f6a7d94d03ec61ab6a0ae24a22",
+    "calibration": "71c6ac9527e814a33667084f54d0945694603564d478e3cf90bc3cde520eb778",
+    "summary": "cf15ca9534141708cf1abc8c8b812c4b942fd7836ebff9f04a599e586e352ace",
+    "handoff": "41f7dc7c299c10ced4d03daf032a85390a13f429bc9e1160493ff2d5648703c1"
+  },
+  "status": "E3_XS_MOM_FX_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "RESEARCH_LINE_PAUSE": true,
+  "n_scanned": 6,
+  "n_pass": 0,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

@@ -1,0 +1,20 @@
+{
+  "handoff_id": "WAVE44-JP225-RATIO-STABILIZE-DESKTOP",
+  "ts_hk": "2026-12-09 21:01:24",
+  "status": "WAVE44_JP225_RATIO_STABILIZE_GATE_PASS_FOLD_FAIL",
+  "success_claim": false,
+  "verdict_zh": "≥1 本線閘過但 fold/seal 未齊；success_claim=false",
+  "ULTRASHORT_3D_INFEASIBLE_UNDER_MEASURED_COST": false,
+  "n_declared": 43,
+  "n_scanned": 43,
+  "n_pass": 3,
+  "n_e_is_ge_0p03": 28,
+  "best_calib_e_is": 0.0656377494579619,
+  "best_is_ratio": 1.7553645186664568,
+  "best_cell_id": "JP225-U1-M1-MR-M20-Z0p8-TS12-RR1p5-SA1p0-H24",
+  "ENABLE": false,
+  "oil_mass": 0.0,
+  "forbid_post_hoc_grid_expand": true,
+  "forbid_post_hoc_is_ratio_relax": true,
+  "gap_verdict_zh": "樣本內（IS）可出現 e_is≥0.03，但跨段（IS vs OOS）比值不穩：is_ratio 持續 <0.60；閘不放寬。"
+}

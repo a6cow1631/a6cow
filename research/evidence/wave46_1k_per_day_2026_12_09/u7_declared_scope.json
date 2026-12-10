@@ -1,0 +1,151 @@
+{
+  "tag": "WAVE46_U7_DECLARED_SCOPE",
+  "ts_hk_declared": "2026-12-09 21:24:53",
+  "tz": "Asia/Hong_Kong",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "family": "multi-symbol-24h-harvest",
+  "session_table": [
+    {
+      "session": "ASIA",
+      "hours": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "symbols": [
+        "JP225",
+        "AUDUSD",
+        "EURJPY"
+      ],
+      "max_per_day": 6,
+      "role": "asia_open_relay"
+    },
+    {
+      "session": "LONDON",
+      "hours": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "symbols": [
+        "EURUSD",
+        "GBPUSD",
+        "XAUUSD"
+      ],
+      "max_per_day": 6,
+      "role": "london_liquidity_relay"
+    },
+    {
+      "session": "NY",
+      "hours": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "symbols": [
+        "US30",
+        "USTEC",
+        "US500"
+      ],
+      "max_per_day": 6,
+      "role": "ny_index_relay"
+    }
+  ],
+  "declared_n": 27,
+  "cell_ids": [
+    "JP225-U7-M20-Z1p0-TS12-RR1p5-SA1p0-ASIA-MP6-REL",
+    "JP225-U7-M20-Z1p0-TS12-RR1p8-SA1p0-ASIA-MP6-REL",
+    "JP225-U7-M20-Z1p0-TS16-RR1p8-SA1p0-ASIA-MP6-REL",
+    "AUDUSD-U7-M20-Z1p0-TS12-RR1p5-SA1p0-ASIA-MP6-REL",
+    "AUDUSD-U7-M20-Z1p0-TS12-RR1p8-SA1p0-ASIA-MP6-REL",
+    "AUDUSD-U7-M20-Z1p0-TS16-RR1p8-SA1p0-ASIA-MP6-REL",
+    "EURJPY-U7-M20-Z1p0-TS12-RR1p5-SA1p0-ASIA-MP6-REL",
+    "EURJPY-U7-M20-Z1p0-TS12-RR1p8-SA1p0-ASIA-MP6-REL",
+    "EURJPY-U7-M20-Z1p0-TS16-RR1p8-SA1p0-ASIA-MP6-REL",
+    "EURUSD-U7-M20-Z1p0-TS12-RR1p5-SA1p0-LONDON-MP6-REL",
+    "EURUSD-U7-M20-Z1p0-TS12-RR1p8-SA1p0-LONDON-MP6-REL",
+    "EURUSD-U7-M20-Z1p0-TS16-RR1p8-SA1p0-LONDON-MP6-REL",
+    "GBPUSD-U7-M20-Z1p0-TS12-RR1p5-SA1p0-LONDON-MP6-REL",
+    "GBPUSD-U7-M20-Z1p0-TS12-RR1p8-SA1p0-LONDON-MP6-REL",
+    "GBPUSD-U7-M20-Z1p0-TS16-RR1p8-SA1p0-LONDON-MP6-REL",
+    "XAUUSD-U7-M20-Z1p0-TS12-RR1p5-SA1p0-LONDON-MP6-REL",
+    "XAUUSD-U7-M20-Z1p0-TS12-RR1p8-SA1p0-LONDON-MP6-REL",
+    "XAUUSD-U7-M20-Z1p0-TS16-RR1p8-SA1p0-LONDON-MP6-REL",
+    "US30-U7-M20-Z1p0-TS12-RR1p5-SA1p0-NY-MP6-REL",
+    "US30-U7-M20-Z1p0-TS12-RR1p8-SA1p0-NY-MP6-REL",
+    "US30-U7-M20-Z1p0-TS16-RR1p8-SA1p0-NY-MP6-REL",
+    "USTEC-U7-M20-Z1p0-TS12-RR1p5-SA1p0-NY-MP6-REL",
+    "USTEC-U7-M20-Z1p0-TS12-RR1p8-SA1p0-NY-MP6-REL",
+    "USTEC-U7-M20-Z1p0-TS16-RR1p8-SA1p0-NY-MP6-REL",
+    "US500-U7-M20-Z1p0-TS12-RR1p5-SA1p0-NY-MP6-REL",
+    "US500-U7-M20-Z1p0-TS12-RR1p8-SA1p0-NY-MP6-REL",
+    "US500-U7-M20-Z1p0-TS16-RR1p8-SA1p0-NY-MP6-REL"
+  ],
+  "template": {
+    "mid_len": 20,
+    "z_k": 1.0,
+    "time_stop_bars": 16,
+    "rr_overlay": 1.8,
+    "atr_len": 14,
+    "stop_atr_mult": 1.0,
+    "side_mode": "long",
+    "stop_distance_price": null,
+    "take_distance_price": null
+  },
+  "rr_variants": [
+    1.5,
+    1.8
+  ],
+  "ts_variants": [
+    12,
+    16
+  ],
+  "risk_mode": "session_relay_sequential",
+  "cost_primary": "calib_demo_floor",
+  "cost_contrast": "a6cost_x1p5",
+  "gate_line": {
+    "n_is_min": 300,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5
+  },
+  "regime_lock_sha256": "b9c91c715d94a92c566cea885e22b5c8ddf09c0a3da24fa2a84732fcc8aa07b4",
+  "forbid_post_hoc_grid_expand": true,
+  "success_horizon": {
+    "base_usd": 1000.0,
+    "profit_per_day_usd_target": 1000.0,
+    "daily_multiple_target": 2.0,
+    "trading_days": 1,
+    "clock_hours": 24,
+    "primary_eval": "calib_demo_floor_1day_path_median_mdd",
+    "contrast_eval": "a6cost_x1p5_1day_path_median_mdd",
+    "leverage_is_not_edge": true,
+    "mdd_research_hard_approx": 0.4,
+    "regime_robust_required_for_sustainable_claim": true,
+    "legacy_3day_horizon": "contrast_only_historical_pin",
+    "note": "Do not fabricate $1000/day via all-in leverage / VS<1 / concurrent full-f multi-symbol stacking. Expectation≠guarantee."
+  },
+  "g1_sha256": "05bee7766b91d58944dab291920b4b93ffddafc65c2fa5adfee40e166f53f91d"
+}

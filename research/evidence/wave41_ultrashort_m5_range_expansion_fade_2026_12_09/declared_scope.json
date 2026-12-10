@@ -1,0 +1,120 @@
+{
+  "experiment": "U6_M5_RANGE_EXPANSION_FADE",
+  "family": "m5-range-expansion-fade",
+  "wave": 41,
+  "ts_hk_declared": "2026-12-09 20:47:05",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "account_usd_target": 1000.0,
+  "gate_line": {
+    "n_is_min": 300,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5
+  },
+  "declared_n": 64,
+  "cell_ids": [
+    "XAUUSD-U6-M5-FADE-RANGE-K36-Q0p8-M20-TS6-RR1p2",
+    "XAUUSD-U6-M5-FADE-RANGE-K36-Q0p8-M20-TS12-RR1p8",
+    "XAUUSD-U6-M5-FADE-RANGE-K36-Q0p9-M20-TS6-RR1p2",
+    "XAUUSD-U6-M5-FADE-RANGE-K36-Q0p9-M20-TS12-RR1p8",
+    "XAUUSD-U6-M5-FADE-RANGE-K72-Q0p8-M20-TS6-RR1p2",
+    "XAUUSD-U6-M5-FADE-RANGE-K72-Q0p8-M20-TS12-RR1p8",
+    "XAUUSD-U6-M5-FADE-RANGE-K72-Q0p9-M20-TS6-RR1p2",
+    "XAUUSD-U6-M5-FADE-RANGE-K72-Q0p9-M20-TS12-RR1p8",
+    "XAUUSD-U6-M5-FADE-ATR-K36-Q0p8-M20-TS6-RR1p2",
+    "XAUUSD-U6-M5-FADE-ATR-K36-Q0p8-M20-TS12-RR1p8",
+    "XAUUSD-U6-M5-FADE-ATR-K36-Q0p9-M20-TS6-RR1p2",
+    "XAUUSD-U6-M5-FADE-ATR-K36-Q0p9-M20-TS12-RR1p8",
+    "XAUUSD-U6-M5-FADE-ATR-K72-Q0p8-M20-TS6-RR1p2",
+    "XAUUSD-U6-M5-FADE-ATR-K72-Q0p8-M20-TS12-RR1p8",
+    "XAUUSD-U6-M5-FADE-ATR-K72-Q0p9-M20-TS6-RR1p2",
+    "XAUUSD-U6-M5-FADE-ATR-K72-Q0p9-M20-TS12-RR1p8",
+    "US30-U6-M5-FADE-RANGE-K36-Q0p8-M20-TS6-RR1p2",
+    "US30-U6-M5-FADE-RANGE-K36-Q0p8-M20-TS12-RR1p8",
+    "US30-U6-M5-FADE-RANGE-K36-Q0p9-M20-TS6-RR1p2",
+    "US30-U6-M5-FADE-RANGE-K36-Q0p9-M20-TS12-RR1p8",
+    "US30-U6-M5-FADE-RANGE-K72-Q0p8-M20-TS6-RR1p2",
+    "US30-U6-M5-FADE-RANGE-K72-Q0p8-M20-TS12-RR1p8",
+    "US30-U6-M5-FADE-RANGE-K72-Q0p9-M20-TS6-RR1p2",
+    "US30-U6-M5-FADE-RANGE-K72-Q0p9-M20-TS12-RR1p8",
+    "US30-U6-M5-FADE-ATR-K36-Q0p8-M20-TS6-RR1p2",
+    "US30-U6-M5-FADE-ATR-K36-Q0p8-M20-TS12-RR1p8",
+    "US30-U6-M5-FADE-ATR-K36-Q0p9-M20-TS6-RR1p2",
+    "US30-U6-M5-FADE-ATR-K36-Q0p9-M20-TS12-RR1p8",
+    "US30-U6-M5-FADE-ATR-K72-Q0p8-M20-TS6-RR1p2",
+    "US30-U6-M5-FADE-ATR-K72-Q0p8-M20-TS12-RR1p8",
+    "US30-U6-M5-FADE-ATR-K72-Q0p9-M20-TS6-RR1p2",
+    "US30-U6-M5-FADE-ATR-K72-Q0p9-M20-TS12-RR1p8",
+    "USTEC-U6-M5-FADE-RANGE-K36-Q0p8-M20-TS6-RR1p2",
+    "USTEC-U6-M5-FADE-RANGE-K36-Q0p8-M20-TS12-RR1p8",
+    "USTEC-U6-M5-FADE-RANGE-K36-Q0p9-M20-TS6-RR1p2",
+    "USTEC-U6-M5-FADE-RANGE-K36-Q0p9-M20-TS12-RR1p8",
+    "USTEC-U6-M5-FADE-RANGE-K72-Q0p8-M20-TS6-RR1p2",
+    "USTEC-U6-M5-FADE-RANGE-K72-Q0p8-M20-TS12-RR1p8",
+    "USTEC-U6-M5-FADE-RANGE-K72-Q0p9-M20-TS6-RR1p2",
+    "USTEC-U6-M5-FADE-RANGE-K72-Q0p9-M20-TS12-RR1p8",
+    "USTEC-U6-M5-FADE-ATR-K36-Q0p8-M20-TS6-RR1p2",
+    "USTEC-U6-M5-FADE-ATR-K36-Q0p8-M20-TS12-RR1p8",
+    "USTEC-U6-M5-FADE-ATR-K36-Q0p9-M20-TS6-RR1p2",
+    "USTEC-U6-M5-FADE-ATR-K36-Q0p9-M20-TS12-RR1p8",
+    "USTEC-U6-M5-FADE-ATR-K72-Q0p8-M20-TS6-RR1p2",
+    "USTEC-U6-M5-FADE-ATR-K72-Q0p8-M20-TS12-RR1p8",
+    "USTEC-U6-M5-FADE-ATR-K72-Q0p9-M20-TS6-RR1p2",
+    "USTEC-U6-M5-FADE-ATR-K72-Q0p9-M20-TS12-RR1p8",
+    "EURUSD-U6-M5-FADE-RANGE-K36-Q0p8-M20-TS6-RR1p2",
+    "EURUSD-U6-M5-FADE-RANGE-K36-Q0p8-M20-TS12-RR1p8",
+    "EURUSD-U6-M5-FADE-RANGE-K36-Q0p9-M20-TS6-RR1p2",
+    "EURUSD-U6-M5-FADE-RANGE-K36-Q0p9-M20-TS12-RR1p8",
+    "EURUSD-U6-M5-FADE-RANGE-K72-Q0p8-M20-TS6-RR1p2",
+    "EURUSD-U6-M5-FADE-RANGE-K72-Q0p8-M20-TS12-RR1p8",
+    "EURUSD-U6-M5-FADE-RANGE-K72-Q0p9-M20-TS6-RR1p2",
+    "EURUSD-U6-M5-FADE-RANGE-K72-Q0p9-M20-TS12-RR1p8",
+    "EURUSD-U6-M5-FADE-ATR-K36-Q0p8-M20-TS6-RR1p2",
+    "EURUSD-U6-M5-FADE-ATR-K36-Q0p8-M20-TS12-RR1p8",
+    "EURUSD-U6-M5-FADE-ATR-K36-Q0p9-M20-TS6-RR1p2",
+    "EURUSD-U6-M5-FADE-ATR-K36-Q0p9-M20-TS12-RR1p8",
+    "EURUSD-U6-M5-FADE-ATR-K72-Q0p8-M20-TS6-RR1p2",
+    "EURUSD-U6-M5-FADE-ATR-K72-Q0p8-M20-TS12-RR1p8",
+    "EURUSD-U6-M5-FADE-ATR-K72-Q0p9-M20-TS6-RR1p2",
+    "EURUSD-U6-M5-FADE-ATR-K72-Q0p9-M20-TS12-RR1p8"
+  ],
+  "structural_blocker": null,
+  "force_fetch": false,
+  "locked_grid": {
+    "triggers": [
+      "range",
+      "atr"
+    ],
+    "atr_k": [
+      36,
+      72
+    ],
+    "atr_q": [
+      0.8,
+      0.9
+    ],
+    "ts_rr": [
+      [
+        6,
+        1.2
+      ],
+      [
+        12,
+        1.8
+      ]
+    ],
+    "max_per_day": 3
+  },
+  "success_horizon": {
+    "base_usd": 1000.0,
+    "trading_days": 3,
+    "clock_hours_alt": 72,
+    "primary_eval": "cost_x1p5_path_median_mdd",
+    "leverage_is_not_edge": true,
+    "mdd_research_hard_approx": 0.4,
+    "note": "Do not fabricate 3-day terminal via all-in leverage / VS<1"
+  }
+}

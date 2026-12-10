@@ -1,0 +1,18 @@
+{
+  "handoff_id": "WAVE45-JP225-3DAY-FOLD-DESKTOP",
+  "ts_hk": "2026-12-09 21:08:30",
+  "status": "WAVE45_JP225_3DAY_FOLD_AMP_GATE_NO_SURGE",
+  "success_claim": false,
+  "verdict_zh": "摺入診斷完成；誠實放大網有線閘過但 3 日未達大幅增值／seal；success_claim=false",
+  "fold_diagnosis_verdict_zh": "fold/seal=0 主因＝(1)過程層：W33 十萬 pack 不適用超短日邊；(2)相關：三線同源 JP225 U1；(3)樣本：OOS≈200 密封窗脆弱。非線閘本身失敗（線閘已 3 過）。",
+  "geometry_verdict_zh": "W44 passer 幾何≈1.016×；誠實放大後最佳線閘 e_min≈0.0834 tpd≈6.2 →≈1.0315×（≈$1031）。要 2×＠f=2%/tpd≈6.2 仍需 e_r≈1.90/筆 （vs 測得最佳≈0.083）；＠e=0.03 約需 385 單/日。幾何上喺測得邊＋誠實小網下唔可能到 2×；禁改風險％充當假槓桿。",
+  "n_declared": 29,
+  "n_scanned": 29,
+  "n_pass": 10,
+  "ultra_fold_n_both": 0,
+  "amp_fold_n_both": 0,
+  "best_3day_calib_final_p50": 1031.2986789898134,
+  "ENABLE": false,
+  "oil_mass": 0.0,
+  "forbid_post_hoc_grid_expand": true
+}

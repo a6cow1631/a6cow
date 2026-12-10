@@ -1,0 +1,44 @@
+{
+  "cell_id": "GBPUSD-U3-M5-SPREADGATE-ASIA-N12-TS6-RR1p0",
+  "symbol": "GBPUSD",
+  "family": "session-spread-gate",
+  "n_is": 1386,
+  "n_oos": 702,
+  "e_r_is": -0.15314762065690915,
+  "e_r_oos": -0.14931225000617368,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "e_is<=0 (-0.1531)",
+      "e_oos<=0 (-0.1493)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 0.0019975247524753135,
+    "risk_per_min_lot_usd_approx": 1.9975247524753135,
+    "margin_per_min_lot_usd_approx": 10.0,
+    "risk_le_2pct": true,
+    "margin_le_50pct": true,
+    "feasible_1000": true,
+    "symbol": "GBPUSD",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 4.297715549005159,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "117f030564889047b89adc7790a5590dee5ad0b08f979db1e74df9abe7c43317",
+    "n": 100000,
+    "tf": "M5"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 39,
+  "experiment": "U3_SESSION_SPREAD_GATE",
+  "oil_mass": 0.0
+}

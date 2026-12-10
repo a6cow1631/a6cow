@@ -1,0 +1,149 @@
+{
+  "tag": "WAVE45_FOLD_DIAGNOSIS_FROM_WAVE44",
+  "ts_hk": "2026-12-09 21:08:22",
+  "tz": "Asia/Hong_Kong",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "HARD_CAP_w33_pack": 0.24,
+  "wave44_fold_note": "executed",
+  "wave44_n_stress_joint": 0,
+  "wave44_n_seal_core": 0,
+  "wave44_n_both": 0,
+  "passer_daily_er": [
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+      "center_key": "TS16",
+      "axis": "filter",
+      "e_r_min": 0.0318191512899105,
+      "tpd_oos": 6.196822660264396,
+      "daily_er_e_x_tpd": 0.19717763774369848,
+      "n_is": 480,
+      "n_oos": 213,
+      "side_mode": "long",
+      "rr": 1.2,
+      "ts": 16,
+      "trim_mode": "none"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+      "center_key": "RR1p5",
+      "axis": "filter",
+      "e_r_min": 0.03296902704783372,
+      "tpd_oos": 6.196822660264396,
+      "daily_er_e_x_tpd": 0.2043032138968858,
+      "n_is": 480,
+      "n_oos": 213,
+      "side_mode": "long",
+      "rr": 1.5,
+      "ts": 12,
+      "trim_mode": "none"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+      "center_key": "RR1p5",
+      "axis": "split_trim",
+      "e_r_min": 0.038834704510449146,
+      "tpd_oos": 6.793360747898697,
+      "daily_er_e_x_tpd": 0.2638181572775297,
+      "n_is": 408,
+      "n_oos": 200,
+      "side_mode": "both",
+      "rr": 1.5,
+      "ts": 12,
+      "trim_mode": "trim_tail_10d"
+    }
+  ],
+  "mean_ultra_daily_er_e_x_tpd": 0.221766336306038,
+  "correlation_layer": {
+    "same_symbol_tf_runner": true,
+    "same_mid_len_and_z_k": true,
+    "n_long_only": 2,
+    "n_from_RR1p5_center": 2,
+    "n_passers": 3,
+    "verdict_zh": "三線同屬 JP225 U1 M1 micro-meanrev；mid/z 相同；2／3 來自 RR1p5 中心；2／3 long-only——近似同源，摺入無分散。"
+  },
+  "sample_layer": {
+    "n_is_range": [
+      408,
+      480
+    ],
+    "n_oos_range": [
+      200,
+      213
+    ],
+    "verdict_zh": "OOS 單數約 200–213（trim 線 200）；相對 n_is≥300 閘，跨段／密封窗樣本偏薄，alt_seed／oos_window 易紅。"
+  },
+  "process_layer": {
+    "fold_engine": "wave39.fold_passers → W33 eval_pack_pair / calendar_core",
+    "pack_horizon": "10k→100k explosive (NOT $1000×3d)",
+    "pack_base_risk": 0.05,
+    "ultra_daily_er_construction": "min(e_is,e_oos)*tpd_oos",
+    "measured_mean_daily_er": 0.221766336306038,
+    "hard_cap": 0.24,
+    "verdict_zh": "過程層錯配：超短日邊≈0.222（e×tpd）餵入 W33 10k pack（base_risk=0.05，HARD_CAP=0.24）→ baseline p_hard_stop 遠超硬帽（ultra_eq3 baseline hard=0.923；stable3+ultra baseline hard=0.291）→ stress_joint=0；seal alt_seed／oos_window 全紅。"
+  },
+  "fail_bits": [
+    {
+      "id": "ultra_passers_eq3",
+      "combo_e_r": 0.221766336306038,
+      "stress_joint_pass": false,
+      "seal_core_pass": false,
+      "seal": {
+        "calendar_core_ok": false,
+        "alt_seed_pass": false,
+        "oos_window_pass": false,
+        "thirds_ok": false
+      },
+      "baseline": {
+        "final_p50": 32703.445767643876,
+        "p_hard_stop": 0.923,
+        "hard_ok": false,
+        "beats_w27": false,
+        "p50_ge_100k": false
+      },
+      "cost_x1p5": {
+        "final_p50": 191368.3341390328,
+        "p_hard_stop": 0.403,
+        "hard_ok": false,
+        "beats_w27": true,
+        "p50_ge_100k": true
+      },
+      "why_stress_fail": [
+        "baseline.hard_ok",
+        "baseline.beats_w27",
+        "baseline.p50_ge_100k",
+        "cost_x1p5.hard_ok"
+      ]
+    },
+    {
+      "id": "stable3_plus_ultra_eq3",
+      "combo_e_r": 0.13510138003695957,
+      "stress_joint_pass": false,
+      "seal_core_pass": false,
+      "seal": {
+        "calendar_core_ok": false,
+        "alt_seed_pass": false,
+        "oos_window_pass": false,
+        "thirds_ok": true
+      },
+      "baseline": {
+        "final_p50": 203786.8123578897,
+        "p_hard_stop": 0.2906666666666667,
+        "hard_ok": false,
+        "beats_w27": true,
+        "p50_ge_100k": true
+      },
+      "cost_x1p5": {
+        "final_p50": 108058.50807486264,
+        "p_hard_stop": 0.042,
+        "hard_ok": true,
+        "beats_w27": true,
+        "p50_ge_100k": true
+      },
+      "why_stress_fail": [
+        "baseline.hard_ok"
+      ]
+    }
+  ],
+  "verdict_zh": "fold/seal=0 主因＝(1)過程層：W33 十萬 pack 不適用超短日邊；(2)相關：三線同源 JP225 U1；(3)樣本：OOS≈200 密封窗脆弱。非線閘本身失敗（線閘已 3 過）。"
+}

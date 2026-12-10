@@ -1,0 +1,11 @@
+{
+  "status": "WAVE45_JP225_3DAY_FOLD_AMP_GATE_NO_SURGE",
+  "success_claim": false,
+  "n_pass": 10,
+  "n_scanned": 29,
+  "declared_n": 29,
+  "declared_scope": "C:\\workspace\\a6cow\\research\\evidence\\wave45_jp225_3day_fold_2026_12_09\\declared_scope.json",
+  "sha256_scope": "f6e7c278a9c4c3339b2c5180c5787fc275d16ce9f581a203e29effdc6389d23e",
+  "verdict_zh": "摺入診斷完成；誠實放大網有線閘過但 3 日未達大幅增值／seal；success_claim=false",
+  "geometry_verdict_zh": "W44 passer 幾何≈1.016×；誠實放大後最佳線閘 e_min≈0.0834 tpd≈6.2 →≈1.0315×（≈$1031）。要 2×＠f=2%/tpd≈6.2 仍需 e_r≈1.90/筆 （vs 測得最佳≈0.083）；＠e=0.03 約需 385 單/日。幾何上喺測得邊＋誠實小網下唔可能到 2×；禁改風險％充當假槓桿。"
+}

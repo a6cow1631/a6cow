@@ -1,0 +1,456 @@
+{
+  "n_e_is_ge_0p03_still_unstable": 28,
+  "unstable_rows": [
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z0p8-TS12-RR1p2-SA1p0-H24",
+      "center_key": "Z0p8",
+      "axis": "center_replay",
+      "e_r_is": 0.05056658480467076,
+      "e_r_oos": 0.15482689957295004,
+      "is_ratio": 0.32660077121059455,
+      "oos_keep": 3.061842126989935,
+      "n_is": 480,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.327<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.327<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z0p8-TS12-RR1p2-SA1p0-ASIA",
+      "center_key": "Z0p8",
+      "axis": "session",
+      "e_r_is": 0.05027535984529222,
+      "e_r_oos": 0.22121802955886594,
+      "is_ratio": 0.22726610460072824,
+      "oos_keep": 4.400128218666162,
+      "n_is": 392,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.227<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.227<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z0p8-TS12-RR1p2-SA1p0-TOKYO_EXT",
+      "center_key": "Z0p8",
+      "axis": "session",
+      "e_r_is": 0.04987990176560423,
+      "e_r_oos": 0.22121802955886594,
+      "is_ratio": 0.2254784651371792,
+      "oos_keep": 4.435013336602271,
+      "n_is": 400,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.225<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.225<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z0p8-TS16-RR1p2-SA1p0-H24",
+      "center_key": "Z0p8",
+      "axis": "holding",
+      "e_r_is": 0.06131450506662984,
+      "e_r_oos": 0.16977038959614973,
+      "is_ratio": 0.3611613616042524,
+      "oos_keep": 2.7688454699530234,
+      "n_is": 480,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.361<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.361<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z0p8-TS12-RR1p0-SA1p0-H24",
+      "center_key": "Z0p8",
+      "axis": "rr",
+      "e_r_is": 0.04763563653262837,
+      "e_r_oos": 0.1359625921806614,
+      "is_ratio": 0.350358402032613,
+      "oos_keep": 2.854220119165047,
+      "n_is": 480,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.350<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.35<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z0p8-TS12-RR1p5-SA1p0-H24",
+      "center_key": "Z0p8",
+      "axis": "rr",
+      "e_r_is": 0.0656377494579619,
+      "e_r_oos": 0.16115341491887708,
+      "is_ratio": 0.4072997738893913,
+      "oos_keep": 2.45519409561854,
+      "n_is": 480,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.407<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.407<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z0p8-TS12-RR1p2-SA1p0-H24-FL8",
+      "center_key": "Z0p8",
+      "axis": "filter",
+      "e_r_is": 0.05339412142132889,
+      "e_r_oos": -0.00506087456191295,
+      "is_ratio": null,
+      "oos_keep": -0.09478336616830867,
+      "n_is": 480,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "e_oos<=0 (-0.0051)",
+        "OOS_decay oos_keep=-0.095<0.5"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=None<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z0p8-TS12-RR1p2-SA1p0-H24-IS0p55",
+      "center_key": "Z0p8",
+      "axis": "split_frac",
+      "e_r_is": 0.04413572119412879,
+      "e_r_oos": 0.13403312093458714,
+      "is_ratio": 0.32928966278169836,
+      "oos_keep": 3.036839940714893,
+      "n_is": 392,
+      "is_frac": 0.55,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.329<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.329<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z0p8-TS12-RR1p2-SA1p0-H24-IS0p7",
+      "center_key": "Z0p8",
+      "axis": "split_frac",
+      "e_r_is": 0.05930316443716589,
+      "e_r_oos": 0.13951721947245274,
+      "is_ratio": 0.42505982172956885,
+      "oos_keep": 2.3526100301152884,
+      "n_is": 488,
+      "is_frac": 0.7,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.425<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.425<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z0p8-TS12-RR1p2-SA1p0-H24-IS0p75",
+      "center_key": "Z0p8",
+      "axis": "split_frac",
+      "e_r_is": 0.04608898954058296,
+      "e_r_oos": 0.20163694893985173,
+      "is_ratio": 0.22857412682995562,
+      "oos_keep": 4.374948354255053,
+      "n_is": 536,
+      "is_frac": 0.75,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.229<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.229<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z0p8-TS12-RR1p2-SA1p0-H24-TRhead10d",
+      "center_key": "Z0p8",
+      "axis": "split_trim",
+      "e_r_is": 0.052644394618863666,
+      "e_r_oos": 0.17354431663094566,
+      "is_ratio": 0.3033484221256045,
+      "oos_keep": 3.296539316053999,
+      "n_is": 400,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "trim_head_10d",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.303<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.303<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z0p8-TS12-RR1p2-SA1p0-H24-TRtail10d",
+      "center_key": "Z0p8",
+      "axis": "split_trim",
+      "e_r_is": 0.035827529411791965,
+      "e_r_oos": 0.11325138666669624,
+      "is_ratio": 0.31635400206828324,
+      "oos_keep": 3.1610158033788855,
+      "n_is": 408,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "trim_tail_10d",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.316<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.316<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24",
+      "center_key": "TS16",
+      "axis": "center_replay",
+      "e_r_is": 0.04227568697733244,
+      "e_r_oos": 0.14303164924907935,
+      "is_ratio": 0.295568758378171,
+      "oos_keep": 3.3833075101954155,
+      "n_is": 480,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.296<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.296<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS20-RR1p2-SA1p0-H24",
+      "center_key": "TS16",
+      "axis": "holding",
+      "e_r_is": 0.03911085667510813,
+      "e_r_oos": 0.12333374531375427,
+      "is_ratio": 0.3171139948406842,
+      "oos_keep": 3.1534401390969604,
+      "n_is": 480,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.317<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.317<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p0-SA1p0-H24",
+      "center_key": "TS16",
+      "axis": "rr",
+      "e_r_is": 0.04299164786056301,
+      "e_r_oos": 0.11013467181188695,
+      "is_ratio": 0.3903552546467286,
+      "oos_keep": 2.561769024743883,
+      "n_is": 480,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.390<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.39<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p5-SA1p0-H24",
+      "center_key": "TS16",
+      "axis": "rr",
+      "e_r_is": 0.06361862803665777,
+      "e_r_oos": 0.16982681946564418,
+      "is_ratio": 0.37460884115260584,
+      "oos_keep": 2.6694511451549703,
+      "n_is": 480,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.375<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.375<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-FL8",
+      "center_key": "TS16",
+      "axis": "filter",
+      "e_r_is": 0.0318191512899105,
+      "e_r_oos": 0.03787247223331512,
+      "is_ratio": 0.840165677431543,
+      "oos_keep": 1.1902414331624256,
+      "n_is": 480,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [],
+      "gap": "e_is≥0.03 and is_ratio ok — check other gate"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-IS0p55",
+      "center_key": "TS16",
+      "axis": "split_frac",
+      "e_r_is": 0.04629873454761962,
+      "e_r_oos": 0.11039552635074716,
+      "is_ratio": 0.41938959012270033,
+      "oos_keep": 2.3844177908837247,
+      "n_is": 392,
+      "is_frac": 0.55,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.419<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.419<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-IS0p7",
+      "center_key": "TS16",
+      "axis": "split_frac",
+      "e_r_is": 0.042131789525029724,
+      "e_r_oos": 0.14694356735130124,
+      "is_ratio": 0.28672088397244583,
+      "oos_keep": 3.4877124614895543,
+      "n_is": 488,
+      "is_frac": 0.7,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.287<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.287<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS16-RR1p2-SA1p0-H24-TRtail10d",
+      "center_key": "TS16",
+      "axis": "split_trim",
+      "e_r_is": 0.04230473202617123,
+      "e_r_oos": 0.07140354666669194,
+      "is_ratio": 0.5924738195939696,
+      "oos_keep": 1.6878382924756297,
+      "n_is": 408,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "trim_tail_10d",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.592<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.592<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24",
+      "center_key": "RR1p5",
+      "axis": "center_replay",
+      "e_r_is": 0.04008759237136539,
+      "e_r_oos": 0.17918538459712005,
+      "is_ratio": 0.22372132895491575,
+      "oos_keep": 4.469846503555858,
+      "n_is": 480,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.224<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.224<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-ASIA",
+      "center_key": "RR1p5",
+      "axis": "session",
+      "e_r_is": 0.03859884535258723,
+      "e_r_oos": 0.23815119896307094,
+      "is_ratio": 0.16207705659534632,
+      "oos_keep": 6.169904741648133,
+      "n_is": 392,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.162<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.162<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-TOKYO_EXT",
+      "center_key": "RR1p5",
+      "axis": "session",
+      "e_r_is": 0.04044672773134443,
+      "e_r_oos": 0.23815119896307094,
+      "is_ratio": 0.16983633887821126,
+      "oos_keep": 5.888021412879694,
+      "n_is": 400,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.170<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.17<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p3-SA1p0-H24",
+      "center_key": "RR1p5",
+      "axis": "rr",
+      "e_r_is": 0.031726658259241314,
+      "e_r_oos": 0.15760900314481271,
+      "is_ratio": 0.2012997838079754,
+      "oos_keep": 4.967715220965779,
+      "n_is": 480,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.201<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.201<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+      "center_key": "RR1p5",
+      "axis": "filter",
+      "e_r_is": 0.05787266029472204,
+      "e_r_oos": 0.03296902704783372,
+      "is_ratio": 1.7553645186664568,
+      "oos_keep": 0.569682245121199,
+      "n_is": 480,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "none",
+      "fail_reasons": [],
+      "gap": "e_is≥0.03 and is_ratio ok — check other gate"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-IS0p55",
+      "center_key": "RR1p5",
+      "axis": "split_frac",
+      "e_r_is": 0.06023468168631632,
+      "e_r_oos": 0.11625330732422261,
+      "is_ratio": 0.5181330585144204,
+      "oos_keep": 1.9300061703593627,
+      "n_is": 392,
+      "is_frac": 0.55,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.518<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.518<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-IS0p7",
+      "center_key": "RR1p5",
+      "axis": "split_frac",
+      "e_r_is": 0.037849395039827295,
+      "e_r_oos": 0.18902923564889068,
+      "is_ratio": 0.2002303765864559,
+      "oos_keep": 4.994247211877054,
+      "n_is": 488,
+      "is_frac": 0.7,
+      "trim_mode": "none",
+      "fail_reasons": [
+        "IS≪OOS is_ratio=0.200<0.6"
+      ],
+      "gap": "IS edge present (e_is≥0.03) but cross-segment unstable (is_ratio=0.2<0.60)"
+    },
+    {
+      "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-TRtail10d",
+      "center_key": "RR1p5",
+      "axis": "split_trim",
+      "e_r_is": 0.05229262745100086,
+      "e_r_oos": 0.038834704510449146,
+      "is_ratio": 1.346543719340793,
+      "oos_keep": 0.7426420588033746,
+      "n_is": 408,
+      "is_frac": 0.6666666666666666,
+      "trim_mode": "trim_tail_10d",
+      "fail_reasons": [],
+      "gap": "e_is≥0.03 and is_ratio ok — check other gate"
+    }
+  ],
+  "best_is_ratio_cell": {
+    "cell_id": "JP225-U1-M1-MR-M20-Z1p0-TS12-RR1p5-SA1p0-H24-FL8",
+    "is_ratio": 1.7553645186664568,
+    "e_r_is": 0.05787266029472204,
+    "axis": "filter",
+    "center_key": "RR1p5"
+  },
+  "verdict_gap_zh": "樣本內（IS）可出現 e_is≥0.03，但跨段（IS vs OOS）比值不穩：is_ratio 持續 <0.60；閘不放寬。"
+}

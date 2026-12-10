@@ -1,0 +1,23 @@
+{
+  "tag": "WAVE37_G_PULLBACK_TREND_INDEX",
+  "ts_hk": "2026-12-09 20:25:08",
+  "files": {
+    "declared_scope": "C:\\workspace\\a6cow\\research\\evidence\\wave37_pullback_trend_2026_12_09\\declared_scope.json",
+    "calibration": "C:\\workspace\\a6cow\\research\\evidence\\wave37_pullback_trend_2026_12_09\\wave37_pullback_trend_calibration.json",
+    "summary": "C:\\workspace\\a6cow\\research\\evidence\\wave37_pullback_trend_2026_12_09\\wave37_pullback_trend_summary.json",
+    "handoff": "C:\\workspace\\a6cow\\research\\evidence\\wave37_pullback_trend_2026_12_09\\wave37_pullback_trend_handoff.json"
+  },
+  "sha256": {
+    "declared_scope": "815e8403af554a80fc3aaf429a916ceaa58f25ac7efe7fad96b2f3f10b4be76c",
+    "calibration": "7c6b8d6c00d338b6d6842258faf8c63c4180e636751ab2d0b2ca840b42b5f771",
+    "summary": "e73ca430b8688decf8a551d0d7eb41afec1ae24c9e16f949b8302991f21144d1",
+    "handoff": "63c72d5670e76802a8a6c263b7bcfef157b029001c9a4d02a7c8ccc0a5618871"
+  },
+  "status": "G_PULLBACK_TREND_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "FAMILY_EXHAUSTED": true,
+  "n_scanned": 252,
+  "n_pass": 0,
+  "ENABLE": false,
+  "oil_mass": 0.0
+}

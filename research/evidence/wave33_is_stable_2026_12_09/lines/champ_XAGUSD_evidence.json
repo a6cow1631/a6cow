@@ -1,0 +1,28 @@
+{
+  "kind": "LOCKED5_TRUE_BAR_RETEST",
+  "method": "active_candidate_simple_wf",
+  "symbol": "XAGUSD",
+  "cell_id": "H-MET-XAGUSD-FAILFADE-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5-20261209-DRAFT",
+  "n_is": 141,
+  "n_oos": 63,
+  "e_r_is": 0.16590415977373044,
+  "e_r_oos": 0.08523284089093325,
+  "is_stable": {
+    "pass": true,
+    "e_r_is": 0.16590415977373044,
+    "e_r_oos": 0.08523284089093325,
+    "n_is": 141,
+    "is_ratio": 1.9464816382927663,
+    "oos_keep": 0.5137474612280889,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "bars_sha256": "4cb787a88cf40777c81b6aeb8d6605f1e2be0f62bc75330b2b9eb5b32ea76153",
+  "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 33
+}

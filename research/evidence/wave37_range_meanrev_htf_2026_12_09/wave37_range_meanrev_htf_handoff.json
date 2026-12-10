@@ -1,0 +1,240 @@
+{
+  "handoff_id": "WAVE37-H-RANGE-MEANREV-HTF-DESKTOP",
+  "ts_hk": "2026-12-09 20:25:35",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "status": "H_RANGE_MEANREV_HTF_FAMILY_EXHAUSTED_ZERO",
+  "success_claim": false,
+  "upgrade_shiwan_claim": false,
+  "oil_mass": 0.0,
+  "search_scope": {
+    "experiment": "H_range_meanrev_htf",
+    "family": "range-meanrev-htf",
+    "not_families": [
+      "pullback-trend",
+      "mtf-confirm",
+      "atr-band-meanrev",
+      "session-orb-htf",
+      "vol-regime-gate",
+      "xs-mom-fx-daily",
+      "oil-tilt"
+    ],
+    "timeframes": [
+      "H1",
+      "H4"
+    ],
+    "source_bars": "cached M5 resample H1/H4; prior-N range + ATR shrink; force_fetch=false",
+    "symbols_valid": [
+      "EURUSD",
+      "GBPUSD",
+      "AUDUSD",
+      "USDCAD",
+      "USDCHF",
+      "EURJPY",
+      "EURGBP",
+      "EURCHF",
+      "AUDJPY",
+      "XAUUSD",
+      "XAGUSD",
+      "XCUUSD",
+      "US30",
+      "USTEC",
+      "US500",
+      "JP225",
+      "UK100",
+      "HK50",
+      "AUS200",
+      "BTCUSD",
+      "ETHUSD"
+    ],
+    "symbols_skipped": [
+      {
+        "symbol": "NZDUSD",
+        "reason": "no_a6cost_key"
+      }
+    ],
+    "oil_excluded": [
+      "USOIL",
+      "UKOIL",
+      "XNGUSD"
+    ],
+    "specs": [
+      {
+        "tf": "H1",
+        "minutes": 60,
+        "min_children": 8,
+        "range_n": 20,
+        "shrink_max": 0.55,
+        "atr_len": 14,
+        "atr_long": 56,
+        "fringe": 0.15,
+        "invalidate_atr_buf": 0.25,
+        "time_stop_bars": 20,
+        "rr": 1.5
+      },
+      {
+        "tf": "H1",
+        "minutes": 60,
+        "min_children": 8,
+        "range_n": 20,
+        "shrink_max": 0.75,
+        "atr_len": 14,
+        "atr_long": 56,
+        "fringe": 0.15,
+        "invalidate_atr_buf": 0.25,
+        "time_stop_bars": 20,
+        "rr": 1.5
+      },
+      {
+        "tf": "H1",
+        "minutes": 60,
+        "min_children": 8,
+        "range_n": 40,
+        "shrink_max": 0.55,
+        "atr_len": 14,
+        "atr_long": 56,
+        "fringe": 0.15,
+        "invalidate_atr_buf": 0.25,
+        "time_stop_bars": 40,
+        "rr": 1.5
+      },
+      {
+        "tf": "H1",
+        "minutes": 60,
+        "min_children": 8,
+        "range_n": 40,
+        "shrink_max": 0.75,
+        "atr_len": 14,
+        "atr_long": 56,
+        "fringe": 0.15,
+        "invalidate_atr_buf": 0.25,
+        "time_stop_bars": 40,
+        "rr": 1.5
+      },
+      {
+        "tf": "H4",
+        "minutes": 240,
+        "min_children": 24,
+        "range_n": 20,
+        "shrink_max": 0.55,
+        "atr_len": 14,
+        "atr_long": 56,
+        "fringe": 0.15,
+        "invalidate_atr_buf": 0.25,
+        "time_stop_bars": 20,
+        "rr": 1.5
+      },
+      {
+        "tf": "H4",
+        "minutes": 240,
+        "min_children": 24,
+        "range_n": 20,
+        "shrink_max": 0.75,
+        "atr_len": 14,
+        "atr_long": 56,
+        "fringe": 0.15,
+        "invalidate_atr_buf": 0.25,
+        "time_stop_bars": 20,
+        "rr": 1.5
+      },
+      {
+        "tf": "H4",
+        "minutes": 240,
+        "min_children": 24,
+        "range_n": 40,
+        "shrink_max": 0.55,
+        "atr_len": 14,
+        "atr_long": 56,
+        "fringe": 0.15,
+        "invalidate_atr_buf": 0.25,
+        "time_stop_bars": 40,
+        "rr": 1.5
+      },
+      {
+        "tf": "H4",
+        "minutes": 240,
+        "min_children": 24,
+        "range_n": 40,
+        "shrink_max": 0.75,
+        "atr_len": 14,
+        "atr_long": 56,
+        "fringe": 0.15,
+        "invalidate_atr_buf": 0.25,
+        "time_stop_bars": 40,
+        "rr": 1.5
+      }
+    ],
+    "n_books_declared": 168,
+    "declared_scope_path": "C:\\workspace\\a6cow\\research\\evidence\\wave37_range_meanrev_htf_2026_12_09\\declared_scope.json",
+    "locked_constants_not_searched": {
+      "atr_len": 14,
+      "stop_atr_mult": 2.0,
+      "rr": 1.5,
+      "time_stop_bars": "equals range_n"
+    },
+    "gate": {
+      "n_is_min": 100,
+      "e_is_floor": 0.03,
+      "is_ratio_min": 0.6,
+      "oos_keep_min": 0.5
+    },
+    "stop_rule": "max(2*ATR, atr-matched cost floor)",
+    "take_rule": "toward mid / RR=1.5 * stop cap",
+    "one_trade_per_utc_day": true,
+    "side_mode": "both_at_range_fringe_under_shrink",
+    "oil_mass": 0.0,
+    "oil_tilt_scale_search": false,
+    "process_micro_search": false,
+    "fold_only_if_gate_pass": true,
+    "fold_rank": "min(e_is,e_oos) then n_is; top 3",
+    "forbid_post_hoc_def_e1e2e3_grid_expand": true,
+    "RESEARCH_LINE_PAUSE_lifted": true
+  },
+  "family_stop": {
+    "FAMILY_EXHAUSTED": true,
+    "reasons": [
+      "declared_scope_complete",
+      "zero_is_stable_passers"
+    ],
+    "w33_deoil_best_x15": 18900.0,
+    "best_x15": null,
+    "n_seal": 0,
+    "next": "open_I_basket_resid_mom",
+    "forbid_post_hoc_grid_expand": true,
+    "forbid_post_hoc_def_e1e2e3_grid_expand": true
+  },
+  "n_scanned": 168,
+  "n_pass": 0,
+  "n_skipped": 0,
+  "reason_tag_counts": {
+    "n_is": 163,
+    "e_oos_nonpos": 130,
+    "oos_keep": 33,
+    "e_is_nonpos": 125,
+    "is_ratio": 34,
+    "e_is_knife": 2
+  },
+  "passers": [],
+  "closest_nonpassers_not_admitted": [],
+  "fold": {
+    "executed": false,
+    "note": "skipped: zero IS-stable new books",
+    "n_stress_joint": 0,
+    "n_seal_core": 0,
+    "n_both": 0,
+    "best_id": null,
+    "best_x15": null
+  },
+  "distance_summary_zh": "宣告範圍掃完：已掃 168／宣告 168；跑時跳過 0；IS 穩態新書=0。冇穩態 passer，所以冇摺入、冇聯合抗壓、冇日曆密封。success_claim=false。唔報十萬。唔造槓桿數字。",
+  "gates": {
+    "line_pass": false,
+    "joint_stress_pass": false,
+    "seal_core_pass": false,
+    "oil_mass_zero": true,
+    "success_claim": false,
+    "upgrade_shiwan_claim": false
+  },
+  "next_experiment": "open_I_basket_resid_mom"
+}

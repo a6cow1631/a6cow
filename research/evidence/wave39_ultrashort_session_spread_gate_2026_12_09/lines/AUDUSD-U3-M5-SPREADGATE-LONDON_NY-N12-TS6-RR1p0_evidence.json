@@ -1,0 +1,44 @@
+{
+  "cell_id": "AUDUSD-U3-M5-SPREADGATE-LONDON_NY-N12-TS6-RR1p0",
+  "symbol": "AUDUSD",
+  "family": "session-spread-gate",
+  "n_is": 1386,
+  "n_oos": 702,
+  "e_r_is": -0.2196816068333991,
+  "e_r_oos": -0.23166053699413905,
+  "is_stable": {
+    "pass": false,
+    "is_ratio": null,
+    "oos_keep": null,
+    "fail_reasons": [
+      "e_is<=0 (-0.2197)",
+      "e_oos<=0 (-0.2317)"
+    ],
+    "n_is_min": 300
+  },
+  "feasibility_1000": {
+    "account_usd": 1000.0,
+    "min_lot": 0.01,
+    "assumed_leverage": 100.0,
+    "stop_price": 0.001225247524750993,
+    "risk_per_min_lot_usd_approx": 1.2252475247509929,
+    "margin_per_min_lot_usd_approx": 10.0,
+    "risk_le_2pct": true,
+    "margin_le_50pct": true,
+    "feasible_1000": true,
+    "symbol": "AUDUSD",
+    "note": "approx; leverage is sizing tool not edge"
+  },
+  "tpd_oos_measured": 4.299787324542748,
+  "bars": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "7d0b8b87fa7d0e011b1bf8b6898d591737755ae7fe23a065d62de506d0cf4882",
+    "n": 100000,
+    "tf": "M5"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "wave": 39,
+  "experiment": "U3_SESSION_SPREAD_GATE",
+  "oil_mass": 0.0
+}

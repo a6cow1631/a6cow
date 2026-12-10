@@ -1,0 +1,21 @@
+{
+  "tag": "SEAL_B_HOLD_PERIOD_LIFT_INDEX",
+  "ts_hk": "2026-12-10 12:36:57",
+  "files": {
+    "scope": {
+      "path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\seal_b_hold_period_lift_scope.json",
+      "sha256": "7754b35a46e723894977ef808700d4efe7c492d4a026694261e8432dd9d55b04"
+    },
+    "summary": {
+      "path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\seal_b_hold_period_lift_summary.json",
+      "sha256": "8053355f9661e6ed4cf2f70b297bc7c5b89c7c6e9784fd1eb605cb24dc6d8407"
+    },
+    "handoff": {
+      "path": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\seal_b_hold_period_lift_handoff.json",
+      "sha256": "d5d79554a1158ad72a36a8a40d9d5813930acdeec880a29f1da8ba43d0486c3b"
+    },
+    "lines_dir": "C:\\workspace\\a6cow\\research\\evidence\\seal_b_hold_period_lift_2026_12_10\\lines"
+  },
+  "status": "SEAL_B_NO_LIFT_WRITEOUT",
+  "edge_lift_pass": false
+}

@@ -1,0 +1,78 @@
+{
+  "kind": "SEAL_B_HOLD_PERIOD_LIFT_COARSE_WF",
+  "symbol": "XAUUSD",
+  "family": "failfade-champion",
+  "base_cell": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+  "cell_id": "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA-M15",
+  "timeframe": "M15",
+  "tf_role": "lift",
+  "knobs": {
+    "k_beyond_atr": 0.0,
+    "time_stop_bars": 72,
+    "stop_scale": 1.0,
+    "rr_take_over_stop": 2.5,
+    "atr_floor_frac": null,
+    "atr_len": 14
+  },
+  "n_is": 76,
+  "n_oos": 38,
+  "e_r_is": 0.12138124717792616,
+  "e_r_oos": 0.255874994741049,
+  "net_cap": 0.12138124717792616,
+  "is_stable": {
+    "pass": false,
+    "e_r_is": 0.12138124717792616,
+    "e_r_oos": 0.255874994741049,
+    "n_is": 76,
+    "is_ratio": 0.4743771359947328,
+    "oos_keep": 2.1080273987132117,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5,
+    "fail_reasons": [
+      "n_is<100 (76)",
+      "IS≪OOS is_ratio=0.474<0.6"
+    ],
+    "gate": "IS_STABLE_AND_OOS_NO_DECAY"
+  },
+  "tpd_oos_measured": 0.221314459049545,
+  "span_days": 515.1041666666666,
+  "clock_hold_minutes": 1080.0,
+  "clock_hold_hours": 18.0,
+  "regime_thirds_oos": {
+    "thirds": [
+      {
+        "third": 1,
+        "n": 13,
+        "e_mean": 0.2873530774557113
+      },
+      {
+        "third": 2,
+        "n": 14,
+        "e_mean": 0.21344282602554904
+      },
+      {
+        "third": 3,
+        "n": 11,
+        "e_mean": 0.2726782026252664
+      }
+    ],
+    "n_pos": 3,
+    "ok_2of3": true
+  },
+  "bars_n": 33340,
+  "m5": {
+    "cache_dir": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "bars_sha256": "8f732c95eb3a7b473acaa04aa0ad404760a2c44a158ef989a8b2effeb1fa1b66",
+    "m5_n": 100000,
+    "m5_t0": 1752259800,
+    "m5_t1": 1796765400
+  },
+  "cost_stress_mult": 1.5,
+  "method": "run_champion_line_knob_mutate",
+  "daily_n": 104,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "wave": "SEAL_B"
+}
