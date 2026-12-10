@@ -1,0 +1,148 @@
+{
+  "seal": "THICK_EDGE_REALIZED_SKEW_FADE",
+  "title": "thick-edge candidate: realized-skew-fade HTF + ortho stack lift",
+  "family": "realized-skew-fade-htf",
+  "symbols_candidate": [
+    "EURUSD",
+    "GBPUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "oil_excluded": [
+    "USOIL",
+    "UKOIL",
+    "XNGUSD"
+  ],
+  "valid_symbols": [
+    "EURUSD",
+    "GBPUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "skipped_symbols": [],
+  "specs": [
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "time_stop_bars": 48,
+      "retest_max": 48,
+      "skew_look": 96,
+      "skew_hi": 0.8,
+      "mode_name": "SkewFade",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "time_stop_bars": 48,
+      "retest_max": 48,
+      "skew_look": 96,
+      "skew_hi": 0.8,
+      "mode_name": "SkewWith",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H1",
+      "minutes": 60,
+      "min_children": 4,
+      "time_stop_bars": 48,
+      "retest_max": 48,
+      "skew_look": 96,
+      "skew_hi": 0.8,
+      "mode_name": "SkewBoth",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "time_stop_bars": 18,
+      "retest_max": 18,
+      "skew_look": 40,
+      "skew_hi": 0.8,
+      "mode_name": "SkewFade",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "time_stop_bars": 18,
+      "retest_max": 18,
+      "skew_look": 40,
+      "skew_hi": 0.8,
+      "mode_name": "SkewWith",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    },
+    {
+      "tf": "H4",
+      "minutes": 240,
+      "min_children": 8,
+      "time_stop_bars": 18,
+      "retest_max": 18,
+      "skew_look": 40,
+      "skew_hi": 0.8,
+      "mode_name": "SkewBoth",
+      "atr_len": 14,
+      "rr": 2.0,
+      "stop_atr_mult": 2.0
+    }
+  ],
+  "declared_n": 24,
+  "n_books_built": 24,
+  "skew_hi": 0.8,
+  "look_h1": 96,
+  "look_h4": 40,
+  "modes": [
+    "SkewFade",
+    "SkewWith",
+    "SkewBoth"
+  ],
+  "corr_max": 0.45,
+  "upstream_ortho_oos": 0.00239,
+  "source_bars": "cached M5 resample H1/H4; force_fetch=false",
+  "cost_stress_mult": 1.5,
+  "oil_mass": 0.0,
+  "gate": {
+    "n_is_min": 100,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5
+  },
+  "mechanism": "rolling sample skew of log-returns; |skew|≥0.80 → SkewFade/With/Both; ≠ ADF/Hurst/VR/KPSS/HL; ≠ cross-residual iso; then |ρ|≤0.45 admit to ortho stack",
+  "success_rule": "stacked session_order OOS day-rate (ortho base + admitted RSF) ≥ 0.61%/day",
+  "capability_targets": {
+    "daily_100x": 0.00611,
+    "daily_200x": 0.007033,
+    "w33_daily": 0.000846
+  },
+  "meanrev_stat_pause_honored": true,
+  "cross_residual_iso_pause_honored": true,
+  "ultrashort_hft": "paused",
+  "ENABLE": false,
+  "AllowSend": false,
+  "production_mdd_gate_unchanged": 0.08,
+  "no_post_hoc_grid": true,
+  "no_gate_relaxation": true,
+  "no_fake_leverage": true,
+  "next_family_if_below": "realized-kurtosis-crush-htf",
+  "cost_overlay": {
+    "n_symbols": 24,
+    "archived_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4",
+    "pinned_72ec1d04_present": false,
+    "note": "archived7_sha84905 overlay + wave32 live rows; pin 72ec1d04 ABSENT_ON_DISK"
+  },
+  "ts_hk_declared": "2026-12-10 23:34:13"
+}

@@ -1,0 +1,20 @@
+{
+  "claim_id": "PAPER_MULTIPLE_TRACKER_2026_12_10",
+  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\paper_multiple_tracker_2026_12_10\\paper_multiple_tracker_summary.json",
+  "sha256": "b08e65c6f56d953e4992d3d32472ba19c0ffdbd67922e7a7b6bc9c44f61930f6",
+  "verdict_zh": "@$W33 密封日率 0.0846%/日，種子 $10,000 三年（756 交易日）紙倉倍數 ≈1.895×（≠100×／200×）；到 100×／200× 約需 21.6111／24.8651 交易年。 Size-invariant 成立；禁假槓桿；唔攻邊；ENABLE=false。",
+  "seed_usd": 10000.0,
+  "w33_daily_rate_pct": 0.0846,
+  "final_multiple_3y": 1.89516444,
+  "hits_100x_in_3y": false,
+  "hits_200x_in_3y": false,
+  "years_to_100x": 21.6111,
+  "years_to_200x": 24.8651,
+  "size_invariant_multiples_match": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "edge_lift_pause": true,
+  "fake_leverage_used": false,
+  "success_claim_3y_100x": false,
+  "no_new_edge_families": true
+}

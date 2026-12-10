@@ -1,0 +1,1454 @@
+{
+  "status": "OVERNIGHT_GAP_CONTINUATION_ZERO_EDGE_LIFT_PAUSE",
+  "family": "overnight-gap-continuation-htf",
+  "sleeve_is_stable_pass": false,
+  "seal_c_candidate": false,
+  "edge_lift_pause": true,
+  "success_claim": false,
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "cost_stress_mult": 1.5,
+  "production_mdd_gate_unchanged": 0.08,
+  "gate_relaxed": false,
+  "headline": {
+    "n_pass": 0,
+    "n_scanned": 24,
+    "n_declared": 24,
+    "n_skipped_runtime": 0,
+    "n_books": 24,
+    "valid_symbols": [
+      "US30",
+      "USTEC"
+    ],
+    "skipped_symbols": [
+      {
+        "symbol": "US500",
+        "reason": "no_a6cost_key"
+      },
+      {
+        "symbol": "JP225",
+        "reason": "no_a6cost_key"
+      },
+      {
+        "symbol": "UK100",
+        "reason": "no_a6cost_key"
+      },
+      {
+        "symbol": "HK50",
+        "reason": "no_a6cost_key"
+      },
+      {
+        "symbol": "AUS200",
+        "reason": "no_a6cost_key"
+      }
+    ]
+  },
+  "by_tf": {
+    "H1": {
+      "scanned": 12,
+      "pass": 0
+    },
+    "H4": {
+      "scanned": 12,
+      "pass": 0
+    }
+  },
+  "by_symbol": {
+    "US30": {
+      "scanned": 12,
+      "pass": 0
+    },
+    "USTEC": {
+      "scanned": 12,
+      "pass": 0
+    }
+  },
+  "by_gap_kind": {
+    "overnight": {
+      "scanned": 12,
+      "pass": 0
+    },
+    "weekend": {
+      "scanned": 12,
+      "pass": 0
+    }
+  },
+  "reason_tag_counts": {
+    "n_is": 24,
+    "is_ratio": 6,
+    "e_oos_nonpos": 17,
+    "oos_keep": 2,
+    "e_is_nonpos": 20
+  },
+  "passers": [],
+  "closest_nonpass": [
+    {
+      "cell_id": "USTEC-OGC-H1-overnight-G0p25-TS48",
+      "symbol": "USTEC",
+      "timeframe": "H1",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.25,
+      "n_is": 4,
+      "e_r_is": 0.4055832366391451,
+      "e_r_oos": 0.4055832366391401,
+      "net_cap": 0.4055832366391401,
+      "is_ratio": 1.0000000000000122,
+      "oos_keep": 0.9999999999999877,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (4)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 96,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 7.04,
+      "admitted": false
+    },
+    {
+      "cell_id": "US30-OGC-H1-overnight-G0p25-TS48",
+      "symbol": "US30",
+      "timeframe": "H1",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.25,
+      "n_is": 6,
+      "e_r_is": 0.4241896843291986,
+      "e_r_oos": 1.9241896843291852,
+      "net_cap": 0.4241896843291986,
+      "is_ratio": 0.2204510749557835,
+      "oos_keep": 4.536153884486945,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (6)",
+        "IS≪OOS is_ratio=0.220<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 94,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.37954892504421645,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 5.927418458259639,
+      "admitted": false
+    },
+    {
+      "cell_id": "US30-OGC-H1-overnight-G0p5-TS48",
+      "symbol": "US30",
+      "timeframe": "H1",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.5,
+      "n_is": 3,
+      "e_r_is": 0.9241896843291881,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_ratio": null,
+      "oos_keep": 0.0,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (3)",
+        "e_oos<=0 (0.0000)",
+        "OOS_decay oos_keep=0.000<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 97,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 0.5
+      },
+      "closeness_score": 2.03,
+      "admitted": false
+    },
+    {
+      "cell_id": "USTEC-OGC-H1-overnight-G0p5-TS48",
+      "symbol": "USTEC",
+      "timeframe": "H1",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.5,
+      "n_is": 3,
+      "e_r_is": 0.9055832366391446,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_ratio": null,
+      "oos_keep": 0.0,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (3)",
+        "e_oos<=0 (0.0000)",
+        "OOS_decay oos_keep=0.000<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 97,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 0.5
+      },
+      "closeness_score": 2.03,
+      "admitted": false
+    },
+    {
+      "cell_id": "USTEC-OGC-H4-weekend-G0p5-TS18",
+      "symbol": "USTEC",
+      "timeframe": "H4",
+      "gap_kind": "weekend",
+      "min_gap_atr": 0.5,
+      "n_is": 16,
+      "e_r_is": -0.30522012009913063,
+      "e_r_oos": 0.5734404179477416,
+      "net_cap": -0.30522012009913063,
+      "is_ratio": -0.5322612612335006,
+      "oos_keep": null,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (16)",
+        "e_is<=0 (-0.3052)",
+        "IS≪OOS is_ratio=-0.532<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 84,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 1.1322612612335006,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 1.2728978979441656,
+      "admitted": false
+    },
+    {
+      "cell_id": "USTEC-OGC-H1-weekend-G0p25-TS48",
+      "symbol": "USTEC",
+      "timeframe": "H1",
+      "gap_kind": "weekend",
+      "min_gap_atr": 0.25,
+      "n_is": 37,
+      "e_r_is": -0.017845518706262043,
+      "e_r_oos": -0.14596373930661974,
+      "net_cap": -0.14596373930661974,
+      "is_ratio": null,
+      "oos_keep": null,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (37)",
+        "e_is<=0 (-0.0178)",
+        "e_oos<=0 (-0.1460)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 63,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 0.37,
+      "admitted": false
+    },
+    {
+      "cell_id": "US30-OGC-H1-weekend-G0p25-TS48",
+      "symbol": "US30",
+      "timeframe": "H1",
+      "gap_kind": "weekend",
+      "min_gap_atr": 0.25,
+      "n_is": 32,
+      "e_r_is": -0.36592045454054944,
+      "e_r_oos": -0.18991834788592107,
+      "net_cap": -0.36592045454054944,
+      "is_ratio": null,
+      "oos_keep": null,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (32)",
+        "e_is<=0 (-0.3659)",
+        "e_oos<=0 (-0.1899)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 68,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 0.32,
+      "admitted": false
+    },
+    {
+      "cell_id": "USTEC-OGC-H1-weekend-G0p5-TS48",
+      "symbol": "USTEC",
+      "timeframe": "H1",
+      "gap_kind": "weekend",
+      "min_gap_atr": 0.5,
+      "n_is": 25,
+      "e_r_is": -0.0038932446318297852,
+      "e_r_oos": -0.3239260585896402,
+      "net_cap": -0.3239260585896402,
+      "is_ratio": null,
+      "oos_keep": null,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (25)",
+        "e_is<=0 (-0.0039)",
+        "e_oos<=0 (-0.3239)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 75,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 0.25,
+      "admitted": false
+    },
+    {
+      "cell_id": "USTEC-OGC-H4-weekend-G0p25-TS18",
+      "symbol": "USTEC",
+      "timeframe": "H4",
+      "gap_kind": "weekend",
+      "min_gap_atr": 0.25,
+      "n_is": 25,
+      "e_r_is": -0.13825024066480535,
+      "e_r_oos": -0.13008421685785418,
+      "net_cap": -0.13825024066480535,
+      "is_ratio": null,
+      "oos_keep": null,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (25)",
+        "e_is<=0 (-0.1383)",
+        "e_oos<=0 (-0.1301)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 75,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 0.25,
+      "admitted": false
+    },
+    {
+      "cell_id": "US30-OGC-H1-weekend-G1p0-TS48",
+      "symbol": "US30",
+      "timeframe": "H1",
+      "gap_kind": "weekend",
+      "min_gap_atr": 1.0,
+      "n_is": 16,
+      "e_r_is": -0.5103409038319426,
+      "e_r_oos": 0.42418968432919985,
+      "net_cap": -0.5103409038319426,
+      "is_ratio": -1.2030959796652754,
+      "oos_keep": null,
+      "clock_hold_hours": 48.0,
+      "fail_reasons": [
+        "n_is<100 (16)",
+        "e_is<=0 (-0.5103)",
+        "IS≪OOS is_ratio=-1.203<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 84,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 1.8030959796652755,
+        "oos_keep_gap": null
+      },
+      "closeness_score": 0.1548400338912077,
+      "admitted": false
+    }
+  ],
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\overnight_gap_continuation_scope.json",
+  "ts_hk": "2026-12-10 13:00:32",
+  "red_lines": {
+    "ENABLE_false": true,
+    "AllowSend_false": true,
+    "production_8pct_unchanged": true,
+    "oil_mass_0": true,
+    "cost_x1_5": true,
+    "no_gate_relax": true,
+    "no_ultrashort_restart": true,
+    "no_failfade_knob_retune": true
+  },
+  "next_shortest_step": "全零 → EDGE_LIFT_PAUSE 維持；唔放寬閘；唔開超短；唔扭已耗盡 knobs。下一最短步＝停攻邊族掃網，改推本金／EquityRiskScale 紙倉對照＋產品核凍穩（封印 A 幾何已鎖；邊抬暫停）；封印 C 仍唔開。仍唔散開問用戶。",
+  "distance_zh": "異質族 overnight-gap-continuation-htf：IS-stable 過閘 0／已掃 24（宣告 24）。0 線過閘。EDGE_LIFT_PAUSE 維持；形態鎖不解散；產品 M5 核保留；封印 C 不開。 success_claim=false。ENABLE=false。",
+  "rows": [
+    {
+      "symbol": "US30",
+      "cell_id": "US30-OGC-H1-overnight-G0p25-TS48",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H1",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.25,
+      "n_is": 6,
+      "n_oos": 1,
+      "e_r_is": 0.4241896843291986,
+      "e_r_oos": 1.9241896843291852,
+      "net_cap": 0.4241896843291986,
+      "is_stable_pass": false,
+      "is_ratio": 0.2204510749557835,
+      "oos_keep": 4.536153884486945,
+      "fail_reasons": [
+        "n_is<100 (6)",
+        "IS≪OOS is_ratio=0.220<0.6"
+      ],
+      "reason_tags": [
+        "n_is",
+        "is_ratio"
+      ],
+      "span_days": 515.5833333333334,
+      "tpd_oos_measured": 0.0058186520122838195,
+      "clock_hold_hours": 48.0,
+      "bars_n": 8340,
+      "bars_sha256": "0b04a21e3faf55e8135285e9a25aa9c27e15fc25995beae7d72ef848d75c5ad4",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\US30-OGC-H1-overnight-G0p25-TS48_evidence.json",
+      "evidence_sha256": "772bdab23db542e29811b4edfad0393e02c38fe83f51cd992c2e8d8960bdb657",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 94,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.37954892504421645,
+        "oos_keep_gap": 0.0
+      }
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-OGC-H1-overnight-G0p5-TS48",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H1",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.5,
+      "n_is": 3,
+      "n_oos": 0,
+      "e_r_is": 0.9241896843291881,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": 0.0,
+      "fail_reasons": [
+        "n_is<100 (3)",
+        "e_oos<=0 (0.0000)",
+        "OOS_decay oos_keep=0.000<0.5"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_oos_nonpos",
+        "oos_keep"
+      ],
+      "span_days": 515.5833333333334,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 48.0,
+      "bars_n": 8340,
+      "bars_sha256": "0b04a21e3faf55e8135285e9a25aa9c27e15fc25995beae7d72ef848d75c5ad4",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\US30-OGC-H1-overnight-G0p5-TS48_evidence.json",
+      "evidence_sha256": "83341633dea9ba53e4f068b23e41c8a789f522fd757c16b857f410bb1115cabe",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 97,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 0.5
+      }
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-OGC-H1-overnight-G1p0-TS48",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H1",
+      "gap_kind": "overnight",
+      "min_gap_atr": 1.0,
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.5833333333334,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 48.0,
+      "bars_n": 8340,
+      "bars_sha256": "0b04a21e3faf55e8135285e9a25aa9c27e15fc25995beae7d72ef848d75c5ad4",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\US30-OGC-H1-overnight-G1p0-TS48_evidence.json",
+      "evidence_sha256": "5ec0df8eccf7f4cb0d2a1c644cb715ce400f08a35b34e8d015b1a21ebddbb58f",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-OGC-H1-weekend-G0p25-TS48",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H1",
+      "gap_kind": "weekend",
+      "min_gap_atr": 0.25,
+      "n_is": 32,
+      "n_oos": 19,
+      "e_r_is": -0.36592045454054944,
+      "e_r_oos": -0.18991834788592107,
+      "net_cap": -0.36592045454054944,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (32)",
+        "e_is<=0 (-0.3659)",
+        "e_oos<=0 (-0.1899)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.5833333333334,
+      "tpd_oos_measured": 0.11055438823339257,
+      "clock_hold_hours": 48.0,
+      "bars_n": 8340,
+      "bars_sha256": "0b04a21e3faf55e8135285e9a25aa9c27e15fc25995beae7d72ef848d75c5ad4",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\US30-OGC-H1-weekend-G0p25-TS48_evidence.json",
+      "evidence_sha256": "bb5be3c0175a8ac0e847a3995d843f019763beda4887e23a91aa8de3e9639a22",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 68,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-OGC-H1-weekend-G0p5-TS48",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H1",
+      "gap_kind": "weekend",
+      "min_gap_atr": 0.5,
+      "n_is": 23,
+      "n_oos": 14,
+      "e_r_is": -0.4360253625856046,
+      "e_r_oos": 0.08240852056899658,
+      "net_cap": -0.4360253625856046,
+      "is_stable_pass": false,
+      "is_ratio": -5.291022816269855,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (23)",
+        "e_is<=0 (-0.4360)",
+        "IS≪OOS is_ratio=-5.291<0.6"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "is_ratio"
+      ],
+      "span_days": 515.5833333333334,
+      "tpd_oos_measured": 0.08146112817197348,
+      "clock_hold_hours": 48.0,
+      "bars_n": 8340,
+      "bars_sha256": "0b04a21e3faf55e8135285e9a25aa9c27e15fc25995beae7d72ef848d75c5ad4",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\US30-OGC-H1-weekend-G0p5-TS48_evidence.json",
+      "evidence_sha256": "e0ad69d59f7598ac136b0365b1b047de7e2f9e8d19643aec02db347385f9acb2",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 77,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 5.891022816269855,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-OGC-H1-weekend-G1p0-TS48",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H1",
+      "gap_kind": "weekend",
+      "min_gap_atr": 1.0,
+      "n_is": 16,
+      "n_oos": 4,
+      "e_r_is": -0.5103409038319426,
+      "e_r_oos": 0.42418968432919985,
+      "net_cap": -0.5103409038319426,
+      "is_stable_pass": false,
+      "is_ratio": -1.2030959796652754,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (16)",
+        "e_is<=0 (-0.5103)",
+        "IS≪OOS is_ratio=-1.203<0.6"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "is_ratio"
+      ],
+      "span_days": 515.5833333333334,
+      "tpd_oos_measured": 0.023274608049135278,
+      "clock_hold_hours": 48.0,
+      "bars_n": 8340,
+      "bars_sha256": "0b04a21e3faf55e8135285e9a25aa9c27e15fc25995beae7d72ef848d75c5ad4",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\US30-OGC-H1-weekend-G1p0-TS48_evidence.json",
+      "evidence_sha256": "2c30639fee8c7b5824e0a31ccc07a83d44710d19328526b3bcbd626a6c61dfac",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 84,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 1.8030959796652755,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-OGC-H4-overnight-G0p25-TS18",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H4",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.25,
+      "n_is": 2,
+      "n_oos": 0,
+      "e_r_is": -1.077205519960572,
+      "e_r_oos": 0.0,
+      "net_cap": -1.077205519960572,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (2)",
+        "e_is<=0 (-1.0772)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.6666666666666,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "bars_n": 2262,
+      "bars_sha256": "0b04a21e3faf55e8135285e9a25aa9c27e15fc25995beae7d72ef848d75c5ad4",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\US30-OGC-H4-overnight-G0p25-TS18_evidence.json",
+      "evidence_sha256": "f62aa4b7bdccac48902deabcd51ed7b138bf2ea6e3b093210d9cf9f78d7794d0",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 98,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-OGC-H4-overnight-G0p5-TS18",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H4",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.5,
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.6666666666666,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "bars_n": 2262,
+      "bars_sha256": "0b04a21e3faf55e8135285e9a25aa9c27e15fc25995beae7d72ef848d75c5ad4",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\US30-OGC-H4-overnight-G0p5-TS18_evidence.json",
+      "evidence_sha256": "966c664c1ece7449af2c012b09451963003dcaf0dbe11d7f294600031efb8ea4",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-OGC-H4-overnight-G1p0-TS18",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H4",
+      "gap_kind": "overnight",
+      "min_gap_atr": 1.0,
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.6666666666666,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "bars_n": 2262,
+      "bars_sha256": "0b04a21e3faf55e8135285e9a25aa9c27e15fc25995beae7d72ef848d75c5ad4",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\US30-OGC-H4-overnight-G1p0-TS18_evidence.json",
+      "evidence_sha256": "23d2afc322e2e950e3da5402ab5913faa1a28d94887b444c1f2163d8788192bc",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-OGC-H4-weekend-G0p25-TS18",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H4",
+      "gap_kind": "weekend",
+      "min_gap_atr": 0.25,
+      "n_is": 25,
+      "n_oos": 14,
+      "e_r_is": -0.21834268296150172,
+      "e_r_oos": 0.048976088568297195,
+      "net_cap": -0.21834268296150172,
+      "is_stable_pass": false,
+      "is_ratio": -4.45814864649762,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (25)",
+        "e_is<=0 (-0.2183)",
+        "IS≪OOS is_ratio=-4.458<0.6"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "is_ratio"
+      ],
+      "span_days": 515.6666666666666,
+      "tpd_oos_measured": 0.08144796380090498,
+      "clock_hold_hours": 72.0,
+      "bars_n": 2262,
+      "bars_sha256": "0b04a21e3faf55e8135285e9a25aa9c27e15fc25995beae7d72ef848d75c5ad4",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\US30-OGC-H4-weekend-G0p25-TS18_evidence.json",
+      "evidence_sha256": "8870727de12d7cb66b00eac57fff5dd39ece190c88d579aa5f0a0860776b77e6",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 75,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 5.05814864649762,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-OGC-H4-weekend-G0p5-TS18",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H4",
+      "gap_kind": "weekend",
+      "min_gap_atr": 0.5,
+      "n_is": 14,
+      "n_oos": 5,
+      "e_r_is": -0.5104323339944264,
+      "e_r_oos": -0.32704999242799887,
+      "net_cap": -0.5104323339944264,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (14)",
+        "e_is<=0 (-0.5104)",
+        "e_oos<=0 (-0.3270)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.6666666666666,
+      "tpd_oos_measured": 0.029088558500323207,
+      "clock_hold_hours": 72.0,
+      "bars_n": 2262,
+      "bars_sha256": "0b04a21e3faf55e8135285e9a25aa9c27e15fc25995beae7d72ef848d75c5ad4",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\US30-OGC-H4-weekend-G0p5-TS18_evidence.json",
+      "evidence_sha256": "309ad354083125509a720f86eb1d185052fb7635d1a910bdc4cb10f09d358e08",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 86,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "US30",
+      "cell_id": "US30-OGC-H4-weekend-G1p0-TS18",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H4",
+      "gap_kind": "weekend",
+      "min_gap_atr": 1.0,
+      "n_is": 10,
+      "n_oos": 3,
+      "e_r_is": -0.44544983212310896,
+      "e_r_oos": -0.07720551996057567,
+      "net_cap": -0.44544983212310896,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (10)",
+        "e_is<=0 (-0.4454)",
+        "e_oos<=0 (-0.0772)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.6666666666666,
+      "tpd_oos_measured": 0.017453135100193924,
+      "clock_hold_hours": 72.0,
+      "bars_n": 2262,
+      "bars_sha256": "0b04a21e3faf55e8135285e9a25aa9c27e15fc25995beae7d72ef848d75c5ad4",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\US30-OGC-H4-weekend-G1p0-TS18_evidence.json",
+      "evidence_sha256": "a2ef225843cd6354b0b2444dfc7cedbb25e13cd77498f8e72145dc565112ccf2",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 90,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-OGC-H1-overnight-G0p25-TS48",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H1",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.25,
+      "n_is": 4,
+      "n_oos": 2,
+      "e_r_is": 0.4055832366391451,
+      "e_r_oos": 0.4055832366391401,
+      "net_cap": 0.4055832366391401,
+      "is_stable_pass": false,
+      "is_ratio": 1.0000000000000122,
+      "oos_keep": 0.9999999999999877,
+      "fail_reasons": [
+        "n_is<100 (4)"
+      ],
+      "reason_tags": [
+        "n_is"
+      ],
+      "span_days": 515.5833333333334,
+      "tpd_oos_measured": 0.011637304024567639,
+      "clock_hold_hours": 48.0,
+      "bars_n": 8340,
+      "bars_sha256": "d868e9729b9a2fedb22feb448dd2142eaef264d35b85431005c3ff1cac41df3b",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\USTEC-OGC-H1-overnight-G0p25-TS48_evidence.json",
+      "evidence_sha256": "e297813f513bdd0397ef3598da9cef028b7f8c34b9b9a5631b4e3d62372ec05c",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 96,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.0
+      }
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-OGC-H1-overnight-G0p5-TS48",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H1",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.5,
+      "n_is": 3,
+      "n_oos": 0,
+      "e_r_is": 0.9055832366391446,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": 0.0,
+      "fail_reasons": [
+        "n_is<100 (3)",
+        "e_oos<=0 (0.0000)",
+        "OOS_decay oos_keep=0.000<0.5"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_oos_nonpos",
+        "oos_keep"
+      ],
+      "span_days": 515.5833333333334,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 48.0,
+      "bars_n": 8340,
+      "bars_sha256": "d868e9729b9a2fedb22feb448dd2142eaef264d35b85431005c3ff1cac41df3b",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\USTEC-OGC-H1-overnight-G0p5-TS48_evidence.json",
+      "evidence_sha256": "8f960f416e1c1ccf4479d10df49f07f4e7063c3893b9946b857190be24c44f7e",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 97,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": 0.5
+      }
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-OGC-H1-overnight-G1p0-TS48",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H1",
+      "gap_kind": "overnight",
+      "min_gap_atr": 1.0,
+      "n_is": 1,
+      "n_oos": 0,
+      "e_r_is": -1.0944167633608535,
+      "e_r_oos": 0.0,
+      "net_cap": -1.0944167633608535,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (1)",
+        "e_is<=0 (-1.0944)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.5833333333334,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 48.0,
+      "bars_n": 8340,
+      "bars_sha256": "d868e9729b9a2fedb22feb448dd2142eaef264d35b85431005c3ff1cac41df3b",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\USTEC-OGC-H1-overnight-G1p0-TS48_evidence.json",
+      "evidence_sha256": "f8e01b5e10257be134428621e2c021193f133f51f41e9baeda33b66bd37e5215",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 99,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-OGC-H1-weekend-G0p25-TS48",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H1",
+      "gap_kind": "weekend",
+      "min_gap_atr": 0.25,
+      "n_is": 37,
+      "n_oos": 20,
+      "e_r_is": -0.017845518706262043,
+      "e_r_oos": -0.14596373930661974,
+      "net_cap": -0.14596373930661974,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (37)",
+        "e_is<=0 (-0.0178)",
+        "e_oos<=0 (-0.1460)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.5833333333334,
+      "tpd_oos_measured": 0.11637304024567639,
+      "clock_hold_hours": 48.0,
+      "bars_n": 8340,
+      "bars_sha256": "d868e9729b9a2fedb22feb448dd2142eaef264d35b85431005c3ff1cac41df3b",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\USTEC-OGC-H1-weekend-G0p25-TS48_evidence.json",
+      "evidence_sha256": "6760afa08d7fa069000eca1b1dbcc3050bd67f058fc0e388f86ea108acff721d",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 63,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-OGC-H1-weekend-G0p5-TS48",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H1",
+      "gap_kind": "weekend",
+      "min_gap_atr": 0.5,
+      "n_is": 25,
+      "n_oos": 15,
+      "e_r_is": -0.0038932446318297852,
+      "e_r_oos": -0.3239260585896402,
+      "net_cap": -0.3239260585896402,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (25)",
+        "e_is<=0 (-0.0039)",
+        "e_oos<=0 (-0.3239)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.5833333333334,
+      "tpd_oos_measured": 0.08727978018425729,
+      "clock_hold_hours": 48.0,
+      "bars_n": 8340,
+      "bars_sha256": "d868e9729b9a2fedb22feb448dd2142eaef264d35b85431005c3ff1cac41df3b",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\USTEC-OGC-H1-weekend-G0p5-TS48_evidence.json",
+      "evidence_sha256": "0a86fcf3b05e959ca15568a26212563e1d3d33a1692769df59788f235f529c71",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 75,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-OGC-H1-weekend-G1p0-TS48",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H1",
+      "gap_kind": "weekend",
+      "min_gap_atr": 1.0,
+      "n_is": 13,
+      "n_oos": 8,
+      "e_r_is": -0.13825367784353687,
+      "e_r_oos": 0.03058323663913673,
+      "net_cap": -0.13825367784353687,
+      "is_stable_pass": false,
+      "is_ratio": -4.520570516287885,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (13)",
+        "e_is<=0 (-0.1383)",
+        "IS≪OOS is_ratio=-4.521<0.6"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "is_ratio"
+      ],
+      "span_days": 515.5833333333334,
+      "tpd_oos_measured": 0.046549216098270556,
+      "clock_hold_hours": 48.0,
+      "bars_n": 8340,
+      "bars_sha256": "d868e9729b9a2fedb22feb448dd2142eaef264d35b85431005c3ff1cac41df3b",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\USTEC-OGC-H1-weekend-G1p0-TS48_evidence.json",
+      "evidence_sha256": "3ec98ddcde12d5c602234495c1654dfc23a19b127d2a9e1c7593e8741759e6e3",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 87,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 5.120570516287884,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-OGC-H4-overnight-G0p25-TS18",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H4",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.25,
+      "n_is": 2,
+      "n_oos": 0,
+      "e_r_is": -1.0963831123606584,
+      "e_r_oos": 0.0,
+      "net_cap": -1.0963831123606584,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (2)",
+        "e_is<=0 (-1.0964)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.6666666666666,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "bars_n": 2262,
+      "bars_sha256": "d868e9729b9a2fedb22feb448dd2142eaef264d35b85431005c3ff1cac41df3b",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\USTEC-OGC-H4-overnight-G0p25-TS18_evidence.json",
+      "evidence_sha256": "539a66daabb5d45e37f05c5bf5f834718d017480d01b80e4897fb1e52352aa50",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 98,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-OGC-H4-overnight-G0p5-TS18",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H4",
+      "gap_kind": "overnight",
+      "min_gap_atr": 0.5,
+      "n_is": 1,
+      "n_oos": 0,
+      "e_r_is": -1.0963831123606536,
+      "e_r_oos": 0.0,
+      "net_cap": -1.0963831123606536,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (1)",
+        "e_is<=0 (-1.0964)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.6666666666666,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "bars_n": 2262,
+      "bars_sha256": "d868e9729b9a2fedb22feb448dd2142eaef264d35b85431005c3ff1cac41df3b",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\USTEC-OGC-H4-overnight-G0p5-TS18_evidence.json",
+      "evidence_sha256": "76b9e30d34f6685a7cc5bc5af6a27c75c8ed3fef79427567bf14f2e67660ce4c",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 99,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-OGC-H4-overnight-G1p0-TS18",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H4",
+      "gap_kind": "overnight",
+      "min_gap_atr": 1.0,
+      "n_is": 0,
+      "n_oos": 0,
+      "e_r_is": 0.0,
+      "e_r_oos": 0.0,
+      "net_cap": 0.0,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (0)",
+        "e_is<=0 (0.0000)",
+        "e_oos<=0 (0.0000)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.6666666666666,
+      "tpd_oos_measured": 0.0,
+      "clock_hold_hours": 72.0,
+      "bars_n": 2262,
+      "bars_sha256": "d868e9729b9a2fedb22feb448dd2142eaef264d35b85431005c3ff1cac41df3b",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\USTEC-OGC-H4-overnight-G1p0-TS18_evidence.json",
+      "evidence_sha256": "ac6c09fb79e690261f1d96c497c554d3b7fe23ae86b30009f534fbc3d11b987f",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 100,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-OGC-H4-weekend-G0p25-TS18",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H4",
+      "gap_kind": "weekend",
+      "min_gap_atr": 0.25,
+      "n_is": 25,
+      "n_oos": 15,
+      "e_r_is": -0.13825024066480535,
+      "e_r_oos": -0.13008421685785418,
+      "net_cap": -0.13825024066480535,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (25)",
+        "e_is<=0 (-0.1383)",
+        "e_oos<=0 (-0.1301)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.6666666666666,
+      "tpd_oos_measured": 0.08726567550096961,
+      "clock_hold_hours": 72.0,
+      "bars_n": 2262,
+      "bars_sha256": "d868e9729b9a2fedb22feb448dd2142eaef264d35b85431005c3ff1cac41df3b",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\USTEC-OGC-H4-weekend-G0p25-TS18_evidence.json",
+      "evidence_sha256": "c03406ca3992f69944babf0af0d7b6bd9003dc0fb54bc1df86a6dfe255b7841c",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 75,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-OGC-H4-weekend-G0p5-TS18",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H4",
+      "gap_kind": "weekend",
+      "min_gap_atr": 0.5,
+      "n_is": 16,
+      "n_oos": 6,
+      "e_r_is": -0.30522012009913063,
+      "e_r_oos": 0.5734404179477416,
+      "net_cap": -0.30522012009913063,
+      "is_stable_pass": false,
+      "is_ratio": -0.5322612612335006,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (16)",
+        "e_is<=0 (-0.3052)",
+        "IS≪OOS is_ratio=-0.532<0.6"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "is_ratio"
+      ],
+      "span_days": 515.6666666666666,
+      "tpd_oos_measured": 0.03490627020038785,
+      "clock_hold_hours": 72.0,
+      "bars_n": 2262,
+      "bars_sha256": "d868e9729b9a2fedb22feb448dd2142eaef264d35b85431005c3ff1cac41df3b",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\USTEC-OGC-H4-weekend-G0p5-TS18_evidence.json",
+      "evidence_sha256": "650edb90acc2beaaacda632a3d38ead0a882dcf2bdc30468c0252ab8cfe91b68",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 84,
+        "e_is_gap": null,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 1.1322612612335006,
+        "oos_keep_gap": null
+      }
+    },
+    {
+      "symbol": "USTEC",
+      "cell_id": "USTEC-OGC-H4-weekend-G1p0-TS18",
+      "family": "overnight-gap-continuation-htf",
+      "timeframe": "H4",
+      "gap_kind": "weekend",
+      "min_gap_atr": 1.0,
+      "n_is": 10,
+      "n_oos": 1,
+      "e_r_is": -0.5662298496469478,
+      "e_r_oos": -0.3054968859595859,
+      "net_cap": -0.5662298496469478,
+      "is_stable_pass": false,
+      "is_ratio": null,
+      "oos_keep": null,
+      "fail_reasons": [
+        "n_is<100 (10)",
+        "e_is<=0 (-0.5662)",
+        "e_oos<=0 (-0.3055)"
+      ],
+      "reason_tags": [
+        "n_is",
+        "e_is_nonpos",
+        "e_oos_nonpos"
+      ],
+      "span_days": 515.6666666666666,
+      "tpd_oos_measured": 0.005817711700064641,
+      "clock_hold_hours": 72.0,
+      "bars_n": 2262,
+      "bars_sha256": "d868e9729b9a2fedb22feb448dd2142eaef264d35b85431005c3ff1cac41df3b",
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\overnight_gap_continuation_2026_12_10\\lines\\USTEC-OGC-H4-weekend-G1p0-TS18_evidence.json",
+      "evidence_sha256": "6ca9924880830432b6dfddf0d0a7957b2ebe38e8fc2c9fbf9aa4d2af943dde58",
+      "scanned": true,
+      "oil": false,
+      "oil_mass": 0.0,
+      "cost_stress_mult": 1.5,
+      "source": "overnight_gap_continuation_resample_wf",
+      "gap_vs_gate": {
+        "n_is_gap": 90,
+        "e_is_gap": null,
+        "e_oos_nonpos": true,
+        "is_ratio_gap": null,
+        "oos_keep_gap": null
+      }
+    }
+  ]
+}
