@@ -61,6 +61,6 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - handoff sha256：`4400a3f825e561b7af4c9784136034f878bf762dc28f90edafd5a9da03b5dd46`
 - `lib/a6research/pastor_stambaugh_abs_return_crosscorr_htf_v1.py`／`pastor_stambaugh_abs_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/pastor-stambaugh-abs-return-crosscorr-htf-ba4d`
-- PR：（開 PR 後回填；stack on #313）
+- PR：https://github.com/a6cow1631/a6cow/pull/314 （stack on #313）
 - 手交 ts_hk：`2026-12-11 07:32:27`
 - PAUSE：`PASTOR_STAMBAUGH_ABS_RETURN_CROSSCORR_PAUSE`
