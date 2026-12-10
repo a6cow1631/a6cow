@@ -1,0 +1,145 @@
+{
+  "handoff_id": "SLOW-TREND-REGIME-SLEEVE-V1",
+  "ts_hk": "2026-12-10 12:42:26",
+  "RESEARCH_ONLY": true,
+  "ENABLE": false,
+  "AllowSend": false,
+  "status": "SLOW_SLEEVE_ZERO_EDGE_LIFT_PAUSE",
+  "sleeve_is_stable_pass": false,
+  "edge_lift_pause": true,
+  "success_claim": false,
+  "n_pass": 0,
+  "n_scanned": 56,
+  "passers_cell_ids": [],
+  "closest_not_admitted": [
+    {
+      "cell_id": "XAGUSD-STR-H1-EMA50x200-HIGH_Q50-TS72",
+      "symbol": "XAGUSD",
+      "timeframe": "H1",
+      "n_is": 12,
+      "e_r_is": 0.44777622855189564,
+      "e_r_oos": 0.32342573261265367,
+      "net_cap": 0.32342573261265367,
+      "is_ratio": 1.3844792896802947,
+      "oos_keep": 0.7222932169905706,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (12)"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 88,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 7.064586433981141,
+      "admitted": false
+    },
+    {
+      "cell_id": "US500-STR-H1-EMA50x200-MID_Q20_80-TS72",
+      "symbol": "US500",
+      "timeframe": "H1",
+      "n_is": 11,
+      "e_r_is": 0.22452633609008146,
+      "e_r_oos": 0.6284879169560037,
+      "net_cap": 0.22452633609008146,
+      "is_ratio": 0.3572484530451189,
+      "oos_keep": 2.799172372829574,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (11)",
+        "IS≪OOS is_ratio=0.357<0.6"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 89,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.2427515469548811,
+        "oos_keep_gap": 0.0
+      },
+      "closeness_score": 6.205414088408531,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-STR-H1-EMA20x50-HIGH_Q50-TS72",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "n_is": 39,
+      "e_r_is": 0.21804298626835325,
+      "e_r_oos": 0.050256424499433724,
+      "net_cap": 0.050256424499433724,
+      "is_ratio": 4.338609211461315,
+      "oos_keep": 0.23048860850576205,
+      "clock_hold_hours": 72.0,
+      "fail_reasons": [
+        "n_is<100 (39)",
+        "OOS_decay oos_keep=0.230<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 61,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.269511391494238
+      },
+      "closeness_score": 6.026191366992649,
+      "admitted": false
+    },
+    {
+      "cell_id": "XAUUSD-STR-H4-EMA50x200-HIGH_Q50-TS24",
+      "symbol": "XAUUSD",
+      "timeframe": "H4",
+      "n_is": 1,
+      "e_r_is": 1.9489928991563275,
+      "e_r_oos": 0.44899289915632823,
+      "net_cap": 0.44899289915632823,
+      "is_ratio": 4.340810072539112,
+      "oos_keep": 0.23037174704468474,
+      "clock_hold_hours": 96.0,
+      "fail_reasons": [
+        "n_is<100 (1)",
+        "OOS_decay oos_keep=0.230<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 99,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.26962825295531523
+      },
+      "closeness_score": 5.970743494089369,
+      "admitted": false
+    },
+    {
+      "cell_id": "EURUSD-STR-H4-EMA50x200-HIGH_Q50-TS24",
+      "symbol": "EURUSD",
+      "timeframe": "H4",
+      "n_is": 4,
+      "e_r_is": 1.6474853801169698,
+      "e_r_oos": 0.35029951176482477,
+      "net_cap": 0.35029951176482477,
+      "is_ratio": 4.703076438265255,
+      "oos_keep": 0.2126267801781366,
+      "clock_hold_hours": 96.0,
+      "fail_reasons": [
+        "n_is<100 (4)",
+        "OOS_decay oos_keep=0.213<0.5"
+      ],
+      "gap_vs_gate": {
+        "n_is_gap": 96,
+        "e_is_gap": 0.0,
+        "e_oos_nonpos": false,
+        "is_ratio_gap": 0.0,
+        "oos_keep_gap": 0.28737321982186337
+      },
+      "closeness_score": 5.965253560356273,
+      "admitted": false
+    }
+  ],
+  "next_shortest_step": "EDGE_LIFT_PAUSE：形態鎖不解散；產品 M5 核保留；封印 C 暫停至有過閘第二袖；唔放寬閘、唔開超短、唔再扭已耗盡族 knobs；下一最短步＝等新異質機制宣告或本金幾何／執行層紙倉",
+  "distance_zh": "獨立慢趨勢／regime 袖：IS-stable 過閘 0／已掃 56（宣告 56）。0 線過閘。封印 B 已寫死 FAILFADE HTF＋本輪慢袖亦零 → EDGE_LIFT_PAUSE。形態鎖不解散；產品 M5 核保留；封印 C 不開。 success_claim=false。ENABLE=false。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\slow_trend_regime_sleeve_2026_12_10",
+  "form_lock": "FINAL_FORM_LOCKED (not dissolved)",
+  "seal_c_blocked": true
+}
