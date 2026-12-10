@@ -1,0 +1,155 @@
+{
+  "family": "acceptance-rejection-htf",
+  "status": "THICK_EDGE_ACCREJHTF_PASS_BELOW_0P61",
+  "n_pass": 1,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-ACCREJHTF-H1-ArReject-RT48-Ready4-E0.35-A3-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\EURUSD-ACCREJHTF-H1-ArReject-RT48-Ready4-E0.35-A3-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-ACCREJHTF-H1-ArAccept-RT48-Ready4-E0.35-A3-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\EURUSD-ACCREJHTF-H1-ArAccept-RT48-Ready4-E0.35-A3-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-ACCREJHTF-H1-ArBoth-RT48-Ready4-E0.35-A3-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\EURUSD-ACCREJHTF-H1-ArBoth-RT48-Ready4-E0.35-A3-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-ACCREJHTF-H4-ArReject-RT18-Ready2-E0.35-A2-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\EURUSD-ACCREJHTF-H4-ArReject-RT18-Ready2-E0.35-A2-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-ACCREJHTF-H4-ArAccept-RT18-Ready2-E0.35-A2-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\EURUSD-ACCREJHTF-H4-ArAccept-RT18-Ready2-E0.35-A2-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-ACCREJHTF-H4-ArBoth-RT18-Ready2-E0.35-A2-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\EURUSD-ACCREJHTF-H4-ArBoth-RT18-Ready2-E0.35-A2-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-ACCREJHTF-H1-ArReject-RT48-Ready4-E0.35-A3-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\GBPUSD-ACCREJHTF-H1-ArReject-RT48-Ready4-E0.35-A3-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-ACCREJHTF-H1-ArAccept-RT48-Ready4-E0.35-A3-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\GBPUSD-ACCREJHTF-H1-ArAccept-RT48-Ready4-E0.35-A3-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-ACCREJHTF-H1-ArBoth-RT48-Ready4-E0.35-A3-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\GBPUSD-ACCREJHTF-H1-ArBoth-RT48-Ready4-E0.35-A3-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-ACCREJHTF-H4-ArReject-RT18-Ready2-E0.35-A2-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\GBPUSD-ACCREJHTF-H4-ArReject-RT18-Ready2-E0.35-A2-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-ACCREJHTF-H4-ArAccept-RT18-Ready2-E0.35-A2-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\GBPUSD-ACCREJHTF-H4-ArAccept-RT18-Ready2-E0.35-A2-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-ACCREJHTF-H4-ArBoth-RT18-Ready2-E0.35-A2-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\GBPUSD-ACCREJHTF-H4-ArBoth-RT18-Ready2-E0.35-A2-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ACCREJHTF-H1-ArReject-RT48-Ready4-E0.35-A3-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\XAUUSD-ACCREJHTF-H1-ArReject-RT48-Ready4-E0.35-A3-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ACCREJHTF-H1-ArAccept-RT48-Ready4-E0.35-A3-TS48",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\XAUUSD-ACCREJHTF-H1-ArAccept-RT48-Ready4-E0.35-A3-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ACCREJHTF-H1-ArBoth-RT48-Ready4-E0.35-A3-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\XAUUSD-ACCREJHTF-H1-ArBoth-RT48-Ready4-E0.35-A3-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ACCREJHTF-H4-ArReject-RT18-Ready2-E0.35-A2-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\XAUUSD-ACCREJHTF-H4-ArReject-RT18-Ready2-E0.35-A2-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ACCREJHTF-H4-ArAccept-RT18-Ready2-E0.35-A2-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\XAUUSD-ACCREJHTF-H4-ArAccept-RT18-Ready2-E0.35-A2-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ACCREJHTF-H4-ArBoth-RT18-Ready2-E0.35-A2-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\XAUUSD-ACCREJHTF-H4-ArBoth-RT18-Ready2-E0.35-A2-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-ACCREJHTF-H1-ArReject-RT48-Ready4-E0.35-A3-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\XAGUSD-ACCREJHTF-H1-ArReject-RT48-Ready4-E0.35-A3-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-ACCREJHTF-H1-ArAccept-RT48-Ready4-E0.35-A3-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\XAGUSD-ACCREJHTF-H1-ArAccept-RT48-Ready4-E0.35-A3-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-ACCREJHTF-H1-ArBoth-RT48-Ready4-E0.35-A3-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\XAGUSD-ACCREJHTF-H1-ArBoth-RT48-Ready4-E0.35-A3-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-ACCREJHTF-H4-ArReject-RT18-Ready2-E0.35-A2-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\XAGUSD-ACCREJHTF-H4-ArReject-RT18-Ready2-E0.35-A2-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-ACCREJHTF-H4-ArAccept-RT18-Ready2-E0.35-A2-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\XAGUSD-ACCREJHTF-H4-ArAccept-RT18-Ready2-E0.35-A2-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-ACCREJHTF-H4-ArBoth-RT18-Ready2-E0.35-A2-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\lines\\XAGUSD-ACCREJHTF-H4-ArBoth-RT18-Ready2-E0.35-A2-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\thick_edge_acceptance_rejection_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_acceptance_rejection_htf_2026_12_10\\thick_edge_acceptance_rejection_htf_scope.json"
+}
