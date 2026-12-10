@@ -1,4 +1,4 @@
-# 百倍所需厚邊搜尋 — signed-large-trade-count-share-return-crosscorr-htf — 2026-12-10
+﻿# 百倍所需厚邊搜尋 — signed-large-trade-count-share-return-crosscorr-htf — 2026-12-10
 
 整理時間：2026-12-11 07:15（香港時間 UTC+8）  
 Tracker：**AC-390**（父 **AC-131**；上游 LTCSARC 耗盡後最短下一層）  
@@ -62,6 +62,6 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - handoff sha256：`3fd9a2bb561c8bc6eedb239fd7de90f4e26ddd2d2ea9dd4c194a86c2603e9779`
 - `lib/a6research/signed_large_trade_count_share_return_crosscorr_htf_v1.py`／`signed_large_trade_count_share_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/signed-large-trade-count-share-return-crosscorr-htf-ba4d`
-- PR：（開 PR 後回填）
+- PR：https://github.com/a6cow1631/a6cow/pull/309 （stack on #308）
 - 手交 ts_hk：`2026-12-11 07:14:59`
 - PAUSE：`SIGNED_LARGE_TRADE_COUNT_SHARE_RETURN_CROSSCORR_PAUSE`
