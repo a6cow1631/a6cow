@@ -62,6 +62,6 @@ H1 多格 n_is≥100（XAG／GBP／EUR）但 e_is／e_oos 全非正。
 - handoff sha256：`b467722d7e94c4170c89efc5e0312890bd32d7daeb1f76100f00fb9aa3c85edf`
 - `lib/a6research/roll_return_crosscorr_htf_v1.py`／`roll_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/roll-return-crosscorr-htf-ba4d`
-- PR：（開 PR 後回填；stack on #320）
+- PR：https://github.com/a6cow1631/a6cow/pull/321（stack on #320）
 - 手交 ts_hk：`2026-12-11 07:48:35`
 - PAUSE：`ROLL_RETURN_CROSSCORR_PAUSE`
