@@ -1,26 +1,22 @@
-# quote-revision-intensity-proxy-shock-htf — Track2 Q2AZ（非指標・報價修正強度）
+# quote-revision-intensity-proxy-shock-htf — Track2 Q2AZ
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2az-quote-revision-intensity-proxy-shock-htf-a730`（stack on Q2AY／#577）  
+整理時間：2026-12-12 03:50（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2az-quote-revision-intensity-proxy-shock-htf-a730` · PR #582  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #577 SFP：PRESCREEN_FAIL 0／6
+- #570 LAR：PRESCREEN_FAIL 0／6
+- #565 MKO：PRESCREEN_FAIL 0／6
 
-- #565 MKO：**PRESCREEN_FAIL 0／6**
-- #570 LAR/LAP：**PRESCREEN_FAIL 0／6**
-- #577 SFP：**PRESCREEN_FAIL 0／6**
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_QRIHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.0313%/日（唔准入） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制
-
-- `r = close returns`（close as mid proxy）
-- `rev = |r|` if `sign(r)≠sign(r_prev)` else 0
-- `qri = mean(rev, look)`；demean → QriFail／Clear／Both
-- ≠ SFP；≠ LAR；≠ ASP；≠ MKO；≠ FTX；≠ TAI；≠ QSP；≠ SESSION_RANGE；≠ IPP；≠ QIB；≠ MSK；≠ LDU；≠ MOM；≠ BAB；≠ ECP；≠ HHR；≠ cross-breadth；≠ HistVol；≠ ATR-pct；≠ catalog；≠ HCW；≠ RACB；≠ BAR_PATTERN；≠ MEANREV_STAT
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`spread-persistence-proxy-shock-htf`。
+下一非指標：`spread-persistence-proxy-shock-htf`。
