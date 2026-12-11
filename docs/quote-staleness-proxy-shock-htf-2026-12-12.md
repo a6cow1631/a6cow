@@ -1,25 +1,21 @@
-# quote-staleness-proxy-shock-htf — Track2 Q2AO（非指標・報價）
+﻿# quote-staleness-proxy-shock-htf — Track2 Q2AO
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2ao-quote-staleness-proxy-shock-htf-a730`（stack on Q2AN／#525）  
+整理時間：2026-12-12 03:18（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2ao-quote-staleness-proxy-shock-htf-a730` · PR #528  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #525 BAB：PRESCREEN_FAIL 0／6
+- #521 ECP：ZERO 0／24
 
-- #521 ECP：**ZERO 0／24**
-- #525 BAB：**PRESCREEN_FAIL 0／6**
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **0／6** → 唔升满 24 |
+| 過閘 | **0／6** |
+| 狀態 | `THICK_EDGE_QSPHTF_PRESCREEN_FAIL` |
+| 近失代理 | ≈0.0196%/日（EURUSD H1 QspClear；唔准入） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制
-
-- `stale[i]=1` if `|Δclose| < sig·|close|`（平坦報價／無刷新）
-- `qsp_raw = mean(stale, look)`（窗內陳舊率）
-- demean → QspFail／Clear／Both
-- ≠ BAB；≠ ECP；≠ HHR；≠ cross-breadth；≠ HistVol；≠ ATR-pct；≠ catalog；≠ HCW 入場重開；≠ RACB；≠ BAR_PATTERN；≠ MEANREV_STAT
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`adverse-selection-proxy-shock-htf`。
+下一非指標：`adverse-selection-proxy-shock-htf`。
