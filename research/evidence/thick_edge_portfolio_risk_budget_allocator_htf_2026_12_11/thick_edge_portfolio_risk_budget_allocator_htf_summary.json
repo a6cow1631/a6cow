@@ -1,0 +1,373 @@
+{
+  "kind": "portfolio_risk_budget_allocator_htf_SUMMARY",
+  "family": "portfolio-risk-budget-allocator-htf",
+  "code": "PRBA",
+  "status": "PRBA_SEALED_NO_LIFT",
+  "n_declared": 24,
+  "n_pass": 24,
+  "n_fail": 0,
+  "best_day_rate": 0.0015826882,
+  "claimable_upgrade": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "claimable_out": 0.0027822595329573497,
+  "target_0p61": 0.00611008583999495,
+  "gap_x": 2.2,
+  "ENABLE": false,
+  "AllowSend": false,
+  "fake_24_cell": false,
+  "day_rate_minted": false,
+  "day_rates_summed": false,
+  "stacked_day_rate_claim": false,
+  "grid": {
+    "family": "portfolio-risk-budget-allocator-htf",
+    "code": "PRBA",
+    "cap_profiles": [
+      "Default",
+      "TightCap",
+      "WideCap"
+    ],
+    "ask_schemes": [
+      "ClaimableHeavy",
+      "EqualAsk",
+      "ResearchTilt",
+      "ProductMix"
+    ],
+    "sleeve_universes": [
+      "PtisrcSolo",
+      "PtisrcPlusResearch"
+    ],
+    "n_declared": 24,
+    "status": "PRBA_OPENED_AFTER_EDSG"
+  },
+  "cells": [
+    {
+      "cell_id": "PRBA-Default-ClaimableHeavy-PtisrcSolo",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 1.0
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "Default",
+      "ask_scheme": "ClaimableHeavy",
+      "sleeve_universe": "PtisrcSolo"
+    },
+    {
+      "cell_id": "PRBA-Default-ClaimableHeavy-PtisrcPlusResearch",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 0.5,
+        "hhso_base": 0.5
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "Default",
+      "ask_scheme": "ClaimableHeavy",
+      "sleeve_universe": "PtisrcPlusResearch"
+    },
+    {
+      "cell_id": "PRBA-Default-EqualAsk-PtisrcSolo",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 1.0
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "Default",
+      "ask_scheme": "EqualAsk",
+      "sleeve_universe": "PtisrcSolo"
+    },
+    {
+      "cell_id": "PRBA-Default-EqualAsk-PtisrcPlusResearch",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 0.5,
+        "hhso_base": 0.5
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "Default",
+      "ask_scheme": "EqualAsk",
+      "sleeve_universe": "PtisrcPlusResearch"
+    },
+    {
+      "cell_id": "PRBA-Default-ResearchTilt-PtisrcSolo",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 1.0
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "Default",
+      "ask_scheme": "ResearchTilt",
+      "sleeve_universe": "PtisrcSolo"
+    },
+    {
+      "cell_id": "PRBA-Default-ResearchTilt-PtisrcPlusResearch",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 0.5,
+        "hhso_base": 0.5
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "Default",
+      "ask_scheme": "ResearchTilt",
+      "sleeve_universe": "PtisrcPlusResearch"
+    },
+    {
+      "cell_id": "PRBA-Default-ProductMix-PtisrcSolo",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 1.0
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "Default",
+      "ask_scheme": "ProductMix",
+      "sleeve_universe": "PtisrcSolo"
+    },
+    {
+      "cell_id": "PRBA-Default-ProductMix-PtisrcPlusResearch",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 0.5,
+        "hhso_base": 0.5
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "Default",
+      "ask_scheme": "ProductMix",
+      "sleeve_universe": "PtisrcPlusResearch"
+    },
+    {
+      "cell_id": "PRBA-TightCap-ClaimableHeavy-PtisrcSolo",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 1.0
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "TightCap",
+      "ask_scheme": "ClaimableHeavy",
+      "sleeve_universe": "PtisrcSolo"
+    },
+    {
+      "cell_id": "PRBA-TightCap-ClaimableHeavy-PtisrcPlusResearch",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 0.5,
+        "hhso_base": 0.5
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "TightCap",
+      "ask_scheme": "ClaimableHeavy",
+      "sleeve_universe": "PtisrcPlusResearch"
+    },
+    {
+      "cell_id": "PRBA-TightCap-EqualAsk-PtisrcSolo",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 1.0
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "TightCap",
+      "ask_scheme": "EqualAsk",
+      "sleeve_universe": "PtisrcSolo"
+    },
+    {
+      "cell_id": "PRBA-TightCap-EqualAsk-PtisrcPlusResearch",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 0.5,
+        "hhso_base": 0.5
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "TightCap",
+      "ask_scheme": "EqualAsk",
+      "sleeve_universe": "PtisrcPlusResearch"
+    },
+    {
+      "cell_id": "PRBA-TightCap-ResearchTilt-PtisrcSolo",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 1.0
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "TightCap",
+      "ask_scheme": "ResearchTilt",
+      "sleeve_universe": "PtisrcSolo"
+    },
+    {
+      "cell_id": "PRBA-TightCap-ResearchTilt-PtisrcPlusResearch",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 0.5,
+        "hhso_base": 0.5
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "TightCap",
+      "ask_scheme": "ResearchTilt",
+      "sleeve_universe": "PtisrcPlusResearch"
+    },
+    {
+      "cell_id": "PRBA-TightCap-ProductMix-PtisrcSolo",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 1.0
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "TightCap",
+      "ask_scheme": "ProductMix",
+      "sleeve_universe": "PtisrcSolo"
+    },
+    {
+      "cell_id": "PRBA-TightCap-ProductMix-PtisrcPlusResearch",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 0.5,
+        "hhso_base": 0.5
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "TightCap",
+      "ask_scheme": "ProductMix",
+      "sleeve_universe": "PtisrcPlusResearch"
+    },
+    {
+      "cell_id": "PRBA-WideCap-ClaimableHeavy-PtisrcSolo",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 1.0
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "WideCap",
+      "ask_scheme": "ClaimableHeavy",
+      "sleeve_universe": "PtisrcSolo"
+    },
+    {
+      "cell_id": "PRBA-WideCap-ClaimableHeavy-PtisrcPlusResearch",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 0.7,
+        "hhso_base": 0.3
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "WideCap",
+      "ask_scheme": "ClaimableHeavy",
+      "sleeve_universe": "PtisrcPlusResearch"
+    },
+    {
+      "cell_id": "PRBA-WideCap-EqualAsk-PtisrcSolo",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 1.0
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "WideCap",
+      "ask_scheme": "EqualAsk",
+      "sleeve_universe": "PtisrcSolo"
+    },
+    {
+      "cell_id": "PRBA-WideCap-EqualAsk-PtisrcPlusResearch",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 0.5,
+        "hhso_base": 0.5
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "WideCap",
+      "ask_scheme": "EqualAsk",
+      "sleeve_universe": "PtisrcPlusResearch"
+    },
+    {
+      "cell_id": "PRBA-WideCap-ResearchTilt-PtisrcSolo",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 1.0
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "WideCap",
+      "ask_scheme": "ResearchTilt",
+      "sleeve_universe": "PtisrcSolo"
+    },
+    {
+      "cell_id": "PRBA-WideCap-ResearchTilt-PtisrcPlusResearch",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 0.3,
+        "hhso_base": 0.7
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "WideCap",
+      "ask_scheme": "ResearchTilt",
+      "sleeve_universe": "PtisrcPlusResearch"
+    },
+    {
+      "cell_id": "PRBA-WideCap-ProductMix-PtisrcSolo",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 1.0
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "WideCap",
+      "ask_scheme": "ProductMix",
+      "sleeve_universe": "PtisrcSolo"
+    },
+    {
+      "cell_id": "PRBA-WideCap-ProductMix-PtisrcPlusResearch",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "shares": {
+        "ptisrc_fade": 0.5,
+        "hhso_base": 0.5
+      },
+      "day_rate_proxy": 0.0015826882,
+      "claimable_upgrade_candidate": false,
+      "cap_profile": "WideCap",
+      "ask_scheme": "ProductMix",
+      "sleeve_universe": "PtisrcPlusResearch"
+    }
+  ],
+  "headline_zh": "族 portfolio-risk-budget-allocator-htf：過閘 24／24；日率≈0.1583%/日 ≪ claimable ≈0.2782%/日；唔升級。ENABLE=false。※ 下一＝`cockroach-equity-band-transition-s0-s1-htf`。",
+  "distance_zh": "族 portfolio-risk-budget-allocator-htf：過閘 24／24；日率≈0.1583%/日 ≪ claimable ≈0.2782%/日；唔升級。ENABLE=false。※ 下一＝`cockroach-equity-band-transition-s0-s1-htf`。",
+  "next_family": "cockroach-equity-band-transition-s0-s1-htf",
+  "next_shortest_step": "Next after PRBA (portfolio risk budget caps): cockroach-equity-band-transition-s0-s1-htf — S0↔S1 hysteresis dry-run (!= 1k ERS ladder; != PRBA shares; != fake leverage).",
+  "ts_hk": "2026-12-11 23:46:19"
+}

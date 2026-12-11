@@ -38,8 +38,10 @@ def assert_portfolio_risk_budget_allocator_geometry() -> None:
 
 
 def _cap_knobs(name: str) -> Dict[str, float]:
+    # n=2 requires max_sleeve_share ≥ 0.50 for feasible unit-sum; TightCap
+    # tightens the diversity floor instead of an infeasible hard cap.
     if name == "TightCap":
-        return {"max_sleeve_share": 0.40, "min_sleeve_share": 0.15}
+        return {"max_sleeve_share": 0.50, "min_sleeve_share": 0.25}
     if name == "WideCap":
         return {"max_sleeve_share": 0.70, "min_sleeve_share": 0.05}
     return {"max_sleeve_share": 0.50, "min_sleeve_share": 0.10}

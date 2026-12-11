@@ -1,19 +1,20 @@
-# 小強權益帶過渡 S0↔S1 — cockroach-equity-band-transition-s0-s1 — 2026-12-11
+# 蟑螂資金帶轉換 — cockroach-equity-band-transition-s0-s1-htf — 2026-12-11
 
-整理時間：2026-12-11 16:50（香港時間 UTC+8）  
-性質：**L3 dry-run scaffold**（雲端）  
-對齊：AC-441；「打唔死小強」  
+整理時間：2026-12-11 23:55（香港時間 UTC+8）  
+性質：**L3 OPENED**（PRBA 密封後自動開）  
+對齊：AC-441／AC-448  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 一句
 
-**CEBT＝紙上權益穿越鎖死 S0（$10k）↔S1（$50k）時用滯後緩衝過渡；唔開倉、唔 mint 日率。**
+**CEBT＝S0↔S1 滯後 dry-run；≠ 1k ERS 階梯；≠ PRBA 份額；唔 mint 日率。**
 
-| 對照 | ≠ |
-|---|---|
-| cockroach 1k ERS | 只改 risk_budget$ 階梯 |
-| stage_band_label | 即時標籤、無滯後 |
-| CEBT | enter／exit buffer＋dry-run intent |
+## 24 本（已 declare）
 
-本機真 AccountInfo → `BLOCKED_SELF_HOSTED`。  
-碼：`lib/a6port/cockroach_equity_band_transition.py`
+`hysteresis_profile ∈ {Default, TightBuf, WideBuf}` ×  
+`equity_path ∈ {ClimbS0toS1, DropS1toS0, OscillateBand, FlatS0}` ×  
+`seed_mode ∈ {PreS0Seed1k, StartS0}` = **24**
+
+碼：`lib/a6port/cockroach_equity_band_transition.py`；  
+`lib/a6research/cockroach_equity_band_transition_htf_strats_v1.py`  
+狀態：`CEBT_OPENED_AFTER_PRBA` — 待密封真屏。
