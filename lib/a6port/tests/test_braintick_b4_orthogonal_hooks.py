@@ -15,6 +15,7 @@ from a6port.braintick_b4_orthogonal_hooks import (  # noqa: E402
     assert_b4_orthogonal_hooks_contract,
     build_b4_orthogonal_hooks_pack,
     hhso_horizon_bars,
+    recovery_streak_met,
 )
 from a6port.equity_gap_accounting import W33_SEALED_DAILY_RATE
 from a6port.trading_brain import build_brain_tick
@@ -49,12 +50,32 @@ class TestB4Hooks(unittest.TestCase):
         with self.assertRaises(ValueError):
             B4HooksConfig(enable=True)
 
+    def test_surv_recovery(self) -> None:
+        self.assertTrue(recovery_streak_met((0.28, 0.24, 0.20, 0.15)))
+        self.assertFalse(recovery_streak_met((0.10, 0.12, 0.11)))
+        hist = (0.28, 0.24, 0.20, 0.15)
+        rec = apply_b4_hooks(
+            build_brain_tick(850.0, peak_equity=1000.0).to_dict(),
+            850.0,
+            1000.0,
+            B4HooksConfig(mdd_history=hist),
+        )
+        assert rec.survivability is not None
+        self.assertEqual(rec.survivability["event"], "SURV_RECOVERY")
+        self.assertTrue(rec.survivability["recovery"])
+        self.assertFalse(rec.day_rate_touched)
+        assert rec.tick is not None
+        self.assertAlmostEqual(
+            rec.tick["kpi"]["sealed_daily_rate"], W33_SEALED_DAILY_RATE
+        )
+
     def test_pack(self) -> None:
         assert_b4_orthogonal_hooks_contract()
         pack = build_b4_orthogonal_hooks_pack()
         self.assertEqual(pack["status"], "BRAINTICK_B4_ORTHOGONAL_HOOKS_COMPLETE")
         self.assertTrue(pack["paper_path"]["all_sealed_untouched"])
         self.assertTrue(pack["paper_path"]["all_no_day_rate"])
+        self.assertEqual(pack["oneshot_recovery"]["event"], "SURV_RECOVERY")
         repo = Path(ROOT).parent
         self.assertTrue((repo / pack["mqh_b4_path"]).is_file())
 

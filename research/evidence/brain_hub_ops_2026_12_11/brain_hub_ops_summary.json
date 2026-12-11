@@ -1,0 +1,227 @@
+{
+  "kind": "brain_hub_ops_pack",
+  "status": "BRAIN_HUB_OPS_SHELLS_COMPLETE",
+  "ENABLE": false,
+  "AllowSend": false,
+  "fake_24_cell": false,
+  "success_claim": false,
+  "success_claim_capital_scale": false,
+  "prod_dd_ladder": [
+    {
+      "name": "nominal",
+      "mdd_lo": 0.0,
+      "mdd_hi": 0.06,
+      "action": "nominal",
+      "affects": "risk_budget_money",
+      "affects_day_rate": false
+    },
+    {
+      "name": "degrade",
+      "mdd_lo": 0.06,
+      "mdd_hi": 0.08,
+      "action": "degrade_to_min_scale",
+      "affects": "risk_budget_money",
+      "affects_day_rate": false
+    },
+    {
+      "name": "hard_stop",
+      "mdd_lo": 0.08,
+      "mdd_hi": 1.0,
+      "action": "block_new_entries",
+      "affects": "risk_budget_money",
+      "affects_day_rate": false
+    }
+  ],
+  "research_dd_ladder": [
+    {
+      "name": "nominal",
+      "mdd_lo": 0.0,
+      "mdd_hi": 0.3,
+      "action": "nominal",
+      "affects": "risk_budget_money",
+      "affects_day_rate": false
+    },
+    {
+      "name": "degrade",
+      "mdd_lo": 0.3,
+      "mdd_hi": 0.4,
+      "action": "degrade_to_min_scale",
+      "affects": "risk_budget_money",
+      "affects_day_rate": false
+    },
+    {
+      "name": "hard_stop",
+      "mdd_lo": 0.4,
+      "mdd_hi": 1.0,
+      "action": "block_new_entries",
+      "affects": "risk_budget_money",
+      "affects_day_rate": false
+    }
+  ],
+  "cross_market_schedule": {
+    "kind": "cross_market_schedule_shell",
+    "session_mode": "SESSION_PAUSED",
+    "routing_enabled": false,
+    "slots": [
+      {
+        "slot_id": "asia",
+        "symbols": [
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "status": "SESSION_PAUSED",
+        "active_symbols": [
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "routing_enabled": false
+      },
+      {
+        "slot_id": "london",
+        "symbols": [
+          "EURUSD",
+          "XAUUSD"
+        ],
+        "status": "SESSION_PAUSED",
+        "active_symbols": [
+          "EURUSD",
+          "XAUUSD"
+        ],
+        "routing_enabled": false
+      },
+      {
+        "slot_id": "ny",
+        "symbols": [
+          "EURUSD",
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "status": "SESSION_PAUSED",
+        "active_symbols": [
+          "EURUSD",
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "routing_enabled": false
+      }
+    ],
+    "note": "Shell only; EDGE_LIFT_PAUSE keeps session routing off",
+    "affects_day_rate": false
+  },
+  "heartbeat_fresh": {
+    "kind": "self_heal_heartbeat",
+    "ok": true,
+    "stale_before_tick": true,
+    "heal_intent": false,
+    "age_sec_before": null,
+    "max_stale_sec": 300,
+    "state": {
+      "last_tick_ts_utc": "2026-12-11T07:50:26Z",
+      "last_tick_source": "pack_init",
+      "consecutive_misses": 0,
+      "heal_intents": 0,
+      "ENABLE": false,
+      "AllowSend": false
+    },
+    "ENABLE": false,
+    "AllowSend": false,
+    "order_send": false,
+    "note": "Heal intent = restart/reconcile dry-run; never live open",
+    "affects_day_rate": false
+  },
+  "heartbeat_heal": {
+    "kind": "self_heal_heartbeat",
+    "ok": true,
+    "stale_before_tick": true,
+    "heal_intent": true,
+    "age_sec_before": 360.577752,
+    "max_stale_sec": 300,
+    "state": {
+      "last_tick_ts_utc": "2026-12-11T07:50:26Z",
+      "last_tick_source": "pack_heal",
+      "consecutive_misses": 1,
+      "heal_intents": 1,
+      "ENABLE": false,
+      "AllowSend": false
+    },
+    "ENABLE": false,
+    "AllowSend": false,
+    "order_send": false,
+    "note": "Heal intent = restart/reconcile dry-run; never live open",
+    "affects_day_rate": false
+  },
+  "sync_ok": {
+    "kind": "multi_source_sync",
+    "synced": true,
+    "issues": [],
+    "sources": {
+      "product_core_freeze": {
+        "ok": true,
+        "errors": [],
+        "symbols": [
+          "EURUSD",
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "status": "PRODUCT_CORE_FROZEN"
+      },
+      "equity_feed": {
+        "equity": 10000.0,
+        "peak_equity": 10000.0,
+        "paper_day": null
+      },
+      "equity_risk_scale": {
+        "present": false,
+        "profile": null,
+        "hard_stop": null,
+        "event": null
+      }
+    },
+    "ENABLE": false,
+    "note": "Sync contract only; desync → serving=neither recommended by hub",
+    "affects_day_rate": false
+  },
+  "sync_peak_desync": {
+    "kind": "multi_source_sync",
+    "synced": false,
+    "issues": [
+      "peak_below_equity"
+    ],
+    "sources": {
+      "product_core_freeze": {
+        "ok": true,
+        "errors": [],
+        "symbols": [
+          "EURUSD",
+          "XAUUSD",
+          "XAGUSD"
+        ],
+        "status": "PRODUCT_CORE_FROZEN"
+      },
+      "equity_feed": {
+        "equity": 10000.0,
+        "peak_equity": 9000.0,
+        "paper_day": null
+      },
+      "equity_risk_scale": {
+        "present": false,
+        "profile": null,
+        "hard_stop": null,
+        "event": null
+      }
+    },
+    "ENABLE": false,
+    "note": "Sync contract only; desync → serving=neither recommended by hub",
+    "affects_day_rate": false
+  },
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "order_send": false,
+    "affects_day_rate": false,
+    "no_fake_24_cell": true
+  },
+  "expectation_not_guarantee": true,
+  "ts_hk": "2026-12-11 15:50:26",
+  "worker": "bc-6ec967fa-9c2e-5681-96ad-7795fcfa00e0"
+}
