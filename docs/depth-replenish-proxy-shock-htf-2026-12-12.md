@@ -1,26 +1,21 @@
-# depth-replenish-proxy-shock-htf — Track2 Q2BB（非指標・深度回補）
+# depth-replenish-proxy-shock-htf — Track2 Q2BB
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2bb-depth-replenish-proxy-shock-htf-a730`（stack on Q2BA／#586）  
+整理時間：2026-12-12 03:55（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2bb-depth-replenish-proxy-shock-htf-a730` · PR #588  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #586 SPP：PRESCREEN_FAIL 0／6
+- #582 QRI：ZERO 0／24
 
-- #577 SFP：**PRESCREEN_FAIL 0／6**
-- #582 QRI：**ZERO 0／24**
-- #586 SPP：**PRESCREEN_FAIL 0／6**
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **0／6** → 唔升满 24 |
+| 過閘 | **0／6** |
+| 狀態 | `THICK_EDGE_DRPHTF_PRESCREEN_FAIL` |
+| 近失代理 | ≈0.0085%/日（唔准入） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制
-
-- `dlog = log(TV/TV_lag)`
-- `reb = max(dlog,0)` if `dlog_lag<0` else 0（drain 後回補）
-- `drp = mean(reb, look)`；demean → DrpFail／Clear／Both
-- ≠ SPP；≠ LDU；≠ TAI；≠ IPP；≠ QRI；≠ QSP；≠ BAB；≠ ECP；≠ SFP；≠ LAR；≠ ASP；≠ MKO；≠ FTX；≠ HHR；≠ MOM；≠ SESSION_RANGE；≠ cross-breadth；≠ HistVol；≠ ATR-pct；≠ catalog；≠ HCW；≠ RACB；≠ BAR_PATTERN；≠ MEANREV_STAT
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`cancel-to-trade-proxy-shock-htf`。
+下一非指標：`cancel-to-trade-proxy-shock-htf`。
