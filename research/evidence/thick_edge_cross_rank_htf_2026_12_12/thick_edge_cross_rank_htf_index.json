@@ -1,0 +1,155 @@
+{
+  "family": "cross-rank-htf",
+  "status": "THICK_EDGE_CRANKHTF_PASS_BELOW_0P61",
+  "n_pass": 2,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-CRANKHTF-H1-CrankFail-L24-M2-R48-TS48-REFGBPUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\EURUSD-CRANKHTF-H1-CrankFail-L24-M2-R48-TS48-REFGBPUSD_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-CRANKHTF-H1-CrankClear-L24-M2-R48-TS48-REFGBPUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\EURUSD-CRANKHTF-H1-CrankClear-L24-M2-R48-TS48-REFGBPUSD_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-CRANKHTF-H1-CrankBoth-L24-M2-R48-TS48-REFGBPUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\EURUSD-CRANKHTF-H1-CrankBoth-L24-M2-R48-TS48-REFGBPUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CRANKHTF-H1-CrankFail-L24-M2-R48-TS48-REFXAGUSD",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\XAUUSD-CRANKHTF-H1-CrankFail-L24-M2-R48-TS48-REFXAGUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CRANKHTF-H1-CrankClear-L24-M2-R48-TS48-REFXAGUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\XAUUSD-CRANKHTF-H1-CrankClear-L24-M2-R48-TS48-REFXAGUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CRANKHTF-H1-CrankBoth-L24-M2-R48-TS48-REFXAGUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\XAUUSD-CRANKHTF-H1-CrankBoth-L24-M2-R48-TS48-REFXAGUSD_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-CRANKHTF-H4-CrankFail-L12-M1-R18-TS18-REFGBPUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\EURUSD-CRANKHTF-H4-CrankFail-L12-M1-R18-TS18-REFGBPUSD_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-CRANKHTF-H4-CrankClear-L12-M1-R18-TS18-REFGBPUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\EURUSD-CRANKHTF-H4-CrankClear-L12-M1-R18-TS18-REFGBPUSD_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-CRANKHTF-H4-CrankBoth-L12-M1-R18-TS18-REFGBPUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\EURUSD-CRANKHTF-H4-CrankBoth-L12-M1-R18-TS18-REFGBPUSD_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-CRANKHTF-H1-CrankFail-L24-M2-R48-TS48-REFEURUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\GBPUSD-CRANKHTF-H1-CrankFail-L24-M2-R48-TS48-REFEURUSD_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-CRANKHTF-H1-CrankClear-L24-M2-R48-TS48-REFEURUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\GBPUSD-CRANKHTF-H1-CrankClear-L24-M2-R48-TS48-REFEURUSD_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-CRANKHTF-H1-CrankBoth-L24-M2-R48-TS48-REFEURUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\GBPUSD-CRANKHTF-H1-CrankBoth-L24-M2-R48-TS48-REFEURUSD_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-CRANKHTF-H4-CrankFail-L12-M1-R18-TS18-REFEURUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\GBPUSD-CRANKHTF-H4-CrankFail-L12-M1-R18-TS18-REFEURUSD_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-CRANKHTF-H4-CrankClear-L12-M1-R18-TS18-REFEURUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\GBPUSD-CRANKHTF-H4-CrankClear-L12-M1-R18-TS18-REFEURUSD_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-CRANKHTF-H4-CrankBoth-L12-M1-R18-TS18-REFEURUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\GBPUSD-CRANKHTF-H4-CrankBoth-L12-M1-R18-TS18-REFEURUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CRANKHTF-H4-CrankFail-L12-M1-R18-TS18-REFXAGUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\XAUUSD-CRANKHTF-H4-CrankFail-L12-M1-R18-TS18-REFXAGUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CRANKHTF-H4-CrankClear-L12-M1-R18-TS18-REFXAGUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\XAUUSD-CRANKHTF-H4-CrankClear-L12-M1-R18-TS18-REFXAGUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CRANKHTF-H4-CrankBoth-L12-M1-R18-TS18-REFXAGUSD",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\XAUUSD-CRANKHTF-H4-CrankBoth-L12-M1-R18-TS18-REFXAGUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-CRANKHTF-H1-CrankFail-L24-M2-R48-TS48-REFXAUUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\XAGUSD-CRANKHTF-H1-CrankFail-L24-M2-R48-TS48-REFXAUUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-CRANKHTF-H1-CrankClear-L24-M2-R48-TS48-REFXAUUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\XAGUSD-CRANKHTF-H1-CrankClear-L24-M2-R48-TS48-REFXAUUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-CRANKHTF-H1-CrankBoth-L24-M2-R48-TS48-REFXAUUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\XAGUSD-CRANKHTF-H1-CrankBoth-L24-M2-R48-TS48-REFXAUUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-CRANKHTF-H4-CrankFail-L12-M1-R18-TS18-REFXAUUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\XAGUSD-CRANKHTF-H4-CrankFail-L12-M1-R18-TS18-REFXAUUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-CRANKHTF-H4-CrankClear-L12-M1-R18-TS18-REFXAUUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\XAGUSD-CRANKHTF-H4-CrankClear-L12-M1-R18-TS18-REFXAUUSD_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-CRANKHTF-H4-CrankBoth-L12-M1-R18-TS18-REFXAUUSD",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\lines\\XAGUSD-CRANKHTF-H4-CrankBoth-L12-M1-R18-TS18-REFXAUUSD_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\thick_edge_cross_rank_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_cross_rank_htf_2026_12_12\\thick_edge_cross_rank_htf_scope.json"
+}
