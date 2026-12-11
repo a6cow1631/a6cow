@@ -1,0 +1,26 @@
+{
+  "family": "parkinson-abs-return-crosscorr-htf",
+  "alias": "PARKARC",
+  "status": "FAMILY_SKIPPED_ISOMORPHIC",
+  "decision": "SKIP_ISOMORPHIC",
+  "skip_key": "PARKINSON_ABS_RETURN_CROSSCORR_SKIP",
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "cost_stress_mult": 1.5,
+  "gate_relaxed": false,
+  "n_declared_cells": 24,
+  "n_scanned": 0,
+  "screen_ran": false,
+  "geom_verdict": "ISOMORPHIC_QRSARC",
+  "geom_sha256": "cde4825ece8a317a0247daa2ca3a159ee41e9da7b1583a501389dc7db758f007",
+  "iso": {
+    "qrsarc": true,
+    "abd_abs": true
+  },
+  "claimable_holds": 0.002782,
+  "target_daily": 0.00611,
+  "gap_x": 2.2,
+  "next": "alizadeh-brandt-diebold-abs-return-crosscorr-htf",
+  "ts_hk": "2026-12-11 13:54:02"
+}
