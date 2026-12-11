@@ -1,0 +1,47 @@
+{
+  "family": "spread-persistence-proxy-shock-htf",
+  "status": "THICK_EDGE_SPPHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_decspped": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-SPPHTF-H1-SppFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_spread_persistence_proxy_shock_htf_2026_12_12\\lines\\EURUSD-SPPHTF-H1-SppFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SPPHTF-H1-SppClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_spread_persistence_proxy_shock_htf_2026_12_12\\lines\\EURUSD-SPPHTF-H1-SppClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SPPHTF-H1-SppBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_spread_persistence_proxy_shock_htf_2026_12_12\\lines\\EURUSD-SPPHTF-H1-SppBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SPPHTF-H1-SppFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_spread_persistence_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-SPPHTF-H1-SppFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SPPHTF-H1-SppClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_spread_persistence_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-SPPHTF-H1-SppClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SPPHTF-H1-SppBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_spread_persistence_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-SPPHTF-H1-SppBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_spread_persistence_proxy_shock_htf_2026_12_12\\thick_edge_spread_persistence_proxy_shock_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_spread_persistence_proxy_shock_htf_2026_12_12\\thick_edge_spread_persistence_proxy_shock_htf_scope.json"
+}
