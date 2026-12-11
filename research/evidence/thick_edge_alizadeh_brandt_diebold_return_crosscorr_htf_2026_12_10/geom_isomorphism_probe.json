@@ -1,0 +1,38 @@
+{
+  "family": "alizadeh-brandt-diebold-return-crosscorr-htf",
+  "tracker": "AC-416",
+  "intensity": "ABD log-range ln(H/L); Parkinson = ln(H/L)/sqrt(4 ln 2); QRSRC Q=(H-L)/M",
+  "results": {
+    "fx_like": {
+      "corr_abd_parkinson": 1.0,
+      "corr_abd_qrsrc": 0.9999999999998629,
+      "corr_parkinson_qrsrc": 0.9999999999998628,
+      "max_abs_err_park_minus_c_abd": 4.336808689942018e-19,
+      "abd_is_positive_scale_of_parkinson": true,
+      "mean_rel_range": 0.0019952056114559916,
+      "spearman_abd_parkinson": 1.0,
+      "spearman_abd_qrsrc": 1.0
+    },
+    "wide_range": {
+      "corr_abd_parkinson": 0.9999999999999998,
+      "corr_abd_qrsrc": 0.9999999781786854,
+      "corr_parkinson_qrsrc": 0.9999999781786855,
+      "max_abs_err_park_minus_c_abd": 6.938893903907228e-18,
+      "abd_is_positive_scale_of_parkinson": true,
+      "mean_rel_range": 0.043623292052329246,
+      "spearman_abd_parkinson": 1.0,
+      "spearman_abd_qrsrc": 1.0
+    },
+    "crosscorr_identity": {
+      "max_abs_rho_abd_minus_rho_park": 2.220446049250313e-16,
+      "corr_rho_abd_rho_park": 1.0,
+      "corr_rho_abd_rho_q": 0.9999999999998503,
+      "corr_rho_park_rho_q": 0.9999999999998505
+    }
+  },
+  "iso_parkinson": true,
+  "iso_qrsrc_fx_like": true,
+  "decision": "SKIP_ISOMORPHIC",
+  "reason": "ABD log-range is positive scalar of Parkinson HL-vol; Parkinson already SKIP \u2245 QRSRC; crosscorr(sigma,r) identical under positive scale",
+  "next_if_skip": "close-to-close-return-crosscorr-htf"
+}
