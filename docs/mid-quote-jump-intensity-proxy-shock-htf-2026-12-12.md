@@ -1,13 +1,26 @@
-# mid-quote-jump-intensity-proxy-shock-htf (Q2DO)
+# mid-quote-jump-intensity-proxy-shock-htf — Track2 Q2DO
 
-Track-2 non-indicator tip: intensity of large midquote jumps.
+整理時間：2026-12-12 06:42（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2do-mid-quote-jump-intensity-proxy-shock-htf-a730` · PR #808  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- `mid=(H+L)/2`; `dm=Δmid`; `jump=1{|dm|≥K·mean(|dm|,WIN)}`; `J=mean(jump,WIN=24)`; `K=2.0`
-- Modes: `MqjiFail` / `MqjiClear` / `MqjiBoth`
-- **SKIP** trade-sign-persistence (≅ TSA #709 / SFL)
-- ≠ #805 QVOL Parkinson; ≠ MQD midquote drift; ≠ #801 TICKAI; ≠ #797 VENT; ≠ volume-burst
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream seal: #805 QVOL PRESCREEN_FAIL 0/6 (`843e79a6`)
-- Next: `lot-size-clustering-proxy-shock-htf`
+## 上游
+- #805 QVOL：PRESCREEN_FAIL 0／6
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **1／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_MQJIHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.0423%/日（唔准入；`XAGUSD-MQJIHTF-H1-MqjiClear`） |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+預篩命中後全族耗盡 0／24；≠TSA/#709 ≠QVOL/#805 ≠TICKAI ≠VENT；唔假槓桿；唔放寬閘。  
+下一：`lot-size-clustering-proxy-shock-htf`。
+
+## Evidence
+`research/evidence/thick_edge_mid_quote_jump_intensity_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_mqji_seal_run.log`
