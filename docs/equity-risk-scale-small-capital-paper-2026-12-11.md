@@ -72,6 +72,11 @@
 
 ---
 
-## 5）下一步（無 bar）
+## 5）契約對齊（2026-12-11）
+
+正式紙上契約（雲端可跑 assert）：`docs/cockroach-1k-symmetric-scale-ers-contract-2026-12-11.md`  
+模組：`lib/a6port/cockroach_1k_symmetric_scale.py`（`seed_equity=$1000` + RESEARCH_40 對稱 UP／DOWN）。
+
+## 6）下一步（無 bar）
 
 保持紙推＋地圖；本機密封上線後先 CTCRC，再考慮 `pass-below-sleeve-reweight-survivability-htf` 把「爬返」做成可屏機制。

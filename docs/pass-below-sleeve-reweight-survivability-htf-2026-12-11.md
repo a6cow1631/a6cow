@@ -37,7 +37,8 @@
 3. **復原優先**：當 `equity < peak` 且 `mdd` 下降連續 N 日，把權重偏向歷史 OOS 日率穩、相關低嘅袖（corr_max 仍 0.45）  
 4. 輸出：當日可交易袖權重向量＋事件碼（`SURV_SCALE_DOWN`／`SURV_RECOVERY`／`SURV_HARD_STOP`）
 
-對齊：`lib/a6port/equity_risk_scale.py`（風險預算）＋本層（**袖選擇權重**）；兩者正交——ERS 改每單風險分數；本層改「邊啲袖開波」。
+對齊：`lib/a6port/equity_risk_scale.py`（風險預算）＋本層（**袖選擇權重**）；兩者正交——ERS 改每單風險分數；本層改「邊啲袖開波」。  
+$1k／打唔死小強紙上契約：`docs/cockroach-1k-symmetric-scale-ers-contract-2026-12-11.md`（RESEARCH_40 + seed=$1000 對稱縮放）。
 
 ---
 
