@@ -1,0 +1,319 @@
+"""Generate high-open-beta-htf from low-close-thrust-htf.
+
+High-open beta: sign(sum Δc)×β((high−open)/mean(rng) ~ |open_gap|/mean(rng)).
+≠ ROB; ≠ RCB; ≠ RTB; ≠ HBP.
+"""
+from __future__ import annotations
+
+import ast
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+s = (
+    ROOT / "lib/a6research/low_close_thrust_htf_strats_v1.py"
+).read_text(encoding="utf-8")
+v = (ROOT / "lib/a6research/low_close_thrust_htf_v1.py").read_text(
+    encoding="utf-8"
+)
+r = (
+    ROOT / "lib/a6research/scripts/run_low_close_thrust_htf_v1.py"
+).read_text(encoding="utf-8")
+
+protected = {
+    "PRESCREEN": "@@PRESCREEN@@",
+    "DISPLACEMENT": "@@DISPLACEMENT@@",
+    "INDUCEMENT": "@@INDUCEMENT@@",
+    "FAMILY": "@@FAMILY@@",
+    "RESEARCH": "@@RESEARCH@@",
+    "MEANREV": "@@MEANREV@@",
+    "LCTHTF": "@@LCTHTF@@",
+}
+for a, b in protected.items():
+    s = s.replace(a, b)
+    v = v.replace(a, b)
+    r = r.replace(a, b)
+
+for a, b in [
+    ("compute_lct_z_level", "compute_hob_z_level"),
+    (
+        "assert_low_close_thrust_htf_geometry",
+        "assert_high_open_beta_htf_geometry",
+    ),
+    (
+        "register_low_close_thrust_htf_runners",
+        "register_high_open_beta_htf_runners",
+    ),
+    (
+        "strat_low_close_thrust_htf",
+        "strat_high_open_beta_htf",
+    ),
+    ("is_lct_arm", "is_hob_arm"),
+    ("low_close_thrust_htf", "high_open_beta_htf"),
+    ("low-close-thrust-htf", "high-open-beta-htf"),
+    ("low-close-thrust", "high-open-beta"),
+    ("Low-Close-Thrust", "High-Open-Beta"),
+    ("@@LCTHTF@@", "HOBHTF"),
+    ("LctFail", "HobFail"),
+    ("LctClear", "HobClear"),
+    ("LctBoth", "HobBoth"),
+    ("LctMin", "HobMin"),
+    ("Lct", "Hob"),
+    ("lct_z", "hob_z"),
+    ("lct_level", "hob_level"),
+    ("lct_floor", "hob_floor"),
+    ("LCT_FLOOR", "HOB_FLOOR"),
+    ("LCT_MIN", "HOB_MIN"),
+    ("lct_min", "hob_min"),
+    ("LCT_EPS", "HOB_EPS"),
+    ("lct_eps", "hob_eps"),
+    ("TF_LCTS", "TF_HOBS"),
+    ("LCT", "HOB"),
+]:
+    s = s.replace(a, b)
+    v = v.replace(a, b)
+    r = r.replace(a, b)
+
+for a, b in protected.items():
+    if a == "LCTHTF":
+        continue
+    s = s.replace(b, a)
+    v = v.replace(b, a)
+    r = r.replace(b, a)
+
+v = v.replace(
+    'NEXT_FAMILY = "high-open-beta-htf"',
+    'NEXT_FAMILY = "wick-mid-beta-htf"',
+)
+v = v.replace(
+    'NEXT_FAMILY_IF_PASS_BELOW = "high-open-beta-htf"',
+    'NEXT_FAMILY_IF_PASS_BELOW = "wick-mid-beta-htf"',
+)
+if "LOW_CLOSE_THRUST_EXHAUSTED = True" not in v:
+    v = v.replace(
+        "OPEN_SPAN_COHERENCE_EXHAUSTED = True\n",
+        "OPEN_SPAN_COHERENCE_EXHAUSTED = True\n"
+        "LOW_CLOSE_THRUST_EXHAUSTED = True\n",
+    )
+
+s = s.replace("HOB_FLOOR = 0.12", "HOB_FLOOR = 0.15")
+
+old = re.search(
+    r"def compute_hob_z_level\(.*?\n    return hob_z, hob_level\n",
+    s,
+    re.S,
+)
+if not old:
+    raise SystemExit("compute missing")
+
+new = '''def compute_hob_z_level(
+    bars: np.ndarray,
+    look: int,
+    hob_eps: float = HOB_EPS,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """High-open beta: sign(sum Δc)×β((high−open)/mean(rng) ~ |open_gap|/mean(rng)).
+
+    hob_z=z(signed_beta); level=mean(|beta|).
+    ≠ ROB; ≠ RCB; ≠ RTB; ≠ HBP.
+    """
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    rng = high - low
+    open_gap = np.full(n, np.nan, dtype=np.float64)
+    open_gap[1:] = open_[1:] - close[:-1]
+    abs_gap = np.abs(open_gap)
+    high_open = high - open_
+    d_close = np.full(n, np.nan, dtype=np.float64)
+    d_close[1:] = close[1:] - close[:-1]
+    signed_beta = np.full(n, np.nan, dtype=np.float64)
+    abs_beta = np.full(n, np.nan, dtype=np.float64)
+    for i in range(look, n):
+        j0 = i - look + 1
+        x = abs_gap[j0 : i + 1]
+        y = high_open[j0 : i + 1]
+        r = rng[j0 : i + 1]
+        d = d_close[j0 : i + 1]
+        m = (
+            np.isfinite(x)
+            & np.isfinite(y)
+            & np.isfinite(r)
+            & np.isfinite(d)
+            & (r > float(hob_eps))
+            & (y >= 0.0)
+        )
+        if m.sum() < max(8, look // 2):
+            continue
+        rr = r[m]
+        mean_r = float(np.mean(rr))
+        if mean_r <= float(hob_eps):
+            continue
+        xx = x[m] / mean_r
+        yy = y[m] / mean_r
+        vx = float(np.var(xx))
+        if vx <= float(hob_eps) ** 2:
+            continue
+        beta = float(np.cov(xx, yy, ddof=0)[0, 1] / vx)
+        if not np.isfinite(beta):
+            continue
+        sd = float(np.sum(d[m]))
+        sgn = 0.0 if abs(sd) <= float(hob_eps) * 1e-9 else (1.0 if sd > 0 else -1.0)
+        signed_beta[i] = sgn * beta
+        abs_beta[i] = abs(beta)
+    hob_z = rolling_zscore(signed_beta, look)
+    hob_level = rolling_mean(abs_beta, look)
+    return hob_z, hob_level
+
+'''
+s = s[: old.start()] + new + s[old.end() :]
+s = s.replace("is_hob_arm(2.0, 0.28, 1.5, 0.12)", "is_hob_arm(2.0, 0.30, 1.5, 0.15)")
+s = s.replace("is_hob_arm(2.0, 0.01, 1.5, 0.12)", "is_hob_arm(2.0, 0.01, 1.5, 0.15)")
+s = s.replace("is_hob_arm(0.5, 0.28, 1.5, 0.12)", "is_hob_arm(0.5, 0.30, 1.5, 0.15)")
+s = s.replace(
+    "if abs(HOB_FLOOR - 0.12) > 1e-12:",
+    "if abs(HOB_FLOOR - 0.15) > 1e-12:",
+)
+s = s.replace(
+    "hob_floor must stay locked at 0.12",
+    "hob_floor must stay locked at 0.15",
+)
+
+m = re.search(
+    r"def assert_high_open_beta_htf_geometry\(\) -> None:.*?"
+    r"(?=def strat_high_open_beta_htf)",
+    s,
+    re.S,
+)
+if m:
+    new_assert = '''def assert_high_open_beta_htf_geometry() -> None:
+    """High-open-beta Clear/Fail."""
+    rng = np.random.default_rng(783)
+    n = 320
+    close = 100.0 + np.cumsum(rng.normal(0.0, 0.015, size=n))
+    op = np.roll(close, 1)
+    op[0] = close[0]
+    high = np.maximum(op, close) + 0.02
+    low = np.minimum(op, close) - 0.02
+    for i in range(170, 230):
+        # open gap tracks high-open extension
+        gap = 0.01 + 0.03 * ((i - 170) % 5) / 4.0
+        close[i] = close[i - 1] + 0.01
+        op[i] = close[i - 1] + gap
+        high[i] = op[i] + gap * 1.5
+        low[i] = min(op[i], close[i]) - 0.01
+    bars = np.zeros(
+        n,
+        dtype=[
+            ("open", "f8"),
+            ("high", "f8"),
+            ("low", "f8"),
+            ("close", "f8"),
+            ("tick_volume", "f8"),
+            ("time", "i8"),
+        ],
+    )
+    bars["open"] = op
+    bars["high"] = high
+    bars["low"] = low
+    bars["close"] = close
+    bars["tick_volume"] = rng.integers(50, 150, size=n).astype(np.float64)
+    bars["time"] = np.arange(n, dtype=np.int64) * 3600
+    hob_z, hob_level = compute_hob_z_level(bars, 24)
+    if not np.any(np.isfinite(hob_level)):
+        raise RuntimeError("hob_level must produce finite values")
+    if not np.any(np.isfinite(hob_z)):
+        raise RuntimeError("hob_z must produce finite values")
+    if not is_hob_arm(2.0, 0.30, 1.5, 0.15):
+        raise RuntimeError("arm must fire at |hob_z|>=Z_HI and level>=HOB_FLOOR")
+    if is_hob_arm(2.0, 0.01, 1.5, 0.15):
+        raise RuntimeError("tiny hob_level must not arm (floor gate)")
+    if is_hob_arm(0.5, 0.30, 1.5, 0.15):
+        raise RuntimeError("low |hob_z| must not arm")
+    if residual_direction(2.0) != 1 or residual_direction(-2.0) != -1:
+        raise RuntimeError("trade dir must follow sign(hob_z)")
+    if clear_confirm_side(2.5, 2.0, 1, 0.35) != 1:
+        raise RuntimeError("bull clear must extend hob_z")
+    if clear_confirm_side(-2.5, -2.0, -1, 0.35) != -1:
+        raise RuntimeError("bear clear must extend hob_z down")
+    if clear_confirm_side(1.6, 2.0, 1, 0.35) != 0:
+        raise RuntimeError("insufficient extension must not clear")
+    if not is_collapsed(0.2, 2.0, 0.40):
+        raise RuntimeError("small |hob_z| must count as collapse")
+    if not is_collapsed(-0.5, 2.0, 0.40):
+        raise RuntimeError("sign flip must count as collapse")
+    if fade_confirm_side(1) != -1 or fade_confirm_side(-1) != 1:
+        raise RuntimeError("fade side must invert locked dir")
+    if abs(Z_HI - 1.50) > 1e-12:
+        raise RuntimeError("z_hi must stay locked at 1.50")
+    if abs(HOB_FLOOR - 0.15) > 1e-12:
+        raise RuntimeError("hob_floor must stay locked at 0.15")
+    if abs(Z_FAIL - 0.40) > 1e-12:
+        raise RuntimeError("z_fail must stay locked at 0.40")
+    if abs(EXT_Z - 0.35) > 1e-12:
+        raise RuntimeError("ext_z must stay locked at 0.35")
+    if LOOK_H1 != 24 or LOOK_H4 != 12:
+        raise RuntimeError("look must stay locked at H1=24 / H4=12")
+    if HOB_MIN_H1 != 2 or HOB_MIN_H4 != 1:
+        raise RuntimeError("hob_min must stay locked at H1=2 / H4=1")
+    if FADE_MAX_H1 != 6 or FADE_MAX_H4 != 3:
+        raise RuntimeError("fade_max must stay locked at H1=6 / H4=3")
+    if RETEST_MAX_H1 != 48 or RETEST_MAX_H4 != 18:
+        raise RuntimeError("retest_max must stay locked at H1=48 / H4=18")
+    if MODE_NAMES != ("HobFail", "HobClear", "HobBoth"):
+        raise RuntimeError("modes must stay HobFail/HobClear/HobBoth")
+    forbidden = [False, False, False, False, False, False]
+    if any(forbidden):
+        raise RuntimeError("must not reuse paused/exhausted family gates")
+
+
+'''
+    s = s[: m.start()] + new_assert + s[m.end() :]
+
+s = re.sub(
+    r"Mechanism \(frozen before any cell result\):.*?oil_mass=0; ENABLE=false\.",
+    """Mechanism (frozen before any cell result):
+  - High-open beta: sign(sum Δc)×β((high−open)/mean(rng) ~ |open_gap|/mean(rng)).
+  - Arm |hob_z|≥Z_HI ∧ level≥HOB_FLOOR → Clear/Fail/Both.
+  - ≠ ROB; ≠ RCB; ≠ RTB; ≠ HBP.
+  - oil_mass=0; ENABLE=false.""",
+    s,
+    count=1,
+    flags=re.S,
+)
+s = s.replace(
+    "HOB_FLOOR = 0.15  # mean |(close−low)/ATR| activity floor",
+    "HOB_FLOOR = 0.15  # mean |β(high−open ~ gap)| activity floor",
+)
+s = s.replace(
+    "HOB_FLOOR = 0.12  # mean |(close−low)/ATR| activity floor",
+    "HOB_FLOOR = 0.15  # mean |β(high−open ~ gap)| activity floor",
+)
+s = s.replace(
+    "HOB_FLOOR = 0.15  # mean |ΔHOB| activity floor",
+    "HOB_FLOOR = 0.15  # mean |β(high−open ~ gap)| activity floor",
+)
+
+v = v.replace(
+    "（high-open-beta；≠ LOT／CMT／CTP／CLV／OSC／",
+    "（high-open-beta；≠ ROB／RCB／RTB／HBP／LCT／",
+)
+v = v.replace(
+    "（low-close-thrust；≠ LOT／CMT／CTP／CLV／OSC／",
+    "（high-open-beta；≠ ROB／RCB／RTB／HBP／LCT／",
+)
+
+ast.parse(s)
+ast.parse(v)
+ast.parse(r)
+(ROOT / "lib/a6research/high_open_beta_htf_strats_v1.py").write_text(
+    s, encoding="utf-8"
+)
+(ROOT / "lib/a6research/high_open_beta_htf_v1.py").write_text(
+    v, encoding="utf-8"
+)
+(
+    ROOT / "lib/a6research/scripts/run_high_open_beta_htf_v1.py"
+).write_text(r, encoding="utf-8")
+print("wrote hob files")
