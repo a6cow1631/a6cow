@@ -1,0 +1,17 @@
+{
+  "tracker": "AC-420",
+  "family": "quoted-relative-spread-abs-return-crosscorr-htf",
+  "status": "BLOCKED_SELF_HOSTED",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "screen_ran": false,
+  "n_scanned": 0,
+  "n_declared": 24,
+  "claimable": 0.2782,
+  "gap_x": 2.2,
+  "next": "parkinson-abs-return-crosscorr-htf (expect SKIP≅QRSARC)",
+  "blocker": "BLOCKED_SELF_HOSTED",
+  "run_cmd": "python lib/a6research/scripts/run_quoted_relative_spread_abs_return_crosscorr_htf_v1.py",
+  "workspace_when_ready": "C:\\workspace\\a6cow",
+  "ts_hk": "2026-12-11 13:52:20",
+  "worker": "bc-10cf9b02-943f-52b6-8c18-0f8925e5bd3c"
+}
