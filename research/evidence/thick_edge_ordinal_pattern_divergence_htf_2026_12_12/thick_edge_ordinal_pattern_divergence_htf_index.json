@@ -1,0 +1,47 @@
+{
+  "family": "ordinal-pattern-divergence-htf",
+  "status": "THICK_EDGE_ORDHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-ORDHTF-H1-OrdFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_ordinal_pattern_divergence_htf_2026_12_12\\lines\\EURUSD-ORDHTF-H1-OrdFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-ORDHTF-H1-OrdClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_ordinal_pattern_divergence_htf_2026_12_12\\lines\\EURUSD-ORDHTF-H1-OrdClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-ORDHTF-H1-OrdBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_ordinal_pattern_divergence_htf_2026_12_12\\lines\\EURUSD-ORDHTF-H1-OrdBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ORDHTF-H1-OrdFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_ordinal_pattern_divergence_htf_2026_12_12\\lines\\XAUUSD-ORDHTF-H1-OrdFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ORDHTF-H1-OrdClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_ordinal_pattern_divergence_htf_2026_12_12\\lines\\XAUUSD-ORDHTF-H1-OrdClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ORDHTF-H1-OrdBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_ordinal_pattern_divergence_htf_2026_12_12\\lines\\XAUUSD-ORDHTF-H1-OrdBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_ordinal_pattern_divergence_htf_2026_12_12\\thick_edge_ordinal_pattern_divergence_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_ordinal_pattern_divergence_htf_2026_12_12\\thick_edge_ordinal_pattern_divergence_htf_scope.json"
+}
