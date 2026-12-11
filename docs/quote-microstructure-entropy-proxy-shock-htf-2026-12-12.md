@@ -1,13 +1,26 @@
-# quote-microstructure-entropy-proxy-shock-htf (Q2EM)
+# quote-microstructure-entropy-proxy-shock-htf — Track2 Q2EM
 
-Track-2 non-indicator tip: Shannon entropy of 4-way quote-event mix.
+整理時間：2026-12-12 07:32（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2em-quote-microstructure-entropy-proxy-shock-htf-a730` · PR #879  
+Tip SHA：`7c17269a`  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- Events: U mid↑ / D mid↓ / W flat+widen / N flat+hold
-- `H=−Σ p_c log(p_c) / log(4)` over WIN=24
-- Modes: `QmeFail` / `QmeClear` / `QmeBoth`
-- ≠ QGFA #876 gap-fill asym; ≠ QSS #873 age skew; ≠ VENT #797 volume Shannon H
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream tip: #876 QGFA (sealed PRESCREEN_FAIL)
-- Next: `quote-update-type-entropy-proxy-shock-htf`
+## 上游
+- #876 QGFA：PRESCREEN_FAIL 0／6
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **1／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_QMEHTF_ZERO_FAMILY_EXHAUSTED` |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+族耗盡 ZERO；≠QGFA/#876 ≠QSS/#873 ≠VENT/#797；唔假槓桿；唔放寬閘。  
+下一：`quote-update-type-entropy-proxy-shock-htf`。
+
+## Evidence
+`research/evidence/thick_edge_quote_microstructure_entropy_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_qme_seal_run.log`
