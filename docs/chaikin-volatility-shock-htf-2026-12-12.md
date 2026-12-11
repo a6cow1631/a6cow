@@ -1,24 +1,21 @@
 ﻿# chaikin-volatility-shock-htf — Track2 Q2V
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2v-chaikin-volatility-shock-htf-a730`（stack on Q2U／#493）  
+整理時間：2026-12-12 02:40（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2v-chaikin-volatility-shock-htf-a730` · PR #494  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-## 上游
+## Tip 修補
+- Wave／seal／role 殘留 `ATR_PERCENTILE` → `CHAIKIN_VOLATILITY`
+- 還原 `ap`→`cv` 誤傷：`gcv_*` → `gap_*`
 
-- #492 BBW：**PRESCREEN_FAIL 0／6**
-- #493 ATR-pct：**ZERO_FAMILY_EXHAUSTED 0／24**
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_CVOLHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.0172%/日（唔准入） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制
-
-- `ema_hl=EMA(high−low)`；`cv_raw=100·(ema_hl/ema_hl[look]−1)`
-- demean；`cv_z`／`cv_level` → CvFail／Clear／Both
-- ≠ ATR-percentile；≠ Bollinger；≠ Donchian；≠ Keltner；≠ HistVol；≠ TSI；≠ CHOP；≠ Mass；≠ Ulcer；≠ BAR_PATTERN；≠ MEANREV_STAT
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`historical-volatility-shock-htf`。
+下一非同構：`historical-volatility-shock-htf`。
