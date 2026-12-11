@@ -1,0 +1,48 @@
+{
+  "family": "holding-horizon-cost-wall-stack-opt",
+  "code": "HHSO",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "vs_holding_cost_wall_htf": "stack-opt time_stop/horizon overlay on gated sleeve; ≠ holding-cost-wall-htf entry CLEAR/FAIL micro-variants",
+  "base_sleeve": "perm-temp-impact-share-return-crosscorr-htf",
+  "forbidden_entry_family": "holding-cost-wall-htf",
+  "n_declared": 24,
+  "grid": [
+    {
+      "tf": "H1",
+      "mode": "HhsoTight",
+      "base_ts": 48,
+      "time_stop_bars": 24
+    },
+    {
+      "tf": "H1",
+      "mode": "HhsoBase",
+      "base_ts": 48,
+      "time_stop_bars": 48
+    },
+    {
+      "tf": "H1",
+      "mode": "HhsoWide",
+      "base_ts": 48,
+      "time_stop_bars": 72
+    },
+    {
+      "tf": "H4",
+      "mode": "HhsoTight",
+      "base_ts": 18,
+      "time_stop_bars": 9
+    },
+    {
+      "tf": "H4",
+      "mode": "HhsoBase",
+      "base_ts": 18,
+      "time_stop_bars": 18
+    },
+    {
+      "tf": "H4",
+      "mode": "HhsoWide",
+      "base_ts": 18,
+      "time_stop_bars": 27
+    }
+  ],
+  "ts_hk": "2026-12-11 15:14:53"
+}

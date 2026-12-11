@@ -1,0 +1,29 @@
+{
+  "kind": "cloud_hhso_cockroach_ers_pack",
+  "status": "CLOUD_DESIGN_SCAFFOLD_COMPLETE",
+  "ENABLE": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "claimable_holds_ptisrc": 0.002782,
+  "gap_x": 2.2,
+  "hhso": {
+    "status": "THICK_EDGE_HHSO_BLOCKED_SELF_HOSTED",
+    "geom": "NOT_ISOMORPHIC",
+    "screen_ran": false,
+    "n_declared": 24,
+    "base_sleeve": "perm-temp-impact-share-return-crosscorr-htf",
+    "geom_sha256": "fba0097af9cd0ae207bc633a096bd77aff525644325d079595846cd155759f72"
+  },
+  "cockroach_1k_ers": {
+    "status": "PAPER_CONTRACT_ALIGNED",
+    "seed_usd": 1000.0,
+    "sha256": "9f6708b491539dbf3484dda15c7581deee34d66c04ca4d6920e9eb44b6395861",
+    "recovery_trading_days": 183.9
+  },
+  "docs": [
+    "docs/holding-horizon-cost-wall-stack-opt-htf-2026-12-11.md",
+    "docs/cockroach-1k-symmetric-scale-ers-contract-2026-12-11.md"
+  ],
+  "ts_hk": "2026-12-11 15:14:53",
+  "worker": "bc-1e03557c-6285-5f99-8493-d68a64c3dfcb"
+}

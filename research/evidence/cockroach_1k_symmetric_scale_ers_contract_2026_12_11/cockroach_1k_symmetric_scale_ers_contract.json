@@ -1,0 +1,183 @@
+{
+  "kind": "cockroach_1k_symmetric_scale_ers_contract",
+  "status": "PAPER_CONTRACT_ALIGNED",
+  "ENABLE": false,
+  "AllowSend": false,
+  "fake_leverage_used": false,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "expectation_not_guarantee": true,
+  "gate_relaxed": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "w33_daily": 0.000846,
+  "target_0p61": 0.00611008583999495,
+  "gap_x": 2.2,
+  "seed_usd": 1000.0,
+  "profile": {
+    "name": "research_mdd40_seed_1k",
+    "mdd_hard": 0.4,
+    "mdd_degrade_start": 0.3,
+    "base_risk": 0.01,
+    "min_scale": 0.5,
+    "max_scale": 3.0,
+    "seed_equity": 1000.0,
+    "step_pct": 0.25,
+    "delta": 0.25,
+    "enable": false,
+    "allow_send": false,
+    "note": "RESEARCH_ONLY cockroach/$1k; ENABLE=false; prod MDD 8% untouched; ≠ broker leverage."
+  },
+  "symmetric_scale": {
+    "up": "equity growth: +step_pct → +delta scale (cap max_scale)",
+    "down": "MDD degrade_start→hard linear → min_scale",
+    "step_pct": 0.25,
+    "delta": 0.25,
+    "min_scale": 0.5,
+    "max_scale": 3.0,
+    "mdd_degrade_start": 0.3,
+    "mdd_hard": 0.4,
+    "model": "risk_fraction_x_equity_x_scale_NOT_broker_leverage",
+    "does_not_inflate_sealed_day_rate": true
+  },
+  "orthogonal_layers": {
+    "ers": "risk_fraction × equity × scale (this contract)",
+    "survivability_reweight": "sleeve weights on PASS_BELOW pool (≠ ERS)",
+    "hhso": "holding-horizon stack-opt overlay (≠ ERS; ≠ HCW entry)"
+  },
+  "at_seed_1k": {
+    "ptisrc_daily_pnl_usd": 2.7823,
+    "w33_daily_pnl_usd": 0.846,
+    "end_3y_usd_ptisrc": 8169.99,
+    "equity_for_daily_500_ptisrc": 179710.05,
+    "equity_for_daily_1000_ptisrc": 359420.1,
+    "capital_multiple_seed_to_daily_500": 179.71,
+    "days_seed_to_10k_ptisrc": 828.7,
+    "years_seed_to_10k_ptisrc": 3.2886750959024433
+  },
+  "cockroach_mdd40": {
+    "hard_drawdown": 0.4,
+    "equity_factor_after_hard": 0.6,
+    "recovery_trading_days_ptisrc": 183.9,
+    "recovery_years_approx_252td": 0.7295884579204079,
+    "note": "未歸零 ⇒ 同一規則可繼續；ERS 只放大風險預算，唔改密封日率"
+  },
+  "growth_ladder": [
+    {
+      "equity_usd": 1000.0,
+      "scale_factor": 1.0,
+      "effective_risk": 0.01,
+      "risk_budget_money": 10.0,
+      "event": "RISK_SCALE_NONE",
+      "ENABLE": false,
+      "AllowSend": false
+    },
+    {
+      "equity_usd": 1250.0,
+      "scale_factor": 1.25,
+      "effective_risk": 0.0125,
+      "risk_budget_money": 15.625,
+      "event": "RISK_SCALE_UP",
+      "ENABLE": false,
+      "AllowSend": false
+    },
+    {
+      "equity_usd": 1500.0,
+      "scale_factor": 1.5,
+      "effective_risk": 0.015,
+      "risk_budget_money": 22.5,
+      "event": "RISK_SCALE_UP",
+      "ENABLE": false,
+      "AllowSend": false
+    },
+    {
+      "equity_usd": 2000.0,
+      "scale_factor": 2.0,
+      "effective_risk": 0.02,
+      "risk_budget_money": 40.0,
+      "event": "RISK_SCALE_UP",
+      "ENABLE": false,
+      "AllowSend": false
+    },
+    {
+      "equity_usd": 3000.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 90.0,
+      "event": "RISK_SCALE_UP",
+      "ENABLE": false,
+      "AllowSend": false
+    },
+    {
+      "equity_usd": 5000.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 150.0,
+      "event": "RISK_SCALE_NONE",
+      "ENABLE": false,
+      "AllowSend": false
+    },
+    {
+      "equity_usd": 10000.0,
+      "scale_factor": 3.0,
+      "effective_risk": 0.03,
+      "risk_budget_money": 300.0,
+      "event": "RISK_SCALE_NONE",
+      "ENABLE": false,
+      "AllowSend": false
+    }
+  ],
+  "mdd_degrade_ladder": [
+    {
+      "mdd_pct": 0.0,
+      "equity_usd": 2000.0,
+      "peak_usd": 2000.0,
+      "scale_factor": 2.0,
+      "event": "RISK_SCALE_NONE",
+      "hard_stop": false,
+      "block_new_entries": true
+    },
+    {
+      "mdd_pct": 0.2,
+      "equity_usd": 1600.0,
+      "peak_usd": 2000.0,
+      "scale_factor": 1.5,
+      "event": "RISK_SCALE_DOWN",
+      "hard_stop": false,
+      "block_new_entries": true
+    },
+    {
+      "mdd_pct": 0.3,
+      "equity_usd": 1400.0,
+      "peak_usd": 2000.0,
+      "scale_factor": 1.25,
+      "event": "RISK_SCALE_DOWN",
+      "hard_stop": false,
+      "block_new_entries": true
+    },
+    {
+      "mdd_pct": 0.35,
+      "equity_usd": 1300.0,
+      "peak_usd": 2000.0,
+      "scale_factor": 0.875,
+      "event": "RISK_SCALE_DOWN",
+      "hard_stop": false,
+      "block_new_entries": true
+    },
+    {
+      "mdd_pct": 0.4,
+      "equity_usd": 1200.0,
+      "peak_usd": 2000.0,
+      "scale_factor": 0.5,
+      "event": "RISK_SCALE_HARD_STOP",
+      "hard_stop": true,
+      "block_new_entries": true
+    }
+  ],
+  "aligns_docs": [
+    "docs/equity-risk-scale-small-capital-paper-2026-12-11.md",
+    "docs/pass-below-sleeve-reweight-survivability-htf-2026-12-11.md",
+    "docs/cockroach-1k-symmetric-scale-ers-contract-2026-12-11.md"
+  ],
+  "prod_mdd8_untouched": true,
+  "ts_hk": "2026-12-11 15:14:53"
+}

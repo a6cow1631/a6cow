@@ -56,7 +56,7 @@
 | 1 | `multi-lag-ptis-return-crosscorr-htf` | ≠ lag-1 PTISRC；測 lag≥2／衰減 | 要 |
 | 2 | `pass-below-sleeve-reweight-survivability-htf` | 打唔死小強：回撤條件權重／復原；≠ 新 σ | 要 |
 | 3 | `feature-interaction-ptis-x-ctc-htf` | 雙特徵交互；僅 CTC 真屏後 | 要 |
-| 4 | `holding-horizon-cost-wall-stack-opt` | 持倉期／成本牆疊優；≠ 重開 holding-cost-wall 微變 | 要 |
+| 4 | `holding-horizon-cost-wall-stack-opt` | 持倉期／成本牆疊優；≠ 重開 holding-cost-wall 微變；**scaffold 已上（HHSO；BLOCKED）** | 要 |
 
 **禁：** 重開 preferences 內所有 `*_PAUSE`；禁假槓桿抬日％；禁把 SKIP 當 0／24。
 
