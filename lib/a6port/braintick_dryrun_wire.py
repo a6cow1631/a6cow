@@ -1,0 +1,410 @@
+"""BrainTick B1–B5 DryRun wire scaffold.
+
+Aligns docs/braintick-paper-loop-contract-2026-12-11.md §4.
+Cloud: exercise with paper equity feed (no bars; no fake 24-cell).
+Local-with-bars: swap EquityFeed to account/equity snapshot — still DryRun.
+
+ENABLE=false. AllowSend=false. Never OrderSend. Expectation ≠ guarantee.
+"""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+from enum import Enum
+from typing import Any, Dict, List, Optional, Protocol
+
+from a6port.braintick_paper_loop import (
+    PaperLoopConfig,
+    enrich_tick_dual_kpi,
+    run_paper_tick_loop,
+)
+from a6port.cockroach_1k_symmetric_scale import CLAIMABLE_PTISRC
+from a6port.equity_gap_accounting import (
+    PTISRC_CLAIMABLE_DAILY_RATE,
+    W33_SEALED_DAILY_RATE,
+)
+from a6port.equity_risk_scale import PROD_PROFILE, RiskScaleProfile
+from a6port.product_core_freeze import load_freeze, validate_freeze
+from a6port.trading_brain import build_brain_tick
+
+
+class WireStep(str, Enum):
+    B1_EQUITY_FEED = "B1"
+    B2_MQH_MIRROR = "B2"
+    B3_PTISRC_MIRROR = "B3"
+    B4_ORTHOGONAL_HOOKS = "B4"
+    B5_ENABLE_LATCH = "B5"
+
+
+class EquityFeed(Protocol):
+    def snapshot(self) -> Dict[str, float]:
+        """Return {equity, peak_equity}."""
+
+
+@dataclass
+class PaperEquityFeed:
+    """B1 default: replay last paper-loop equity (no bars)."""
+
+    equity: float
+    peak_equity: float
+
+    def snapshot(self) -> Dict[str, float]:
+        return {
+            "equity": float(self.equity),
+            "peak_equity": float(self.peak_equity),
+        }
+
+
+@dataclass
+class LocalAccountEquityFeed:
+    """B1 local landing: inject account equity when bars/runtime online.
+
+    Still DryRun — does not OrderSend. Placeholder until local wires AccountInfo.
+    """
+
+    equity: float
+    peak_equity: float
+    source: str = "local_account_stub"
+
+    def snapshot(self) -> Dict[str, float]:
+        if self.equity <= 0 or self.peak_equity <= 0:
+            raise ValueError("local equity feed requires positive equity/peak")
+        return {
+            "equity": float(self.equity),
+            "peak_equity": float(max(self.peak_equity, self.equity)),
+        }
+
+
+@dataclass
+class OrthogonalHook:
+    """B4: survivability / HHSO hooks — may adjust weights/horizon, NEVER day-rate."""
+
+    name: str
+    kind: str  # survivability_reweight | hhso_horizon | other
+    applied: bool = False
+    day_rate_touched: bool = False
+    detail: str = ""
+
+
+@dataclass
+class DryRunWireConfig:
+    ptisrc_mirror_enabled: bool = True  # B3: only if sleeve stack still claimable
+    ptisrc_still_claimable: bool = True
+    mqh_mirror_path: str = (
+        "ea/portfolio_skeleton/Include/A6PortSkel/Brain/TradingBrainTick.mqh"
+    )
+    profile: RiskScaleProfile = field(default_factory=lambda: PROD_PROFILE)
+    enable: bool = False
+    allow_send: bool = False
+
+
+@dataclass
+class DryRunWireResult:
+    steps: Dict[str, Dict[str, Any]]
+    tick: Dict[str, Any]
+    ENABLE: bool = False
+    AllowSend: bool = False
+    order_send: bool = False
+    fake_24_cell: bool = False
+    status: str = "BRAINTICK_DRYRUN_WIRE_OK"
+
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
+
+def _b1_bind_feed(feed: EquityFeed) -> Dict[str, Any]:
+    snap = feed.snapshot()
+    return {
+        "step": WireStep.B1_EQUITY_FEED.value,
+        "ok": True,
+        "feed_type": type(feed).__name__,
+        "equity": snap["equity"],
+        "peak_equity": snap["peak_equity"],
+        "dry_run": True,
+        "note": "Paper or local equity snapshot; no OrderSend",
+    }
+
+
+def _b2_mqh_mirror(cfg: DryRunWireConfig) -> Dict[str, Any]:
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    path = root / cfg.mqh_mirror_path
+    exists = path.is_file()
+    return {
+        "step": WireStep.B2_MQH_MIRROR.value,
+        "ok": exists,
+        "mqh_path": cfg.mqh_mirror_path,
+        "exists": exists,
+        "order_send_forbidden": True,
+        "mirror_only": True,
+        "note": "TradingBrainTick.mqh DryRun mirror; never OrderSend",
+    }
+
+
+def _b3_ptisrc_mirror_gate(cfg: DryRunWireConfig) -> Dict[str, Any]:
+    allow = bool(cfg.ptisrc_mirror_enabled and cfg.ptisrc_still_claimable)
+    return {
+        "step": WireStep.B3_PTISRC_MIRROR.value,
+        "ok": True,
+        "mirror_emit": allow,
+        "ptisrc_still_claimable": cfg.ptisrc_still_claimable,
+        "claimable_rate": PTISRC_CLAIMABLE_DAILY_RATE if allow else None,
+        "product_sealed_untouched": True,
+        "product_sealed_rate": W33_SEALED_DAILY_RATE,
+        "no_sum_w33_plus_ptisrc": True,
+        "note": "Mirror kpi only; never overwrite W33 sealed product kpi",
+    }
+
+
+def _b4_orthogonal_hooks(
+    hooks: Optional[List[OrthogonalHook]] = None,
+) -> Dict[str, Any]:
+    hooks = hooks or [
+        OrthogonalHook(
+            name="survivability_reweight",
+            kind="survivability_reweight",
+            applied=False,
+            detail="sleeve weights; ≠ day-rate",
+        ),
+        OrthogonalHook(
+            name="hhso_horizon",
+            kind="hhso_horizon",
+            applied=False,
+            detail="holding-horizon stack-opt; ≠ day-rate; ≠ HCW entry reopen",
+        ),
+    ]
+    if any(h.day_rate_touched for h in hooks):
+        raise RuntimeError("B4 hooks must not touch day-rate")
+    return {
+        "step": WireStep.B4_ORTHOGONAL_HOOKS.value,
+        "ok": True,
+        "hooks": [asdict(h) for h in hooks],
+        "day_rate_injected": False,
+        "note": "Hooks reserved; not folded into tick sealed rate",
+    }
+
+
+def _b5_enable_latch(cfg: DryRunWireConfig) -> Dict[str, Any]:
+    if cfg.enable or cfg.allow_send:
+        raise ValueError("B5 refuses enable/allow_send=true")
+    return {
+        "step": WireStep.B5_ENABLE_LATCH.value,
+        "ok": True,
+        "ENABLE": False,
+        "AllowSend": False,
+        "order_send": False,
+        "latched_by_tick": True,
+        "note": "ENABLE never opened by BrainTick wire",
+    }
+
+
+def run_dryrun_wire(
+    feed: EquityFeed,
+    cfg: Optional[DryRunWireConfig] = None,
+    hooks: Optional[List[OrthogonalHook]] = None,
+) -> DryRunWireResult:
+    """Execute B1→B5 once against an equity feed. Always DryRun."""
+    cfg = cfg or DryRunWireConfig()
+    if cfg.enable or cfg.allow_send:
+        raise ValueError("dryrun wire refuses enable/allow_send=true")
+
+    freeze = load_freeze()
+    core_ok, core_errors = validate_freeze(freeze)
+    if not core_ok:
+        raise RuntimeError(f"freeze failed: {core_errors}")
+
+    b1 = _b1_bind_feed(feed)
+    b2 = _b2_mqh_mirror(cfg)
+    b3 = _b3_ptisrc_mirror_gate(cfg)
+    b4 = _b4_orthogonal_hooks(hooks)
+    b5 = _b5_enable_latch(cfg)
+
+    snap = feed.snapshot()
+    tick = build_brain_tick(
+        snap["equity"],
+        peak_equity=snap["peak_equity"],
+        profile=cfg.profile,
+        freeze_doc=freeze,
+    )
+    tick_d = tick.to_dict()
+    if b3["mirror_emit"]:
+        tick_d = enrich_tick_dual_kpi(
+            tick_d,
+            snap["equity"],
+            seed_path="dryrun_wire",
+            compound_track="w33",
+        )
+    else:
+        # Still force red lines on tick
+        tick_d["ENABLE"] = False
+        tick_d["AllowSend"] = False
+        tick_d["success_claim"] = False
+        tick_d["success_claim_capital_scale"] = False
+        kpi = dict(tick_d.get("kpi") or {})
+        kpi["ptisrc_mirror_suppressed"] = True
+        kpi["product_sealed_daily_rate"] = W33_SEALED_DAILY_RATE
+        tick_d["kpi"] = kpi
+
+    tick_d["exec"] = {
+        **dict(tick_d.get("exec") or {}),
+        "dry_run": True,
+        "allow_send": False,
+        "order_send": False,
+        "wire": "B1-B5",
+    }
+
+    if not b2["ok"]:
+        status = "BRAINTICK_DRYRUN_WIRE_MQH_MISSING"
+    else:
+        status = "BRAINTICK_DRYRUN_WIRE_OK"
+
+    return DryRunWireResult(
+        steps={
+            "B1": b1,
+            "B2": b2,
+            "B3": b3,
+            "B4": b4,
+            "B5": b5,
+        },
+        tick=tick_d,
+        ENABLE=False,
+        AllowSend=False,
+        order_send=False,
+        fake_24_cell=False,
+        status=status,
+    )
+
+
+def build_dryrun_wire_pack() -> Dict[str, Any]:
+    """Cloud pack: paper-feed wire + local-stub contract + landing checklist."""
+    # Drive a short paper loop to get a realistic equity/peak
+    paper = run_paper_tick_loop(
+        PaperLoopConfig(
+            seed_path="w33_10k",
+            compound_track="w33",
+            max_days=63,
+            sample_every=63,
+        )
+    )
+    final = paper["final"]
+    feed = PaperEquityFeed(equity=final["equity"], peak_equity=final["equity"])
+    wired = run_dryrun_wire(feed)
+
+    # Claimable off → B3 suppresses mirror
+    suppressed = run_dryrun_wire(
+        feed,
+        DryRunWireConfig(ptisrc_still_claimable=False),
+    )
+
+    # Local stub shape (no real account — scaffold only)
+    local_stub = LocalAccountEquityFeed(
+        equity=10_000.0, peak_equity=10_000.0, source="scaffold_stub"
+    )
+    local_wired = run_dryrun_wire(local_stub)
+
+    landing = [
+        {
+            "step": "B1",
+            "when_bars": "Replace PaperEquityFeed with LocalAccountEquityFeed(AccountInfo equity)",
+        },
+        {
+            "step": "B2",
+            "when_bars": "Log A6BrainTickToJson each day; MQH never OrderSend",
+        },
+        {
+            "step": "B3",
+            "when_bars": "Emit PTISRC mirror only if sleeve stack still claimable",
+        },
+        {
+            "step": "B4",
+            "when_bars": "Optionally call survivability/HHSO hooks; forbid day-rate write",
+        },
+        {
+            "step": "B5",
+            "when_bars": "Assert ENABLE=false / AllowSend=false every tick before any exec path",
+        },
+    ]
+
+    return {
+        "kind": "braintick_b1b5_dryrun_wire_pack",
+        "status": "BRAINTICK_DRYRUN_WIRE_SCAFFOLD_COMPLETE",
+        "ENABLE": False,
+        "AllowSend": False,
+        "fake_24_cell": False,
+        "gate_relaxed": False,
+        "fake_leverage_used": False,
+        "success_claim": False,
+        "success_claim_capital_scale": False,
+        "expectation_not_guarantee": True,
+        "claimable_holds_ptisrc": CLAIMABLE_PTISRC,
+        "product_w33_daily": W33_SEALED_DAILY_RATE,
+        "aligned_paper_loop": "docs/braintick-paper-loop-contract-2026-12-11.md",
+        "wire_paper_feed": wired.to_dict(),
+        "wire_ptisrc_suppressed": {
+            "status": suppressed.status,
+            "B3": suppressed.steps["B3"],
+            "kpi_flags": {
+                "ptisrc_mirror_suppressed": suppressed.tick["kpi"].get(
+                    "ptisrc_mirror_suppressed"
+                ),
+                "has_claimable_ptisrc_daily_rate": "claimable_ptisrc_daily_rate"
+                in suppressed.tick["kpi"],
+            },
+        },
+        "wire_local_stub": local_wired.to_dict(),
+        "landing_when_bars": landing,
+        "mqh": {
+            "path": "ea/portfolio_skeleton/Include/A6PortSkel/Brain/TradingBrainTick.mqh",
+            "wire_header": "ea/portfolio_skeleton/Include/A6PortSkel/Brain/BrainTickDryRunWire.mqh",
+        },
+        "docs": [
+            "docs/braintick-b1b5-dryrun-wire-2026-12-11.md",
+            "docs/braintick-paper-loop-contract-2026-12-11.md",
+        ],
+    }
+
+
+def assert_dryrun_wire_contract() -> None:
+    pack = build_dryrun_wire_pack()
+    if pack["status"] != "BRAINTICK_DRYRUN_WIRE_SCAFFOLD_COMPLETE":
+        raise RuntimeError("status")
+    if pack["ENABLE"] or pack["AllowSend"] or pack["fake_24_cell"]:
+        raise RuntimeError("red line")
+    w = pack["wire_paper_feed"]
+    if w["tick"]["ENABLE"] or w["tick"]["AllowSend"]:
+        raise RuntimeError("tick enable leak")
+    if not w["steps"]["B2"]["ok"]:
+        raise RuntimeError("MQH mirror missing")
+    if not w["steps"]["B5"]["ok"]:
+        raise RuntimeError("B5 latch")
+    if pack["wire_ptisrc_suppressed"]["kpi_flags"]["has_claimable_ptisrc_daily_rate"]:
+        raise RuntimeError("suppressed path must not emit claimable rate key")
+    # B4 day-rate touch must raise
+    try:
+        run_dryrun_wire(
+            PaperEquityFeed(10_000.0, 10_000.0),
+            hooks=[
+                OrthogonalHook(
+                    name="bad",
+                    kind="other",
+                    day_rate_touched=True,
+                )
+            ],
+        )
+        raise RuntimeError("B4 must reject day_rate_touched")
+    except RuntimeError as e:
+        if "day-rate" not in str(e):
+            raise
+
+
+__all__ = [
+    "DryRunWireConfig",
+    "DryRunWireResult",
+    "LocalAccountEquityFeed",
+    "OrthogonalHook",
+    "PaperEquityFeed",
+    "WireStep",
+    "assert_dryrun_wire_contract",
+    "build_dryrun_wire_pack",
+    "run_dryrun_wire",
+]

@@ -98,6 +98,8 @@ Run：`PYTHONPATH=lib python3 lib/a6research/scripts/run_braintick_paper_loop_v1
 | **B4** | survivability／HHSO 正交掛接——唔塞入 tick 日率 |
 | **B5** | 親簽前 AllowSend=false；ENABLE 唔由 tick 打開 |
 
+接線 scaffold（可雲端紙跑／本機換 feed）：`docs/braintick-b1b5-dryrun-wire-2026-12-11.md`
+
 ---
 
 ## 5）三句
