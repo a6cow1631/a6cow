@@ -1,0 +1,16 @@
+{
+  "kind": "portfolio_risk_budget_allocator_htf_HANDOFF",
+  "family": "portfolio-risk-budget-allocator-htf",
+  "code": "PRBA",
+  "status": "PRBA_SEALED_NO_LIFT",
+  "n_pass": 24,
+  "n_fail": 0,
+  "best_day_rate": 0.0015826882,
+  "claimable_upgrade": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "claimable_out": 0.0027822595329573497,
+  "ENABLE": false,
+  "next_family": "cockroach-equity-band-transition-s0-s1-htf",
+  "distance_zh": "族 portfolio-risk-budget-allocator-htf：過閘 24／24；日率≈0.1583%/日 ≪ claimable ≈0.2782%/日；唔升級。ENABLE=false。※ 下一＝`cockroach-equity-band-transition-s0-s1-htf`。",
+  "ts_hk": "2026-12-11 23:46:19"
+}

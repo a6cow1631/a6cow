@@ -1,0 +1,67 @@
+{
+  "kind": "portfolio_risk_budget_allocator_htf_CELL",
+  "cell_id": "PRBA-Default-ProductMix-PtisrcSolo",
+  "family": "portfolio-risk-budget-allocator-htf",
+  "code": "PRBA",
+  "params": {
+    "cap_profile": "Default",
+    "ask_scheme": "ProductMix",
+    "sleeve_universe": "PtisrcSolo",
+    "max_sleeve_share": 0.5,
+    "min_sleeve_share": 0.1,
+    "forbid_day_rate_sum": true,
+    "forbid_scale_as_day_rate": true,
+    "forbid_day_rate_mint": true
+  },
+  "asks": [
+    {
+      "sleeve_id": "ptisrc_fade",
+      "kind": "claimable",
+      "asked_share": 1.0
+    }
+  ],
+  "alloc": {
+    "shares": {
+      "ptisrc_fade": 1.0
+    },
+    "money": {
+      "ptisrc_fade": 300.0
+    },
+    "sum_shares": 1.0,
+    "capped": [
+      {
+        "sleeve_id": "ptisrc_fade",
+        "from": 1.0,
+        "to": 0.5
+      }
+    ],
+    "floored": [],
+    "day_rate_minted": false,
+    "stacked_day_rate_claim": false
+  },
+  "replay": {
+    "n_days": 160,
+    "mean_r": 0.15826882,
+    "day_rate_proxy": 0.0015826882,
+    "final_equity": 12600.2024,
+    "max_mdd": 0.099888,
+    "alive": true
+  },
+  "gate": {
+    "pass": true,
+    "fail_reasons": []
+  },
+  "verdict": "PASS",
+  "claimable_upgrade_candidate": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "ENABLE": false,
+  "AllowSend": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "day_rate_minted": false,
+  "day_rates_summed": false,
+  "stacked_day_rate_claim": false,
+  "max_sleeve_share": 1.0,
+  "profile_max_sleeve_share": 0.5,
+  "ts_hk": "2026-12-11 23:46:19"
+}
