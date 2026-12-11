@@ -1,4 +1,4 @@
-"""CLI: PTIS×CTC feature interaction (PXC). Frozen until CTCRC screens."""
+"""CLI: PTIS×CTC feature interaction (PXC) sealed 24-cell true screen."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -10,5 +10,5 @@ from a6research.feature_interaction_ptis_x_ctc_htf_v1 import main
 
 if __name__ == "__main__":
     summary = main()
-    hit = bool((summary or {}).get("success_claim_3y_100x"))
+    hit = bool((summary or {}).get("claimable_upgraded"))
     raise SystemExit(0 if hit else 1)
