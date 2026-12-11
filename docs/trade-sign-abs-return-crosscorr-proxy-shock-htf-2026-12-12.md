@@ -1,23 +1,26 @@
-# trade-sign-abs-return-crosscorr-proxy-shock-htf — Track2 Q2CT（非指標・交易符號×絕對回報互相關）
+# trade-sign-abs-return-crosscorr-proxy-shock-htf — Track2 Q2CT
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2ct-trade-sign-abs-return-crosscorr-proxy-shock-htf-a730`（stack on Q2CS／#730）  
+整理時間：2026-12-12 05:51（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2ct-trade-sign-abs-return-crosscorr-proxy-shock-htf-a730` · PR #734  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #730 TSRC：ZERO_FAMILY_EXHAUSTED 0／24
 
-- #730 TSRC：**ZERO_FAMILY_EXHAUSTED 0／24**；claimable flat
-- **禁**：≠TSRC／SVRC 同構；MEANREV_STAT；HIGHER_MOMENT_JUMP；BAR_PATTERN
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **3／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_TSARCHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.1462%/日（唔准入；`XAUUSD-TSARCHTF-H1-TsarcBoth`） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制（≠TSRC／SVRC）
+## 結論
+預篩命中後全族耗盡 0／24；≠TSRC／SVRC；唔假槓桿；唔放寬閘。  
+下一：`unsigned-volume-return-crosscorr-proxy-shock-htf`。
 
-- lag-1 中心化互相關：`ρ = mean((σ−μ_σ)(|r_lag|−μ_|r|)) / √(var_σ·var_|r|)`；σ=sign(s)；demean → TsarcFail／Clear／Both
-- ≠ TSRC（σ×r_lag）；≠ SVRC（s×r_lag）；≠ TSA；≠ return-AC alone；≠ classic TsarcFade／With／Both
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過（含 vs TSRC／SVRC path divergence）；**待本機預篩密封**。下一＝`unsigned-volume-return-crosscorr-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_trade_sign_abs_return_crosscorr_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_tsarc_seal_run.log`
