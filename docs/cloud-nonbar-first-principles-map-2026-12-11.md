@@ -51,12 +51,29 @@
 
 ## 3）屏後第一性原理下一層（鎖名；未開格）
 
-| 優先 | 族／工包 | 點解唔同構 | 要 bar？ |
-|---:|---|---|---|
-| 1 | `multi-lag-ptis-return-crosscorr-htf` | ≠ lag-1 PTISRC；測 lag≥2／衰減 | 要 |
-| 2 | `pass-below-sleeve-reweight-survivability-htf` | 打唔死小強：回撤條件權重／復原；≠ 新 σ | 要 |
-| 3 | `feature-interaction-ptis-x-ctc-htf` | 雙特徵交互；僅 CTC 真屏後 | 要 |
-| 4 | `holding-horizon-cost-wall-stack-opt` | 持倉期／成本牆疊優；≠ 重開 holding-cost-wall 微變；**scaffold 已上（HHSO；BLOCKED）** | 要 |
+### 3.1 L1（OHLC 回報互相關隊列之後；多數已 scaffold）
+
+| 優先 | 族／工包 | 點解唔同構 | 要 bar？ | 雲端狀態 |
+|---:|---|---|---|---|
+| 1 | `multi-lag-ptis-return-crosscorr-htf` | ≠ lag-1 PTISRC；測 lag≥2／衰減 | 要 | geom OK；`BLOCKED_SELF_HOSTED` |
+| 2 | `pass-below-sleeve-reweight-survivability-htf` | 打唔死小強：回撤條件權重／復原；≠ 新 σ | 真屏要；煙測可用 trades | trades smoke OK |
+| 3 | `feature-interaction-ptis-x-ctc-htf` | 雙特徵交互；僅 CTC 真屏後 | 要 | `FROZEN_AWAIT_CTCRC` |
+| 4 | `holding-horizon-cost-wall-stack-opt` | 持倉期／成本牆疊優；≠ 重開 HCW 入場 | 要 | scaffold；`BLOCKED_SELF_HOSTED` |
+
+### 3.2 L2（L1 之後；AC-440 鎖名＋scaffold）
+
+| 優先 | 族／工包 | 點解唔同構 | 要 bar？ | 雲端狀態 |
+|---:|---|---|---|---|
+| 5 | `orthogonal-sleeve-stack-optimizer-htf`（OSSO） | 袖組合權重／corr 閘；≠ 新 σ | 多 passer 要 | scaffold＋單元測 |
+| 6 | `drawdown-path-survivability-htf`（DPS） | 沉水時間×深度；≠ 峰值 MDD only | 24 情景要 | trades smoke OK |
+| 7 | `edge-half-life-monitor-htf`（EHL） | 邊衰減診斷；唔 mint 日率 | 後置 | **鎖名 only** |
+
+### 3.3 本輪 SKIP（唔開格）
+
+| 族 | ≅ | 原因 |
+|---|---|---|
+| `ptis-lag1-signed-return-crosscorr-rename` | PTISRC | lag=1／正仿射 |
+| `ptis-lag1-abs-return-crosscorr-rename` | PTISARC | lag=1 ×\|r\|／正仿射 |
 
 **禁：** 重開 preferences 內所有 `*_PAUSE`；禁假槓桿抬日％；禁把 SKIP 當 0／24。
 
@@ -67,10 +84,12 @@
 | 產物 | 路徑 |
 |---|---|
 | 本地圖 | `docs/cloud-nonbar-first-principles-map-2026-12-11.md` |
+| 下一機制雲端推進（AC-440） | `docs/next-mechanism-cloud-push-2026-12-11.md` |
 | 細本 ERS 紙推 | `docs/equity-risk-scale-small-capital-paper-2026-12-11.md` |
 | LFS 預製包清單 | `docs/sealed-bar-lfs-pack-checklist-2026-12-11.md` |
+| 返機＋autostart | `docs/local-return-to-run-autostart-2026-12-11.md` |
 | 交易大腦 S0→S5 中樞對齊 | `docs/trading-brain-minimal-hub-s0-s5-2026-12-11.md` |
-| Evidence | `research/evidence/cloud_nonbar_map_pack_2026_12_11/` |
+| Evidence | `research/evidence/cloud_nonbar_map_pack_2026_12_11/`／`next_mechanism_cloud_pack_2026_12_11/` |
 
 ---
 
