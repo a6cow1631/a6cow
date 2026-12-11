@@ -61,6 +61,6 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - handoff sha256：`406016e0c9c0a5c8e614dceb9e82965f01633dc9ba4338fb66b6d18cc2de3722`
 - `lib/a6research/meilijson_return_crosscorr_htf_v1.py`／`meilijson_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/meilijson-return-crosscorr-htf-ba4d`
-- PR：（開 PR 後回填；stack on #332）
+- PR：https://github.com/a6cow1631/a6cow/pull/333（stack on #332）
 - 手交 ts_hk：`2026-12-11 08:23:58`
 - PAUSE：`MEILIJSON_RETURN_CROSSCORR_PAUSE`
