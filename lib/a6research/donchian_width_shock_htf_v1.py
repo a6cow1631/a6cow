@@ -461,7 +461,7 @@ def run_book(
             "ENABLE": False,
             "AllowSend": False,
             "oil_mass": 0.0,
-            "wave": "THICK_EDGE_TRUE_STRENGTH_INDEX_SHOCK_HTF",
+            "wave": "THICK_EDGE_DONCHIAN_WIDTH_SHOCK_HTF",
             "independent_of_w33_failfade": True,
             "not_calendar": True,
             "not_session_range": True,
@@ -690,7 +690,7 @@ def main() -> Dict[str, Any]:
     books = build_books(universe["valid_symbols"])
 
     scope = {
-        "seal": "THICK_EDGE_TRUE_STRENGTH_INDEX_SHOCK_HTF",
+        "seal": "THICK_EDGE_DONCHIAN_WIDTH_SHOCK_HTF",
         "title": "thick-edge candidate: cross-sectional vol-std rank shock HTF",
         "family": FAMILY,
         "symbols_candidate": list(SYMBOLS_CANDIDATE),
@@ -861,7 +861,7 @@ def main() -> Dict[str, Any]:
         for i, book in enumerate(batch):
             hid = f"H-DONHTF-{book['cell_id']}-20261212"
             w19.ACTIVE_CANDIDATES[hid] = {
-                "role": "THICK_EDGE_TRUE_STRENGTH_INDEX_SHOCK_HTF",
+                "role": "THICK_EDGE_DONCHIAN_WIDTH_SHOCK_HTF",
                 "symbol_key": book["symbol"],
                 "family": book["family"],
                 "counts_for_stop_line": True,
