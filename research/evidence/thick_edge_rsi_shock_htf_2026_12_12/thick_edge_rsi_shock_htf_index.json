@@ -1,0 +1,47 @@
+{
+  "family": "rsi-shock-htf",
+  "status": "THICK_EDGE_RSIHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-RSIHTF-H1-RsiFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_rsi_shock_htf_2026_12_12\\lines\\EURUSD-RSIHTF-H1-RsiFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-RSIHTF-H1-RsiClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_rsi_shock_htf_2026_12_12\\lines\\EURUSD-RSIHTF-H1-RsiClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-RSIHTF-H1-RsiBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_rsi_shock_htf_2026_12_12\\lines\\EURUSD-RSIHTF-H1-RsiBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-RSIHTF-H1-RsiFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_rsi_shock_htf_2026_12_12\\lines\\XAUUSD-RSIHTF-H1-RsiFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-RSIHTF-H1-RsiClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_rsi_shock_htf_2026_12_12\\lines\\XAUUSD-RSIHTF-H1-RsiClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-RSIHTF-H1-RsiBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_rsi_shock_htf_2026_12_12\\lines\\XAUUSD-RSIHTF-H1-RsiBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_rsi_shock_htf_2026_12_12\\thick_edge_rsi_shock_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_rsi_shock_htf_2026_12_12\\thick_edge_rsi_shock_htf_scope.json"
+}
