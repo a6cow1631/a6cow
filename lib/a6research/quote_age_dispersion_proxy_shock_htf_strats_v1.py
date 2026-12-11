@@ -5,10 +5,10 @@ Post-catalog NON-INDICATOR tip (dispersion of current quote age).
 Pre-staged while #868 QFI seals. Banned: ≠ QRI; ≠ QLS; ≠ QUC.
 
 Distinct:
-  - != QRI #582 revision-gated |r| intensity
+  - != QRI #868 mean mid-update refresh intensity
   - != QLS #865 up/down quote-lifetime log-skew
   - != QUC #862 adjacent mid-update clustering
-  - != QFI #868 mean refresh rate; ≠ QLT mean lifetime; ≠ SPP
+  - != QLT mean lifetime; ≠ SPP
 
 Mechanism — quote age dispersion:
   - mid=(H+L)/2; age=bars since last |Δmid|>ε update (0 on update bar)
@@ -3161,7 +3161,7 @@ def fade_confirm_side(direction: int) -> int:
 
 
 def assert_quote_age_dispersion_proxy_shock_htf_geometry() -> None:
-    """Qad Clear/Fail; != QRI; != QLS; != QUC."""
+    """Qad Clear/Fail; != QRI/#868; != QLS; != QUC."""
     n = 400
     bars = np.zeros(
         n,
@@ -3220,14 +3220,14 @@ def assert_quote_age_dispersion_proxy_shock_htf_geometry() -> None:
         raise RuntimeError("qad_z must produce finite values")
     if float(np.nanstd(qad_z[np.isfinite(qad_z)])) < 1e-9:
         raise RuntimeError("qad_z must vary")
-    qri = quote_revision_intensity_series(bars, win=QAD_WIN)
+    qri = quote_refresh_intensity_series(bars, win=QAD_WIN)  # #868 QRI/QFI refresh
     mask_r = np.isfinite(Aser) & np.isfinite(qri) & (np.arange(n) >= warm)
     if int(np.count_nonzero(mask_r)) < 20:
-        raise RuntimeError("need overlapping QAD vs QRI samples")
+        raise RuntimeError("need overlapping QAD vs QRI/#868 samples")
     if float(np.max(np.abs(Aser[mask_r] - qri[mask_r]))) < 1e-9:
-        raise RuntimeError("QAD path must not be identical to QRI")
+        raise RuntimeError("QAD path must not be identical to QRI/#868")
     if float(np.mean(np.abs(Aser[mask_r] - qri[mask_r]))) < 1e-3:
-        raise RuntimeError("QAD must diverge from QRI by >=1e-3 on synthetic")
+        raise RuntimeError("QAD must diverge from QRI/#868 by >=1e-3 on synthetic")
     qls = quote_lifetime_skew_series(bars, win=QAD_WIN)
     mask_l = np.isfinite(Aser) & np.isfinite(qls) & (np.arange(n) >= warm)
     if float(np.mean(np.abs(Aser[mask_l] - qls[mask_l]))) < 1e-3:

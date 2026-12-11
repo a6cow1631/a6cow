@@ -3,10 +3,10 @@ RESEARCH_ONLY — Track2 thick-edge: quote-age-dispersion-proxy-shock-htf
 
 Q2EJ tip — quote-age dispersion std(age) (≠ QRI/QLS/QUC).
 Mechanism: D=std(age),24; demean → QadFail/Clear/Both.
-!= #582 QRI; != #865 QLS; != #862 QUC.
+!= #868 QRI (refresh intensity); != #865 QLS; != #862 QUC.
 ENABLE=false; claimable holds ~0.2782%/day.
 Next: quote-staleness-skew-proxy-shock-htf
-Upstream #868 QFI (pending seal).
+Upstream #868 QRI/QFI (sealed PRESCREEN_FAIL).
 """
 from __future__ import annotations
 
@@ -732,7 +732,7 @@ def main() -> Dict[str, Any]:
             f"arm |qad_z|≥Z_HI={Z_HI} ∧ qad_level≥QAD_FLOOR={QAD_FLOOR} ×QadMin; "
             "dir=sign(qad_z); "
             "QadClear=|qad_z| extends >=EXT_Z; QadFail=|qad_z|<=Z_FAIL collapse fade; QadBoth Clear first; "
-            "≠ QRI #582; ≠ QLS #865; ≠ QUC #862; ≠ QFI; ≠ QLT; ≠ HSR; ≠ CTT; ≠ OPENING_GAP; ≠ RACB; ≠ MEANREV_STAT; ≠ BAR_PATTERN; ≠ classic QadFade/With/Both; "
+            "≠ QRI #868; ≠ QLS #865; ≠ QUC #862; ≠ QLT; ≠ HSR; ≠ CTT; ≠ OPENING_GAP; ≠ RACB; ≠ MEANREV_STAT; ≠ BAR_PATTERN; ≠ classic QadFade/With/Both; "
             "≠ Kyle; ≠ Amihud; ≠ OFI; ≠ GH; ≠ MRR; ≠ HS; ≠ SFL; ≠ QSP; ≠ MQD; ≠ QRI; ≠ QLT; ≠ ESP; ≠ QUC; ≠ LCP; ≠ BAB; ≠ MOM; ≠ SPP; ≠ DRP; ≠ PID; ≠ RSP; ≠ LDU; ≠ TAI; ≠ TSD; ≠ CTT; ≠ ECP; ≠ MKO; ≠ LAR; ≠ ASP; ≠ PRK; ≠ IAS; ≠ FTX; ≠ IPP; ≠ SFP; ≠ HHR; ≠ SESSION_RANGE; ≠ MEANREV_STAT; ≠ cross-breadth; ≠ HistVol; ≠ ATR-pct; ≠ catalog; ≠ HCW-reopen; ≠ RACB; ≠ ChaikinVol; ≠ Parkinson≅QLTSRC SKIP; ≠ Bollinger; ≠ Donchian; ≠ Keltner; ≠ CHOP; ≠ Mass; ≠ Ulcer; "
             "≠ idio r−EW; ≠ cross-dispersion |gap|; ≠ cross-corr Pearson-break; ≠ cross-vol abs-vol residual; ≠ cross-beta return-residual; "
             "≠ risk-on-off high-corr |idx_z|; "
