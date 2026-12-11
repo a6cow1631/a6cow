@@ -1,0 +1,152 @@
+{
+  "family": "drawdown-path-survivability-htf",
+  "status": "THICK_EDGE_DPSHTF_PASS_PATH_NO_CLAIMABLE_LIFT",
+  "n_pass": 22,
+  "n_scanned": 24,
+  "cells": [
+    {
+      "cell_id": "DPS-MaxMddCap-HistPath-PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-HistPath-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-HistPath-PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-HistPath-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock20-PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock20-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock20-PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock20-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock30-PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock30-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock30-PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock30-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock40-PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock40-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock40-PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock40-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-HistPath-PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-HistPath-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-HistPath-PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-HistPath-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock20-PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock20-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock20-PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock20-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock30-PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock30-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock30-PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock30-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock40-PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock40-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock40-PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock40-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-HistPath-PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-HistPath-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-HistPath-PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-HistPath-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock20-PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock20-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock20-PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock20-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock30-PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock30-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock30-PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock30-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock40-PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock40-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock40-PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock40-PtisrcPlusHhsoBase_evidence.json"
+    }
+  ]
+}

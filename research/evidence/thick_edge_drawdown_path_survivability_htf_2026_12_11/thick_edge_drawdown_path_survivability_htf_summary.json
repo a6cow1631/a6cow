@@ -1,0 +1,1378 @@
+{
+  "kind": "drawdown_path_survivability_htf",
+  "status": "THICK_EDGE_DPSHTF_PASS_PATH_NO_CLAIMABLE_LIFT",
+  "family": "drawdown-path-survivability-htf",
+  "code": "DPS",
+  "screen_ran": true,
+  "scaffold_unwired": false,
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "sleeve_is_stable_pass": true,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "AllowSend": false,
+  "no_fake_leverage": true,
+  "day_rate_minted": false,
+  "n_pass": 22,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "primary_oos_day_rate": 0.0015826882337699705,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "claimable_upgraded": false,
+  "claimable_after": 0.0027822595329573497,
+  "target_0p61": 0.00611008583999495,
+  "gap_x": 2.2,
+  "passers": [
+    {
+      "cell_id": "DPS-MaxMddCap-HistPath-PtisrcOnly",
+      "metric_focus": "MaxMddCap",
+      "dd_scenario": "HistPath",
+      "sleeve_subset": "PtisrcOnly",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.099888,
+        "time_under_water_days": 137,
+        "longest_tuw_days": 28,
+        "deep_mdd_days": 0,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 16,
+        "median_recovery_days": 4,
+        "final_equity": 12600.2024,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-HistPath-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-HistPath-PtisrcPlusHhsoBase",
+      "metric_focus": "MaxMddCap",
+      "dd_scenario": "HistPath",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.099888,
+        "time_under_water_days": 137,
+        "longest_tuw_days": 28,
+        "deep_mdd_days": 0,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 16,
+        "median_recovery_days": 4,
+        "final_equity": 12600.2024,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-HistPath-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock20-PtisrcOnly",
+      "metric_focus": "MaxMddCap",
+      "dd_scenario": "Shock20",
+      "sleeve_subset": "PtisrcOnly",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.245629,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 29,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 10102.8511,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock20-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock20-PtisrcPlusHhsoBase",
+      "metric_focus": "MaxMddCap",
+      "dd_scenario": "Shock20",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.245629,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 29,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 10102.8511,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock20-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock30-PtisrcOnly",
+      "metric_focus": "MaxMddCap",
+      "dd_scenario": "Shock30",
+      "sleeve_subset": "PtisrcOnly",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.337136,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 34,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 8713.795,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock30-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock30-PtisrcPlusHhsoBase",
+      "metric_focus": "MaxMddCap",
+      "dd_scenario": "Shock30",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.337136,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 34,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 8713.795,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock30-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-HistPath-PtisrcOnly",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "HistPath",
+      "sleeve_subset": "PtisrcOnly",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.099888,
+        "time_under_water_days": 137,
+        "longest_tuw_days": 28,
+        "deep_mdd_days": 0,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 16,
+        "median_recovery_days": 4,
+        "final_equity": 12600.2024,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-HistPath-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-HistPath-PtisrcPlusHhsoBase",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "HistPath",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.099888,
+        "time_under_water_days": 137,
+        "longest_tuw_days": 28,
+        "deep_mdd_days": 0,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 16,
+        "median_recovery_days": 4,
+        "final_equity": 12600.2024,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-HistPath-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock20-PtisrcOnly",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "Shock20",
+      "sleeve_subset": "PtisrcOnly",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.245629,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 29,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 10102.8511,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock20-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock20-PtisrcPlusHhsoBase",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "Shock20",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.245629,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 29,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 10102.8511,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock20-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock30-PtisrcOnly",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "Shock30",
+      "sleeve_subset": "PtisrcOnly",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.337136,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 34,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 8713.795,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock30-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock30-PtisrcPlusHhsoBase",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "Shock30",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.337136,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 34,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 8713.795,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock30-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock40-PtisrcOnly",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "Shock40",
+      "sleeve_subset": "PtisrcOnly",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.407372,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 80,
+        "hard_mdd_days": 80,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 6972.8735,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock40-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock40-PtisrcPlusHhsoBase",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "Shock40",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.407372,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 80,
+        "hard_mdd_days": 80,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 6972.8735,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock40-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-HistPath-PtisrcOnly",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "HistPath",
+      "sleeve_subset": "PtisrcOnly",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.099888,
+        "time_under_water_days": 137,
+        "longest_tuw_days": 28,
+        "deep_mdd_days": 0,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 16,
+        "median_recovery_days": 4,
+        "final_equity": 12600.2024,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-HistPath-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-HistPath-PtisrcPlusHhsoBase",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "HistPath",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.099888,
+        "time_under_water_days": 137,
+        "longest_tuw_days": 28,
+        "deep_mdd_days": 0,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 16,
+        "median_recovery_days": 4,
+        "final_equity": 12600.2024,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-HistPath-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock20-PtisrcOnly",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "Shock20",
+      "sleeve_subset": "PtisrcOnly",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.245629,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 29,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 10102.8511,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock20-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock20-PtisrcPlusHhsoBase",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "Shock20",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.245629,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 29,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 10102.8511,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock20-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock30-PtisrcOnly",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "Shock30",
+      "sleeve_subset": "PtisrcOnly",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.337136,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 34,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 8713.795,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock30-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock30-PtisrcPlusHhsoBase",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "Shock30",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.337136,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 34,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 8713.795,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock30-PtisrcPlusHhsoBase_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock40-PtisrcOnly",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "Shock40",
+      "sleeve_subset": "PtisrcOnly",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.407372,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 80,
+        "hard_mdd_days": 80,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 6972.8735,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock40-PtisrcOnly_evidence.json"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock40-PtisrcPlusHhsoBase",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "Shock40",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.407372,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 80,
+        "hard_mdd_days": 80,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 6972.8735,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock40-PtisrcPlusHhsoBase_evidence.json"
+    }
+  ],
+  "rows": [
+    {
+      "cell_id": "DPS-MaxMddCap-HistPath-PtisrcOnly",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "MaxMddCap",
+      "dd_scenario": "HistPath",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.099888,
+        "time_under_water_days": 137,
+        "longest_tuw_days": 28,
+        "deep_mdd_days": 0,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 16,
+        "median_recovery_days": 4,
+        "final_equity": 12600.2024,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": 0.0015826882337699705,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-HistPath-PtisrcOnly_evidence.json",
+      "evidence_sha256": "01fce28fdc4e899937d53b6db6ad08108e0958c643e4415bd58cae4186a25d63"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-HistPath-PtisrcPlusHhsoBase",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "MaxMddCap",
+      "dd_scenario": "HistPath",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.099888,
+        "time_under_water_days": 137,
+        "longest_tuw_days": 28,
+        "deep_mdd_days": 0,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 16,
+        "median_recovery_days": 4,
+        "final_equity": 12600.2024,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": 0.00158268823376997,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-HistPath-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "dc87195ab3e8338bec84534ad7ebdd186ae889a4347430424dabc2a3807e2ac6"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock20-PtisrcOnly",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "MaxMddCap",
+      "dd_scenario": "Shock20",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.245629,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 29,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 10102.8511,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": 0.0003326882337699703,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock20-PtisrcOnly_evidence.json",
+      "evidence_sha256": "c07969b66401c5c474e208b3fb0ae7c81af69210a84bc7a41110446495eee103"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock20-PtisrcPlusHhsoBase",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "MaxMddCap",
+      "dd_scenario": "Shock20",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.245629,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 29,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 10102.8511,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": 0.00033268823376997,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock20-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "e4acfc0afe5f3f05eda74e24d03d84df061bf72e948d8e4da9f462dcea666b76"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock30-PtisrcOnly",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "MaxMddCap",
+      "dd_scenario": "Shock30",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.337136,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 34,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 8713.795,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": -0.00039758314614310745,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock30-PtisrcOnly_evidence.json",
+      "evidence_sha256": "f42c498209b490f693101fd5e46cf599b1b969654de576ea8b66cb4052a235a6"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock30-PtisrcPlusHhsoBase",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "MaxMddCap",
+      "dd_scenario": "Shock30",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.337136,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 34,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 8713.795,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": -0.00039758314084781596,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock30-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "a7d0566a7c228f57a7e3ce0201183dffea6b20612bcb610b3eadedc4d9c9dd00"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock40-PtisrcOnly",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "MaxMddCap",
+      "dd_scenario": "Shock40",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": false,
+      "fail_reasons": [
+        "max_mdd>0.4 (0.407372)"
+      ],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.407372,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 80,
+        "hard_mdd_days": 80,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 6972.8735,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": -0.0015267308665512446,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock40-PtisrcOnly_evidence.json",
+      "evidence_sha256": "abb23a2801de754a93180eff420cc0fe7fc59bbf753589ce46352a8ab3415548"
+    },
+    {
+      "cell_id": "DPS-MaxMddCap-Shock40-PtisrcPlusHhsoBase",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "MaxMddCap",
+      "dd_scenario": "Shock40",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": false,
+      "fail_reasons": [
+        "max_mdd>0.4 (0.407372)"
+      ],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.407372,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 80,
+        "hard_mdd_days": 80,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 6972.8735,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": -0.001526730866551245,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-MaxMddCap-Shock40-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "f9f885d0cbcb9047e63a2a29582fc32907d966a1e8cd0fa208ab3f52e7428342"
+    },
+    {
+      "cell_id": "DPS-TuWCap-HistPath-PtisrcOnly",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "HistPath",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.099888,
+        "time_under_water_days": 137,
+        "longest_tuw_days": 28,
+        "deep_mdd_days": 0,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 16,
+        "median_recovery_days": 4,
+        "final_equity": 12600.2024,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": 0.0015826882337699705,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-HistPath-PtisrcOnly_evidence.json",
+      "evidence_sha256": "0f75f4739ab4eb0bbb5ef65da1775e60866da8688220af0b78632f58e80725ab"
+    },
+    {
+      "cell_id": "DPS-TuWCap-HistPath-PtisrcPlusHhsoBase",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "HistPath",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.099888,
+        "time_under_water_days": 137,
+        "longest_tuw_days": 28,
+        "deep_mdd_days": 0,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 16,
+        "median_recovery_days": 4,
+        "final_equity": 12600.2024,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": 0.00158268823376997,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-HistPath-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "2aafe18b53b2edc66c4d035b75b5bbc2a1093cde721a8a2d63e092ec75a8eda2"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock20-PtisrcOnly",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "Shock20",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.245629,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 29,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 10102.8511,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": 0.0003326882337699703,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock20-PtisrcOnly_evidence.json",
+      "evidence_sha256": "113af6592b2546f5b41888fe0903946cb07c5ecf0f711ab7a4c41564e36d1865"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock20-PtisrcPlusHhsoBase",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "Shock20",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.245629,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 29,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 10102.8511,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": 0.00033268823376997,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock20-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "aca804c8bb4636451652f365ce041a18022d7d9c2eb2412b0c4e2b84779d8af7"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock30-PtisrcOnly",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "Shock30",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.337136,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 34,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 8713.795,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": -0.00039758314614310745,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock30-PtisrcOnly_evidence.json",
+      "evidence_sha256": "9caf97a8640d853ed515ce1f1be4097ae716b3798704bd0d1f89285cdc14d80b"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock30-PtisrcPlusHhsoBase",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "Shock30",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.337136,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 34,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 8713.795,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": -0.00039758314084781596,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock30-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "ed7cb0db39af7023bf81615f5b5c46a9b8e1d05efd8ddf4652939b5878a70bcc"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock40-PtisrcOnly",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "Shock40",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.407372,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 80,
+        "hard_mdd_days": 80,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 6972.8735,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": -0.0015267308665512446,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock40-PtisrcOnly_evidence.json",
+      "evidence_sha256": "2307ad34d86a4fad7254e6483bfd763885ed907a6b04f14c74fc0f51133e9f4e"
+    },
+    {
+      "cell_id": "DPS-TuWCap-Shock40-PtisrcPlusHhsoBase",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "TuWCap",
+      "dd_scenario": "Shock40",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.407372,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 80,
+        "hard_mdd_days": 80,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 6972.8735,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": -0.001526730866551245,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-TuWCap-Shock40-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "fb616c44bf13b7852341af8ae70d46fe47d1d3f217f2a9c355ecc8db56a2eead"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-HistPath-PtisrcOnly",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "HistPath",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.099888,
+        "time_under_water_days": 137,
+        "longest_tuw_days": 28,
+        "deep_mdd_days": 0,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 16,
+        "median_recovery_days": 4,
+        "final_equity": 12600.2024,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": 0.0015826882337699705,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-HistPath-PtisrcOnly_evidence.json",
+      "evidence_sha256": "9128600256aee6e87dae9e01cfbd13cedf4cf9655f53e40d16e4840d20355afc"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-HistPath-PtisrcPlusHhsoBase",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "HistPath",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.099888,
+        "time_under_water_days": 137,
+        "longest_tuw_days": 28,
+        "deep_mdd_days": 0,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 16,
+        "median_recovery_days": 4,
+        "final_equity": 12600.2024,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": 0.00158268823376997,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-HistPath-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "bd64602106ff06b864a2ced5de074b1cd21e611abb859e34653ae1ce36d895a9"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock20-PtisrcOnly",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "Shock20",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.245629,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 29,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 10102.8511,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": 0.0003326882337699703,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock20-PtisrcOnly_evidence.json",
+      "evidence_sha256": "881e554cb9efe76df95426b5c85d9711fa56b91a158242fdb88c9901be4fa30b"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock20-PtisrcPlusHhsoBase",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "Shock20",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.245629,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 29,
+        "severe_mdd_days": 0,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 10102.8511,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": 0.00033268823376997,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock20-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "fada8da3a3efa4ef1d5c5964656e4c780853e6224299e9c607dfd98cb972182f"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock30-PtisrcOnly",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "Shock30",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.337136,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 34,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 8713.795,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": -0.00039758314614310745,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock30-PtisrcOnly_evidence.json",
+      "evidence_sha256": "984c567fc479b7f69081c587b85552aadd7034b0f937c5f87ed6643f153beed1"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock30-PtisrcPlusHhsoBase",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "Shock30",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.337136,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 34,
+        "hard_mdd_days": 0,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 8713.795,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": -0.00039758314084781596,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock30-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "83bec5d1f0e08f70212503b4b2a07c54eeeb9b01b47280e727dc44fdf3a64dc0"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock40-PtisrcOnly",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "Shock40",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.407372,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 80,
+        "hard_mdd_days": 80,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 6972.8735,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": -0.0015267308665512446,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock40-PtisrcOnly_evidence.json",
+      "evidence_sha256": "0b85d0be9bf86f43a9e56153ef319d8fc2321b0b6c52174f276533c4c240e12c"
+    },
+    {
+      "cell_id": "DPS-RecoveryHalfLife-Shock40-PtisrcPlusHhsoBase",
+      "family": "drawdown-path-survivability-htf",
+      "metric_focus": "RecoveryHalfLife",
+      "dd_scenario": "Shock40",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "metrics": {
+        "ok": true,
+        "n_steps": 160,
+        "max_mdd": 0.407372,
+        "time_under_water_days": 146,
+        "longest_tuw_days": 87,
+        "deep_mdd_days": 80,
+        "severe_mdd_days": 80,
+        "hard_mdd_days": 80,
+        "n_drawdown_episodes": 8,
+        "median_recovery_days": 10,
+        "final_equity": 6972.8735,
+        "alive": true,
+        "thresholds": {
+          "deep_mdd": 0.2,
+          "severe_mdd": 0.3,
+          "hard_mdd": 0.4
+        }
+      },
+      "day_rate_proxy": -0.001526730866551245,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\lines\\DPS-RecoveryHalfLife-Shock40-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "c3258d5f47524ffcf9e1507f9093a992317bbb8581b0b6010abbe9be88a2cd96"
+    }
+  ],
+  "headline_zh": "族 drawdown-path-survivability-htf：過閘 22／24；路徑指標過閘但 HistPath 日率 proxy≈0.1583% 唔升級 claimable（維持 ≈0.2782%/日）。ENABLE=false。※ 下一＝`edge-half-life-monitor-htf`。",
+  "distance_zh": "族 drawdown-path-survivability-htf：過閘 22／24；路徑指標過閘但 HistPath 日率 proxy≈0.1583% 唔升級 claimable（維持 ≈0.2782%/日）。ENABLE=false。※ 下一＝`edge-half-life-monitor-htf`。",
+  "next_family": "edge-half-life-monitor-htf",
+  "next_shortest_step": "Next after DPS (path TUW/recovery metrics): edge-half-life-monitor-htf — edge decay diagnostic (!= day-rate mint; != calendar PAUSE reopen; post-seal monitor).",
+  "ts_hk": "2026-12-11 23:36:36"
+}

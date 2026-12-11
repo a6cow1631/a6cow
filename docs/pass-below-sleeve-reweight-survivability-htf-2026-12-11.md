@@ -1,89 +1,50 @@
-# 打唔死小強 — pass-below-sleeve-reweight-survivability-htf 設計 — 2026-12-11
+# 打唔死小強 — pass-below-sleeve-reweight-survivability-htf — 2026-12-11
 
-整理時間：2026-12-11 15:35（香港時間 UTC+8）  
-性質：**設計契約**（雲端書面；**未跑 24 格**；≠ ENABLE）  
-**ENABLE=false**；閘唔放寬；可宣稱維持 **PTISRC ≈0.2782%/日**；期望≠保證。
+整理時間：2026-12-11 23:35（香港時間 UTC+8）  
+對齊：AC-448；上游 OSSO cousin gate；PR 本拍  
+**ENABLE=false**；oil_mass=0；cost×1.5；閘唔放寬；**≠ 新 σ**；**≠ ERS risk_fraction**；**≠ OSSO corr 閘**；禁假槓桿。
 
-## 一句
+**族 `pass-below-sleeve-reweight-survivability-htf`（碼 SURV）幾何 `NOT_ISOMORPHIC`。本機密封 24 格真屏：`PASS_SURVIVAL_NO_CLAIMABLE_LIFT` **24／24** 存活過閘；HistPath 日率 proxy≈0.158%/日 ≪ claimable → **唔升級 claimable**。可宣稱維持 PTISRC ≈0.2782%/日。距 0.61% ≈ 2.20×。**
 
-**唔開新微結構 σ；對已 `PASS_BELOW_0P61` 袖做回撤條件權重／復原優先，令資金未歸零時仍有機會爬返。** 真屏要密封 bar；本檔只鎖接口同紅線。
+STATUS：`THICK_EDGE_SURVHTF_PASS_SURVIVAL_NO_CLAIMABLE_LIFT`  
+Evidence：`research/evidence/thick_edge_pass_below_sleeve_reweight_survivability_htf_2026_12_11/`  
+Run：`python lib/a6research/scripts/run_pass_below_sleeve_reweight_survivability_htf_v1.py`
 
 ---
 
-## 0）紅線
+## 一句人話
 
-| 紅線 | 守 |
+24 本（權重方案×回撤情景×袖子集）全過存活閘；Shock 下可降 max_mdd；**唔抬可宣稱日率**（HistPath proxy≈0.158%＜0.2782%）。
+
+---
+
+## 成績（嚴格閘）
+
+| 項 | 值 |
 |---|---|
-| ENABLE／AllowSend=false | ✓ |
-| 唔放寬 IS-stable／cost×1.5／oil_mass=0 | ✓ |
-| 唔把權重「算高」日率冒充 0.61% | ✓ |
-| 唔重開已 PAUSE 微變族 | ✓ |
-| 生產 MDD 8% 不改；研究檔可用 40% 模擬 | ✓ |
-| ≠ 新 PTIS／CTC／報價 σ | ✓ |
+| 過閘／已掃／宣告 | **24／24／24** |
+| HistPath best day_rate_proxy | ≈0.1583%/日 |
+| claimable | **維持 ≈0.2782%/日（唔升級）** |
+| claimable_upgraded | false |
+| screen_ran | true |
+| ENABLE／AllowSend | false |
 
----
+### 24 格軸
 
-## 1）機制（第一性原理）
-
-輸入：已過閘／可宣稱袖集合（至少含 PTISRC session_order；可加 ortho+AR 基底）。
-
-狀態機（每交易日收盤後）：
-
-1. `equity`／`peak` → `mdd = 1 − equity/peak`  
-2. **權重縮放** `w_i`：  
-   - `mdd < degrade_start`：名義權重（session_order 或 eqw）  
-   - `degrade_start ≤ mdd < hard`：線性縮到 `min_scale`（對齊 ERS 研究檔 30%→40%）  
-   - `mdd ≥ hard`：停新開；只允許減倉／復原模式  
-3. **復原優先**：當 `equity < peak` 且 `mdd` 下降連續 N 日，把權重偏向歷史 OOS 日率穩、相關低嘅袖（corr_max 仍 0.45）  
-4. 輸出：當日可交易袖權重向量＋事件碼（`SURV_SCALE_DOWN`／`SURV_RECOVERY`／`SURV_HARD_STOP`）
-
-對齊：`lib/a6port/equity_risk_scale.py`（風險預算）＋本層（**袖選擇權重**）；兩者正交——ERS 改每單風險分數；本層改「邊啲袖開波」。  
-$1k／打唔死小強紙上契約：`docs/cockroach-1k-symmetric-scale-ers-contract-2026-12-11.md`（RESEARCH_40 + seed=$1000 對稱縮放）。
-
----
-
-## 2）成功口徑（真屏時）
-
-| 指標 | 要求 |
+| 軸 | 值 |
 |---|---|
-| 主測 | session_order／reweight 後 OOS 日率 |
-| 存活 | 合成路徑注入 −40% 峰值回撤後，終值＞0 且恢復期有界（紙上） |
-| 抬升 | 相對凍結 PTISRC 疊加：唔強制 ≥0.61；若抬升負且無存活增益 → `FAMILY_EXHAUSTED` |
-| 宣稱 | 未過密封唔升級；可宣稱底線仍 ≈0.2782%/日 |
+| 權重方案 | NominalScale／RecoveryBias／ClaimableOnly |
+| 回撤情景 | HistPath／Shock20／Shock30／Shock40 |
+| 袖子集 | PtisrcOnly／PtisrcPlusHhsoBase（OSSO kept） |
 
-宣告格（預留）：唔用 4×2×3 微結構格；改用 **權重方案 × 回撤情景 × 袖子集** 預先鎖 24 本（另票填表）。本輪**唔**填假結果。
+註：HhsoBase≡PtisrcFade 路徑（同一入場＋TS=48）→ 雙袖唔帶來分散；誠實披露。
 
----
+## 紅線
 
-## 3）依賴
+ENABLE=false；禁把存活權重「算高」日率；禁假槓桿；生產 MDD 8% 不改。
 
-| 依賴 | 狀態 |
-|---|---|
-| 密封 Exness M5 100k | 缺 → 真屏 blocked |
-| 已存在 passer trades JSON | 部分喺 git（PTISRC cand_*）— 可做**無新 bar** 紙上權重回放（另票） |
-| ERS 模組 | 已有 |
+## 下一最短
 
-**最短雲端下一刀（可選）：** 只用已提交 `cand_ptisrc-*_trades.json` 做權重回放煙測——**唔**當 24 格密封屏。
-
----
-
-## 4）接口草稿
-
-```text
-survivability_reweight(
-  sleeves: list[SleeveState],
-  equity: float,
-  peak: float,
-  profile: {degrade_start: 0.30, hard: 0.40, min_scale: 0.50, corr_max: 0.45},
-) -> {weights, event, block_new_entries}
-```
-
-ENABLE 必須 false；`block_new_entries` 喺 hard 時 true。
-
----
-
-## 5）下一步
-
-1. 本機／LFS 包 → CTCRC 真屏  
-2. 可選：trades-only survivability 煙測  
-3. 真 bar 後開正式 24 情景格  
+1. 可宣稱仍 ≈0.2782%/日。  
+2. 下一＝**DPS**（`drawdown-path-survivability-htf`）— 沉水時間／復原半衰期路徑指標。  
+3. 禁 PAUSE／剛耗盡 CTC·OTC·CTO·MLPTIS 微變。

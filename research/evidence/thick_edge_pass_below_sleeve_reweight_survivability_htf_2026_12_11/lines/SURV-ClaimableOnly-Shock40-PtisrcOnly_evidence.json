@@ -1,0 +1,128 @@
+{
+  "kind": "pass_below_sleeve_reweight_survivability_htf_CELL",
+  "cell_id": "SURV-ClaimableOnly-Shock40-PtisrcOnly",
+  "family": "pass-below-sleeve-reweight-survivability-htf",
+  "code": "SURV",
+  "params": {
+    "weight_scheme": "ClaimableOnly",
+    "dd_scenario": "Shock40",
+    "sleeve_subset": "PtisrcOnly",
+    "degrade_start": 0.3,
+    "hard": 0.4,
+    "min_scale": 0.5,
+    "corr_max": 0.45,
+    "recovery_streak": 3,
+    "shock_frac": 0.4,
+    "forbid_new_sigma": true,
+    "forbid_ers_risk_fraction_as_weight": true,
+    "forbid_day_rate_mint": true
+  },
+  "surv": {
+    "alive": true,
+    "final_equity": 6972.8735,
+    "peak_equity": 11766.0184,
+    "final_mdd": 0.407372,
+    "max_mdd": 0.407372,
+    "time_under_water_days": 147,
+    "hard_stop_days": 79,
+    "day_rate_proxy": -0.0015267308665512446,
+    "mean_applied_r": -0.15267308665512447,
+    "n_days": 160,
+    "events": {
+      "SURV_NOMINAL": 81,
+      "SURV_SCALE_DOWN": 0,
+      "SURV_RECOVERY": 0,
+      "SURV_HARD_STOP": 79
+    },
+    "recovery_streak_capable": false,
+    "path_tail": [
+      {
+        "day": "2026-12-04",
+        "applied_r": 0.0,
+        "equity": 6972.8735,
+        "peak": 11766.0184,
+        "mdd": 0.407372,
+        "scale": 0.0,
+        "event": "SURV_HARD_STOP"
+      },
+      {
+        "day": "2026-12-09",
+        "applied_r": 0.0,
+        "equity": 6972.8735,
+        "peak": 11766.0184,
+        "mdd": 0.407372,
+        "scale": 0.0,
+        "event": "SURV_HARD_STOP"
+      },
+      {
+        "day": "2026-12-10",
+        "applied_r": 0.0,
+        "equity": 6972.8735,
+        "peak": 11766.0184,
+        "mdd": 0.407372,
+        "scale": 0.0,
+        "event": "SURV_HARD_STOP"
+      }
+    ]
+  },
+  "baseline": {
+    "alive": true,
+    "final_equity": 7605.4998,
+    "peak_equity": 11766.0184,
+    "final_mdd": 0.353605,
+    "max_mdd": 0.432104,
+    "time_under_water_days": 147,
+    "hard_stop_days": 0,
+    "day_rate_proxy": -0.0009173117662300297,
+    "mean_applied_r": -0.09173117662300297,
+    "n_days": 160,
+    "events": {
+      "SURV_NOMINAL": 0,
+      "SURV_SCALE_DOWN": 0,
+      "SURV_RECOVERY": 0,
+      "SURV_HARD_STOP": 0,
+      "BASELINE_NOMINAL": 160
+    },
+    "recovery_streak_capable": false,
+    "path_tail": [
+      {
+        "day": "2026-12-04",
+        "applied_r": 1.954265,
+        "equity": 7765.2953,
+        "peak": 11766.0184,
+        "mdd": 0.340024,
+        "scale": 1.0,
+        "event": "BASELINE_NOMINAL"
+      },
+      {
+        "day": "2026-12-09",
+        "applied_r": -2.09147,
+        "equity": 7602.8865,
+        "peak": 11766.0184,
+        "mdd": 0.353827,
+        "scale": 1.0,
+        "event": "BASELINE_NOMINAL"
+      },
+      {
+        "day": "2026-12-10",
+        "applied_r": 0.034373,
+        "equity": 7605.4998,
+        "peak": 11766.0184,
+        "mdd": 0.353605,
+        "scale": 1.0,
+        "event": "BASELINE_NOMINAL"
+      }
+    ]
+  },
+  "gate": {
+    "pass": true,
+    "fail_reasons": [],
+    "survival_gain": true
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "no_fake_leverage": true,
+  "day_rate_minted": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "ts_hk": "2026-12-11 23:33:52"
+}

@@ -1,0 +1,511 @@
+{
+  "kind": "edge_half_life_monitor_htf",
+  "status": "THICK_EDGE_EHLHTF_PASS_DIAGNOSTIC_NO_CLAIMABLE_LIFT",
+  "family": "edge-half-life-monitor-htf",
+  "code": "EHL",
+  "screen_ran": true,
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "AllowSend": false,
+  "no_fake_leverage": true,
+  "day_rate_minted": false,
+  "n_pass": 24,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "primary_oos_day_rate": 0.0,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "claimable_upgraded": false,
+  "target_0p61": 0.00611008583999495,
+  "gap_x": 2.2,
+  "passers": [
+    {
+      "cell_id": "EHL-W20-ExpDecay-PtisrcOnly",
+      "half_life_days": 0.0,
+      "window": 20,
+      "model": "ExpDecay"
+    },
+    {
+      "cell_id": "EHL-W20-ExpDecay-PtisrcPlusHhsoBase",
+      "half_life_days": 0.0,
+      "window": 20,
+      "model": "ExpDecay"
+    },
+    {
+      "cell_id": "EHL-W20-LinearSlope-PtisrcOnly",
+      "half_life_days": 3.3425,
+      "window": 20,
+      "model": "LinearSlope"
+    },
+    {
+      "cell_id": "EHL-W20-LinearSlope-PtisrcPlusHhsoBase",
+      "half_life_days": 3.3425,
+      "window": 20,
+      "model": "LinearSlope"
+    },
+    {
+      "cell_id": "EHL-W20-SignPersist-PtisrcOnly",
+      "half_life_days": 1.25,
+      "window": 20,
+      "model": "SignPersist"
+    },
+    {
+      "cell_id": "EHL-W20-SignPersist-PtisrcPlusHhsoBase",
+      "half_life_days": 1.25,
+      "window": 20,
+      "model": "SignPersist"
+    },
+    {
+      "cell_id": "EHL-W40-ExpDecay-PtisrcOnly",
+      "half_life_days": 0.0,
+      "window": 40,
+      "model": "ExpDecay"
+    },
+    {
+      "cell_id": "EHL-W40-ExpDecay-PtisrcPlusHhsoBase",
+      "half_life_days": 0.0,
+      "window": 40,
+      "model": "ExpDecay"
+    },
+    {
+      "cell_id": "EHL-W40-LinearSlope-PtisrcOnly",
+      "half_life_days": 11.9757,
+      "window": 40,
+      "model": "LinearSlope"
+    },
+    {
+      "cell_id": "EHL-W40-LinearSlope-PtisrcPlusHhsoBase",
+      "half_life_days": 11.9757,
+      "window": 40,
+      "model": "LinearSlope"
+    },
+    {
+      "cell_id": "EHL-W40-SignPersist-PtisrcOnly",
+      "half_life_days": 1.4815,
+      "window": 40,
+      "model": "SignPersist"
+    },
+    {
+      "cell_id": "EHL-W40-SignPersist-PtisrcPlusHhsoBase",
+      "half_life_days": 1.4815,
+      "window": 40,
+      "model": "SignPersist"
+    },
+    {
+      "cell_id": "EHL-W60-ExpDecay-PtisrcOnly",
+      "half_life_days": 0.0,
+      "window": 60,
+      "model": "ExpDecay"
+    },
+    {
+      "cell_id": "EHL-W60-ExpDecay-PtisrcPlusHhsoBase",
+      "half_life_days": 0.0,
+      "window": 60,
+      "model": "ExpDecay"
+    },
+    {
+      "cell_id": "EHL-W60-LinearSlope-PtisrcOnly",
+      "half_life_days": 28.4146,
+      "window": 60,
+      "model": "LinearSlope"
+    },
+    {
+      "cell_id": "EHL-W60-LinearSlope-PtisrcPlusHhsoBase",
+      "half_life_days": 28.4146,
+      "window": 60,
+      "model": "LinearSlope"
+    },
+    {
+      "cell_id": "EHL-W60-SignPersist-PtisrcOnly",
+      "half_life_days": 1.5789,
+      "window": 60,
+      "model": "SignPersist"
+    },
+    {
+      "cell_id": "EHL-W60-SignPersist-PtisrcPlusHhsoBase",
+      "half_life_days": 1.5789,
+      "window": 60,
+      "model": "SignPersist"
+    },
+    {
+      "cell_id": "EHL-W80-ExpDecay-PtisrcOnly",
+      "half_life_days": 0.0,
+      "window": 80,
+      "model": "ExpDecay"
+    },
+    {
+      "cell_id": "EHL-W80-ExpDecay-PtisrcPlusHhsoBase",
+      "half_life_days": 0.0,
+      "window": 80,
+      "model": "ExpDecay"
+    },
+    {
+      "cell_id": "EHL-W80-LinearSlope-PtisrcOnly",
+      "half_life_days": 35.229,
+      "window": 80,
+      "model": "LinearSlope"
+    },
+    {
+      "cell_id": "EHL-W80-LinearSlope-PtisrcPlusHhsoBase",
+      "half_life_days": 35.229,
+      "window": 80,
+      "model": "LinearSlope"
+    },
+    {
+      "cell_id": "EHL-W80-SignPersist-PtisrcOnly",
+      "half_life_days": 1.7778,
+      "window": 80,
+      "model": "SignPersist"
+    },
+    {
+      "cell_id": "EHL-W80-SignPersist-PtisrcPlusHhsoBase",
+      "half_life_days": 1.7778,
+      "window": 80,
+      "model": "SignPersist"
+    }
+  ],
+  "rows": [
+    {
+      "cell_id": "EHL-W20-ExpDecay-PtisrcOnly",
+      "family": "edge-half-life-monitor-htf",
+      "window": 20,
+      "model": "ExpDecay",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 0.0,
+      "day_rate_proxy_diag": 0.00015681,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W20-ExpDecay-PtisrcOnly_evidence.json",
+      "evidence_sha256": "8f4a223e16da70d4d2762479b59e1a7c7a2e362ff89dc7b24779bec451bdb00c"
+    },
+    {
+      "cell_id": "EHL-W20-ExpDecay-PtisrcPlusHhsoBase",
+      "family": "edge-half-life-monitor-htf",
+      "window": 20,
+      "model": "ExpDecay",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 0.0,
+      "day_rate_proxy_diag": 0.00015681,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W20-ExpDecay-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "7dd471b58905febf86f626caed99bc3c8097fa6039f182d1361a138e98cdd53e"
+    },
+    {
+      "cell_id": "EHL-W20-LinearSlope-PtisrcOnly",
+      "family": "edge-half-life-monitor-htf",
+      "window": 20,
+      "model": "LinearSlope",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 3.3425,
+      "day_rate_proxy_diag": 0.00015681,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W20-LinearSlope-PtisrcOnly_evidence.json",
+      "evidence_sha256": "01471fed65a76e6546c842cbf2599b941226709f70c9d438ae3fbc56fa2ad09b"
+    },
+    {
+      "cell_id": "EHL-W20-LinearSlope-PtisrcPlusHhsoBase",
+      "family": "edge-half-life-monitor-htf",
+      "window": 20,
+      "model": "LinearSlope",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 3.3425,
+      "day_rate_proxy_diag": 0.00015681,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W20-LinearSlope-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "9b53c7cf55c12f68401f7b7b07e9bd4b680e56346791df910f70492af3c62d0c"
+    },
+    {
+      "cell_id": "EHL-W20-SignPersist-PtisrcOnly",
+      "family": "edge-half-life-monitor-htf",
+      "window": 20,
+      "model": "SignPersist",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 1.25,
+      "day_rate_proxy_diag": 0.00015681,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W20-SignPersist-PtisrcOnly_evidence.json",
+      "evidence_sha256": "ac6eca98cd0d4c36a56f41c48a9bcce5e3f7ad1b542add3312b951a3f11a8548"
+    },
+    {
+      "cell_id": "EHL-W20-SignPersist-PtisrcPlusHhsoBase",
+      "family": "edge-half-life-monitor-htf",
+      "window": 20,
+      "model": "SignPersist",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 1.25,
+      "day_rate_proxy_diag": 0.00015681,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W20-SignPersist-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "6e187c6ae5bdb0c2bfb1a17e3e7b47790c22e7d2872ad09b2ca6883077eb947e"
+    },
+    {
+      "cell_id": "EHL-W40-ExpDecay-PtisrcOnly",
+      "family": "edge-half-life-monitor-htf",
+      "window": 40,
+      "model": "ExpDecay",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 0.0,
+      "day_rate_proxy_diag": 0.00100911,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W40-ExpDecay-PtisrcOnly_evidence.json",
+      "evidence_sha256": "68de44f2cc997418063ff3cfbc07f520c5efd0e370449f711d78151408575242"
+    },
+    {
+      "cell_id": "EHL-W40-ExpDecay-PtisrcPlusHhsoBase",
+      "family": "edge-half-life-monitor-htf",
+      "window": 40,
+      "model": "ExpDecay",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 0.0,
+      "day_rate_proxy_diag": 0.00100911,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W40-ExpDecay-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "27f810be118647d00d2230f50bea7a6b019e34bfd2533e5d5d46f69ad7705586"
+    },
+    {
+      "cell_id": "EHL-W40-LinearSlope-PtisrcOnly",
+      "family": "edge-half-life-monitor-htf",
+      "window": 40,
+      "model": "LinearSlope",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 11.9757,
+      "day_rate_proxy_diag": 0.00100911,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W40-LinearSlope-PtisrcOnly_evidence.json",
+      "evidence_sha256": "adce4c829ad8de0a2581109b3e86435b5ac77f6089183fc32e8d0b9e4f2ec19a"
+    },
+    {
+      "cell_id": "EHL-W40-LinearSlope-PtisrcPlusHhsoBase",
+      "family": "edge-half-life-monitor-htf",
+      "window": 40,
+      "model": "LinearSlope",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 11.9757,
+      "day_rate_proxy_diag": 0.00100911,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W40-LinearSlope-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "80f3d455fdf00190e3f9f78d1c7d32b6f816ecf65b4a60c95c1cd6fc42e753d0"
+    },
+    {
+      "cell_id": "EHL-W40-SignPersist-PtisrcOnly",
+      "family": "edge-half-life-monitor-htf",
+      "window": 40,
+      "model": "SignPersist",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 1.4815,
+      "day_rate_proxy_diag": 0.00100911,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W40-SignPersist-PtisrcOnly_evidence.json",
+      "evidence_sha256": "7e7c37b7a7166a7f04c06c18caab1a20d32eb28ddde4f7c4ae68e87469aa5524"
+    },
+    {
+      "cell_id": "EHL-W40-SignPersist-PtisrcPlusHhsoBase",
+      "family": "edge-half-life-monitor-htf",
+      "window": 40,
+      "model": "SignPersist",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 1.4815,
+      "day_rate_proxy_diag": 0.00100911,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W40-SignPersist-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "6acc4ea58419946101fb35163b82ad912fd4430a5caa0a260f32e98c7e6e494a"
+    },
+    {
+      "cell_id": "EHL-W60-ExpDecay-PtisrcOnly",
+      "family": "edge-half-life-monitor-htf",
+      "window": 60,
+      "model": "ExpDecay",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 0.0,
+      "day_rate_proxy_diag": 0.00212862,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W60-ExpDecay-PtisrcOnly_evidence.json",
+      "evidence_sha256": "4d65a8dd5aa0d2dfe044094e9f991e9d379587280ad1081e6046b0a5641e8ea3"
+    },
+    {
+      "cell_id": "EHL-W60-ExpDecay-PtisrcPlusHhsoBase",
+      "family": "edge-half-life-monitor-htf",
+      "window": 60,
+      "model": "ExpDecay",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 0.0,
+      "day_rate_proxy_diag": 0.00212862,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W60-ExpDecay-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "1749efc02e92ae6908b62381484c55d3ccfba4f43c8c1f968f0fceb8541c7a8f"
+    },
+    {
+      "cell_id": "EHL-W60-LinearSlope-PtisrcOnly",
+      "family": "edge-half-life-monitor-htf",
+      "window": 60,
+      "model": "LinearSlope",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 28.4146,
+      "day_rate_proxy_diag": 0.00212862,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W60-LinearSlope-PtisrcOnly_evidence.json",
+      "evidence_sha256": "cb44cc0e3b3493a552e041c6b9e70c8e1e53b7bf41a7aac2b29e40b26838c9fb"
+    },
+    {
+      "cell_id": "EHL-W60-LinearSlope-PtisrcPlusHhsoBase",
+      "family": "edge-half-life-monitor-htf",
+      "window": 60,
+      "model": "LinearSlope",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 28.4146,
+      "day_rate_proxy_diag": 0.00212862,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W60-LinearSlope-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "dd022662cbcb797361730d5815db77397fd1ffd5ae220f1d90ec70babcac12da"
+    },
+    {
+      "cell_id": "EHL-W60-SignPersist-PtisrcOnly",
+      "family": "edge-half-life-monitor-htf",
+      "window": 60,
+      "model": "SignPersist",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 1.5789,
+      "day_rate_proxy_diag": 0.00212862,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W60-SignPersist-PtisrcOnly_evidence.json",
+      "evidence_sha256": "5e758a77bb48ccd727dad1208ffd22c77ccb1195a0a7cf4e07654b0783f7ba91"
+    },
+    {
+      "cell_id": "EHL-W60-SignPersist-PtisrcPlusHhsoBase",
+      "family": "edge-half-life-monitor-htf",
+      "window": 60,
+      "model": "SignPersist",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 1.5789,
+      "day_rate_proxy_diag": 0.00212862,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W60-SignPersist-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "3fa9e5694968671f1bf0fa804766c11a8c4a2060932599a4ba496fa7d7bfe587"
+    },
+    {
+      "cell_id": "EHL-W80-ExpDecay-PtisrcOnly",
+      "family": "edge-half-life-monitor-htf",
+      "window": 80,
+      "model": "ExpDecay",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 0.0,
+      "day_rate_proxy_diag": 0.0013324,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W80-ExpDecay-PtisrcOnly_evidence.json",
+      "evidence_sha256": "3c08ac5fc16b2857899e9de5425cb4e7d2970b737445902ff2e4844a94d3628e"
+    },
+    {
+      "cell_id": "EHL-W80-ExpDecay-PtisrcPlusHhsoBase",
+      "family": "edge-half-life-monitor-htf",
+      "window": 80,
+      "model": "ExpDecay",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 0.0,
+      "day_rate_proxy_diag": 0.0013324,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W80-ExpDecay-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "fbdf8054578e76095449751a028f933c5a45217804613520445e568dbce3e38e"
+    },
+    {
+      "cell_id": "EHL-W80-LinearSlope-PtisrcOnly",
+      "family": "edge-half-life-monitor-htf",
+      "window": 80,
+      "model": "LinearSlope",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 35.229,
+      "day_rate_proxy_diag": 0.0013324,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W80-LinearSlope-PtisrcOnly_evidence.json",
+      "evidence_sha256": "99625c85e89d2d244b52a0d6370356c674e6c8f241e384be91c0385afbeca8f6"
+    },
+    {
+      "cell_id": "EHL-W80-LinearSlope-PtisrcPlusHhsoBase",
+      "family": "edge-half-life-monitor-htf",
+      "window": 80,
+      "model": "LinearSlope",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 35.229,
+      "day_rate_proxy_diag": 0.0013324,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W80-LinearSlope-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "e554a2042d3cb786913efecf780356c1e2c4d65cdbd717c417641472a7cd73f9"
+    },
+    {
+      "cell_id": "EHL-W80-SignPersist-PtisrcOnly",
+      "family": "edge-half-life-monitor-htf",
+      "window": 80,
+      "model": "SignPersist",
+      "sleeve_subset": "PtisrcOnly",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 1.7778,
+      "day_rate_proxy_diag": 0.0013324,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W80-SignPersist-PtisrcOnly_evidence.json",
+      "evidence_sha256": "a408a9854a34fc9850f9c5366f14ebcdc5e362381415652cdf8ee42d004ff2de"
+    },
+    {
+      "cell_id": "EHL-W80-SignPersist-PtisrcPlusHhsoBase",
+      "family": "edge-half-life-monitor-htf",
+      "window": 80,
+      "model": "SignPersist",
+      "sleeve_subset": "PtisrcPlusHhsoBase",
+      "scanned": true,
+      "is_stable_pass": true,
+      "fail_reasons": [],
+      "half_life_days": 1.7778,
+      "day_rate_proxy_diag": 0.0013324,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\lines\\EHL-W80-SignPersist-PtisrcPlusHhsoBase_evidence.json",
+      "evidence_sha256": "34fd4a7fa9ebc056930de85e31e107c9e694b20ae65207376b8ac69b00217a5d"
+    }
+  ],
+  "headline_zh": "族 edge-half-life-monitor-htf：診斷過閘 24／24；半生期診斷唔 mint 日率；claimable 維持 ≈0.2782%/日。ENABLE=false。※ 下一＝`execution-cost-wall-adaptive-htf`。",
+  "distance_zh": "族 edge-half-life-monitor-htf：診斷過閘 24／24；半生期診斷唔 mint 日率；claimable 維持 ≈0.2782%/日。ENABLE=false。※ 下一＝`execution-cost-wall-adaptive-htf`。",
+  "next_family": "execution-cost-wall-adaptive-htf",
+  "next_shortest_step": "Next after EHL (edge decay diagnostic): execution-cost-wall-adaptive-htf — adaptive cost wall (!= HCW entry; != HHSO horizon; sealed fills when ready).",
+  "ts_hk": "2026-12-11 23:38:26"
+}

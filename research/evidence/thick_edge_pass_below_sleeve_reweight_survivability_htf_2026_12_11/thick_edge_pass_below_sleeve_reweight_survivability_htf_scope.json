@@ -1,0 +1,47 @@
+{
+  "seal": "THICK_EDGE_SURV",
+  "family": "pass-below-sleeve-reweight-survivability-htf",
+  "code": "SURV",
+  "declared_n": 24,
+  "grid": {
+    "family": "pass-below-sleeve-reweight-survivability-htf",
+    "code": "SURV",
+    "weight_schemes": [
+      "NominalScale",
+      "RecoveryBias",
+      "ClaimableOnly"
+    ],
+    "dd_scenarios": [
+      "HistPath",
+      "Shock20",
+      "Shock30",
+      "Shock40"
+    ],
+    "sleeve_subsets": [
+      "PtisrcOnly",
+      "PtisrcPlusHhsoBase"
+    ],
+    "n_declared": 24,
+    "profile": {
+      "degrade_start": 0.3,
+      "hard": 0.4,
+      "min_scale": 0.5,
+      "corr_max": 0.45,
+      "recovery_streak": 3
+    }
+  },
+  "gate": {
+    "alive": true,
+    "shock40_survival_gain_required": true,
+    "near_wipe_floor_shock40": 0.05,
+    "cost_stress_mult": 1.5,
+    "note": "SURV gates = survival/path; ≠ microstruct IS-stable n_is"
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "no_fake_leverage": true,
+  "forbid_day_rate_mint": true,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "target_0p61": 0.00611008583999495,
+  "ts_hk_declared": "2026-12-11 23:33:52"
+}

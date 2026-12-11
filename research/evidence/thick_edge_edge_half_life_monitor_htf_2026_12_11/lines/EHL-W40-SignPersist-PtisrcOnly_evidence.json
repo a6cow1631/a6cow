@@ -1,0 +1,28 @@
+{
+  "kind": "edge_half_life_monitor_htf_CELL",
+  "cell_id": "EHL-W40-SignPersist-PtisrcOnly",
+  "family": "edge-half-life-monitor-htf",
+  "code": "EHL",
+  "params": {
+    "window": 40,
+    "model": "SignPersist",
+    "sleeve_subset": "PtisrcOnly",
+    "forbid_day_rate_mint": true,
+    "forbid_calendar_pause_reopen": true
+  },
+  "measure": {
+    "ok": true,
+    "half_life_days": 1.4815,
+    "mean_run": 1.4815,
+    "mean_r": 0.100911,
+    "day_rate_proxy_diag": 0.00100911
+  },
+  "gate": {
+    "pass": true,
+    "fail_reasons": []
+  },
+  "ENABLE": false,
+  "day_rate_minted": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "ts_hk": "2026-12-11 23:38:26"
+}

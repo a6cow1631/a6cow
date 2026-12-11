@@ -1,37 +1,36 @@
 # 回撤路徑存活 — drawdown-path-survivability-htf — 2026-12-11
 
-整理時間：2026-12-11 16:40（香港時間 UTC+8）  
-性質：**L2 設計＋trades 煙測**（雲端；**≠ 密封 24 情景格**）  
-對齊：AC-440；「打唔死小強」  
-**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
+整理時間：2026-12-11 23:36（香港時間 UTC+8）  
+對齊：AC-448；上游 SURV 24／24 存活無抬邊  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**；禁假槓桿。
 
-## 一句
+**族 `drawdown-path-survivability-htf`（碼 DPS）幾何 `NOT_ISOMORPHIC`。本機密封 24 情景：`PASS_PATH_NO_CLAIMABLE_LIFT` **22／24**（Shock40×MaxMddCap 2 格因 max_mdd≈0.407＞0.40 失敗）。唔升級 claimable。**
 
-**DPS＝喺峰值 MDD 之上加「沉水時間／復原半衰期」路徑指標；唔開新邊 σ。**
+STATUS：`THICK_EDGE_DPSHTF_PASS_PATH_NO_CLAIMABLE_LIFT`  
+Evidence：`research/evidence/thick_edge_drawdown_path_survivability_htf_2026_12_11/`  
+Run：`python lib/a6research/scripts/run_drawdown_path_survivability_htf_v1.py`
 
 ---
 
-## 1）指標（紙上）
+## 一句人話
 
-| 指標 | 含義 |
+路徑指標（max MDD／TUW／復原中位）大多過閘；**唔 mint／唔抬可宣稱日率**。
+
+---
+
+## 成績
+
+| 項 | 值 |
 |---|---|
-| max_mdd | 峰值回撤 |
-| time_under_water_days | equity＜peak 日數 |
-| longest_tuw_days | 最長連續沉水 |
-| median_recovery_days | 回撤段復原日數中位 |
-| deep／severe／hard days | MDD≥20%／30%／40% 日數 |
+| 過閘／已掃／宣告 | **22／24／24** |
+| 失敗格 | DPS-MaxMddCap-Shock40-PtisrcOnly／PlusHhsoBase |
+| claimable_upgraded | false |
+| claimable | **≈0.2782%/日** |
 
-對齊 B4 SURV 縮放；正交 ERS。
+### 24 格軸
 
----
+MetricFocus∈{MaxMddCap,TuWCap,RecoveryHalfLife} × Shock∈{Hist,20,30,40} × Subset∈{PtisrcOnly,PtisrcPlusHhsoBase}
 
-## 2）雲端煙測
+## 下一最短
 
-用已提交 `cand_ptisrc-*_trades.json` 走權益路徑 → 出 DPS 指標。  
-**唔**當 24 格密封屏；正式 24 情景書 → `BLOCKED_SELF_HOSTED`。
-
----
-
-## 3）紅線
-
-ENABLE=false；禁日率 mint；禁重開 PAUSE；禁放寬閘。
+下一＝**EHL**（`edge-half-life-monitor-htf`）— 邊衰減診斷；唔 mint 日率。
