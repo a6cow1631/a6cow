@@ -1,0 +1,50 @@
+{
+  "kind": "edge_decay_staleness_gate_htf_CELL",
+  "cell_id": "EDSG-Loose-PeakEnvelope-PtisrcPlusHhsoBase",
+  "family": "edge-decay-staleness-gate-htf",
+  "code": "EDSG",
+  "params": {
+    "profile_name": "Loose",
+    "hl_model": "PeakEnvelope",
+    "sleeve_subset": "PtisrcPlusHhsoBase",
+    "window": 60,
+    "half_life_warn_days": 30.0,
+    "half_life_suppress_days": 60.0,
+    "min_obs": 8,
+    "forbid_calendar_seasonality_entry": true,
+    "forbid_thick_edge_calendar_pause_reopen": true,
+    "forbid_day_rate_mint": true
+  },
+  "measure": {
+    "ok": true,
+    "reason": null,
+    "half_life_days": 1.0,
+    "half_life_infinite": false,
+    "mean_r": 0.212862,
+    "day_rate_proxy_diag": 0.00212862
+  },
+  "decision": {
+    "action": "PASS_THROUGH",
+    "emit_claimable": true,
+    "reason": "edge_fresh",
+    "half_life_days": 1.0
+  },
+  "gate": {
+    "pass": true,
+    "fail_reasons": []
+  },
+  "verdict": "PASS",
+  "day_rate_proxy_diag": 0.00212862,
+  "effective_emit_day_rate": 0.00212862,
+  "claimable_upgrade_candidate": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "ENABLE": false,
+  "AllowSend": false,
+  "calendar_seasonality_entry": false,
+  "reopens_thick_edge_calendar_pause": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "day_rate_minted": false,
+  "day_rates_summed": false,
+  "ts_hk": "2026-12-11 23:44:03"
+}
