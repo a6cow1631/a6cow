@@ -163,7 +163,7 @@ BrainTick {
 | **6** | BrainTick 紙倉：W33 密封 ladder＋可選 PTISRC 鏡像＋`$1k` cockroach profile | `success_claim_*=false` |
 | **7** | 親簽前：AllowSend 仍 false；產檔 MDD 8% 不改 | ENABLE 唔由大腦打開 |
 
-**雲端而家可做（無 bar）：** 本設計契約＋既有 `brain_design_pack`／cockroach assert——**唔**開 24 格。
+**雲端而家可做（無 bar）：** 本設計契約＋既有 `brain_design_pack`／cockroach assert＋**BrainTick 紙上 tick 循環**（`docs/braintick-paper-loop-contract-2026-12-11.md`）——**唔**開 24 格。
 
 ---
 
@@ -171,8 +171,9 @@ BrainTick {
 
 - 契約 JSON：`research/evidence/trading_brain_minimal_hub_s0_s5_2026_12_11/`  
 - Runner：`python lib/a6research/scripts/run_trading_brain_minimal_hub_align_v1.py`  
+- BrainTick 紙循環：`docs/braintick-paper-loop-contract-2026-12-11.md` · `research/evidence/braintick_paper_loop_2026_12_11/`  
 - 既有 ladder：`research/evidence/trading_brain_capital_path_2026_12_10/`  
-- 單測：`lib/a6port/tests/test_trading_brain.py` · `test_cockroach_1k_symmetric_scale.py`
+- 單測：`lib/a6port/tests/test_trading_brain.py` · `test_cockroach_1k_symmetric_scale.py` · `test_braintick_paper_loop.py`
 
 ---
 
