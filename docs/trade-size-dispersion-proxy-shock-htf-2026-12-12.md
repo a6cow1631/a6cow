@@ -1,26 +1,21 @@
-# trade-size-dispersion-proxy-shock-htf — Track2 Q2BD（非指標・成交量離散）
+# trade-size-dispersion-proxy-shock-htf — Track2 Q2BD
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2bd-trade-size-dispersion-proxy-shock-htf-a730`（stack on Q2BC／#592）  
+整理時間：2026-12-12 03:59（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2bd-trade-size-dispersion-proxy-shock-htf-a730` · PR #596  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #592 CTT：ZERO 0／24
+- #588 DRP：PRESCREEN_FAIL 0／6
 
-- #586 SPP：**PRESCREEN_FAIL 0／6**
-- #588 DRP：**PRESCREEN_FAIL 0／6**
-- #592 CTT：**ZERO 0／24**
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_TSDHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.0448%/日（唔准入） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制
-
-- `TV = tick_volume`
-- `tsd = std(TV, look) / max(mean(TV, look), ε)`（CV 離散）
-- demean → TsdFail／Clear／Both
-- ≠ CTT；≠ TAI；≠ DRP；≠ LDU；≠ FTX；≠ IPP；≠ QSP；≠ SPP；≠ ECP；≠ QRI；≠ BAB；≠ SFP；≠ LAR；≠ ASP；≠ MKO；≠ HHR；≠ MOM；≠ SESSION_RANGE；≠ cross-breadth；≠ HistVol；≠ ATR-pct；≠ catalog；≠ HCW；≠ RACB；≠ BAR_PATTERN；≠ MEANREV_STAT
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`impact-asymmetry-proxy-shock-htf`。
+下一非指標：`impact-asymmetry-proxy-shock-htf`。
