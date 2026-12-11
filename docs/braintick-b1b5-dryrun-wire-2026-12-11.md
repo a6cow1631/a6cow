@@ -30,7 +30,7 @@
 | 步 | 名 | Scaffold | 本機有 bar／帳戶 |
 |---|---|---|---|
 | **B1** | 權益餵入 | `PaperEquityFeed` 日循環（預設 $1k×**0.2782%/日**）／`PaperEquitySnapshot` | `LocalAccountEquityFeed` ← AccountInfo／權益快照 |
-| **B2** | MQH 鏡像 | 檢查 `TradingBrainTick.mqh` 存在 | 每日 `A6BrainTickToJson` 落 EVENTS；禁 OrderSend |
+| **B2** | MQH 鏡像 | Python twin emit JSON＋`BrainTickB2MqhMirror.mqh`（見 `docs/braintick-b2-mqh-mirror-2026-12-11.md`） | 每日 `A6BrainB2MirrorOnce`／`A6BrainTickToJson`；禁 OrderSend |
 | **B3** | PTISRC 鏡像閘 | `ptisrc_still_claimable` 開／關 | 袖堆疊仍可宣稱先 emit；否則 suppress |
 | **B4** | 正交掛鈎 | survivability／HHSO stub；`day_rate_touched` 必拒 | 可選呼叫；唔塞入 tick 日率 |
 | **B5** | ENABLE 閂 | 拒絕 enable/allow_send=true | 每 tick 強行 false |

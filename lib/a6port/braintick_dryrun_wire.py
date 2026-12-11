@@ -110,20 +110,37 @@ def _b1_bind_feed(feed: EquityFeed) -> Dict[str, Any]:
     }
 
 
-def _b2_mqh_mirror(cfg: DryRunWireConfig) -> Dict[str, Any]:
+def _b2_mqh_mirror(cfg: DryRunWireConfig, equity: float = 10_000.0) -> Dict[str, Any]:
     from pathlib import Path
+
+    from a6port.braintick_mqh_mirror import (
+        MQH_B2_PATH,
+        MQH_TICK_PATH,
+        assert_mqh_source_red_lines,
+        mqh_build_tick,
+    )
 
     root = Path(__file__).resolve().parents[2]
     path = root / cfg.mqh_mirror_path
+    b2_path = root / MQH_B2_PATH
     exists = path.is_file()
+    b2_exists = b2_path.is_file()
+    assert_mqh_source_red_lines()
+    tick = mqh_build_tick(equity, hard_stop=False, core_ok=True)
+    line = tick.to_mqh_json()
     return {
         "step": WireStep.B2_MQH_MIRROR.value,
-        "ok": exists,
+        "ok": exists and b2_exists and (not tick.ENABLE) and tick.dry_run,
         "mqh_path": cfg.mqh_mirror_path,
+        "mqh_b2_path": MQH_B2_PATH,
+        "mqh_tick_path": MQH_TICK_PATH,
         "exists": exists,
+        "b2_exists": b2_exists,
         "order_send_forbidden": True,
         "mirror_only": True,
-        "note": "TradingBrainTick.mqh DryRun mirror; never OrderSend",
+        "events_json": line,
+        "mqh_stage_id": tick.stage_id,
+        "note": "B2 MQH twin JSON emit; never OrderSend",
     }
 
 
@@ -200,12 +217,12 @@ def run_dryrun_wire(
         raise RuntimeError(f"freeze failed: {core_errors}")
 
     b1 = _b1_bind_feed(feed)
-    b2 = _b2_mqh_mirror(cfg)
+    snap = feed.snapshot()
+    b2 = _b2_mqh_mirror(cfg, equity=snap["equity"])
     b3 = _b3_ptisrc_mirror_gate(cfg)
     b4 = _b4_orthogonal_hooks(hooks)
     b5 = _b5_enable_latch(cfg)
 
-    snap = feed.snapshot()
     tick = build_brain_tick(
         snap["equity"],
         peak_equity=snap["peak_equity"],
@@ -346,9 +363,11 @@ def build_dryrun_wire_pack() -> Dict[str, Any]:
         "mqh": {
             "path": "ea/portfolio_skeleton/Include/A6PortSkel/Brain/TradingBrainTick.mqh",
             "wire_header": "ea/portfolio_skeleton/Include/A6PortSkel/Brain/BrainTickDryRunWire.mqh",
+            "b2_mirror": "ea/portfolio_skeleton/Include/A6PortSkel/Brain/BrainTickB2MqhMirror.mqh",
         },
         "docs": [
             "docs/braintick-b1b5-dryrun-wire-2026-12-11.md",
+            "docs/braintick-b2-mqh-mirror-2026-12-11.md",
             "docs/braintick-paper-loop-contract-2026-12-11.md",
         ],
     }

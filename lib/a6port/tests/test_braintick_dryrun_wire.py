@@ -37,6 +37,8 @@ class TestDryRunWire(unittest.TestCase):
         repo = Path(ROOT).parent  # ROOT=lib → repo root
         self.assertTrue((repo / pack["mqh"]["wire_header"]).is_file())
         self.assertTrue((repo / pack["mqh"]["path"]).is_file())
+        self.assertTrue((repo / pack["mqh"]["b2_mirror"]).is_file())
+        self.assertIn("events_json", pack["wire_paper_feed"]["steps"]["B2"])
 
 
 if __name__ == "__main__":
