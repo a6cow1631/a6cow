@@ -1,0 +1,21 @@
+{
+  "code": "HHSO",
+  "family": "holding-horizon-cost-wall-stack-opt",
+  "outcome": "WIRE_FAIL",
+  "reason": "scaffold_screen_not_wired_or_screen_ran_false",
+  "runner_exit": 1,
+  "status": "THICK_EDGE_HHSO_SCREEN_NOT_WIRED",
+  "screen_ran": false,
+  "n_declared": 24,
+  "n_scanned": 0,
+  "n_pass": null,
+  "ENABLE": false,
+  "gate_relaxed": false,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "sealed_bars_ready": true,
+  "wave_runtime_ready": true,
+  "scaffold_unwired": true,
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_summary.json",
+  "log": "C:\\workspace\\a6cow\\research\\evidence\\local_return_ctcrc_unblock_2026_12_11\\logs\\HHSO.log"
+}

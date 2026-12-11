@@ -1,0 +1,179 @@
+{
+  "family": "holding-horizon-cost-wall-stack-opt",
+  "code": "HHSO",
+  "declared_n": 24,
+  "books": [
+    {
+      "cell_id": "EURUSD-HHSO-H1-HhsoTight-TS24-Base48",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode": "HhsoTight",
+      "time_stop_bars": 24
+    },
+    {
+      "cell_id": "EURUSD-HHSO-H1-HhsoBase-TS48-Base48",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode": "HhsoBase",
+      "time_stop_bars": 48
+    },
+    {
+      "cell_id": "EURUSD-HHSO-H1-HhsoWide-TS72-Base48",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode": "HhsoWide",
+      "time_stop_bars": 72
+    },
+    {
+      "cell_id": "EURUSD-HHSO-H4-HhsoTight-TS9-Base18",
+      "symbol": "EURUSD",
+      "timeframe": "H4",
+      "mode": "HhsoTight",
+      "time_stop_bars": 9
+    },
+    {
+      "cell_id": "EURUSD-HHSO-H4-HhsoBase-TS18-Base18",
+      "symbol": "EURUSD",
+      "timeframe": "H4",
+      "mode": "HhsoBase",
+      "time_stop_bars": 18
+    },
+    {
+      "cell_id": "EURUSD-HHSO-H4-HhsoWide-TS27-Base18",
+      "symbol": "EURUSD",
+      "timeframe": "H4",
+      "mode": "HhsoWide",
+      "time_stop_bars": 27
+    },
+    {
+      "cell_id": "GBPUSD-HHSO-H1-HhsoTight-TS24-Base48",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "mode": "HhsoTight",
+      "time_stop_bars": 24
+    },
+    {
+      "cell_id": "GBPUSD-HHSO-H1-HhsoBase-TS48-Base48",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "mode": "HhsoBase",
+      "time_stop_bars": 48
+    },
+    {
+      "cell_id": "GBPUSD-HHSO-H1-HhsoWide-TS72-Base48",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "mode": "HhsoWide",
+      "time_stop_bars": 72
+    },
+    {
+      "cell_id": "GBPUSD-HHSO-H4-HhsoTight-TS9-Base18",
+      "symbol": "GBPUSD",
+      "timeframe": "H4",
+      "mode": "HhsoTight",
+      "time_stop_bars": 9
+    },
+    {
+      "cell_id": "GBPUSD-HHSO-H4-HhsoBase-TS18-Base18",
+      "symbol": "GBPUSD",
+      "timeframe": "H4",
+      "mode": "HhsoBase",
+      "time_stop_bars": 18
+    },
+    {
+      "cell_id": "GBPUSD-HHSO-H4-HhsoWide-TS27-Base18",
+      "symbol": "GBPUSD",
+      "timeframe": "H4",
+      "mode": "HhsoWide",
+      "time_stop_bars": 27
+    },
+    {
+      "cell_id": "XAUUSD-HHSO-H1-HhsoTight-TS24-Base48",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "mode": "HhsoTight",
+      "time_stop_bars": 24
+    },
+    {
+      "cell_id": "XAUUSD-HHSO-H1-HhsoBase-TS48-Base48",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "mode": "HhsoBase",
+      "time_stop_bars": 48
+    },
+    {
+      "cell_id": "XAUUSD-HHSO-H1-HhsoWide-TS72-Base48",
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "mode": "HhsoWide",
+      "time_stop_bars": 72
+    },
+    {
+      "cell_id": "XAUUSD-HHSO-H4-HhsoTight-TS9-Base18",
+      "symbol": "XAUUSD",
+      "timeframe": "H4",
+      "mode": "HhsoTight",
+      "time_stop_bars": 9
+    },
+    {
+      "cell_id": "XAUUSD-HHSO-H4-HhsoBase-TS18-Base18",
+      "symbol": "XAUUSD",
+      "timeframe": "H4",
+      "mode": "HhsoBase",
+      "time_stop_bars": 18
+    },
+    {
+      "cell_id": "XAUUSD-HHSO-H4-HhsoWide-TS27-Base18",
+      "symbol": "XAUUSD",
+      "timeframe": "H4",
+      "mode": "HhsoWide",
+      "time_stop_bars": 27
+    },
+    {
+      "cell_id": "XAGUSD-HHSO-H1-HhsoTight-TS24-Base48",
+      "symbol": "XAGUSD",
+      "timeframe": "H1",
+      "mode": "HhsoTight",
+      "time_stop_bars": 24
+    },
+    {
+      "cell_id": "XAGUSD-HHSO-H1-HhsoBase-TS48-Base48",
+      "symbol": "XAGUSD",
+      "timeframe": "H1",
+      "mode": "HhsoBase",
+      "time_stop_bars": 48
+    },
+    {
+      "cell_id": "XAGUSD-HHSO-H1-HhsoWide-TS72-Base48",
+      "symbol": "XAGUSD",
+      "timeframe": "H1",
+      "mode": "HhsoWide",
+      "time_stop_bars": 72
+    },
+    {
+      "cell_id": "XAGUSD-HHSO-H4-HhsoTight-TS9-Base18",
+      "symbol": "XAGUSD",
+      "timeframe": "H4",
+      "mode": "HhsoTight",
+      "time_stop_bars": 9
+    },
+    {
+      "cell_id": "XAGUSD-HHSO-H4-HhsoBase-TS18-Base18",
+      "symbol": "XAGUSD",
+      "timeframe": "H4",
+      "mode": "HhsoBase",
+      "time_stop_bars": 18
+    },
+    {
+      "cell_id": "XAGUSD-HHSO-H4-HhsoWide-TS27-Base18",
+      "symbol": "XAGUSD",
+      "timeframe": "H4",
+      "mode": "HhsoWide",
+      "time_stop_bars": 27
+    }
+  ],
+  "ENABLE": false,
+  "blocked": false,
+  "scaffold_unwired": true,
+  "ts_hk": "2026-12-11 23:24:40"
+}

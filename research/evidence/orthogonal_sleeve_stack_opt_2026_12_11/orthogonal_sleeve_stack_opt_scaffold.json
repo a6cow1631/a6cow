@@ -1,0 +1,68 @@
+{
+  "kind": "orthogonal_sleeve_stack_optimizer",
+  "family": "orthogonal-sleeve-stack-optimizer-htf",
+  "code": "OSSO",
+  "status": "OSSO_SCAFFOLD_CLOUD",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "vs_microstruct_sigma": "portfolio weights among passers; no new σ",
+  "vs_pause_sets": "≠ calendar/session-range/bar-pattern/impact-share PAUSE reopen",
+  "ENABLE": false,
+  "AllowSend": false,
+  "screen_ran": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "day_rates_summed": false,
+  "stacked_day_rate_claim": false,
+  "forbidden_sum_check": 0.0036282595329573497,
+  "w33_sealed_daily_rate": 0.000846,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "target_0p61": 0.00611008583999495,
+  "gap_x": 2.2,
+  "corr_max": 0.45,
+  "profile": {
+    "corr_max": 0.45,
+    "min_weight": 0.0,
+    "max_weight": 1.0,
+    "forbid_day_rate_sum": true
+  },
+  "n_input_sleeves": 3,
+  "gated": {
+    "weights": {
+      "ptisrc_session_order": 0.5,
+      "w33_product_core": 0.5
+    },
+    "kept": [
+      "ptisrc_session_order",
+      "w33_product_core"
+    ],
+    "dropped": [
+      {
+        "sleeve_id": "synthetic_high_corr_cousin",
+        "conflicts_with": "ptisrc_session_order",
+        "corr": 1.0
+      }
+    ],
+    "corr_matrix": [
+      [
+        1.0,
+        0.026207,
+        1.0
+      ],
+      [
+        0.026207,
+        1.0,
+        0.026207
+      ],
+      [
+        1.0,
+        0.026207,
+        1.0
+      ]
+    ],
+    "corr_max": 0.45,
+    "reason": "corr_gated_equal_weight"
+  },
+  "blocker_for_full_stack": "BLOCKED_SELF_HOSTED_MORE_PASSERS",
+  "note": "Scaffold only. Claimable day-rate stays PTISRC ≈0.2782%/day; weights do not mint edge. Multi-passer sealed stack awaits CTCRC+.",
+  "ts_hk": "2026-12-11 16:44:47"
+}

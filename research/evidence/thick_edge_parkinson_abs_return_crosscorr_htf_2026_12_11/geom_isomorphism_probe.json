@@ -1,0 +1,46 @@
+{
+  "ENABLE": false,
+  "alias": "PARKARC",
+  "cost_stress_mult": 1.5,
+  "decision": "SKIP_ISOMORPHIC",
+  "family": "parkinson-abs-return-crosscorr-htf",
+  "intensity": "Parkinson = ln(H/L)/sqrt(4 ln 2); ABD = ln(H/L); QRSARC Q=(H-L)/M; return leg = |r|",
+  "iso_abd_abs": true,
+  "iso_qrsarc": true,
+  "next_if_skip": "alizadeh-brandt-diebold-abs-return-crosscorr-htf",
+  "oil_mass": 0.0,
+  "reason": "Parkinson HL-vol is positive scalar of ABD; FX-like Park\u2245Q; crosscorr(\u03c3,|r|) identical under positive scale \u2192 Park-abs \u2245 QRSARC (PR#340) \u2245 ABD-abs; no new screen.",
+  "results": {
+    "crosscorr_abs_identity": {
+      "corr_rho_abd_rho_q": 0.9999999999998761,
+      "corr_rho_park_rho_abd": 1.0,
+      "corr_rho_park_rho_q": 0.9999999999998761,
+      "max_abs_rho_park_minus_rho_abd": 1.6653345369377348e-16,
+      "max_abs_rho_park_minus_rho_q": 2.880281805346012e-07
+    },
+    "fx_like": {
+      "corr_abd_qrsrc": 0.99999999999986,
+      "corr_park_abd": 0.9999999999999999,
+      "corr_park_qrsrc": 0.9999999999998599,
+      "max_abs_err_park_minus_c_abd": 4.336808689942018e-19,
+      "mean_rel_range": 0.0019945202645793615,
+      "park_is_positive_scale_of_abd": true,
+      "spearman_park_abd": 1.0,
+      "spearman_park_qrsrc": 1.0
+    },
+    "wide_range": {
+      "corr_abd_qrsrc": 0.9999999769989204,
+      "corr_park_abd": 1.0,
+      "corr_park_qrsrc": 0.9999999769989205,
+      "max_abs_err_park_minus_c_abd": 6.938893903907228e-18,
+      "mean_rel_range": 0.04041812986266696,
+      "park_is_positive_scale_of_abd": true,
+      "spearman_park_abd": 1.0,
+      "spearman_park_qrsrc": 1.0
+    }
+  },
+  "skip_key": "PARKINSON_ABS_RETURN_CROSSCORR_SKIP",
+  "skip_screen": true,
+  "status": "FAMILY_SKIPPED_ISOMORPHIC",
+  "tracker": "AC-420-next"
+}

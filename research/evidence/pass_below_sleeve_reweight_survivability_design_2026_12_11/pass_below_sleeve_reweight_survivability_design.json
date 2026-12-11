@@ -1,0 +1,17 @@
+{
+  "kind": "pass_below_sleeve_reweight_survivability_design",
+  "family": "pass-below-sleeve-reweight-survivability-htf",
+  "status": "DESIGN_ONLY",
+  "ENABLE": false,
+  "screen_ran": false,
+  "profile_research": {
+    "degrade_start": 0.3,
+    "hard": 0.4,
+    "min_scale": 0.5,
+    "corr_max": 0.45
+  },
+  "orthogonal_to": "equity_risk_scale (risk_fraction vs sleeve weights)",
+  "optional_cloud_next": "trades-only replay on cand_ptisrc-*_trades.json (not sealed 24-cell)",
+  "claimable_holds_ptisrc": 0.002782,
+  "ts_hk": "2026-12-11 15:11:00"
+}

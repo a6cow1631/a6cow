@@ -1,0 +1,208 @@
+{
+  "kind": "braintick_b5_enable_latch_pack",
+  "status": "BRAINTICK_B5_ENABLE_LATCH_COMPLETE",
+  "ENABLE": false,
+  "AllowSend": false,
+  "order_send": false,
+  "fake_24_cell": false,
+  "connect_real_account": false,
+  "gate_relaxed": false,
+  "success_claim": false,
+  "expectation_not_guarantee": true,
+  "live_trading_opened": false,
+  "claimable_ptisrc_pct_day": 0.2782,
+  "product_w33_daily": 0.000846,
+  "oneshot": {
+    "step": "B5",
+    "ok": true,
+    "ENABLE": false,
+    "AllowSend": false,
+    "order_send": false,
+    "dry_run": true,
+    "latched": true,
+    "unlock_attempt_rejected": false,
+    "rejected_fields": [],
+    "reason": "b5_hard_latch_pre_parent_signoff",
+    "parent_signed": false,
+    "live_trading_opened": false,
+    "tick": {
+      "success_north_star": [
+        "small_to_large",
+        "large_stable_output"
+      ],
+      "stage_id": "S0",
+      "stage_name": "seed_paper",
+      "serving": "neither",
+      "equity": 1000.0,
+      "peak_equity": 10000.0,
+      "mdd_pct": 0.9,
+      "core_ok": true,
+      "core_symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "XAGUSD"
+      ],
+      "regime_mode": "CORE_ONLY",
+      "session_mode": "SESSION_PAUSED",
+      "edge_lift_pause": true,
+      "alloc": [
+        {
+          "symbol": "EURUSD",
+          "weight": 0.333333,
+          "line_risk_money": 1.6667
+        },
+        {
+          "symbol": "XAUUSD",
+          "weight": 0.333333,
+          "line_risk_money": 1.6667
+        },
+        {
+          "symbol": "XAGUSD",
+          "weight": 0.333333,
+          "line_risk_money": 1.6667
+        }
+      ],
+      "risk": {
+        "equity": 1000.0,
+        "peak_equity": 10000.0,
+        "seed_equity": 10000.0,
+        "mdd_pct": 0.9,
+        "base_risk": 0.01,
+        "scale_factor": 0.5,
+        "target_scale": 1.0,
+        "effective_risk": 0.005,
+        "risk_budget_money": 5.0,
+        "min_scale": 0.5,
+        "max_scale": 3.0,
+        "freeze": false,
+        "hard_stop": true,
+        "block_new_entries": true,
+        "event": "RISK_SCALE_HARD_STOP",
+        "detail": "HARD_STOP_MDD_8PCT_SCALE_FLOOR",
+        "profile": "prod_mdd8",
+        "model": "risk_fraction_x_equity_NOT_broker_leverage",
+        "ENABLE": false,
+        "AllowSend": false
+      },
+      "exec": {
+        "dry_run": true,
+        "allow_send": false,
+        "order_send": false,
+        "last_reconcile": "paper_intent_only",
+        "block_new_entries": true,
+        "b5_latched": true,
+        "b5_reason": "b5_hard_latch_pre_parent_signoff",
+        "b5_parent_signed": false,
+        "b5_live_trading_opened": false
+      },
+      "kpi": {
+        "sealed_daily_rate": 0.000846,
+        "expected_daily_pnl": 0.846,
+        "gap_to_500": 499.154,
+        "gap_to_1000": 999.154,
+        "hits_500": false,
+        "hits_1000": false,
+        "sentence1_progress": 0.0,
+        "sentence1_large_band": false,
+        "sentence2_ready": false,
+        "implied_3y_multiple": 1.895164,
+        "gap_daily_rate_to_100x": 0.00526409,
+        "gap_daily_rate_to_200x": 0.00618697,
+        "capability_claim_100x_3y": false,
+        "fake_leverage_used": false,
+        "b5_latched": true,
+        "b5_reason": "b5_hard_latch_pre_parent_signoff",
+        "b5_ENABLE": false,
+        "b5_AllowSend": false,
+        "b5_order_send": false,
+        "b5_unlock_attempt_rejected": false,
+        "product_sealed_daily_rate": 0.000846
+      },
+      "ENABLE": false,
+      "AllowSend": false,
+      "success_claim": false,
+      "success_claim_capital_scale": false,
+      "brain_version": "v1.2_capability_map_aligned_2026_12_10",
+      "detail": "S0/neither; s1=0.000; s2_ready=False; core_ok=True",
+      "core_errors": []
+    },
+    "note": "Hard latch: ENABLE/AllowSend/OrderSend forced false; parent sign-off ≠ auto-open"
+  },
+  "unlock_inject_forced_false": {
+    "rejected": true,
+    "rejected_fields": [
+      "ENABLE",
+      "AllowSend",
+      "exec.allow_send",
+      "exec.order_send",
+      "exec.dry_run=false"
+    ],
+    "ENABLE": false,
+    "AllowSend": false,
+    "order_send": false,
+    "dry_run": true
+  },
+  "paper_path": {
+    "n_samples": 3,
+    "head": [
+      {
+        "paper_day": 0,
+        "equity": 1000.0,
+        "ENABLE": false,
+        "AllowSend": false,
+        "order_send": false,
+        "dry_run": true,
+        "unlock_attempt_rejected": false,
+        "rejected_fields": [],
+        "live_trading_opened": false
+      }
+    ],
+    "tail": [
+      {
+        "paper_day": 42,
+        "equity": 1123.773975,
+        "ENABLE": false,
+        "AllowSend": false,
+        "order_send": false,
+        "dry_run": true,
+        "unlock_attempt_rejected": false,
+        "rejected_fields": [],
+        "live_trading_opened": false
+      }
+    ],
+    "all_enable_false": true,
+    "all_allow_send_false": true,
+    "all_order_send_false": true,
+    "all_dry_run": true,
+    "all_no_live": true
+  },
+  "paper_unlock_inject": {
+    "n_samples": 2,
+    "all_enable_false": true,
+    "any_rejected": true
+  },
+  "mqh_b5_path": "ea/portfolio_skeleton/Include/A6PortSkel/Brain/BrainTickB5EnableLatch.mqh",
+  "skeleton": {
+    "B1": "PaperEquityFeed",
+    "B2": "MQH mirror",
+    "B3": "PTISRC gate ≈0.2782%/day",
+    "B4": "orthogonal hooks (no day-rate)",
+    "B5": "ENABLE latch",
+    "status": "BRAINTICK_B1B5_SKELETON_COMPLETE"
+  },
+  "red_lines": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "order_send": false,
+    "no_fake_24_cell": true,
+    "parent_signoff_not_auto_open": true
+  },
+  "docs": [
+    "docs/braintick-b5-enable-latch-2026-12-11.md",
+    "docs/braintick-b4-orthogonal-hooks-2026-12-11.md",
+    "docs/braintick-b3-ptisrc-gate-2026-12-11.md",
+    "docs/braintick-b1b5-dryrun-wire-2026-12-11.md"
+  ],
+  "ts_hk": "2026-12-11 15:43:17",
+  "worker": "bc-1e03557c-6285-5f99-8493-d68a64c3dfcb"
+}

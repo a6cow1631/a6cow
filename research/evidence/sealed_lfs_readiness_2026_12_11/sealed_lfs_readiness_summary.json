@@ -1,0 +1,70 @@
+{
+  "kind": "sealed_lfs_readiness",
+  "status": "READY_FOR_CTCRC",
+  "ENABLE": false,
+  "AllowSend": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "ready_for_ctcrc_local": true,
+  "bars_ok": true,
+  "wave_modules_ok": true,
+  "missing_modules": [],
+  "bars": [
+    {
+      "file": "EURUSD_M5_6c37ad6319af.npz",
+      "present": true,
+      "sha_ok": true,
+      "want_sha256": "d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12",
+      "got_sha256": "d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12"
+    },
+    {
+      "file": "GBPUSD_M5_60a1e904aba4.npz",
+      "present": true,
+      "sha_ok": true,
+      "want_sha256": "331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a",
+      "got_sha256": "331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a"
+    },
+    {
+      "file": "XAUUSD_M5_d9213a8896ae.npz",
+      "present": true,
+      "sha_ok": true,
+      "want_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+      "got_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea"
+    },
+    {
+      "file": "XAGUSD_M5_ca2670432792.npz",
+      "present": true,
+      "sha_ok": true,
+      "want_sha256": "6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27",
+      "got_sha256": "6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27"
+    }
+  ],
+  "modules_ok_count": 27,
+  "modules_total": 27,
+  "pack_script_ps1": true,
+  "checklist_doc": true,
+  "autostart_notes_doc": true,
+  "autostart_cmd_stub": true,
+  "queue_ps1": true,
+  "queue_cmd": true,
+  "queue_runner": true,
+  "runbook_doc": true,
+  "git_lfs_tracked_hint": true,
+  "gaps": [],
+  "tree_config_gaps": [],
+  "local_only_gaps": [],
+  "tree_config_ready": true,
+  "cloud_ops_day_rate_headroom": 0,
+  "local_shortest_queue": [
+    "agent worker start",
+    "powershell -ExecutionPolicy Bypass -File .\\scripts\\local_return_ctcrc_queue.ps1",
+    "# optional pack for cloud: powershell -File .\\scripts\\pack_sealed_bars_for_lfs.ps1"
+  ],
+  "claimable_holds_ptisrc": 0.002782,
+  "docs": [
+    "docs/sealed-bar-lfs-pack-checklist-2026-12-11.md",
+    "docs/local-return-to-run-autostart-2026-12-11.md",
+    "docs/local-return-ctcrc-unblock-runbook-2026-12-11.md"
+  ],
+  "ts_hk": "2026-12-11 23:22:49"
+}

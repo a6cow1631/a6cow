@@ -1,0 +1,31 @@
+{
+  "kind": "cloud_mlptis_survivability_pxc_pack",
+  "status": "CLOUD_DESIGN_SCAFFOLD_COMPLETE",
+  "ENABLE": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "claimable_holds_ptisrc": 0.002782,
+  "gap_x": 2.2,
+  "mlptis": {
+    "status": "THICK_EDGE_MLPTIS_BLOCKED_SELF_HOSTED",
+    "geom": "NOT_ISOMORPHIC",
+    "primary_lag": 2,
+    "screen_ran": false,
+    "n_declared": 24
+  },
+  "survivability": {
+    "status": "DESIGN_ONLY",
+    "sha256": "3608b63a6fd111e4e71161154f66558fa8d8bd590bccc0005beaee6c9c72bad1"
+  },
+  "ptis_x_ctc": {
+    "status": "FROZEN_AWAIT_CTCRC",
+    "sha256": "d929b3642c289e017f1eee39980b09f9dedf55ee45f6dbff2c6d0bceaed88288"
+  },
+  "docs": [
+    "docs/multi-lag-ptis-return-crosscorr-htf-2026-12-11.md",
+    "docs/pass-below-sleeve-reweight-survivability-htf-2026-12-11.md",
+    "docs/feature-interaction-ptis-x-ctc-htf-2026-12-11.md"
+  ],
+  "ts_hk": "2026-12-11 15:11:00",
+  "worker": "bc-1e03557c-6285-5f99-8493-d68a64c3dfcb"
+}

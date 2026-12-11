@@ -1,0 +1,96 @@
+{
+  "status": "FAMILY_SKIPPED_ISOMORPHIC",
+  "decision": "SKIP_ISOMORPHIC_BATCH",
+  "n_skips": 5,
+  "skips": [
+    {
+      "family": "multi-sleeve-correlation-throttle-htf",
+      "code": "MSCT",
+      "skip_key": "MULTI_SLEEVE_CORR_THROTTLE_OSSO_SKIP",
+      "cong": "OSSO",
+      "reason": "corr_max keep/drop decision surface identical to OSSO",
+      "iso_evidence": {
+        "osso_keep": [
+          true,
+          false,
+          true
+        ],
+        "msct_keep": [
+          true,
+          false,
+          true
+        ],
+        "identical_admit_set": true
+      }
+    },
+    {
+      "family": "osso-soft-throttle-rename-htf",
+      "code": "OSSO_SOFT",
+      "skip_key": "OSSO_SOFT_THROTTLE_RENAME_SKIP",
+      "cong": "OSSO",
+      "reason": "rename / soft-vs-hard throttle; same corr_max admit set",
+      "iso_evidence": {
+        "identical_admit_set": true
+      }
+    },
+    {
+      "family": "edge-decay-calendar-gate-htf",
+      "code": "EDCG",
+      "skip_key": "EDGE_DECAY_CALENDAR_GATE_SKIP",
+      "cong": "THICK_EDGE_CALENDAR_PAUSE",
+      "reason": "calendar seasonality entry (month/weekday/holiday) reopen forbidden; orthogonal EDSG uses staleness half-life only",
+      "iso_evidence": {
+        "reopens_pause": true,
+        "orthogonal_kept": "edge-decay-staleness-gate-htf"
+      }
+    },
+    {
+      "family": "hcw-entry-cost-wall-reopen-htf",
+      "code": "HCW_REOPEN",
+      "skip_key": "HCW_ENTRY_COST_WALL_REOPEN_SKIP",
+      "cong": "holding-cost-wall-htf PASS_BELOW / entry CLEAR-FAIL",
+      "reason": "HCW entry micro-variants forbidden; ECWA is post-entry only",
+      "iso_evidence": {
+        "reopens_hcw_entry": true,
+        "orthogonal_kept": "execution-cost-wall-adaptive-htf"
+      }
+    },
+    {
+      "family": "ers-day-rate-scaled-budget-htf",
+      "code": "ERS_DR",
+      "skip_key": "ERS_DAY_RATE_SCALED_BUDGET_SKIP",
+      "cong": "fake_leverage_day_rate_mint",
+      "reason": "treating ERS scale as day-rate multiplier is forbidden claim path",
+      "iso_evidence": {
+        "scale_is_day_rate": false,
+        "forbidden_claim": true
+      }
+    }
+  ],
+  "keep_open": [
+    {
+      "family": "portfolio-risk-budget-allocator-htf",
+      "code": "PRBA",
+      "note": "cap/floor budget$ split; ≠ ERS/RVB/OSSO"
+    },
+    {
+      "family": "edge-decay-staleness-gate-htf",
+      "code": "EDSG",
+      "note": "≠ calendar PAUSE; actionable sibling of EHL"
+    },
+    {
+      "family": "execution-cost-wall-adaptive-htf",
+      "code": "ECWA",
+      "note": "≠ HCW entry; ≠ HHSO time_stop"
+    },
+    {
+      "family": "cockroach-equity-band-transition-s0-s1-htf",
+      "code": "CEBT",
+      "note": "S0↔S1 hysteresis dry-run; ≠ 1k ERS ladders"
+    }
+  ],
+  "fake_24_cell": false,
+  "screen_ran": false,
+  "note": "SKIP markers only; never claim 0/24; ENABLE=false",
+  "ts_hk": "2026-12-11 16:49:24"
+}

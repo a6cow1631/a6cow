@@ -39,7 +39,7 @@ from a6port.three_year_capability import (
 )
 
 EDGE_LIFT_PAUSE = True
-BRAIN_VERSION = "v1.2_capability_map_aligned_2026_12_10"
+BRAIN_VERSION = "v1.3_upgrade_headroom_2026_12_11"
 
 SUCCESS_NORTH_STAR = (
     "small_to_large",  # 細本→大本
@@ -95,6 +95,9 @@ CAPITAL_STAGES: Sequence[CapitalStage] = (
 
 
 def classify_stage(equity: float, stages: Sequence[CapitalStage] = CAPITAL_STAGES) -> CapitalStage:
+    """Locked CAPITAL_STAGES classifier. Equity below S0 still maps to S0 row
+    for table continuity; use stage_band_label() for pre-S0 paper band.
+    """
     if equity <= 0:
         return stages[0]
     current = stages[0]
@@ -106,8 +109,18 @@ def classify_stage(equity: float, stages: Sequence[CapitalStage] = CAPITAL_STAGE
     return current
 
 
-def serving_mode(stage: CapitalStage, hard_stop: bool) -> str:
-    if hard_stop:
+def stage_band_label(
+    equity: float, stages: Sequence[CapitalStage] = CAPITAL_STAGES
+) -> str:
+    """Paper band label. Below locked S0=$10k → pre_S0_seed (table unchanged)."""
+    s0 = stages[0].target_equity
+    if float(equity) + 1e-9 < float(s0):
+        return "pre_S0_seed"
+    return classify_stage(equity, stages).stage_id
+
+
+def serving_mode(stage: CapitalStage, hard_stop: bool, *, sync_ok: bool = True) -> str:
+    if hard_stop or not sync_ok:
         return "neither"
     if stage.serves == "stable_output":
         return "stable_output"
@@ -183,6 +196,7 @@ class BrainTick:
     brain_version: str = BRAIN_VERSION
     detail: str = ""
     core_errors: List[str] = field(default_factory=list)
+    hub_ops: Optional[Dict[str, Any]] = None
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -195,6 +209,8 @@ def build_brain_tick(
     profile: RiskScaleProfile = PROD_PROFILE,
     drift_alert: bool = False,
     freeze_doc: Optional[Dict[str, Any]] = None,
+    seed_path: Optional[str] = None,
+    annotate_hub: bool = True,
 ) -> BrainTick:
     """One orchestration tick. Always DryRun; ENABLE forced false."""
     peak = float(peak_equity if peak_equity is not None else max(equity, W33_SEED))
@@ -213,6 +229,7 @@ def build_brain_tick(
     )
 
     stage = classify_stage(float(equity))
+    band = stage_band_label(float(equity))
     expected = absolute_daily_profit(float(equity), W33_SEALED_DAILY_RATE)
     gap_500 = round(500.0 - expected, 4)
     gap_1000 = round(1000.0 - expected, 4)
@@ -220,11 +237,18 @@ def build_brain_tick(
     s1 = sentence1_progress(float(equity))
     s2 = sentence2_ready(float(equity), expected, core_ok, snap.hard_stop)
 
+    # Infer seed_path when omitted
+    if seed_path is None:
+        if abs(float(profile.seed_equity) - 1000.0) < 1e-6:
+            seed_path = "cockroach_1k"
+        else:
+            seed_path = "w33_10k"
+
     regime_mode = "CORE_ONLY"
     session_mode = "SESSION_PAUSED"
     alloc = equal_weight_alloc(snap.risk_budget_money, symbols)
 
-    return BrainTick(
+    tick = BrainTick(
         success_north_star=list(SUCCESS_NORTH_STAR),
         stage_id=stage.stage_id,
         stage_name=stage.name,
@@ -261,17 +285,43 @@ def build_brain_tick(
             "gap_daily_rate_to_200x": gap_daily_rate_to_target(DAILY_RATE_FOR_200X_3Y),
             "capability_claim_100x_3y": False,
             "fake_leverage_used": False,
+            "stage_band": band,
+            "seed_band_pre_s0": band == "pre_S0_seed",
+            "seed_path": seed_path,
+            "product_sealed_daily_rate": W33_SEALED_DAILY_RATE,
         },
         ENABLE=False,
         AllowSend=False,
         success_claim=False,
         success_claim_capital_scale=False,
         detail=(
-            f"{stage.stage_id}/{serving}; s1={s1:.3f}; s2_ready={s2}; "
-            f"core_ok={core_ok}"
+            f"{band}/{stage.stage_id}/{serving}; s1={s1:.3f}; s2_ready={s2}; "
+            f"core_ok={core_ok}; seed_path={seed_path}"
         ),
         core_errors=list(core_errors),
     )
+
+    if annotate_hub:
+        from a6port.brain_hub_ops import annotate_hub_ops
+
+        annotated = annotate_hub_ops(tick.to_dict(), profile=profile)
+        sync_ok = bool(
+            (annotated.get("hub_ops") or {})
+            .get("multi_source_sync", {})
+            .get("synced", True)
+        )
+        if not sync_ok:
+            annotated["serving"] = "neither"
+        tick.serving = annotated["serving"]
+        tick.kpi = annotated["kpi"]
+        tick.hub_ops = annotated.get("hub_ops")
+        tick.exec = {
+            **dict(tick.exec),
+            "hub_dd_rung": annotated["kpi"].get("hub_dd_rung"),
+            "hub_sync_ok": annotated["kpi"].get("hub_sync_ok"),
+        }
+
+    return tick
 
 
 def stage_ladder_ticks(

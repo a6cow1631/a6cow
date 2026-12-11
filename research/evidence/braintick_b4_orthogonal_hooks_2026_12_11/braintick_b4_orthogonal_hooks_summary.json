@@ -1,0 +1,84 @@
+{
+  "kind": "braintick_b4_orthogonal_hooks_pack",
+  "status": "BRAINTICK_B4_ORTHOGONAL_HOOKS_COMPLETE",
+  "ENABLE": false,
+  "AllowSend": false,
+  "fake_24_cell": false,
+  "connect_real_account": false,
+  "gate_relaxed": false,
+  "success_claim": false,
+  "expectation_not_guarantee": true,
+  "day_rate_touched": false,
+  "day_rate_summed": false,
+  "claimable_ptisrc_pct_day": 0.2782,
+  "product_w33_daily": 0.000846,
+  "oneshot_nominal": {
+    "event": "SURV_NOMINAL",
+    "scale": 1.0,
+    "hhso_ts": 48,
+    "sealed": 0.000846
+  },
+  "oneshot_mdd40": {
+    "event": "SURV_HARD_STOP",
+    "scale": 0.0,
+    "block_new": true,
+    "mdd": 0.4
+  },
+  "hhso_modes_h1": {
+    "HhsoTight": 24,
+    "HhsoBase": 48,
+    "HhsoWide": 72
+  },
+  "paper_path": {
+    "n_samples": 3,
+    "head": [
+      {
+        "paper_day": 0,
+        "equity": 1000.0,
+        "mdd": 0.0,
+        "surv_event": "SURV_NOMINAL",
+        "surv_scale": 1.0,
+        "hhso_mode": "HhsoBase",
+        "hhso_ts": 48,
+        "sealed_before": 0.000846,
+        "sealed_after": 0.000846,
+        "day_rate_touched": false,
+        "ENABLE": false
+      }
+    ],
+    "tail": [
+      {
+        "paper_day": 42,
+        "equity": 1123.773975,
+        "mdd": 0.0,
+        "surv_event": "SURV_NOMINAL",
+        "surv_scale": 1.0,
+        "hhso_mode": "HhsoBase",
+        "hhso_ts": 48,
+        "sealed_before": 0.000846,
+        "sealed_after": 0.000846,
+        "day_rate_touched": false,
+        "ENABLE": false
+      }
+    ],
+    "all_sealed_untouched": true,
+    "all_no_day_rate": true
+  },
+  "mqh_b4_path": "ea/portfolio_skeleton/Include/A6PortSkel/Brain/BrainTickB4OrthogonalHooks.mqh",
+  "red_lines": {
+    "no_day_rate_write": true,
+    "no_day_rate_sum": true,
+    "no_overwrite_w33_sealed": true,
+    "ENABLE": false,
+    "no_fake_24_cell": true,
+    "not_hcw_entry_reopen": true
+  },
+  "docs": [
+    "docs/braintick-b4-orthogonal-hooks-2026-12-11.md",
+    "docs/pass-below-sleeve-reweight-survivability-htf-2026-12-11.md",
+    "docs/holding-horizon-cost-wall-stack-opt-htf-2026-12-11.md",
+    "docs/braintick-b3-ptisrc-gate-2026-12-11.md"
+  ],
+  "ts_hk": "2026-12-11 15:41:47",
+  "worker": "bc-1e03557c-6285-5f99-8493-d68a64c3dfcb"
+}

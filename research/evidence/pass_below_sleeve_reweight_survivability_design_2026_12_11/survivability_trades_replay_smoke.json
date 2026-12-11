@@ -1,0 +1,222 @@
+{
+  "kind": "survivability_trades_replay_pack",
+  "status": "TRADES_REPLAY_SMOKE_OK",
+  "ENABLE": false,
+  "AllowSend": false,
+  "screen_ran": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "day_rate_minted": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "n_sleeves": 2,
+  "sleeves": [
+    {
+      "kind": "survivability_trades_replay",
+      "status": "TRADES_REPLAY_SMOKE_OK",
+      "ENABLE": false,
+      "AllowSend": false,
+      "screen_ran": false,
+      "fake_24_cell": false,
+      "gate_relaxed": false,
+      "day_rate_minted": false,
+      "day_rate_summed": false,
+      "claimable_holds_ptisrc": 0.0027822595329573497,
+      "seed_equity": 10000.0,
+      "risk_frac_paper": 0.01,
+      "n_days": 160,
+      "final_equity": 12600.2024,
+      "peak_equity": 12886.1448,
+      "final_mdd": 0.02219,
+      "alive": true,
+      "hard_stop_days": 0,
+      "scale_down_days": 0,
+      "recovery_events": 3,
+      "recovery_streak_capable": false,
+      "n_non_nominal_events": 3,
+      "events_head": [
+        {
+          "day": "2026-01-15",
+          "event": "SURV_RECOVERY",
+          "mdd": 0.012155,
+          "scale": 1.0
+        },
+        {
+          "day": "2026-01-16",
+          "event": "SURV_RECOVERY",
+          "mdd": 0.022485,
+          "scale": 1.0
+        },
+        {
+          "day": "2026-05-29",
+          "event": "SURV_RECOVERY",
+          "mdd": 0.065735,
+          "scale": 1.0
+        }
+      ],
+      "path_tail": [
+        {
+          "day": "2026-11-27",
+          "r_net": 0.90853,
+          "applied_r": 0.90853,
+          "equity": 12751.6923,
+          "peak": 12886.1448,
+          "mdd": 0.010434,
+          "scale": 1.0,
+          "event": "SURV_NOMINAL",
+          "block_new_entries": false
+        },
+        {
+          "day": "2026-12-01",
+          "r_net": -1.045735,
+          "applied_r": -1.045735,
+          "equity": 12618.3434,
+          "peak": 12886.1448,
+          "mdd": 0.020782,
+          "scale": 1.0,
+          "event": "SURV_NOMINAL",
+          "block_new_entries": false
+        },
+        {
+          "day": "2026-12-04",
+          "r_net": 1.954265,
+          "applied_r": 1.954265,
+          "equity": 12864.9392,
+          "peak": 12886.1448,
+          "mdd": 0.001646,
+          "scale": 1.0,
+          "event": "SURV_NOMINAL",
+          "block_new_entries": false
+        },
+        {
+          "day": "2026-12-09",
+          "r_net": -2.09147,
+          "applied_r": -2.09147,
+          "equity": 12595.8729,
+          "peak": 12886.1448,
+          "mdd": 0.022526,
+          "scale": 1.0,
+          "event": "SURV_NOMINAL",
+          "block_new_entries": false
+        },
+        {
+          "day": "2026-12-10",
+          "r_net": 0.034373,
+          "applied_r": 0.034373,
+          "equity": 12600.2024,
+          "peak": 12886.1448,
+          "mdd": 0.02219,
+          "scale": 1.0,
+          "event": "SURV_NOMINAL",
+          "block_new_entries": false
+        }
+      ],
+      "note": "Paper smoke on committed trades only; ≠ sealed 24-cell; ≠ ENABLE; equity path uses risk_frac diagnostic, not broker leverage.",
+      "source": "research/evidence/thick_edge_perm_temp_impact_share_return_crosscorr_htf_2026_12_10/cand_ptisrc-XAUUSD-PTISRCHTF-H1-PtisrcFade-L24-F6-W24-I24-M12-TS48_trades.json"
+    },
+    {
+      "kind": "survivability_trades_replay",
+      "status": "TRADES_REPLAY_SMOKE_OK",
+      "ENABLE": false,
+      "AllowSend": false,
+      "screen_ran": false,
+      "fake_24_cell": false,
+      "gate_relaxed": false,
+      "day_rate_minted": false,
+      "day_rate_summed": false,
+      "claimable_holds_ptisrc": 0.0027822595329573497,
+      "seed_equity": 10000.0,
+      "risk_frac_paper": 0.01,
+      "n_days": 160,
+      "final_equity": 12600.2024,
+      "peak_equity": 12886.1448,
+      "final_mdd": 0.02219,
+      "alive": true,
+      "hard_stop_days": 0,
+      "scale_down_days": 0,
+      "recovery_events": 3,
+      "recovery_streak_capable": false,
+      "n_non_nominal_events": 3,
+      "events_head": [
+        {
+          "day": "2026-01-15",
+          "event": "SURV_RECOVERY",
+          "mdd": 0.012155,
+          "scale": 1.0
+        },
+        {
+          "day": "2026-01-16",
+          "event": "SURV_RECOVERY",
+          "mdd": 0.022485,
+          "scale": 1.0
+        },
+        {
+          "day": "2026-05-29",
+          "event": "SURV_RECOVERY",
+          "mdd": 0.065735,
+          "scale": 1.0
+        }
+      ],
+      "path_tail": [
+        {
+          "day": "2026-11-27",
+          "r_net": 0.90853,
+          "applied_r": 0.90853,
+          "equity": 12751.6923,
+          "peak": 12886.1448,
+          "mdd": 0.010434,
+          "scale": 1.0,
+          "event": "SURV_NOMINAL",
+          "block_new_entries": false
+        },
+        {
+          "day": "2026-12-01",
+          "r_net": -1.045735,
+          "applied_r": -1.045735,
+          "equity": 12618.3434,
+          "peak": 12886.1448,
+          "mdd": 0.020782,
+          "scale": 1.0,
+          "event": "SURV_NOMINAL",
+          "block_new_entries": false
+        },
+        {
+          "day": "2026-12-04",
+          "r_net": 1.954265,
+          "applied_r": 1.954265,
+          "equity": 12864.9392,
+          "peak": 12886.1448,
+          "mdd": 0.001646,
+          "scale": 1.0,
+          "event": "SURV_NOMINAL",
+          "block_new_entries": false
+        },
+        {
+          "day": "2026-12-09",
+          "r_net": -2.09147,
+          "applied_r": -2.09147,
+          "equity": 12595.8729,
+          "peak": 12886.1448,
+          "mdd": 0.022526,
+          "scale": 1.0,
+          "event": "SURV_NOMINAL",
+          "block_new_entries": false
+        },
+        {
+          "day": "2026-12-10",
+          "r_net": 0.034373,
+          "applied_r": 0.034373,
+          "equity": 12600.2024,
+          "peak": 12886.1448,
+          "mdd": 0.02219,
+          "scale": 1.0,
+          "event": "SURV_NOMINAL",
+          "block_new_entries": false
+        }
+      ],
+      "note": "Paper smoke on committed trades only; ≠ sealed 24-cell; ≠ ENABLE; equity path uses risk_frac diagnostic, not broker leverage.",
+      "source": "research/evidence/thick_edge_perm_temp_impact_share_return_crosscorr_htf_2026_12_10/cand_ptisrc-XAUUSD-PTISRCHTF-H1-PtisrcBoth-L24-F6-W24-I24-M12-TS48_trades.json"
+    }
+  ],
+  "orthogonal_to": "equity_risk_scale (risk_fraction vs sleeve weights)",
+  "ts_hk": "2026-12-11 16:44:47"
+}

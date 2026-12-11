@@ -1,0 +1,307 @@
+{
+  "kind": "braintick_b3_ptisrc_gate_pack",
+  "status": "BRAINTICK_B3_PTISRC_GATE_COMPLETE",
+  "ENABLE": false,
+  "AllowSend": false,
+  "fake_24_cell": false,
+  "connect_real_account": false,
+  "gate_relaxed": false,
+  "success_claim": false,
+  "expectation_not_guarantee": true,
+  "claimable_ptisrc_pct_day": 0.2782,
+  "claimable_ptisrc_daily": 0.0027822595329573497,
+  "product_w33_daily": 0.000846,
+  "claim_state_default": {
+    "still_claimable": true,
+    "claimable_daily_rate": 0.0027822595329573497,
+    "source": "thick_edge_perm_temp_impact_share_return_crosscorr_htf_2026_12_10 primary_oos_day_rate; PASS_BELOW_0P61; ENABLE=false",
+    "status_code": "PASS_BELOW_0P61",
+    "note": "Research claimable needle; ≠ product W33; ≠ ENABLE"
+  },
+  "oneshot_emit": {
+    "step": "B3",
+    "ok": true,
+    "mirror_emit": true,
+    "suppressed": false,
+    "claimable_rate": 0.0027822595329573497,
+    "claimable_pct_day": 0.2782,
+    "product_sealed_rate": 0.000846,
+    "product_sealed_untouched": true,
+    "no_sum_w33_plus_ptisrc": true,
+    "ENABLE": false,
+    "AllowSend": false,
+    "tick": {
+      "success_north_star": [
+        "small_to_large",
+        "large_stable_output"
+      ],
+      "stage_id": "S0",
+      "stage_name": "seed_paper",
+      "serving": "neither",
+      "equity": 1000.0,
+      "peak_equity": 10000.0,
+      "mdd_pct": 0.9,
+      "core_ok": true,
+      "core_symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "XAGUSD"
+      ],
+      "regime_mode": "CORE_ONLY",
+      "session_mode": "SESSION_PAUSED",
+      "edge_lift_pause": true,
+      "alloc": [
+        {
+          "symbol": "EURUSD",
+          "weight": 0.333333,
+          "line_risk_money": 1.6667
+        },
+        {
+          "symbol": "XAUUSD",
+          "weight": 0.333333,
+          "line_risk_money": 1.6667
+        },
+        {
+          "symbol": "XAGUSD",
+          "weight": 0.333333,
+          "line_risk_money": 1.6667
+        }
+      ],
+      "risk": {
+        "equity": 1000.0,
+        "peak_equity": 10000.0,
+        "seed_equity": 10000.0,
+        "mdd_pct": 0.9,
+        "base_risk": 0.01,
+        "scale_factor": 0.5,
+        "target_scale": 1.0,
+        "effective_risk": 0.005,
+        "risk_budget_money": 5.0,
+        "min_scale": 0.5,
+        "max_scale": 3.0,
+        "freeze": false,
+        "hard_stop": true,
+        "block_new_entries": true,
+        "event": "RISK_SCALE_HARD_STOP",
+        "detail": "HARD_STOP_MDD_8PCT_SCALE_FLOOR",
+        "profile": "prod_mdd8",
+        "model": "risk_fraction_x_equity_NOT_broker_leverage",
+        "ENABLE": false,
+        "AllowSend": false
+      },
+      "exec": {
+        "dry_run": true,
+        "allow_send": false,
+        "order_send": false,
+        "last_reconcile": "paper_intent_only",
+        "block_new_entries": true
+      },
+      "kpi": {
+        "sealed_daily_rate": 0.000846,
+        "expected_daily_pnl": 0.846,
+        "gap_to_500": 499.154,
+        "gap_to_1000": 999.154,
+        "hits_500": false,
+        "hits_1000": false,
+        "sentence1_progress": 0.0,
+        "sentence1_large_band": false,
+        "sentence2_ready": false,
+        "implied_3y_multiple": 1.895164,
+        "gap_daily_rate_to_100x": 0.00526409,
+        "gap_daily_rate_to_200x": 0.00618697,
+        "capability_claim_100x_3y": false,
+        "fake_leverage_used": false,
+        "product_sealed_daily_rate": 0.000846,
+        "claimable_ptisrc_daily_rate": 0.0027822595329573497,
+        "claimable_ptisrc_expected_daily_pnl": 2.7823,
+        "seed_path": "b3_gate",
+        "compound_track": "ptisrc_mirror",
+        "ptisrc_gap_to_500": 497.2177,
+        "ptisrc_gap_to_1000": 997.2177,
+        "no_sum_w33_plus_ptisrc": true,
+        "b3_mirror_emit": true,
+        "b3_reason": "claimable_pass_below_0p61"
+      },
+      "ENABLE": false,
+      "AllowSend": false,
+      "success_claim": false,
+      "success_claim_capital_scale": false,
+      "brain_version": "v1.2_capability_map_aligned_2026_12_10",
+      "detail": "S0/neither; s1=0.000; s2_ready=False; core_ok=True",
+      "core_errors": []
+    },
+    "reason": "claimable_pass_below_0p61",
+    "note": "PTISRC mirror emitted; product W33 sealed untouched"
+  },
+  "oneshot_suppress": {
+    "step": "B3",
+    "ok": true,
+    "mirror_emit": false,
+    "suppressed": true,
+    "claimable_rate": null,
+    "claimable_pct_day": null,
+    "product_sealed_rate": 0.000846,
+    "product_sealed_untouched": true,
+    "no_sum_w33_plus_ptisrc": true,
+    "ENABLE": false,
+    "AllowSend": false,
+    "tick": {
+      "success_north_star": [
+        "small_to_large",
+        "large_stable_output"
+      ],
+      "stage_id": "S0",
+      "stage_name": "seed_paper",
+      "serving": "neither",
+      "equity": 1000.0,
+      "peak_equity": 10000.0,
+      "mdd_pct": 0.9,
+      "core_ok": true,
+      "core_symbols": [
+        "EURUSD",
+        "XAUUSD",
+        "XAGUSD"
+      ],
+      "regime_mode": "CORE_ONLY",
+      "session_mode": "SESSION_PAUSED",
+      "edge_lift_pause": true,
+      "alloc": [
+        {
+          "symbol": "EURUSD",
+          "weight": 0.333333,
+          "line_risk_money": 1.6667
+        },
+        {
+          "symbol": "XAUUSD",
+          "weight": 0.333333,
+          "line_risk_money": 1.6667
+        },
+        {
+          "symbol": "XAGUSD",
+          "weight": 0.333333,
+          "line_risk_money": 1.6667
+        }
+      ],
+      "risk": {
+        "equity": 1000.0,
+        "peak_equity": 10000.0,
+        "seed_equity": 10000.0,
+        "mdd_pct": 0.9,
+        "base_risk": 0.01,
+        "scale_factor": 0.5,
+        "target_scale": 1.0,
+        "effective_risk": 0.005,
+        "risk_budget_money": 5.0,
+        "min_scale": 0.5,
+        "max_scale": 3.0,
+        "freeze": false,
+        "hard_stop": true,
+        "block_new_entries": true,
+        "event": "RISK_SCALE_HARD_STOP",
+        "detail": "HARD_STOP_MDD_8PCT_SCALE_FLOOR",
+        "profile": "prod_mdd8",
+        "model": "risk_fraction_x_equity_NOT_broker_leverage",
+        "ENABLE": false,
+        "AllowSend": false
+      },
+      "exec": {
+        "dry_run": true,
+        "allow_send": false,
+        "order_send": false,
+        "last_reconcile": "paper_intent_only",
+        "block_new_entries": true
+      },
+      "kpi": {
+        "sealed_daily_rate": 0.000846,
+        "expected_daily_pnl": 0.846,
+        "gap_to_500": 499.154,
+        "gap_to_1000": 999.154,
+        "hits_500": false,
+        "hits_1000": false,
+        "sentence1_progress": 0.0,
+        "sentence1_large_band": false,
+        "sentence2_ready": false,
+        "implied_3y_multiple": 1.895164,
+        "gap_daily_rate_to_100x": 0.00526409,
+        "gap_daily_rate_to_200x": 0.00618697,
+        "capability_claim_100x_3y": false,
+        "fake_leverage_used": false,
+        "product_sealed_daily_rate": 0.000846,
+        "ptisrc_mirror_suppressed": true,
+        "b3_mirror_emit": false,
+        "b3_reason": "ptisrc_no_longer_claimable",
+        "no_sum_w33_plus_ptisrc": true
+      },
+      "ENABLE": false,
+      "AllowSend": false,
+      "success_claim": false,
+      "success_claim_capital_scale": false,
+      "brain_version": "v1.2_capability_map_aligned_2026_12_10",
+      "detail": "S0/neither; s1=0.000; s2_ready=False; core_ok=True",
+      "core_errors": []
+    },
+    "reason": "ptisrc_no_longer_claimable",
+    "note": "PTISRC mirror suppressed; product W33 only"
+  },
+  "paper_emit_path": {
+    "n_samples": 3,
+    "head": [
+      {
+        "paper_day": 0,
+        "equity": 1000.0,
+        "mirror_emit": true,
+        "reason": "claimable_pass_below_0p61",
+        "w33_pnl": 0.846,
+        "ptisrc_pnl": 2.7823,
+        "sealed_rate": 0.000846,
+        "mqh_expected_daily_pnl": 0.846,
+        "ENABLE": false
+      }
+    ],
+    "tail": [
+      {
+        "paper_day": 42,
+        "equity": 1123.773975,
+        "mirror_emit": true,
+        "reason": "claimable_pass_below_0p61",
+        "w33_pnl": 0.9507,
+        "ptisrc_pnl": 3.1266,
+        "sealed_rate": 0.000846,
+        "mqh_expected_daily_pnl": 0.9507,
+        "ENABLE": false
+      }
+    ],
+    "all_emit": true
+  },
+  "paper_suppress_path": {
+    "n_samples": 2,
+    "head": [
+      {
+        "paper_day": 0,
+        "equity": 1000.0,
+        "mirror_emit": false,
+        "reason": "ptisrc_no_longer_claimable",
+        "w33_pnl": 0.846,
+        "ptisrc_pnl": null,
+        "sealed_rate": 0.000846,
+        "mqh_expected_daily_pnl": 0.846,
+        "ENABLE": false
+      }
+    ],
+    "all_suppressed": true
+  },
+  "mqh_b3_path": "ea/portfolio_skeleton/Include/A6PortSkel/Brain/BrainTickB3PtisrcGate.mqh",
+  "red_lines": {
+    "no_overwrite_w33_sealed": true,
+    "no_sum_w33_plus_ptisrc": true,
+    "ENABLE": false,
+    "no_fake_24_cell": true
+  },
+  "docs": [
+    "docs/braintick-b3-ptisrc-gate-2026-12-11.md",
+    "docs/braintick-b1b5-dryrun-wire-2026-12-11.md",
+    "docs/paper-equity-feed-b1-2026-12-11.md"
+  ],
+  "ts_hk": "2026-12-11 15:39:11",
+  "worker": "bc-1e03557c-6285-5f99-8493-d68a64c3dfcb"
+}
