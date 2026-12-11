@@ -15,3 +15,5 @@ Run（本機）：`python lib/a6research/scripts/run_open_to_close_return_crossc
 geom sha256：`8c7b884b8358ca360c4b46f51c169f5f828420693ad9a7c838640617f6305dec`
 summary sha256：`b8daab21053cac43249f068a1c58bda29e9ac65ff08d4b53ac7af71c3c2add5d`
 handoff sha256：`bb33df6c35d46098b321d3a0f9a53d5db610f135eb6b0bd0d840f5e8690afece`
+
+PR：https://github.com/a6cow1631/a6cow/pull/343（stack on #342 ABD-abs）
