@@ -357,7 +357,7 @@ def clock_hold_hours(spec: Dict[str, Any]) -> float:
     return float(int(spec["time_stop_bars"]) * int(spec["minutes"]) / 60.0)
 
 
-def ghv_vs_gate(row: Dict[str, Any]) -> Dict[str, Any]:
+def gap_vs_gate(row: Dict[str, Any]) -> Dict[str, Any]:
     n_is = int(row.get("n_is") or 0)
     e_is = float(row.get("e_r_is") or 0.0)
     e_oos = float(row.get("e_r_oos") or 0.0)
@@ -461,7 +461,7 @@ def run_book(
             "ENABLE": False,
             "AllowSend": False,
             "oil_mass": 0.0,
-            "wave": "THICK_EDGE_ATR_PERCENTILE_SHOCK_HTF",
+            "wave": "THICK_EDGE_HISTORICAL_VOLATILITY_SHOCK_HTF",
             "independent_of_w33_failfade": True,
             "not_calendar": True,
             "not_session_range": True,
@@ -550,7 +550,7 @@ def run_book(
             "cost_stress_mult": COST_MULT,
             "source": "historical_volatility_shock_htf_resample_wf",
         }
-        row["ghv_vs_gate"] = ghv_vs_gate(row)
+        row["gap_vs_gate"] = gap_vs_gate(row)
         return row
     except Exception as exc:
         return {
@@ -617,7 +617,7 @@ def disclosure_closest(rows: List[Dict[str, Any]], limit: int = 10) -> List[Dict
                 "day_rate_proxy_oos_1pct_risk": row.get("day_rate_proxy_oos_1pct_risk"),
                 "clock_hold_hours": row.get("clock_hold_hours"),
                 "fail_reasons": row.get("fail_reasons"),
-                "ghv_vs_gate": row.get("ghv_vs_gate"),
+                "gap_vs_gate": row.get("gap_vs_gate"),
                 "closeness_score": score,
                 "admitted": False,
             }
@@ -625,7 +625,7 @@ def disclosure_closest(rows: List[Dict[str, Any]], limit: int = 10) -> List[Dict
     return out
 
 
-def capability_ghv_block(
+def capability_gap_block(
     passers: List[Dict[str, Any]],
     closest: List[Dict[str, Any]],
     scanned: Optional[List[Dict[str, Any]]] = None,
@@ -666,11 +666,11 @@ def capability_ghv_block(
         "best_day_rate_proxy_1pct_risk": best_proxy,
         "best_cell_id": best_cell,
         "proxy_source": source,
-        "ghv_daily_to_100x": max(TARGET_DAILY_100X - best_proxy, 0.0),
-        "ghv_multiple_to_100x_vs_proxy": (
+        "gap_daily_to_100x": max(TARGET_DAILY_100X - best_proxy, 0.0),
+        "gap_multiple_to_100x_vs_proxy": (
             (TARGET_DAILY_100X / best_proxy) if best_proxy > 1e-12 else None
         ),
-        "ghv_multiple_to_100x_vs_w33": TARGET_DAILY_100X / W33_DAILY,
+        "gap_multiple_to_100x_vs_w33": TARGET_DAILY_100X / W33_DAILY,
         "near_0p61_claim": bool(passers) and best_proxy >= 0.9 * TARGET_DAILY_100X,
         "risk_frac_proxy": RISK_FRAC_PROXY,
         "note_zh": (
@@ -690,7 +690,7 @@ def main() -> Dict[str, Any]:
     books = build_books(universe["valid_symbols"])
 
     scope = {
-        "seal": "THICK_EDGE_ATR_PERCENTILE_SHOCK_HTF",
+        "seal": "THICK_EDGE_HISTORICAL_VOLATILITY_SHOCK_HTF",
         "title": "thick-edge candidate: cross-sectional vol-std rank shock HTF",
         "family": FAMILY,
         "symbols_candidate": list(SYMBOLS_CANDIDATE),
@@ -861,7 +861,7 @@ def main() -> Dict[str, Any]:
         for i, book in enumerate(batch):
             hid = f"H-HVOLHTF-{book['cell_id']}-20261212"
             w19.ACTIVE_CANDIDATES[hid] = {
-                "role": "THICK_EDGE_ATR_PERCENTILE_SHOCK_HTF",
+                "role": "THICK_EDGE_HISTORICAL_VOLATILITY_SHOCK_HTF",
                 "symbol_key": book["symbol"],
                 "family": book["family"],
                 "counts_for_stop_line": True,
@@ -924,7 +924,7 @@ def main() -> Dict[str, Any]:
         for tag in row.get("reason_tags") or []:
             tag_counts[tag] = tag_counts.get(tag, 0) + 1
     closest = disclosure_closest(scanned)
-    cap = capability_ghv_block(passers, closest, scanned)
+    cap = capability_gap_block(passers, closest, scanned)
 
     by_tf: Dict[str, Dict[str, int]] = {}
     by_symbol: Dict[str, Dict[str, int]] = {}
@@ -978,7 +978,7 @@ def main() -> Dict[str, Any]:
         next_family = FAMILY
     elif family_pass:
         status = "THICK_EDGE_HVOLHTF_PASS_BELOW_0P61"
-        ghv_pp = cap["ghv_daily_to_100x"] * 100.0
+        gap_pp = cap["gap_daily_to_100x"] * 100.0
         next_step = (
             "有過閘但日率代理遠低於 0.61%/日 → "
             f"下一最短非暫停＝`{NEXT_FAMILY_IF_PASS_BELOW}`"
@@ -989,8 +989,8 @@ def main() -> Dict[str, Any]:
         distance_zh = (
             f"厚邊族 historical-volatility-shock-htf：過閘 {len(passers)}／{len(scanned)}；"
             f"最佳日率代理≈{cap['best_day_rate_proxy_1pct_risk']*100:.4f}%/日，"
-            f"距 0.6110%/日 仲差 ≈{ghv_pp:.4f} 個百分點／日"
-            f"（約 {cap['ghv_multiple_to_100x_vs_proxy']}×）。"
+            f"距 0.6110%/日 仲差 ≈{gap_pp:.4f} 個百分點／日"
+            f"（約 {cap['gap_multiple_to_100x_vs_proxy']}×）。"
             f"唔升級（維持 ≈{CLAIMABLE*100:.4f}%/日）。success_claim=false。"
         )
         next_family = NEXT_FAMILY_IF_PASS_BELOW
