@@ -54,7 +54,7 @@ from a6research.pastor_stambaugh_liquidity_proxy_shock_htf_strats_v1 import (  #
     MODE_NAMES,
     RETEST_MAX_H1,
     RETEST_MAX_H4,
-    Z_FPSL,
+    Z_FAIL,
     Z_HI,
     assert_pastor_stambaugh_liquidity_proxy_shock_htf_geometry,
     clear_ref_cache,
@@ -69,11 +69,11 @@ RR = 2.0
 STOP_ATR = 2.0
 FAMILY = "pastor-stambaugh-liquidity-proxy-shock-htf"
 RISK_FRAC_PROXY = 0.01  # disclosed 1% risk/trade → equity day-rate proxy only
-TARGET_DPSLY_100X = 0.006110
-TARGET_DPSLY_200X = 0.007033
-W33_DPSLY = 0.000846
+TARGET_DAILY_100X = 0.006110
+TARGET_DAILY_200X = 0.007033
+W33_DAILY = 0.000846
 # After cross-dispersion / cross-corr / cross-vol / cross-beta / risk-on-off / xasset-basis / CALENDAR_OPEN_LIQ_PAUSE / SMT PASS_BELOW / lead-lag / … exhausted + pauses + PASS_BELOW.
-# Next shortest non-paused / non-exhausted if this also fpsls / below:
+# Next shortest non-paused / non-exhausted if this also fails / below:
 NEXT_FAMILY = "effective-tick-proxy-shock-htf"
 NEXT_FAMILY_IF_PASS_BELOW = "effective-tick-proxy-shock-htf"
 CALENDAR_PAUSED = True
@@ -97,7 +97,7 @@ SIGNED_QUOTE_PRESSURE_EXHAUSTED = True
 VOL_OF_VOL_SHOCK_EXHAUSTED = True
 MQ_EXHAUSTED = True
 BO_RETEST_EXHAUSTED = True
-FPSLED_BO_FADE_EXHAUSTED = True
+FAILED_BO_FADE_EXHAUSTED = True
 LSR_EXHAUSTED = True
 FVG_PASS_BELOW = True
 OB_EXHAUSTED = True
@@ -140,7 +140,7 @@ TF_SPECS: List[Dict[str, Any]] = [
         "fade_max_bars": FADE_MAX_H1,
         "z_hi": Z_HI,
         "psl_floor": PSL_FLOOR,
-        "z_fpsl": Z_FPSL,
+        "z_fail": Z_FAIL,
         "ext_z": EXT_Z,
         "modes": list(MODE_NAMES),
     },
@@ -155,7 +155,7 @@ TF_SPECS: List[Dict[str, Any]] = [
         "fade_max_bars": FADE_MAX_H4,
         "z_hi": Z_HI,
         "psl_floor": PSL_FLOOR,
-        "z_fpsl": Z_FPSL,
+        "z_fail": Z_FAIL,
         "ext_z": EXT_Z,
         "modes": list(MODE_NAMES),
     },
@@ -176,7 +176,7 @@ for _tf in TF_SPECS:
                 "fade_max_bars": int(_tf["fade_max_bars"]),
                 "z_hi": float(_tf["z_hi"]),
                 "psl_floor": float(_tf["psl_floor"]),
-                "z_fpsl": float(_tf["z_fpsl"]),
+                "z_fail": float(_tf["z_fail"]),
                 "ext_z": float(_tf["ext_z"]),
                 "mode_name": str(_mode),
                 "atr_len": ATR_LEN,
@@ -234,7 +234,7 @@ def resolve_universe() -> Dict[str, Any]:
     return {
         "valid_symbols": valid,
         "skpsled_symbols": skpsled,
-        "decpsled_n": len(valid) * len(SPECS),
+        "declared_n": len(valid) * len(SPECS),
         "n_specs": len(SPECS),
         "cost_keys_n": len(keys),
         "press_peers": {},
@@ -264,7 +264,7 @@ def build_books(valid_symbols: List[str]) -> List[Dict[str, Any]]:
                         "fade_max_bars": int(spec["fade_max_bars"]),
                         "z_hi": float(spec["z_hi"]),
                         "psl_floor": float(spec["psl_floor"]),
-                        "z_fpsl": float(spec["z_fpsl"]),
+                        "z_fail": float(spec["z_fail"]),
                         "ext_z": float(spec["ext_z"]),
                         "ref_symbol": None,
                         "symbol": symbol,
@@ -279,7 +279,7 @@ def build_books(valid_symbols: List[str]) -> List[Dict[str, Any]]:
                         f"{symbol} {spec['tf']} pastor-stambaugh-liquidity-proxy-shock "
                         f"look={spec['look_bars']} z_hi={spec['z_hi']} psl_floor={spec['psl_floor']} "
                         f"mode={spec['mode_name']} "
-                        f"|psl_z|>=Z_HI and psl_level>=PSL_FLOOR -> Clear/Fpsl "
+                        f"|psl_z|>=Z_HI and psl_level>=PSL_FLOOR -> Clear/Fail "
                         f"(!= pastor-stambaugh-liquidity-htf / QSP / MQD / QRI / QLT / ESP / SRS / HSR / LCP / BAB / MOM / SPP / DRP / PID / RSP / LDU / TAI / TSD / CTT / ECP / MKO / LAR / ASP / PRK / IAS / FTX / IPP / SFP / HHR / SESSION_RANGE / MEANREV_STAT / cross-breadth / HistVol / ATR-pct / catalog / HCW-reopen / RACB / ROC / DPO / Fisher-MEANREV / ChaikinVol / corr / vol / beta / risk-on-off / lead-lag / basis-z / SMT / calendar-open-liq); "
                         f"clock hold~{hold_h:.0f}h; oil_mass=0"
                     ),
@@ -449,7 +449,7 @@ def run_book(
             "cost_stress_mult": COST_MULT,
             "stop_rule": "max(2*ATR, atr_matched_cost_floor)",
             "take_rule": "precommitted_rr * stop",
-            "entry_rule": "cross_rank_z_spread_floor_gate_clear_fpsl",
+            "entry_rule": "cross_rank_z_spread_floor_gate_clear_fail",
             "look_bars": int(spec["look_bars"]),
             "eom_min_bars": int(spec["eom_min_bars"]),
             "retest_max": int(spec["retest_max"]),
@@ -457,27 +457,27 @@ def run_book(
             "psl_floor": float(spec["psl_floor"]),
             "verdict": {
                 "metric_pass_is100_both_pos": ver.get("metric_pass_is100_both_pos"),
-                "fpsl_reason": ver.get("fpsl_reason"),
+                "fail_reason": ver.get("fail_reason"),
             },
             "params_used": res.params_used,
             "ENABLE": False,
             "AllowSend": False,
             "oil_mass": 0.0,
             "wave": "THICK_EDGE_PASTOR_STAMBAUGH_LIQUIDITY_PROXY_SHOCK_HTF",
-            "independent_of_w33_fpslfade": True,
+            "independent_of_w33_failfade": True,
             "not_calendar": True,
             "not_session_range": True,
             "not_bar_pattern": True,
             "not_meanrev_stat": True,
             "not_momentum_quality": True,
             "not_breakout_retest_continuation": True,
-            "not_fpsled_breakout_fade": True,
+            "not_failed_breakout_fade": True,
             "not_liquidity_sweep_reclaim": True,
             "not_kaufman_er": True,
             "not_xasset_leadlag_return_copy": True,
             "not_cisd_reclaim": True,
             "uses_cross_rank": True,
-            "cross_rank_clear_fpsl_under_rank_z_gate": True,
+            "cross_rank_clear_fail_under_rank_z_gate": True,
             "not_cross_idio_ew_residual": True,
             "not_rejection_block": True,
             "not_bpr_zone_retest": True,
@@ -510,7 +510,7 @@ def run_book(
             "meanrev_stat_pause_honored": MEANREV_STAT_PAUSED,
             "mq_exhausted_honored": MQ_EXHAUSTED,
             "bo_retest_exhausted_honored": BO_RETEST_EXHAUSTED,
-            "fpsled_bo_fade_exhausted_honored": FPSLED_BO_FADE_EXHAUSTED,
+            "failed_bo_fade_exhausted_honored": FAILED_BO_FADE_EXHAUSTED,
             "lsr_exhausted_honored": LSR_EXHAUSTED,
         }
         ev_path = LINES_DIR / f"{book['cell_id']}_evidence.json"
@@ -535,8 +535,8 @@ def run_book(
             "is_stable_pass": bool(gate["pass"]),
             "is_ratio": gate["is_ratio"],
             "oos_keep": gate["oos_keep"],
-            "fpsl_reasons": gate["fpsl_reasons"],
-            "reason_tags": reason_tags(gate["fpsl_reasons"]),
+            "fail_reasons": gate["fail_reasons"],
+            "reason_tags": reason_tags(gate["fail_reasons"]),
             "span_days": span_days,
             "tpd_oos_measured": tpd_oos,
             "clock_hold_hours": hold_h,
@@ -568,7 +568,7 @@ def run_book(
             "e_r_oos": 0.0,
             "net_cap": 0.0,
             "is_stable_pass": False,
-            "fpsl_reasons": [f"{type(exc).__name__}: {exc}"],
+            "fail_reasons": [f"{type(exc).__name__}: {exc}"],
             "reason_tags": ["exception"],
             "scanned": False,
             "oil": False,
@@ -618,7 +618,7 @@ def disclosure_closest(rows: List[Dict[str, Any]], limit: int = 10) -> List[Dict
                 "oos_keep": row.get("oos_keep"),
                 "day_rate_proxy_oos_1pct_risk": row.get("day_rate_proxy_oos_1pct_risk"),
                 "clock_hold_hours": row.get("clock_hold_hours"),
-                "fpsl_reasons": row.get("fpsl_reasons"),
+                "fail_reasons": row.get("fail_reasons"),
                 "gap_vs_gate": row.get("gap_vs_gate"),
                 "closeness_score": score,
                 "admitted": False,
@@ -661,19 +661,19 @@ def capability_gap_block(
     else:
         source = "no_scanned_proxy"
     return {
-        "w33_sealed_dpsly_rate": W33_DPSLY,
-        "target_dpsly_100x": TARGET_DPSLY_100X,
-        "target_dpsly_200x": TARGET_DPSLY_200X,
-        "edge_lift_needed_vs_w33_100x": TARGET_DPSLY_100X / W33_DPSLY,
+        "w33_sealed_daily_rate": W33_DAILY,
+        "target_daily_100x": TARGET_DAILY_100X,
+        "target_daily_200x": TARGET_DAILY_200X,
+        "edge_lift_needed_vs_w33_100x": TARGET_DAILY_100X / W33_DAILY,
         "best_day_rate_proxy_1pct_risk": best_proxy,
         "best_cell_id": best_cell,
         "proxy_source": source,
-        "gap_dpsly_to_100x": max(TARGET_DPSLY_100X - best_proxy, 0.0),
+        "gap_daily_to_100x": max(TARGET_DAILY_100X - best_proxy, 0.0),
         "gap_multiple_to_100x_vs_proxy": (
-            (TARGET_DPSLY_100X / best_proxy) if best_proxy > 1e-12 else None
+            (TARGET_DAILY_100X / best_proxy) if best_proxy > 1e-12 else None
         ),
-        "gap_multiple_to_100x_vs_w33": TARGET_DPSLY_100X / W33_DPSLY,
-        "near_0p61_claim": bool(passers) and best_proxy >= 0.9 * TARGET_DPSLY_100X,
+        "gap_multiple_to_100x_vs_w33": TARGET_DAILY_100X / W33_DAILY,
+        "near_0p61_claim": bool(passers) and best_proxy >= 0.9 * TARGET_DAILY_100X,
         "risk_frac_proxy": RISK_FRAC_PROXY,
         "note_zh": (
             "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，"
@@ -702,13 +702,13 @@ def main() -> Dict[str, Any]:
         "valid_symbols": universe["valid_symbols"],
         "skpsled_symbols": universe["skpsled_symbols"],
         "specs": SPECS,
-        "decpsled_n": universe["decpsled_n"],
+        "declared_n": universe["declared_n"],
         "n_books_built": len(books),
         "look_bars_h1": LOOK_H1,
         "look_bars_h4": LOOK_H4,
         "z_hi": Z_HI,
         "psl_floor": PSL_FLOOR,
-        "z_fpsl": Z_FPSL,
+        "z_fail": Z_FAIL,
         "ext_z": EXT_Z,
         "eom_min_bars_h1": PSL_MIN_H1,
         "eom_min_bars_h4": PSL_MIN_H4,
@@ -732,7 +732,7 @@ def main() -> Dict[str, Any]:
             "demean; psl_z=z(dem); psl_level=mean(|dem|); "
             f"arm |psl_z|≥Z_HI={Z_HI} ∧ psl_level≥PSL_FLOOR={PSL_FLOOR} ×PslMin; "
             "dir=sign(psl_z); "
-            "PslClear=|psl_z| extends >=EXT_Z; PslFail=|psl_z|<=Z_FPSL collapse fade; PslBoth Clear first; "
+            "PslClear=|psl_z| extends >=EXT_Z; PslFail=|psl_z|<=Z_FAIL collapse fade; PslBoth Clear first; "
             "Δλ steepening ≠ pastor-stambaugh-liquidity-htf; ≠ QSP; ≠ MQD; ≠ QRI; ≠ QLT; ≠ ESP; ≠ SRS; ≠ HSR; ≠ LCP; ≠ BAB; ≠ MOM; ≠ SPP; ≠ DRP; ≠ PID; ≠ RSP; ≠ LDU; ≠ TAI; ≠ TSD; ≠ CTT; ≠ ECP; ≠ MKO; ≠ LAR; ≠ ASP; ≠ PRK; ≠ IAS; ≠ FTX; ≠ IPP; ≠ SFP; ≠ HHR; ≠ SESSION_RANGE; ≠ MEANREV_STAT; ≠ cross-breadth; ≠ HistVol; ≠ ATR-pct; ≠ catalog; ≠ HCW-reopen; ≠ RACB; ≠ ChaikinVol; ≠ Parkinson≅QRSRC SKIP; ≠ Bollinger; ≠ Donchian; ≠ Keltner; ≠ CHOP; ≠ Mass; ≠ Ulcer; "
             "≠ idio r−EW; ≠ cross-dispersion |gap|; ≠ cross-corr Pearson-break; ≠ cross-vol abs-vol residual; ≠ cross-beta return-residual; "
             "≠ risk-on-off high-corr |idx_z|; "
@@ -751,9 +751,9 @@ def main() -> Dict[str, Any]:
             "≥1 cell passes IS-stable under cost×1.5; then check day-rate proxy vs 0.61%/day"
         ),
         "capability_targets": {
-            "dpsly_100x": TARGET_DPSLY_100X,
-            "dpsly_200x": TARGET_DPSLY_200X,
-            "w33_dpsly": W33_DPSLY,
+            "daily_100x": TARGET_DAILY_100X,
+            "daily_200x": TARGET_DAILY_200X,
+            "w33_daily": W33_DAILY,
         },
         "exhausted_context": (
             "cross-dispersion 0/24 exhausted; cross-corr-break 0/24 exhausted; cross-vol-shock 0/24 exhausted; cross-beta-shock 1/24 PASS_BELOW; "
@@ -769,7 +769,7 @@ def main() -> Dict[str, Any]:
         "meanrev_stat_pause": "MEANREV_STAT_PAUSE",
         "mq_status": "FAMILY_EXHAUSTED",
         "bo_retest_status": "FAMILY_EXHAUSTED",
-        "fpsled_bo_fade_status": "FAMILY_EXHAUSTED",
+        "failed_bo_fade_status": "FAMILY_EXHAUSTED",
         "lsr_status": "FAMILY_EXHAUSTED",
         "fvg_status": "PASS_BELOW_0P61",
         "ob_status": "FAMILY_EXHAUSTED",
@@ -790,7 +790,7 @@ def main() -> Dict[str, Any]:
         "no_meanrev_stat_restart": True,
         "no_mq_restart": True,
         "no_bo_retest_restart": True,
-        "no_fpsled_bo_fade_restart": True,
+        "no_failed_bo_fade_restart": True,
         "no_lsr_restart": True,
         "no_fvg_restart": True,
         "no_ob_restart": True,
@@ -812,10 +812,10 @@ def main() -> Dict[str, Any]:
         "no_post_hoc_grid": True,
         "no_gate_relaxation": True,
         "no_fake_leverage": True,
-        "independent_of_w33_fpslfade": True,
-        "next_family_if_fpsl": NEXT_FAMILY,
+        "independent_of_w33_failfade": True,
+        "next_family_if_fail": NEXT_FAMILY,
         "cost_overlay": cost_meta,
-        "ts_hk_decpsled": now_hk(),
+        "ts_hk_declared": now_hk(),
     }
     scope_path = OUT_DIR / "thick_edge_pastor_stambaugh_liquidity_proxy_shock_htf_scope.json"
     write_json(scope_path, scope)
@@ -885,12 +885,12 @@ def main() -> Dict[str, Any]:
                 eur_atr_by_tf[book["timeframe"]],
                 bar_cache,
             )
-            flag = "PASS" if row.get("is_stable_pass") else "FPSL"
+            flag = "PASS" if row.get("is_stable_pass") else "FAIL"
             print(
                 f"    {flag} n_is={row.get('n_is')} e_is={row.get('e_r_is')} "
                 f"e_oos={row.get('e_r_oos')} net_cap={row.get('net_cap')} "
                 f"proxy_oos={row.get('day_rate_proxy_oos_1pct_risk')} "
-                f"reasons={row.get('fpsl_reasons')}",
+                f"reasons={row.get('fail_reasons')}",
                 flush=True,
             )
             rows.append(row)
@@ -914,7 +914,7 @@ def main() -> Dict[str, Any]:
         _run_batch(rest_books, "full")
     else:
         print(
-            "PRESCREEN fpsl — skip remaining cells (first-principles efficiency).",
+            "PRESCREEN fail — skip remaining cells (first-principles efficiency).",
             flush=True,
         )
 
@@ -950,15 +950,15 @@ def main() -> Dict[str, Any]:
     edge_lift_pause = not near_target
 
     if not escalated:
-        status = "THICK_EDGE_PSLHTF_PRESCREEN_FPSL"
+        status = "THICK_EDGE_PSLHTF_PRESCREEN_FAIL"
         next_step = (
-            f"小樣預篩 FPSL → 下一最短非同構訊號生成＝`{NEXT_FAMILY}`"
+            f"小樣預篩 FAIL → 下一最短非同構訊號生成＝`{NEXT_FAMILY}`"
             "（effective-tick／非指標流動性；≠ catalog／ESP／HSR／LCP／SRS／MQD／PSL／pastor-stambaugh-liquidity-htf／SPP／DRP／PID／RSP／ECP／BAB／CTT／MKO／LAR／ASP／PRK／QLT／QSP／QRI／IAS／TSD／LDU／FTX／IPP／TAI／SFP／HHR／breadth／TSI／CHOP／Mass／Ulcer／Keltner／Donchian／Bollinger／ATR-pct／ChaikinVol／HistVol／RSI／MACD／PPO／TRIX／CMO／DPO／Fisher／ROC／MOM／idio／dispersion／corr／vol／β／"
             "risk-on-off／lead-lag／pair-z／SMT／calendar／PTIS×ops sleeves）；"
             "唔放寬閘；唔開暫停系；唔疊閘。"
         )
         distance_zh = (
-            f"厚邊族 pastor-stambaugh-liquidity-proxy-shock-htf：小樣預篩 FPSL "
+            f"厚邊族 pastor-stambaugh-liquidity-proxy-shock-htf：小樣預篩 FAIL "
             f"({len(prescreen_hits)}／{len(probe_rows)}；"
             f"門檻 n_is≥{PRESCREEN_MIN_N_IS} ∧ e_is>{PRESCREEN_MIN_E_IS})；"
             f"唔開滿 24。唔升級（維持 ≈{CLAIMABLE*100:.4f}%/日）。"
@@ -980,7 +980,7 @@ def main() -> Dict[str, Any]:
         next_family = FAMILY
     elif family_pass:
         status = "THICK_EDGE_PSLHTF_PASS_BELOW_0P61"
-        gap_pp = cap["gap_dpsly_to_100x"] * 100.0
+        gap_pp = cap["gap_daily_to_100x"] * 100.0
         next_step = (
             "有過閘但日率代理遠低於 0.61%/日 → "
             f"下一最短非暫停＝`{NEXT_FAMILY_IF_PASS_BELOW}`"
@@ -1010,7 +1010,7 @@ def main() -> Dict[str, Any]:
         )
         distance_zh = (
             f"厚邊族 pastor-stambaugh-liquidity-proxy-shock-htf：IS-stable 過閘 0／已掃 {len(scanned)}"
-            f"（宣告 {universe['decpsled_n']}）。"
+            f"（宣告 {universe['declared_n']}）。"
             f"近失代理≈{_proxy*100:.4f}%/日 ≪0.6110%/日；"
             f"唔升級（維持 ≈{CLAIMABLE*100:.4f}%/日）。"
             f"success_claim_3y_100x=false。ENABLE=false。"
@@ -1057,7 +1057,7 @@ def main() -> Dict[str, Any]:
         "week_open_exhausted": WEEK_OPEN_EXHAUSTED,
         "mq_exhausted": MQ_EXHAUSTED,
         "bo_retest_exhausted": BO_RETEST_EXHAUSTED,
-        "fpsled_bo_fade_exhausted": FPSLED_BO_FADE_EXHAUSTED,
+        "failed_bo_fade_exhausted": FAILED_BO_FADE_EXHAUSTED,
         "lsr_exhausted": LSR_EXHAUSTED,
         "fvg_pass_below": FVG_PASS_BELOW,
         "ob_exhausted": OB_EXHAUSTED,
@@ -1083,7 +1083,7 @@ def main() -> Dict[str, Any]:
         "headline": {
             "n_pass": len(passers),
             "n_scanned": len(scanned),
-            "n_decpsled": universe["decpsled_n"],
+            "n_declared": universe["declared_n"],
             "n_skpsled_runtime": len(skpsled_rows),
             "n_books": len(books),
         },
@@ -1126,7 +1126,7 @@ def main() -> Dict[str, Any]:
             "cost_x1_5": True,
             "no_gate_relax": True,
             "no_ultrashort_restart": True,
-            "no_fpslfade_knob_retune": True,
+            "no_failfade_knob_retune": True,
             "no_fake_leverage": True,
             "no_calendar_restart": True,
             "no_session_range_restart": True,
@@ -1134,7 +1134,7 @@ def main() -> Dict[str, Any]:
             "no_meanrev_stat_restart": True,
             "no_mq_restart": True,
             "no_bo_retest_restart": True,
-            "no_fpsled_bo_fade_restart": True,
+            "no_failed_bo_fade_restart": True,
             "no_lsr_restart": True,
             "no_fvg_restart": True,
             "no_ob_restart": True,
@@ -1163,7 +1163,7 @@ def main() -> Dict[str, Any]:
         "status": status,
         "n_pass": len(passers),
         "n_scanned": len(scanned),
-        "n_decpsled": universe["decpsled_n"],
+        "n_declared": universe["declared_n"],
         "cells": [
             {
                 "cell_id": r["cell_id"],
@@ -1184,7 +1184,7 @@ def main() -> Dict[str, Any]:
         "family": FAMILY,
         "n_pass": len(passers),
         "n_scanned": len(scanned),
-        "n_decpsled": universe["decpsled_n"],
+        "n_declared": universe["declared_n"],
         "near_0p61_claim": near_target,
         "edge_lift_pause": edge_lift_pause,
         "calendar_pause": CALENDAR_PAUSED,
@@ -1193,7 +1193,7 @@ def main() -> Dict[str, Any]:
         "meanrev_stat_pause": MEANREV_STAT_PAUSED,
         "mq_exhausted": MQ_EXHAUSTED,
         "bo_retest_exhausted": BO_RETEST_EXHAUSTED,
-        "fpsled_bo_fade_exhausted": FPSLED_BO_FADE_EXHAUSTED,
+        "failed_bo_fade_exhausted": FAILED_BO_FADE_EXHAUSTED,
         "lsr_exhausted": LSR_EXHAUSTED,
         "fvg_pass_below": FVG_PASS_BELOW,
         "ob_exhausted": OB_EXHAUSTED,
@@ -1227,7 +1227,7 @@ def main() -> Dict[str, Any]:
 
     print(
         f"PSL status={status} pass={len(passers)}/{len(scanned)} "
-        f"decpsled={universe['decpsled_n']} near_0p61={near_target} "
+        f"declared={universe['declared_n']} near_0p61={near_target} "
         f"proxy={cap['best_day_rate_proxy_1pct_risk']}",
         flush=True,
     )

@@ -37,7 +37,7 @@ PS_WIN = 20  # Pastor–Stambaugh OLS window (a priori; same as classic PS)
 EPS = 1e-12
 PSL_FLOOR = 1e-5  # mean |demeaned FHT S| activity floor
 SIG_FLOOR = 1e-6  # ignore tiny price / Δclose floors
-Z_FPSL = 0.40
+Z_FAIL = 0.40
 EXT_Z = 0.35
 LOOK_H1 = 24
 LOOK_H4 = 12
@@ -383,11 +383,11 @@ def clear_confirm_side(z: float, z_ref: float, direction: int, ext_z: float) -> 
     return 0
 
 
-def is_collapsed(z: float, z_ref: float, z_fpsl: float) -> bool:
+def is_collapsed(z: float, z_ref: float, z_fail: float) -> bool:
     """PSL shock fades → intensity collapses or sign flips."""
     if not (np.isfinite(z) and np.isfinite(z_ref)):
         return False
-    if abs(float(z)) <= float(z_fpsl):
+    if abs(float(z)) <= float(z_fail):
         return True
     if float(z_ref) > 0 and float(z) < 0:
         return True
@@ -494,7 +494,7 @@ def assert_pastor_stambaugh_liquidity_proxy_shock_htf_geometry() -> None:
 
 
 def strat_pastor_stambaugh_liquidity_proxy_shock_htf(bars: np.ndarray, params: dict[str, Any]) -> list:
-    """Trade Psl Clear / Fpsl under |psl_z| ∧ abs-floor gate."""
+    """Trade Psl Clear / Fail under |psl_z| ∧ abs-floor gate."""
     _require_helpers()
     assert _ymd_utc and _simulate_exits and _Trade
     mode = str(params.get("mode_name") or params.get("mode") or "PslBoth")
@@ -505,7 +505,7 @@ def strat_pastor_stambaugh_liquidity_proxy_shock_htf(bars: np.ndarray, params: d
     retest_max = int(params.get("retest_max") or retest_max_for(tf))
     z_hi = float(params.get("z_hi", Z_HI))
     psl_floor = float(params.get("psl_floor", PSL_FLOOR))
-    z_fpsl = float(params.get("z_fpsl", Z_FPSL))
+    z_fail = float(params.get("z_fail", Z_FAIL))
     ext_z = float(params.get("ext_z", EXT_Z))
     atr_len = int(params.get("atr_len", 14))
     time_stop = int(params.get("time_stop_bars", 48))
@@ -614,7 +614,7 @@ def strat_pastor_stambaugh_liquidity_proxy_shock_htf(bars: np.ndarray, params: d
                 continue
 
         if mode in ("PslFail", "PslBoth"):
-            if not collapse_pending and is_collapsed(iz, locked_z, z_fpsl):
+            if not collapse_pending and is_collapsed(iz, locked_z, z_fail):
                 collapse_pending = True
                 collapse_i = e
                 if mode == "PslBoth":
@@ -720,7 +720,7 @@ __all__ = [
     "ps_illiquidity",
     "pastor_stambaugh_gamma",
     "SIG_FLOOR",
-    "Z_FPSL",
+    "Z_FAIL",
     "EXT_Z",
     "LOOK_H1",
     "LOOK_H4",
