@@ -1,0 +1,156 @@
+{
+  "family": "holding-horizon-cost-wall-stack-opt",
+  "status": "THICK_EDGE_HHSOHTF_PASS_BELOW_0P61",
+  "n_pass": 3,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "primary_oos_day_rate": 0.002986904198123084,
+  "cells": [
+    {
+      "cell_id": "EURUSD-HHSO-H1-HhsoTight-TS24-Base48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\EURUSD-HHSO-H1-HhsoTight-TS24-Base48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-HHSO-H1-HhsoBase-TS48-Base48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\EURUSD-HHSO-H1-HhsoBase-TS48-Base48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-HHSO-H1-HhsoWide-TS72-Base48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\EURUSD-HHSO-H1-HhsoWide-TS72-Base48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-HHSO-H4-HhsoTight-TS9-Base18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\EURUSD-HHSO-H4-HhsoTight-TS9-Base18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-HHSO-H4-HhsoBase-TS18-Base18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\EURUSD-HHSO-H4-HhsoBase-TS18-Base18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-HHSO-H4-HhsoWide-TS27-Base18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\EURUSD-HHSO-H4-HhsoWide-TS27-Base18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-HHSO-H1-HhsoTight-TS24-Base48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\GBPUSD-HHSO-H1-HhsoTight-TS24-Base48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-HHSO-H1-HhsoBase-TS48-Base48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\GBPUSD-HHSO-H1-HhsoBase-TS48-Base48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-HHSO-H1-HhsoWide-TS72-Base48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\GBPUSD-HHSO-H1-HhsoWide-TS72-Base48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-HHSO-H4-HhsoTight-TS9-Base18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\GBPUSD-HHSO-H4-HhsoTight-TS9-Base18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-HHSO-H4-HhsoBase-TS18-Base18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\GBPUSD-HHSO-H4-HhsoBase-TS18-Base18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-HHSO-H4-HhsoWide-TS27-Base18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\GBPUSD-HHSO-H4-HhsoWide-TS27-Base18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-HHSO-H1-HhsoTight-TS24-Base48",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\XAUUSD-HHSO-H1-HhsoTight-TS24-Base48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-HHSO-H1-HhsoBase-TS48-Base48",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\XAUUSD-HHSO-H1-HhsoBase-TS48-Base48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-HHSO-H1-HhsoWide-TS72-Base48",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\XAUUSD-HHSO-H1-HhsoWide-TS72-Base48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-HHSO-H4-HhsoTight-TS9-Base18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\XAUUSD-HHSO-H4-HhsoTight-TS9-Base18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-HHSO-H4-HhsoBase-TS18-Base18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\XAUUSD-HHSO-H4-HhsoBase-TS18-Base18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-HHSO-H4-HhsoWide-TS27-Base18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\XAUUSD-HHSO-H4-HhsoWide-TS27-Base18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-HHSO-H1-HhsoTight-TS24-Base48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\XAGUSD-HHSO-H1-HhsoTight-TS24-Base48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-HHSO-H1-HhsoBase-TS48-Base48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\XAGUSD-HHSO-H1-HhsoBase-TS48-Base48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-HHSO-H1-HhsoWide-TS72-Base48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\XAGUSD-HHSO-H1-HhsoWide-TS72-Base48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-HHSO-H4-HhsoTight-TS9-Base18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\XAGUSD-HHSO-H4-HhsoTight-TS9-Base18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-HHSO-H4-HhsoBase-TS18-Base18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\XAGUSD-HHSO-H4-HhsoBase-TS18-Base18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-HHSO-H4-HhsoWide-TS27-Base18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\lines\\XAGUSD-HHSO-H4-HhsoWide-TS27-Base18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_scope.json"
+}
