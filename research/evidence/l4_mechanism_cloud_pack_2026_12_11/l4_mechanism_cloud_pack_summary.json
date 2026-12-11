@@ -1,0 +1,146 @@
+{
+  "kind": "l4_mechanism_cloud_pack",
+  "status": "L4_MECHANISM_CLOUD_SCAFFOLD_COMPLETE",
+  "tracker": "AC-443",
+  "parent": "AC-131",
+  "prior": "AC-441 / PR#361",
+  "ENABLE": false,
+  "AllowSend": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "day_rates_summed": false,
+  "claimable_holds_ptisrc": 0.002782,
+  "target_0p61": 0.00611,
+  "gap_x": 2.2,
+  "can_hub_alone_reach_0p61": false,
+  "layer_L4": {
+    "session-order-risk-sequencer-htf": {
+      "code": "SORS",
+      "status": "SORS_SCAFFOLD_CLOUD",
+      "geom": "NOT_ISOMORPHIC",
+      "sha256": "88ee0947ca46ed9cb5f2c8ddbe2fe3ea76b27ffa7c3fce98ba2f6352a229336c",
+      "screen_ran": false,
+      "blocker_24": "BLOCKED_SELF_HOSTED",
+      "note": "≠ SESSION_RANGE_PAUSE entry; session-range cousins SKIP'd"
+    },
+    "kill-switch-ladder-dryrun-htf": {
+      "code": "KSLD",
+      "status": "KSLD_DRYRUN_SMOKE_OK",
+      "geom": "NOT_ISOMORPHIC",
+      "sha256": "b071458a752b04c856efd2b74076a818e765c785a03e2f331300e8a0758b7de5",
+      "screen_ran": false,
+      "blocker_live_ops": "BLOCKED_SELF_HOSTED",
+      "note": "≠ ERS/hub DD ladder; DD-as-kill cousin SKIP'd"
+    },
+    "paper-soak-integrity-auditor-htf": {
+      "code": "PSIA",
+      "status": "PSIA_SMOKE_OK",
+      "geom": "NOT_ISOMORPHIC",
+      "sha256": "52687a2c4577eb9bf0981e46e9b069f0d5129c0882f4c652dfe34d7f13a4f56f",
+      "screen_ran": false,
+      "blocker_live_soak": "BLOCKED_SELF_HOSTED"
+    },
+    "multi-source-equity-reconcile-freeze-htf": {
+      "code": "MSER",
+      "status": "MSER_SMOKE_OK",
+      "geom": "NOT_ISOMORPHIC",
+      "sha256": "abfe6c2a405db5ba429cb7ccf7973fad56b1361dfc74c47b9ee64132b3b7aa02",
+      "screen_ran": false,
+      "blocker_live_feeds": "BLOCKED_SELF_HOSTED"
+    }
+  },
+  "named_next_l4b": [
+    {
+      "family": "vps-self-heal-restart-contract-htf",
+      "code": "VSHC",
+      "note": "full DETECT→DRAIN→RESTART→RECONCILE→RESUME_PAPER; ≠ heartbeat rename"
+    },
+    {
+      "family": "capacity-margin-headroom-gate-htf",
+      "code": "CMHG",
+      "note": "free-margin/capacity gate before risk↑; ≠ hub A/B headroom accounting"
+    }
+  ],
+  "isomorphic_skips": {
+    "status": "FAMILY_SKIPPED_ISOMORPHIC",
+    "n_skips": 5,
+    "skips": [
+      {
+        "family": "session-range-entry-reopen-htf",
+        "code": "SRE_REOPEN",
+        "cong": "SESSION_RANGE_PAUSE"
+      },
+      {
+        "family": "asia-london-ny-orb-entry-rename-htf",
+        "code": "ALN_ORB",
+        "cong": "SESSION_RANGE_PAUSE"
+      },
+      {
+        "family": "ers-dd-ladder-as-kill-switch-htf",
+        "code": "ERS_DD_KILL",
+        "cong": "ERS_hub_dd_ladder"
+      },
+      {
+        "family": "self-heal-heartbeat-rename-htf",
+        "code": "SHHB_RENAME",
+        "cong": "hub_self_heal_heartbeat"
+      },
+      {
+        "family": "hub-headroom-gap-as-day-rate-htf",
+        "code": "HH_DR",
+        "cong": "fake_leverage_day_rate_mint"
+      }
+    ],
+    "keep_open": [
+      {
+        "family": "session-order-risk-sequencer-htf",
+        "code": "SORS",
+        "note": "risk$ order Asia→London→NY; ≠ SESSION_RANGE entry"
+      },
+      {
+        "family": "kill-switch-ladder-dryrun-htf",
+        "code": "KSLD",
+        "note": "ops halt intents; ≠ ERS DD scale ladder"
+      },
+      {
+        "family": "paper-soak-integrity-auditor-htf",
+        "code": "PSIA",
+        "note": "soak tape faults→freeze recommend; ≠ DPS/SURV"
+      },
+      {
+        "family": "multi-source-equity-reconcile-freeze-htf",
+        "code": "MSER",
+        "note": "feed$ reconcile→RISK_FREEZE; ≠ hub sync rename"
+      }
+    ],
+    "sha256": "7e257b72f4e1db16f6350b0f4b6e245c8026118dc9de2d08e7ebbb7658d55a5e"
+  },
+  "why_not_reopen_pause": "L4 mechanisms are portfolio/ops/risk-path protocols — not microstruct σ or session-range entry reopen. Session-range/DD-as-kill/heartbeat-rename cousins SKIP without screen.",
+  "still_waiting_local": [
+    "sealed Exness M5 100k npz + wave LOAD_ORDER",
+    "CTCRC→… OHLC queue 24-cell",
+    "SORS sealed multi-session risk book",
+    "KSLD live ops severity feed",
+    "PSIA live paper-soak tape",
+    "MSER live broker/paper/ledger feeds",
+    "VSHC/CMHG L4b scaffolds (named)",
+    "agent worker start (self-hosted)"
+  ],
+  "docs": [
+    "docs/l4-mechanism-cloud-scaffold-2026-12-11.md",
+    "docs/cloud-nonbar-first-principles-map-2026-12-11.md",
+    "docs/session-order-risk-sequencer-htf-2026-12-11.md",
+    "docs/kill-switch-ladder-dryrun-htf-2026-12-11.md",
+    "docs/paper-soak-integrity-auditor-htf-2026-12-11.md",
+    "docs/multi-source-equity-reconcile-freeze-htf-2026-12-11.md",
+    "docs/SESSION_RANGE_ENTRY_REOPEN_SKIP",
+    "docs/ASIA_LONDON_NY_ORB_ENTRY_RENAME_SKIP",
+    "docs/ERS_DD_LADDER_AS_KILL_SWITCH_SKIP",
+    "docs/SELF_HEAL_HEARTBEAT_RENAME_SKIP",
+    "docs/HUB_HEADROOM_GAP_AS_DAY_RATE_SKIP"
+  ],
+  "ts_hk": "2026-12-11 16:53:01",
+  "worker": "bc-91057ec7-387e-5057-b32b-636f6f8b6615"
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "paper_soak_integrity_auditor",
+  "family": "paper-soak-integrity-auditor-htf",
+  "code": "PSIA",
+  "status": "PSIA_SMOKE_OK",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "vs_dps": "DPS=underwater time×depth; PSIA=soak tape integrity faults",
+  "vs_surv": "SURV=sleeve reweight; PSIA=audit+freeze recommend",
+  "vs_cebt": "CEBT=band transition; PSIA=integrity faults on paper path",
+  "ENABLE": false,
+  "AllowSend": false,
+  "screen_ran": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "day_rates_summed": false,
+  "day_rate_minted": false,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "target_0p61": 0.00611008583999495,
+  "gap_x": 2.2,
+  "audit": {
+    "ok": true,
+    "n_ticks": 7,
+    "n_faults": 4,
+    "faults": [
+      {
+        "ts_i": 3,
+        "kind": "equity_jump",
+        "detail": 0.095618
+      },
+      {
+        "ts_i": 5,
+        "kind": "orphan_fill",
+        "detail": "fill_id=orphan_x"
+      },
+      {
+        "ts_i": 6,
+        "kind": "enable_latch_drift",
+        "detail": "ENABLE/AllowSend true on paper soak"
+      },
+      {
+        "ts_i": -1,
+        "kind": "duplicate_fill",
+        "detail": "f2×2"
+      }
+    ],
+    "recommend_risk_freeze": true,
+    "integrity_pass": false,
+    "profile": {
+      "max_equity_jump_frac": 0.05,
+      "max_duplicate_ticks": 0,
+      "forbid_enable_true": true,
+      "forbid_day_rate_mint": true
+    },
+    "ENABLE": false,
+    "AllowSend": false,
+    "day_rate_minted": false,
+    "affects_day_rate": false
+  },
+  "blocker_for_live_soak": "BLOCKED_SELF_HOSTED",
+  "note": "Smoke only. Integrity audit does not mint day-rate; claimable stays PTISRC ≈0.2782%/day.",
+  "ts_hk": "2026-12-11 16:53:01"
+}

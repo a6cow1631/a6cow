@@ -1,0 +1,185 @@
+{
+  "kind": "kill_switch_ladder_dryrun",
+  "family": "kill-switch-ladder-dryrun-htf",
+  "code": "KSLD",
+  "status": "KSLD_DRYRUN_SMOKE_OK",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "vs_ers_dd_ladder": "ERS/hub DD ladder degrades risk_budget$ scale; KSLD=ops halt intents",
+  "vs_cebt": "CEBT=S0↔S1 equity band; KSLD=severity halt ladder",
+  "is_ers_dd_ladder": false,
+  "affects_ers_scale": false,
+  "ENABLE": false,
+  "AllowSend": false,
+  "order_send": false,
+  "screen_ran": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "day_rates_summed": false,
+  "day_rate_minted": false,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "target_0p61": 0.00611008583999495,
+  "gap_x": 2.2,
+  "path": {
+    "ok": true,
+    "n_steps": 7,
+    "final_rung": "nominal",
+    "final_intent": "CLEAR_TO_NOMINAL",
+    "clears": 1,
+    "intents": [
+      "HOLD",
+      "WARN",
+      "FREEZE_NEW",
+      "FLATTEN_PAPER",
+      "HARD_HALT",
+      "HOLD_HARD_HALT",
+      "CLEAR_TO_NOMINAL"
+    ],
+    "steps": [
+      {
+        "severity": 0.1,
+        "rung": "nominal",
+        "intent": "HOLD",
+        "prev_rung": "nominal",
+        "target_rung_from_severity": "nominal",
+        "ENABLE": false,
+        "AllowSend": false,
+        "order_send": false,
+        "affects": "ops_halt_intents",
+        "affects_day_rate": false,
+        "affects_ers_scale": false,
+        "day_rate_minted": false
+      },
+      {
+        "severity": 0.3,
+        "rung": "warn",
+        "intent": "WARN",
+        "prev_rung": "nominal",
+        "target_rung_from_severity": "warn",
+        "ENABLE": false,
+        "AllowSend": false,
+        "order_send": false,
+        "affects": "ops_halt_intents",
+        "affects_day_rate": false,
+        "affects_ers_scale": false,
+        "day_rate_minted": false
+      },
+      {
+        "severity": 0.55,
+        "rung": "freeze_new",
+        "intent": "FREEZE_NEW",
+        "prev_rung": "warn",
+        "target_rung_from_severity": "freeze_new",
+        "ENABLE": false,
+        "AllowSend": false,
+        "order_send": false,
+        "affects": "ops_halt_intents",
+        "affects_day_rate": false,
+        "affects_ers_scale": false,
+        "day_rate_minted": false
+      },
+      {
+        "severity": 0.8,
+        "rung": "flatten_paper",
+        "intent": "FLATTEN_PAPER",
+        "prev_rung": "freeze_new",
+        "target_rung_from_severity": "flatten_paper",
+        "ENABLE": false,
+        "AllowSend": false,
+        "order_send": false,
+        "affects": "ops_halt_intents",
+        "affects_day_rate": false,
+        "affects_ers_scale": false,
+        "day_rate_minted": false
+      },
+      {
+        "severity": 0.95,
+        "rung": "hard_halt",
+        "intent": "HARD_HALT",
+        "prev_rung": "flatten_paper",
+        "target_rung_from_severity": "hard_halt",
+        "ENABLE": false,
+        "AllowSend": false,
+        "order_send": false,
+        "affects": "ops_halt_intents",
+        "affects_day_rate": false,
+        "affects_ers_scale": false,
+        "day_rate_minted": false
+      },
+      {
+        "severity": 0.4,
+        "rung": "hard_halt",
+        "intent": "HOLD_HARD_HALT",
+        "prev_rung": "hard_halt",
+        "target_rung_from_severity": "warn",
+        "ENABLE": false,
+        "AllowSend": false,
+        "order_send": false,
+        "affects": "ops_halt_intents",
+        "affects_day_rate": false,
+        "affects_ers_scale": false,
+        "day_rate_minted": false
+      },
+      {
+        "severity": 0.2,
+        "rung": "nominal",
+        "intent": "CLEAR_TO_NOMINAL",
+        "prev_rung": "hard_halt",
+        "target_rung_from_severity": "nominal",
+        "ENABLE": false,
+        "AllowSend": false,
+        "order_send": false,
+        "affects": "ops_halt_intents",
+        "affects_day_rate": false,
+        "affects_ers_scale": false,
+        "day_rate_minted": false
+      }
+    ],
+    "ladder": [
+      {
+        "rung": "nominal",
+        "severity_lo": 0.0,
+        "severity_hi": 0.25,
+        "intent": "HOLD"
+      },
+      {
+        "rung": "warn",
+        "severity_lo": 0.25,
+        "severity_hi": 0.5,
+        "intent": "WARN"
+      },
+      {
+        "rung": "freeze_new",
+        "severity_lo": 0.5,
+        "severity_hi": 0.75,
+        "intent": "FREEZE_NEW"
+      },
+      {
+        "rung": "flatten_paper",
+        "severity_lo": 0.75,
+        "severity_hi": 0.9,
+        "intent": "FLATTEN_PAPER"
+      },
+      {
+        "rung": "hard_halt",
+        "severity_lo": 0.9,
+        "severity_hi": 1.01,
+        "intent": "HARD_HALT"
+      }
+    ],
+    "profile": {
+      "sticky_escalate": true,
+      "forbid_enable": true,
+      "forbid_order_send": true,
+      "forbid_day_rate_mint": true
+    },
+    "ENABLE": false,
+    "AllowSend": false,
+    "order_send": false,
+    "day_rate_minted": false
+  },
+  "blocker_for_live_ops": "BLOCKED_SELF_HOSTED",
+  "note": "Dry-run only. Kill intents do not mint day-rate; claimable stays PTISRC ≈0.2782%/day.",
+  "ts_hk": "2026-12-11 16:53:01"
+}

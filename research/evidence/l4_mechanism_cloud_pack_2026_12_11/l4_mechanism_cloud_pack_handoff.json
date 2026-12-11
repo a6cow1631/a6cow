@@ -1,0 +1,21 @@
+{
+  "tracker": "AC-443",
+  "status": "L4_MECHANISM_CLOUD_SCAFFOLD_COMPLETE",
+  "claimable": 0.2782,
+  "gap_x": 2.2,
+  "success_claim": false,
+  "ENABLE": false,
+  "n_skips": 5,
+  "l4_codes": [
+    "SORS",
+    "KSLD",
+    "PSIA",
+    "MSER"
+  ],
+  "named_next": [
+    "VSHC",
+    "CMHG"
+  ],
+  "summary_sha256": "bb87ac6c62b1d18928b6836392f7765a29514e4325e0a66581e4f9ccee8eecbc",
+  "ts_hk": "2026-12-11 16:53:01"
+}

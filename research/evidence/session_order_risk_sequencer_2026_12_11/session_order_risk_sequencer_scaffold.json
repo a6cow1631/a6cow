@@ -1,0 +1,98 @@
+{
+  "kind": "session_order_risk_sequencer",
+  "family": "session-order-risk-sequencer-htf",
+  "code": "SORS",
+  "status": "SORS_SCAFFOLD_CLOUD",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "vs_session_range_pause": "SESSION_RANGE_PAUSE = range breakout *entry*; SORS = risk$ order only",
+  "vs_cross_market_shell": "shell is SESSION_PAUSED routing; SORS allotment≠routing",
+  "vs_prba": "PRBA=sleeve concentration; SORS=intra-day session order",
+  "ENABLE": false,
+  "AllowSend": false,
+  "screen_ran": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "day_rates_summed": false,
+  "day_rate_minted": false,
+  "session_range_entry": false,
+  "reopens_session_range_pause": false,
+  "max_slot_share": 0.45,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "target_0p61": 0.00611008583999495,
+  "gap_x": 2.2,
+  "asks": [
+    {
+      "slot_id": "asia",
+      "asked_share": 0.4,
+      "consumed_share": 0.05
+    },
+    {
+      "slot_id": "london",
+      "asked_share": 0.5,
+      "consumed_share": 0.0
+    },
+    {
+      "slot_id": "ny",
+      "asked_share": 0.35,
+      "consumed_share": 0.0
+    }
+  ],
+  "sequence": {
+    "ok": true,
+    "reason": "order_cap_reserve",
+    "order": [
+      "asia",
+      "london",
+      "ny"
+    ],
+    "allotments": [
+      {
+        "slot_id": "asia",
+        "order_rank": 0,
+        "asked_share": 0.4,
+        "consumed_share": 0.05,
+        "allotted_share": 0.35,
+        "reserve_held_for_later": 0.2,
+        "capped_by_max_slot": false
+      },
+      {
+        "slot_id": "london",
+        "order_rank": 1,
+        "asked_share": 0.5,
+        "consumed_share": 0.0,
+        "allotted_share": 0.45,
+        "reserve_held_for_later": 0.1,
+        "capped_by_max_slot": true
+      },
+      {
+        "slot_id": "ny",
+        "order_rank": 2,
+        "asked_share": 0.35,
+        "consumed_share": 0.0,
+        "allotted_share": 0.2,
+        "reserve_held_for_later": 0.0,
+        "capped_by_max_slot": false
+      }
+    ],
+    "money": {
+      "asia": 105.0,
+      "london": 135.0,
+      "ny": 60.0
+    },
+    "risk_budget_money": 300.0,
+    "sum_allotted_share": 1.0,
+    "remaining_share": 0.0,
+    "profile": {
+      "max_slot_share": 0.45,
+      "min_reserve_share": 0.1,
+      "forbid_session_range_entry": true,
+      "forbid_day_rate_mint": true
+    },
+    "day_rate_minted": false,
+    "session_range_entry": false,
+    "routing_enabled": false
+  },
+  "blocker_for_full_book": "BLOCKED_SELF_HOSTED",
+  "note": "Scaffold only. Sequences risk_budget$ across sessions — does not lift claimable PTISRC ≈0.2782%/day. Sealed multi-session book awaits local bars.",
+  "ts_hk": "2026-12-11 16:53:01"
+}
