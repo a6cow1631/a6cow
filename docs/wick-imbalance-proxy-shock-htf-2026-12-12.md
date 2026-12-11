@@ -1,25 +1,27 @@
-# wick-imbalance-proxy-shock-htf — Track2 Q2BT（非指標・影線失衡）
+# wick-imbalance-proxy-shock-htf — Track2 Q2BT
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2bt-wick-imbalance-proxy-shock-htf-a730`（stack on Q2BS／#641）  
-**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
-Token：**WKI**。
+整理時間：2026-12-12 04:40（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2bt-wick-imbalance-proxy-shock-htf-a730` · PR #642  
+Token：**WKI**  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #641 REP：PASS_BELOW 1／24 ≈0.0139%/日
 
-- #640 VBP：**ZERO 0／24**
-- #641 REP：**PASS_BELOW 1／24 ≈0.0139%/d**（claimable flat）
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **0／6** → 唔升满 24 |
+| 過閘 | **0／6** |
+| 狀態 | `THICK_EDGE_WKIHTF_PRESCREEN_FAIL` |
+| 近失代理 | ≈0.0539%/日（唔准入；`XAUUSD-WKIHTF-H1-WkiBoth`） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制
+## 結論
+小樣預篩 FAIL → 唔開满 24；唔假槓桿；唔放寬閘。  
+下一最短非指標：`overlap-density-proxy-shock-htf`。
 
-- `up = H − max(O,C)`；`dn = min(O,C) − L`；`wi = (up − dn) / (H − L)`
-- `wki = mean(wi, look)`；demean → WkiFail／Clear／Both
-- ≠ BKP；≠ LCP；≠ IAS；≠ REP；≠ BAB；≠ ESP；≠ MOM；≠ VBP；≠ LFP；≠ QSL；≠ MQD；≠ SRS；≠ HSR；≠ SPP；≠ DRP；≠ PID；≠ RSP；≠ TAI；≠ TSD；≠ LDU；≠ SFP；≠ CTT；≠ ECP；≠ MKO；≠ LAR；≠ ASP；≠ PRK；≠ QLT；≠ QSP；≠ QRI；≠ FTX；≠ IPP；≠ HHR；≠ SESSION_RANGE；≠ MEANREV_STAT；≠ quote-slope-htf；≠ BAR_PATTERN；≠ RACB；≠ cross-breadth；≠ HistVol；≠ ATR-pct；≠ catalog；≠ HCW
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`overlap-density-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_wick_imbalance_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_wki_seal_run.log`
