@@ -1,0 +1,47 @@
+{
+  "family": "overnight-drift-residual-htf",
+  "status": "THICK_EDGE_ODRHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-ODRHTF-H1-OdrFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_drift_residual_htf_2026_12_12\\lines\\EURUSD-ODRHTF-H1-OdrFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-ODRHTF-H1-OdrClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_drift_residual_htf_2026_12_12\\lines\\EURUSD-ODRHTF-H1-OdrClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-ODRHTF-H1-OdrBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_drift_residual_htf_2026_12_12\\lines\\EURUSD-ODRHTF-H1-OdrBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ODRHTF-H1-OdrFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_drift_residual_htf_2026_12_12\\lines\\XAUUSD-ODRHTF-H1-OdrFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ODRHTF-H1-OdrClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_drift_residual_htf_2026_12_12\\lines\\XAUUSD-ODRHTF-H1-OdrClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ODRHTF-H1-OdrBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_drift_residual_htf_2026_12_12\\lines\\XAUUSD-ODRHTF-H1-OdrBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_drift_residual_htf_2026_12_12\\thick_edge_overnight_drift_residual_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overnight_drift_residual_htf_2026_12_12\\thick_edge_overnight_drift_residual_htf_scope.json"
+}
