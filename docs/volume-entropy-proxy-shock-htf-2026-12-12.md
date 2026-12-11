@@ -1,12 +1,26 @@
-# volume-entropy-proxy-shock-htf (Q2DL)
+# volume-entropy-proxy-shock-htf — Track2 Q2DL
 
-Track-2 non-indicator tip: window volume Shannon entropy.
+整理時間：2026-12-12 06:33（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2dl-volume-entropy-proxy-shock-htf-a730` · PR #797  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- `H = −Σ p_i log(p_i) / log(WIN)`, `p_i = V_i/ΣV`, WIN=24
-- Modes: `VentFail` / `VentClear` / `VentBoth`
-- ≠ #785 RELVB; ≠ #791 SVBURST; ≠ #794 VCONC (HHI); ≠ ×vol; ≠ OPENING_GAP
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream seal: #794 VCONC ZERO_FAMILY_EXHAUSTED 0/24 (`4baedbb1`) — not PRESCREEN_FAIL; no pivot
-- Next: `tick-arrival-intensity-proxy-shock-htf`
+## 上游
+- #794 VCONC：ZERO_FAMILY_EXHAUSTED 0／24
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **0／6** → 唔升满 24 |
+| 過閘 | **0／6**（declared 24） |
+| 狀態 | `THICK_EDGE_VENTHTF_PRESCREEN_FAIL` |
+| 近失代理 | ≈0.0641%/日（唔准入；`XAUUSD-VENTHTF-H1-VentFail`） |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+EURUSD+XAUUSD H1 預篩 0／6（n_is≥50 ∧ e_is>0）；唔開滿 24；≠VCONC/#794 ≠RELVB ≠SVBURST ≠×vol ≠gap；唔假槓桿；唔放寬閘。  
+下一：`tick-arrival-intensity-proxy-shock-htf`。
+
+## Evidence
+`research/evidence/thick_edge_volume_entropy_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_vent_seal_run.log`
