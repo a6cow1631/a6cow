@@ -89,7 +89,7 @@ RISK_ON_OFF_EXHAUSTED = True
 CROSS_BETA_PASS_BELOW = True
 CROSS_VOL_EXHAUSTED = True
 CROSS_CORR_EXHAUSTED = True
-CROSS_DISPEDPOON_EXHAUSTED = True
+CROSS_DISPERSION_EXHAUSTED = True
 CROSS_RANK_EXHAUSTED = True
 SIGNED_QUOTE_PRESSURE_EXHAUSTED = True
 VOL_OF_VOL_SHOCK_EXHAUSTED = True
@@ -1050,7 +1050,7 @@ def main() -> Dict[str, Any]:
         "cross_beta_pass_below": CROSS_BETA_PASS_BELOW,
         "cross_vol_exhausted": CROSS_VOL_EXHAUSTED,
         "cross_corr_exhausted": CROSS_CORR_EXHAUSTED,
-        "cross_dispersion_exhausted": CROSS_DISPEDPOON_EXHAUSTED,
+        "cross_dispersion_exhausted": CROSS_DISPERSION_EXHAUSTED,
         "month_open_exhausted": MONTH_OPEN_EXHAUSTED,
         "week_open_exhausted": WEEK_OPEN_EXHAUSTED,
         "mq_exhausted": MQ_EXHAUSTED,
