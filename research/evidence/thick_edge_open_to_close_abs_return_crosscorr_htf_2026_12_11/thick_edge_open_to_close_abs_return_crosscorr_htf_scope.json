@@ -1,0 +1,31 @@
+{
+  "family": "open-to-close-abs-return-crosscorr-htf",
+  "alias": "OTCARC",
+  "status": "BLOCKED_SELF_HOSTED",
+  "ENABLE": false,
+  "oil_mass": 0.0,
+  "cost_stress_mult": 1.5,
+  "n_declared_cells": 24,
+  "n_scanned": 0,
+  "screen_ran": false,
+  "modes": [
+    "OtcarcFade",
+    "OtcarcWith",
+    "OtcarcBoth"
+  ],
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "geom_sha256": "17548fbd78392d409e9cdf526eebf2b0807edcc24bab5288dfcce3f30db9dbd5",
+  "blocker": {
+    "code": "BLOCKED_SELF_HOSTED",
+    "run_when_ready": "python lib/a6research/scripts/run_open_to_close_abs_return_crosscorr_htf_v1.py",
+    "forbidden": [
+      "cloud_fake_run",
+      "gate_relax",
+      "claim_0_of_24_without_screen"
+    ]
+  },
+  "claimable_holds": 0.002782,
+  "gap_x": 2.2,
+  "next_after_screen": "close-to-open-return-crosscorr-htf",
+  "ts_hk": "2026-12-11 13:58:25"
+}
