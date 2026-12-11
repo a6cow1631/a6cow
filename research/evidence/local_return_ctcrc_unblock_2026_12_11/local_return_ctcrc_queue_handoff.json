@@ -1,0 +1,11 @@
+{
+  "status": "RUNBOOK_SEALED_AWAITING_LOCAL_BARS",
+  "cloud_ops_day_rate_headroom": 0,
+  "ready_for_ctcrc_local": false,
+  "gaps": [
+    "sealed_m5_npz_missing_or_sha_mismatch",
+    "wave_load_order_modules_missing"
+  ],
+  "summary_sha256": "5317841badfc133e143bfbe20f7db4d12d3879ea91007550f2e5753db3716dd9",
+  "ts_hk": "2026-12-11 17:00:04"
+}

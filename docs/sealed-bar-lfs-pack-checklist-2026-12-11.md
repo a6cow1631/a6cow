@@ -77,7 +77,13 @@ git push -u origin HEAD
 ## 5）Cloud／本機驗收一鍵（有包之後）
 
 ```powershell
-# 本機真屏（最短）
+# 本機真屏（最短隊列：核對→CTCRC→CTCARC→…；閘壞即停）
+powershell -ExecutionPolicy Bypass -File .\scripts\local_return_ctcrc_queue.ps1
+```
+
+單族（只 CTCRC）：
+
+```powershell
 $env:PYTHONPATH = "C:\workspace\a6cow\lib"
 python lib\a6research\scripts\run_close_to_close_return_crosscorr_htf_v1.py
 ```
@@ -86,10 +92,15 @@ Cloud（解壓包後；路徑對齊 `wave32_nonoil_…/bars`＋`lib/a6research`�
 
 ```bash
 export PYTHONPATH=lib
+python lib/a6research/scripts/run_local_return_ctcrc_queue_v1.py
+# 或單族：
 python lib/a6research/scripts/run_close_to_close_return_crosscorr_htf_v1.py
 ```
 
-驗收：`screen_ran=true`；`n_declared=24`；有真實 `n_scanned`；**唔**放寬閘；ENABLE=false。
+驗收：`screen_ran=true`；`n_declared=24`；有真實 `n_scanned`；**唔**放寬閘；ENABLE=false。  
+詳見：`docs/local-return-ctcrc-unblock-runbook-2026-12-11.md`。
+
+`.gitattributes` 已 track `sealed_cloud_pack_*` 之 npz／pyc／tgz（LFS）；本機打包後直接 `git add` 即可。
 
 ---
 

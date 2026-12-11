@@ -1,0 +1,6 @@
+# Sealed Exness M5 + wave runtime pack for cloud/local CTCRC (Git LFS).
+# ENABLE=false. Never substitute public feeds for sealed sha pins.
+research/evidence/sealed_cloud_pack_*/**/*.npz filter=lfs diff=lfs merge=lfs -text
+research/evidence/sealed_cloud_pack_*/**/*.pyc filter=lfs diff=lfs merge=lfs -text
+research/evidence/sealed_cloud_pack_*/**/*.tgz filter=lfs diff=lfs merge=lfs -text
+research/evidence/sealed_cloud_pack_*/**/*.meta.json filter=lfs diff=lfs merge=lfs -text

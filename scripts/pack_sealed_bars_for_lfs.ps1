@@ -111,5 +111,6 @@ if (Get-Command tar -ErrorAction SilentlyContinue) {
 
 Write-Host ""
 Write-Host "PACK OK: $OutDir"
-Write-Host "Next: git lfs track + commit pack (see docs/sealed-bar-lfs-pack-checklist-2026-12-11.md)"
-Write-Host "Then: agent worker start + run CTCRC"
+Write-Host "Next: .gitattributes already tracks sealed_cloud_pack_* (LFS); commit pack (see docs/sealed-bar-lfs-pack-checklist-2026-12-11.md)"
+Write-Host "Then: agent worker start + scripts\local_return_ctcrc_queue.ps1"
+Write-Host "Doc: docs\local-return-ctcrc-unblock-runbook-2026-12-11.md"
