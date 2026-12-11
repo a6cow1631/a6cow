@@ -1,23 +1,30 @@
-# unsigned-volume-autocorr-proxy-shock-htf — Track2 Q2CQ（非指標・未簽署量滯後 1 中心化自相關）
+# unsigned-volume-autocorr-proxy-shock-htf — Track2 Q2CQ
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2cq-unsigned-volume-autocorr-proxy-shock-htf-a730`（stack on Q2CP／#713）  
+整理時間：2026-12-12 05:42（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2cq-unsigned-volume-autocorr-proxy-shock-htf-a730` · PR #718  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #713 SVAC：ZERO_FAMILY_EXHAUSTED 0／24
 
-- #713 SVAC：**ZERO_FAMILY_EXHAUSTED 0／24**（近≈0.0771%/d 唔入）；claimable flat
-- **禁**：≠SVAC／TSA／SFL 同構；MEANREV_STAT；HIGHER_MOMENT_JUMP；BAR_PATTERN
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **1／6** → 升满 24 |
+| 過閘 | **2／24** |
+| 狀態 | `THICK_EDGE_UVACHTF_PASS_BELOW_0P61` |
+| 最佳代理 | ≈0.0687%/日（`XAUUSD-UVACHTF-H4-UvacBoth`；遠低於 0.61%/日） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制（≠SVAC／TSA／SFL）
+## 過閘細胞
+- `XAUUSD-UVACHTF-H4-UvacFail` proxy≈0.0606%/日
+- `XAUUSD-UVACHTF-H4-UvacBoth` proxy≈0.0687%/日
 
-- 中心化 lag-1：`μ=mean(V)`；`ρ = mean((V−μ)(V_lag−μ)) / mean((V−μ)²)`；demean → UvacFail／Clear／Both
-- ≠ SVAC（簽署量非中心 ρ）；≠ TSA（符號 ρ）；≠ SFL（same-sign rate）；≠ VAI／RVOL；≠ classic UvacFade／With／Both
+## 結論
+有過閘但日率代理遠低於 0.61%/日；唔假槓桿；唔放寬閘。  
+下一：`signed-volume-return-crosscorr-proxy-shock-htf`。
 
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過（含 vs SVAC／TSA／SFL path divergence）；**待本機預篩密封**。下一＝`signed-volume-return-crosscorr-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_unsigned_volume_autocorr_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_uvac_seal_run.log`
