@@ -1,0 +1,46 @@
+{
+  "kind": "edge_decay_staleness_gate",
+  "family": "edge-decay-staleness-gate-htf",
+  "code": "EDSG",
+  "status": "EDSG_SCAFFOLD_CLOUD",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "vs_ehl": "EHL=diagnostic lock-name; EDSG=actionable suppress/warn gate",
+  "vs_thick_edge_calendar_pause": "≠ month/weekday/holiday entry features; calendar cousin SKIP'd",
+  "skipped_calendar_cousin": "edge-decay-calendar-gate-htf",
+  "calendar_seasonality_entry": false,
+  "reopens_thick_edge_calendar_pause": false,
+  "ENABLE": false,
+  "AllowSend": false,
+  "screen_ran": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "day_rates_summed": false,
+  "day_rate_minted": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "target_0p61": 0.00611008583999495,
+  "gap_x": 2.2,
+  "estimate": {
+    "ok": true,
+    "half_life_days": 30.0,
+    "half_life_infinite": false,
+    "peak": 0.01,
+    "peak_index": 0,
+    "n": 60
+  },
+  "gate": {
+    "action": "WARN",
+    "emit_claimable": true,
+    "reason": "edge_aging_warn",
+    "half_life_days": 30.0,
+    "profile": {
+      "half_life_warn_days": 21.0,
+      "half_life_suppress_days": 42.0,
+      "min_obs": 8,
+      "forbid_calendar_seasonality_entry": true,
+      "forbid_day_rate_mint": true
+    }
+  },
+  "blocker_for_sealed_oos": "BLOCKED_SELF_HOSTED",
+  "note": "Scaffold only. Suppresses emission on stale edge — does not invent edge or lift PTISRC ≈0.2782%/day.",
+  "ts_hk": "2026-12-11 16:49:24"
+}
