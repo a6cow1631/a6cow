@@ -1,0 +1,47 @@
+{
+  "family": "pullback-continuation-htf",
+  "status": "THICK_EDGE_PBCHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-PBCHTF-H1-PbcFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pullback_continuation_htf_2026_12_12\\lines\\EURUSD-PBCHTF-H1-PbcFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-PBCHTF-H1-PbcClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pullback_continuation_htf_2026_12_12\\lines\\EURUSD-PBCHTF-H1-PbcClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-PBCHTF-H1-PbcBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pullback_continuation_htf_2026_12_12\\lines\\EURUSD-PBCHTF-H1-PbcBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-PBCHTF-H1-PbcFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pullback_continuation_htf_2026_12_12\\lines\\XAUUSD-PBCHTF-H1-PbcFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-PBCHTF-H1-PbcClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pullback_continuation_htf_2026_12_12\\lines\\XAUUSD-PBCHTF-H1-PbcClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-PBCHTF-H1-PbcBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pullback_continuation_htf_2026_12_12\\lines\\XAUUSD-PBCHTF-H1-PbcBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pullback_continuation_htf_2026_12_12\\thick_edge_pullback_continuation_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pullback_continuation_htf_2026_12_12\\thick_edge_pullback_continuation_htf_scope.json"
+}
