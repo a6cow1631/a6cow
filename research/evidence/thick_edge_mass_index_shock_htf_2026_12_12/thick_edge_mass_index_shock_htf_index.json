@@ -1,0 +1,47 @@
+{
+  "family": "mass-index-shock-htf",
+  "status": "THICK_EDGE_MASSHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-MASSHTF-H1-MassFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mass_index_shock_htf_2026_12_12\\lines\\EURUSD-MASSHTF-H1-MassFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-MASSHTF-H1-MassClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mass_index_shock_htf_2026_12_12\\lines\\EURUSD-MASSHTF-H1-MassClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-MASSHTF-H1-MassBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mass_index_shock_htf_2026_12_12\\lines\\EURUSD-MASSHTF-H1-MassBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-MASSHTF-H1-MassFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mass_index_shock_htf_2026_12_12\\lines\\XAUUSD-MASSHTF-H1-MassFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-MASSHTF-H1-MassClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mass_index_shock_htf_2026_12_12\\lines\\XAUUSD-MASSHTF-H1-MassClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-MASSHTF-H1-MassBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mass_index_shock_htf_2026_12_12\\lines\\XAUUSD-MASSHTF-H1-MassBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mass_index_shock_htf_2026_12_12\\thick_edge_mass_index_shock_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mass_index_shock_htf_2026_12_12\\thick_edge_mass_index_shock_htf_scope.json"
+}
