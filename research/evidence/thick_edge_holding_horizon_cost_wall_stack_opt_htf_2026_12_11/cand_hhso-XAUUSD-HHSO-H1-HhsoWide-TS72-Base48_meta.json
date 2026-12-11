@@ -1,0 +1,50 @@
+{
+  "sleeve_id": "hhso-XAUUSD-HHSO-H1-HhsoWide-TS72-Base48",
+  "family": "holding-horizon-cost-wall-stack-opt",
+  "cell_id": "XAUUSD-HHSO-H1-HhsoWide-TS72-Base48",
+  "symbol": "XAUUSD",
+  "session_assigned": "london",
+  "priority": 47,
+  "n_is": 144,
+  "n_oos": 64,
+  "e_r_is": 0.097179208364683,
+  "e_r_oos": 0.07152442282288954,
+  "day_rate_proxy_oos_1pct_risk": 0.00026765026828640164,
+  "t_cut": 1782105600,
+  "m5": {
+    "npz_path": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars\\XAUUSD_M5_d9213a8896ae.npz",
+    "bars_sha256": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+    "m5_n": 100000
+  },
+  "is_base": false,
+  "is_esrc_passer": true,
+  "ENABLE": false,
+  "n_trades_persisted": 208,
+  "corr_pack": {
+    "cell_id": "XAUUSD-HHSO-H1-HhsoWide-TS72-Base48",
+    "sleeve_id": "hhso-XAUUSD-HHSO-H1-HhsoWide-TS72-Base48",
+    "symbol": "XAUUSD",
+    "mode_name": "HhsoWide",
+    "solo_oos_day_rate": 0.00026765026828640164,
+    "screen_proxy_oos": 0.00026765026828640164,
+    "n_is": 144,
+    "e_r_is": 0.097179208364683,
+    "e_r_oos": 0.07152442282288954,
+    "corr": {
+      "n_days_union": 436,
+      "n_days_active_either": 339,
+      "rho_full": 0.030919035174644303,
+      "rho_active_either": 0.029700412267679006,
+      "rho_used": 0.030919035174644303,
+      "abs_rho_used": 0.030919035174644303,
+      "corr_max": 0.45,
+      "admitted_by_corr": true
+    },
+    "pos_ok": true,
+    "n_is_ok": true,
+    "e_is_ok": true,
+    "admitted": true,
+    "session_assigned": "london",
+    "priority": 47
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "kind": "orthogonal_sleeve_stack_optimizer",
+  "family": "orthogonal-sleeve-stack-optimizer-htf",
+  "code": "OSSO",
+  "status": "OSSO_LOCAL_HHSO_COUSIN_GATE",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "ENABLE": false,
+  "AllowSend": false,
+  "screen_ran": true,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "day_rates_summed": false,
+  "stacked_day_rate_claim": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "claimable_upgraded": false,
+  "target_0p61": 0.00611008583999495,
+  "gap_x": 2.2,
+  "corr_max": 0.45,
+  "n_input_sleeves": 3,
+  "n_kept": 1,
+  "n_dropped": 2,
+  "aligned_days": 193,
+  "corr_matrix": [
+    [
+      1.0,
+      0.862608,
+      0.944412
+    ],
+    [
+      0.862608,
+      1.0,
+      0.808007
+    ],
+    [
+      0.944412,
+      0.808007,
+      1.0
+    ]
+  ],
+  "gated": {
+    "weights": {
+      "hhso-XAUUSD-HHSO-H1-HhsoBase-TS48-Base48": 1.0
+    },
+    "kept": [
+      "hhso-XAUUSD-HHSO-H1-HhsoBase-TS48-Base48"
+    ],
+    "dropped": [
+      {
+        "sleeve_id": "hhso-XAUUSD-HHSO-H1-HhsoTight-TS24-Base48",
+        "conflicts_with": "hhso-XAUUSD-HHSO-H1-HhsoBase-TS48-Base48",
+        "corr": 0.862608
+      },
+      {
+        "sleeve_id": "hhso-XAUUSD-HHSO-H1-HhsoWide-TS72-Base48",
+        "conflicts_with": "hhso-XAUUSD-HHSO-H1-HhsoBase-TS48-Base48",
+        "corr": 0.944412
+      }
+    ],
+    "corr_matrix": [
+      [
+        1.0,
+        0.862608,
+        0.944412
+      ],
+      [
+        0.862608,
+        1.0,
+        0.808007
+      ],
+      [
+        0.944412,
+        0.808007,
+        1.0
+      ]
+    ],
+    "corr_max": 0.45,
+    "reason": "corr_gated_equal_weight"
+  },
+  "source_hhso_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_holding_horizon_cost_wall_stack_opt_htf_2026_12_11",
+  "headline_zh": "OSSO 本機對 HHSO 3 過閘袖做 corr_max=0.45 表親閘：kept=1／input=3；唔升級 claimable（維持 PTISRC ≈0.2782%/日）；ENABLE=false。",
+  "next_family": "pass-below-sleeve-reweight-survivability-htf",
+  "ts_hk": "2026-12-11 23:30:56"
+}
