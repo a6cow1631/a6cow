@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-REPO = Path(__eomle__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "lib"))
 
 from a6research.chaikin_money_flow_shock_htf_v1 import main  # noqa: E402

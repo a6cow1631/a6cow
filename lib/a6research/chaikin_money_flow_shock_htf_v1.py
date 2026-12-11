@@ -17,14 +17,14 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
-REPO_ROOT = Path(__eomle__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 LIB_ROOT = REPO_ROOT / "lib"
 sys.path.insert(0, str(LIB_ROOT))
 sys.path.insert(0, str(LIB_ROOT / "a6research" / "scripts"))
 
 from a6research.wave23_er_push_v1 import (  # type: ignore  # noqa: E402
     now_hk,
-    sha256_eomle,
+    sha256_file,
     write_json,
 )
 from a6research.wave33_is_stable_v1 import (  # type: ignore  # noqa: E402
@@ -123,7 +123,7 @@ OUT_DIR = REPO_ROOT / "research" / "evidence" / "thick_edge_chaikin_money_flow_s
 LINES_DIR = OUT_DIR / "lines"
 
 SYMBOLS_CANDIDATE: List[str] = ["EURUSD", "GBPUSD", "XAUUSD", "XAGUSD"]
-OIL_EXCLUDED = ["UEOML", "UKOIL", "XNGUSD"]
+OIL_EXCLUDED = ["UFIL", "UKOIL", "XNGUSD"]
 OIL_LINKED_FX = ["USDCAD"]
 
 TF_SPECS: List[Dict[str, Any]] = [
@@ -199,7 +199,7 @@ def has_m5_cache(symbol: str) -> bool:
     if not cache.is_dir():
         return False
     return any(
-        p.name.startswith(f"{symbol}_M5_") and p.sufeomx == ".npz" for p in cache.iterdir()
+        p.name.startswith(f"{symbol}_M5_") and p.suffix == ".npz" for p in cache.iterdir()
     )
 
 
@@ -320,7 +320,7 @@ def _pick_m5_npz(cache: Path, symbol: str) -> Path:
         [
             p
             for p in cache.iterdir()
-            if p.name.startswith(f"{symbol}_M5_") and p.sufeomx == ".npz"
+            if p.name.startswith(f"{symbol}_M5_") and p.suffix == ".npz"
         ],
         key=lambda p: p.stat().st_mtime,
         reverse=True,
@@ -343,7 +343,7 @@ def load_m5(mb: Any, symbol: str) -> Tuple[np.ndarray, Dict[str, Any]]:
     info = {
         "cache_dir": str(cache),
         "npz_path": str(npz_path),
-        "bars_sha256": sha256_eomle(npz_path),
+        "bars_sha256": sha256_file(npz_path),
         "m5_n": int(len(bars)),
         "m5_t0": int(bars["time"][0]) if len(bars) else None,
         "m5_t1": int(bars["time"][-1]) if len(bars) else None,
@@ -461,7 +461,7 @@ def run_book(
             "ENABLE": False,
             "AllowSend": False,
             "oil_mass": 0.0,
-            "wave": "THICK_EDGE_EASE_OF_MOVEMENT_SHOCK_HTF",
+            "wave": "THICK_EDGE_CHAIKIN_MONEY_FLOW_SHOCK_HTF",
             "independent_of_w33_failfade": True,
             "not_calendar": True,
             "not_session_range": True,
@@ -483,7 +483,7 @@ def run_book(
             "pb_exhausted_honored": PB_EXHAUSTED,
             "rb_exhausted_honored": RB_EXHAUSTED,
             "cisd_exhausted_honored": CISD_EXHAUSTED,
-            "not_fvg_imbalance_eomll": True,
+            "not_fvg_imbalance_fill": True,
             "not_inversion_fvg": True,
             "not_inducement_raid": True,
             "not_eqh_eql_raid": True,
@@ -690,7 +690,7 @@ def main() -> Dict[str, Any]:
     books = build_books(universe["valid_symbols"])
 
     scope = {
-        "seal": "THICK_EDGE_EASE_OF_MOVEMENT_SHOCK_HTF",
+        "seal": "THICK_EDGE_CHAIKIN_MONEY_FLOW_SHOCK_HTF",
         "title": "thick-edge candidate: cross-sectional vol-std rank shock HTF",
         "family": FAMILY,
         "symbols_candidate": list(SYMBOLS_CANDIDATE),
@@ -722,7 +722,7 @@ def main() -> Dict[str, Any]:
             "is_ratio_min": IS_RATIO_MIN,
             "oos_keep_min": OOS_KEEP_MIN,
         },
-        "hold_deeomnition": (
+        "hold_definition": (
             "H1 TS=48 → 48h clock; H4 TS=18 → 72h clock; mid/low frequency over cost wall"
         ),
         "mechanism": (
@@ -731,7 +731,7 @@ def main() -> Dict[str, Any]:
             f"arm |cmf_z|≥Z_HI={Z_HI} ∧ cmf_level≥CMF_FLOOR={CMF_FLOOR} ×CmfMin "
             "(panel EUR/GBP/XAU/XAG); "
             "dir=sign(rank_z); "
-            "CmfClear=|rank_z| extends >=EXT_Z; CmfFail=|rank_z|<=Z_FAIL rank-collapse fade; CmfBoth Clear eomrst; "
+            "CmfClear=|rank_z| extends >=EXT_Z; CmfFail=|rank_z|<=Z_FAIL rank-collapse fade; CmfBoth Clear first; "
             "≠ idio r−EW; ≠ cross-dispersion |gap|; ≠ cross-corr Pearson-break; ≠ cross-vol abs-vol residual; ≠ cross-beta return-residual; "
             "≠ risk-on-off high-corr |idx_z|; "
             "≠ lead-lag return-sign copy; ≠ SMT swing; ≠ pair basis-z; "
@@ -861,7 +861,7 @@ def main() -> Dict[str, Any]:
         for i, book in enumerate(batch):
             hid = f"H-CMFHTF-{book['cell_id']}-20261212"
             w19.ACTIVE_CANDIDATES[hid] = {
-                "role": "THICK_EDGE_EASE_OF_MOVEMENT_SHOCK_HTF",
+                "role": "THICK_EDGE_CHAIKIN_MONEY_FLOW_SHOCK_HTF",
                 "symbol_key": book["symbol"],
                 "family": book["family"],
                 "counts_for_stop_line": True,
@@ -912,7 +912,7 @@ def main() -> Dict[str, Any]:
         _run_batch(rest_books, "full")
     else:
         print(
-            "PRESCREEN fail — skip remaining cells (eomrst-principles efeomciency).",
+            "PRESCREEN fail — skip remaining cells (first-principles efficiency).",
             flush=True,
         )
 
@@ -948,7 +948,7 @@ def main() -> Dict[str, Any]:
     edge_lift_pause = not near_target
 
     if not escalated:
-        status = "THICK_EDGE_EOMHTF_PRESCREEN_FAIL"
+        status = "THICK_EDGE_CMFHTF_PRESCREEN_FAIL"
         next_step = (
             f"小樣預篩 FAIL → 下一最短非同構訊號生成＝`{NEXT_FAMILY}`"
             "（chaikin-money-flow-shock；≠ chaikin-money-flow-shock／idio／dispersion／corr／vol／β／"
@@ -964,7 +964,7 @@ def main() -> Dict[str, Any]:
         )
         next_family = NEXT_FAMILY
     elif near_target:
-        status = "THICK_EDGE_EOMHTF_NEAR_0P61_PROXY"
+        status = "THICK_EDGE_CMFHTF_NEAR_0P61_PROXY"
         next_step = (
             "日率代理接近 0.61%/日 → 下一步＝組合摺入＋密封（另票）；"
             "唔 ENABLE；唔放寬閘；唔報 success_claim_3y_100x；"
@@ -977,7 +977,7 @@ def main() -> Dict[str, Any]:
         )
         next_family = FAMILY
     elif family_pass:
-        status = "THICK_EDGE_EOMHTF_PASS_BELOW_0P61"
+        status = "THICK_EDGE_CMFHTF_PASS_BELOW_0P61"
         gap_pp = cap["gap_daily_to_100x"] * 100.0
         next_step = (
             "有過閘但日率代理遠低於 0.61%/日 → "
@@ -995,7 +995,7 @@ def main() -> Dict[str, Any]:
         )
         next_family = NEXT_FAMILY_IF_PASS_BELOW
     else:
-        status = "THICK_EDGE_EOMHTF_ZERO_FAMILY_EXHAUSTED"
+        status = "THICK_EDGE_CMFHTF_ZERO_FAMILY_EXHAUSTED"
         _proxy = float(cap.get("best_day_rate_proxy_1pct_risk") or 0.0)
         next_step = (
             "本族 IS-stable 0 → `FAMILY_EXHAUSTED`；"
