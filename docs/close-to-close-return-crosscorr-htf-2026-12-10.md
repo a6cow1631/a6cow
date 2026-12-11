@@ -8,4 +8,5 @@ Tracker：**AC-417**（父 **AC-131**）
 
 BLOCKER：`BLOCKED_SELF_HOSTED`  
 Evidence：`research/evidence/thick_edge_close_to_close_return_crosscorr_htf_2026_12_10/`  
-Run（本機）：`python lib/a6research/scripts/run_close_to_close_return_crosscorr_htf_v1.py`
+Run（本機）：`python lib/a6research/scripts/run_close_to_close_return_crosscorr_htf_v1.py`  
+PR：https://github.com/a6cow1631/a6cow/pull/336（base on #335 ABD；GitHub stack 已滿）
