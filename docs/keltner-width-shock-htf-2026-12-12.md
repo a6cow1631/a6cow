@@ -1,19 +1,23 @@
-# keltner-width-shock-htf — Track2 Q2R
+﻿# keltner-width-shock-htf — Track2 Q2R
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2r-keltner-width-shock-htf-a730`（stack on Q2Q／#489）  
+整理時間：2026-12-12 02:35（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2r-keltner-width-shock-htf-a730` · PR #490  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-## 機制
+## 上游
+- Q2Q TSI #489：PASS_BELOW_0P61 1／24（proxy ≈0.0808%；唔升級 claimable）
 
-- `mid=EMA(close)`；`atr=SMA(TR)`；`kel_raw=2·atr/(mid+ε)`
-- demean；`kel_z`／`kel_level` → KelFail／Clear／Both
-- ≠ TSI；≠ CHOP；≠ Mass；≠ Ulcer；≠ Donchian HH−LL；≠ BAR_PATTERN；≠ MEANREV_STAT
+## Tip 修補
+Wave／seal／role 殘留 `TRUE_STRENGTH_INDEX` → 改為 `KELTNER_WIDTH`。
 
-## 預篩
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | **0／6** → 唔升 24 |
+| 狀態 | `THICK_EDGE_KELHTF_PRESCREEN_FAIL` |
+| 近失代理 | ≈0.0052%/日（唔准入；XAUUSD KelClear） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`donchian-width-shock-htf`。
+Evidence：`research/evidence/thick_edge_keltner_width_shock_htf_2026_12_12/`  
+下一非同構：`donchian-width-shock-htf`。
