@@ -5,7 +5,7 @@
   "code": "REBA",
   "day_rate_minted": false,
   "day_rates_summed": false,
-  "edge_budget_mult": 0.4125,
+  "edge_budget_mult": 0.625,
   "fake_24_cell": false,
   "fake_leverage": false,
   "family": "regime-edge-budget-adaptive-htf",
@@ -14,7 +14,7 @@
   "kind": "regime_edge_budget_adaptive",
   "note": "Scaffold+smoke: adapts sleeve asks and edge budget under regime. Does not lift claimable PTISRC \u22480.2782%/day by itself.",
   "screen_ran": true,
-  "sealed_at_utc": "2026-12-11T15:57:36.784906+00:00",
+  "sealed_at_utc": "2026-12-11T16:05:32.592876+00:00",
   "status": "REBA_SMOKE_PASS",
   "steps": [
     {
@@ -45,9 +45,9 @@
       }
     },
     {
-      "edge_budget_mult": 0.4125,
+      "edge_budget_mult": 0.625,
       "regime": "FRESH_ALLOW",
-      "risk_budget_money_adapted": 123.75,
+      "risk_budget_money_adapted": 187.5,
       "shares": {
         "ptisrc_fade": 0.5,
         "research_sleeve": 0.5

@@ -5,36 +5,68 @@
   "claimable_upgraded": false,
   "code": "MER",
   "day_rate_minted": false,
-  "edge_budget_mult_final": 0.2805,
+  "edge_budget_mult_final": 0.515,
   "fake_leverage": false,
   "family": "market-edge-regulator-htf",
   "gates": {
     "claimable_stays_on_stale": true,
+    "decision_ids_deterministic": true,
     "research_off_stale": true,
     "shrink_on_stale": true
   },
   "lift": false,
-  "note": "\u5e02\u6cc1\u908a\u8abf\u7bc0\u5668\uff1a\u6309 regime \u8abf\u5df2\u5bc6\u5c01\u771f\u908a\u8896\u6b0a\u91cd\uff0f\u958b\u95dc\uff0f\u98a8\u96aa\u9810\u7b97\u3002\u5514\u9444\u65e5\u7387\uff1bclaimable \u7dad\u6301 PTISRC\u22480.2782%/\u65e5\u76f4\u81f3\u6709\u8aa0\u5be6\u62ac\u908a\u3002",
+  "note": "MER v2 accuracy-first: DecisionRecord per step; calibratable MerPolicy; claimable holds PTISRC\u22480.2782%/day.",
   "pass": true,
   "rate": null,
   "status": "MER_SEALED_SMOKE_PASS",
   "steps": [
     {
+      "decision_id": "6a5d16b4e02759c2695145f55d86c971e70fee098b261c170f071df137d58770",
       "edge_budget_mult": 1.0,
-      "edsg_action": "PASS_THROUGH",
       "effective_capture_proxy": 0.0013911298,
+      "features": {
+        "edge_score": 1.0,
+        "edge_term": "edge_proxy_positive",
+        "edsg_action": "PASS_THROUGH",
+        "edsg_term": "edsg_pass_through",
+        "half_life_days": 17.4639,
+        "hl_score": 1.0,
+        "hl_term": "hl_below_warn",
+        "regime": "FRESH_ALLOW",
+        "regime_hint": null,
+        "session": "london",
+        "surv_event": "SURV_NOMINAL",
+        "surv_score": 1.0,
+        "surv_term": "surv_nominal"
+      },
+      "formula_terms": {
+        "edge_budget_mult": 1.0,
+        "formula": "clip(prior_mult * hl_score * surv_score + recover_step_if_fresh, min, max)",
+        "hl_score": 1.0,
+        "max_budget_mult": 1.0,
+        "min_budget_mult": 0.35,
+        "prior_mult": 1.0,
+        "raw_before_clip": 1.2,
+        "recover_step_applied": 0.2,
+        "surv_score": 1.0
+      },
       "regime": "FRESH_ALLOW",
       "risk_budget_money_adapted": 300.0,
-      "surv_event": "SURV_NOMINAL",
       "switches": [
         {
+          "kind": "claimable",
           "on": true,
-          "reason": "nominal_on",
+          "reasons": [
+            "default_on"
+          ],
           "sleeve_id": "ptisrc_session_order"
         },
         {
+          "kind": "research",
           "on": true,
-          "reason": "nominal_on",
+          "reasons": [
+            "default_on"
+          ],
           "sleeve_id": "gated_research_reserve"
         }
       ],
@@ -44,21 +76,52 @@
       }
     },
     {
+      "decision_id": "308f7208de2bcfb0625bddce40700d1374de91e623b71c34f9c5fca555d2987e",
       "edge_budget_mult": 1.0,
-      "edsg_action": "PASS_THROUGH",
       "effective_capture_proxy": 0.0027822595,
+      "features": {
+        "edge_score": 0.5,
+        "edge_term": "edge_proxy_neutral",
+        "edsg_action": "PASS_THROUGH",
+        "edsg_term": "edsg_pass_through",
+        "half_life_days": 3.0,
+        "hl_score": 1.0,
+        "hl_term": "hl_below_warn",
+        "regime": "NEUTRAL_HOLD",
+        "regime_hint": null,
+        "session": "ny",
+        "surv_event": "SURV_NOMINAL",
+        "surv_score": 1.0,
+        "surv_term": "surv_nominal"
+      },
+      "formula_terms": {
+        "edge_budget_mult": 1.0,
+        "formula": "clip(prior_mult * hl_score * surv_score + recover_step_if_fresh, min, max)",
+        "hl_score": 1.0,
+        "max_budget_mult": 1.0,
+        "min_budget_mult": 0.35,
+        "prior_mult": 1.0,
+        "raw_before_clip": 1.0,
+        "recover_step_applied": 0.0,
+        "surv_score": 1.0
+      },
       "regime": "NEUTRAL_HOLD",
       "risk_budget_money_adapted": 300.0,
-      "surv_event": "SURV_NOMINAL",
       "switches": [
         {
+          "kind": "claimable",
           "on": true,
-          "reason": "nominal_on",
+          "reasons": [
+            "default_on"
+          ],
           "sleeve_id": "ptisrc_session_order"
         },
         {
+          "kind": "research",
           "on": false,
-          "reason": "no_sealed_rate_off",
+          "reasons": [
+            "research_off_no_sealed_rate"
+          ],
           "sleeve_id": "gated_research_reserve"
         }
       ],
@@ -67,21 +130,52 @@
       }
     },
     {
-      "edge_budget_mult": 0.3,
-      "edsg_action": "SUPPRESS_EMIT",
-      "effective_capture_proxy": 0.0008346779,
+      "decision_id": "c19e97007aa2c7c944d816d48a99b62d03feadd789efc6f7268adb9137d3433b",
+      "edge_budget_mult": 0.35,
+      "effective_capture_proxy": 0.0009737908,
+      "features": {
+        "edge_score": 0.0,
+        "edge_term": "edge_proxy_negative",
+        "edsg_action": "SUPPRESS_EMIT",
+        "edsg_term": "edsg_suppress_hl_score_floor_0.55",
+        "half_life_days": 50.0,
+        "hl_score": 0.55,
+        "hl_term": "hl_at_or_above_suppress",
+        "regime": "STALE_SHRINK",
+        "regime_hint": null,
+        "session": "asia",
+        "surv_event": "SURV_SCALE_DOWN",
+        "surv_score": 0.6,
+        "surv_term": "surv_scale_down"
+      },
+      "formula_terms": {
+        "edge_budget_mult": 0.35,
+        "formula": "clip(prior_mult * hl_score * surv_score + recover_step_if_fresh, min, max)",
+        "hl_score": 0.55,
+        "max_budget_mult": 1.0,
+        "min_budget_mult": 0.35,
+        "prior_mult": 1.0,
+        "raw_before_clip": 0.33,
+        "recover_step_applied": 0.0,
+        "surv_score": 0.6
+      },
       "regime": "STALE_SHRINK",
-      "risk_budget_money_adapted": 90.0,
-      "surv_event": "SURV_SCALE_DOWN",
+      "risk_budget_money_adapted": 105.0,
       "switches": [
         {
+          "kind": "claimable",
           "on": true,
-          "reason": "nominal_on",
+          "reasons": [
+            "default_on"
+          ],
           "sleeve_id": "ptisrc_session_order"
         },
         {
+          "kind": "research",
           "on": false,
-          "reason": "no_sealed_rate_off",
+          "reasons": [
+            "research_off_stale_or_underwater"
+          ],
           "sleeve_id": "gated_research_reserve"
         }
       ],
@@ -90,21 +184,52 @@
       }
     },
     {
-      "edge_budget_mult": 0.2805,
-      "edsg_action": "PASS_THROUGH",
-      "effective_capture_proxy": 0.0003902119,
+      "decision_id": "a2f93df838909c3f030bfc7ef65599840861c3997fc506077167f40eb63ee819",
+      "edge_budget_mult": 0.515,
+      "effective_capture_proxy": 0.0007164318,
+      "features": {
+        "edge_score": 1.0,
+        "edge_term": "edge_proxy_positive",
+        "edsg_action": "PASS_THROUGH",
+        "edsg_term": "edsg_pass_through",
+        "half_life_days": 8.0,
+        "hl_score": 1.0,
+        "hl_term": "hl_below_warn",
+        "regime": "FRESH_ALLOW",
+        "regime_hint": null,
+        "session": "london",
+        "surv_event": "SURV_RECOVERY",
+        "surv_score": 0.9,
+        "surv_term": "surv_recovery"
+      },
+      "formula_terms": {
+        "edge_budget_mult": 0.515,
+        "formula": "clip(prior_mult * hl_score * surv_score + recover_step_if_fresh, min, max)",
+        "hl_score": 1.0,
+        "max_budget_mult": 1.0,
+        "min_budget_mult": 0.35,
+        "prior_mult": 0.35,
+        "raw_before_clip": 0.515,
+        "recover_step_applied": 0.2,
+        "surv_score": 0.9
+      },
       "regime": "FRESH_ALLOW",
-      "risk_budget_money_adapted": 84.15,
-      "surv_event": "SURV_RECOVERY",
+      "risk_budget_money_adapted": 154.5,
       "switches": [
         {
+          "kind": "claimable",
           "on": true,
-          "reason": "nominal_on",
+          "reasons": [
+            "default_on"
+          ],
           "sleeve_id": "ptisrc_session_order"
         },
         {
+          "kind": "research",
           "on": true,
-          "reason": "nominal_on",
+          "reasons": [
+            "default_on"
+          ],
           "sleeve_id": "gated_research_reserve"
         }
       ],

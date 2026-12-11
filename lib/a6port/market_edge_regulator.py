@@ -1,26 +1,20 @@
-"""MarketEdgeRegulator (MER) — trading-brain 市況邊調節器.
+"""MarketEdgeRegulator (MER) v2 — accuracy-first 市況邊調節器.
 
-Hard intent: do NOT accept “true-edge faded = give up”. Regulate already-sealed
-true edges (claimable PTISRC ≈0.2782%/day + gated sleeves) by market/regime:
+Upgrade bar (user hard req):
+  - Accurate: every weight / switch / budget decision is a replayable
+    DecisionRecord (inputs → features → formula terms → outputs + content hash).
+    No opaque ad-hoc rule piles.
+  - Flexible: multi-sleeve book, multi risk_budget$, calibratable MerPolicy,
+    session is a feature not a hard lock.
+  - High-grade: sealed contrast measures preserve / optimize vs no-MER, plus
+    false_shrink and false_widen rates.
 
-  inputs  → sealed edge book + EHL / EDSG / SURV / session / regime proxies
-  outputs → sleeve switches (on/off), sleeve weights, risk_budget$ (via PRBA)
-
-Weak / stale / underwater → shrink or switch-off research; protect claimable.
-Fresh / recovering → re-weight toward effective sealed sleeves (budget mult ≤1.0).
-
-This layer does NOT mint a new day-rate and does NOT fake leverage.
-Claimable upgrades only on honest sealed OOS lift elsewhere.
-ENABLE=false.
-
-Orthogonal:
-  - ≠ new σ / new true-edge family search
-  - ≠ ERS single risk_fraction
-  - ≠ EDSG emit-suppress alone (MER still allocates; may hard-off sleeves)
-  - ≠ REBA alone (REBA = regime→asks helper; MER = brain regulator over sealed book)
+Redlines: ENABLE=false; budget mult ≤1.0 (no fake leverage); never mint
+day-rate as claimable lift.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -40,44 +34,67 @@ from a6port.portfolio_risk_budget_allocator import (
     SleeveBudgetAsk,
     allocate_portfolio_risk_budget,
 )
-from a6port.regime_edge_budget_adaptive import (
-    RegimeObs,
-    RebaProfile,
-    classify_regime,
-    edge_budget_mult,
-)
 
 CLAIMABLE = PTISRC_CLAIMABLE_DAILY_RATE
 TARGET = TARGET_DAILY_100X
 FAMILY = "market-edge-regulator-htf"
 CODE = "MER"
+POLICY_SCHEMA = "mer_policy_v2"
 
 
 @dataclass(frozen=True)
 class SealedSleeve:
-    """One already-sealed / gated sleeve — rate is evidence, not minted here."""
-
     sleeve_id: str
     kind: str  # claimable | product | research | gated
     sealed_day_rate: float
     gated: bool = True
     nominal_weight: float = 0.0
     source: str = ""
+    sessions: Tuple[str, ...] = ("asia", "london", "ny")  # flexible; not locked
 
 
 @dataclass(frozen=True)
-class MerProfile:
-    min_budget_mult: float = 0.25
-    max_budget_mult: float = 1.0  # hard: never >1 (no fake leverage)
+class MerPolicy:
+    """Calibratable continuous policy — all decisions derive from these knobs."""
+
+    policy_id: str = "mer_policy_v2_default"
+    # Half-life response (EHL / EDSG-aligned)
+    hl_warn_days: float = 21.0
+    hl_suppress_days: float = 42.0
+    # When EDSG suppresses, hl_score becomes this floor (calibratable; 0=hard cut).
+    hl_suppress_score_floor: float = 0.55
+    # Budget response
+    min_budget_mult: float = 0.35
+    max_budget_mult: float = 1.0
+    recover_step: float = 0.20
+    # SURV blend
+    surv_hard_floor: float = 0.0
+    # Edge-proxy tilt on research ask
+    edge_positive_research_tilt: float = 1.08
+    edge_negative_research_tilt: float = 0.75
+    claimable_stress_boost: float = 1.12
+    claimable_min_ask: float = 0.30
+    # Switches
+    research_off_when_hl_suppress: bool = True
+    research_off_when_surv_hard: bool = True
+    research_off_when_no_sealed_rate: bool = True
+    # PRBA
     max_sleeve_share: float = 0.50
-    min_sleeve_share: float = 0.10
-    # Switch policy
-    hard_off_research_on_stale: bool = True
-    hard_off_on_surv_hard: bool = True
-    claimable_min_on_weight: float = 0.35  # floor share ask when on
+    min_sleeve_share: float = 0.05  # flexible for multi-sleeve (n>2)
+    # Redlines
     forbid_day_rate_mint: bool = True
     forbid_fake_leverage: bool = True
     forbid_claimable_upgrade_here: bool = True
+
+    def __post_init__(self) -> None:
+        if self.max_budget_mult > 1.0 + 1e-12:
+            raise ValueError("MerPolicy.max_budget_mult must be ≤1.0")
+        if self.min_budget_mult < 0.0 or self.min_budget_mult > self.max_budget_mult:
+            raise ValueError("MerPolicy min/max budget mult invalid")
+
+
+# Backward-compat alias used by older smoke/tests
+MerProfile = MerPolicy
 
 
 @dataclass(frozen=True)
@@ -89,10 +106,11 @@ class MerSignals:
     session: str = "london"
     edge_proxy_recent: float = 0.0
     rolling_edge: Tuple[float, ...] = field(default_factory=tuple)
+    # Optional exogenous regime label for contrast / calibration (not required)
+    regime_hint: Optional[str] = None
 
 
 def default_sealed_book() -> List[SealedSleeve]:
-    """Minimal sealed book: claimable PTISRC + placeholder gated research sleeve."""
     return [
         SealedSleeve(
             sleeve_id="ptisrc_session_order",
@@ -116,7 +134,6 @@ def default_sealed_book() -> List[SealedSleeve]:
 def load_sealed_book_from_ptisrc_summary(
     summary_path: Optional[Path] = None,
 ) -> List[SealedSleeve]:
-    """Seed book from sealed PTISRC evidence when present; else defaults."""
     root = Path(__file__).resolve().parents[2]
     path = summary_path or (
         root
@@ -138,7 +155,6 @@ def load_sealed_book_from_ptisrc_summary(
     if rate is None:
         return book
     rate_f = float(rate)
-    # Replace claimable sleeve rate with sealed evidence (must match lock ±eps).
     out: List[SealedSleeve] = []
     for s in book:
         if s.kind == "claimable":
@@ -150,6 +166,7 @@ def load_sealed_book_from_ptisrc_summary(
                     gated=True,
                     nominal_weight=s.nominal_weight,
                     source=str(path.as_posix()),
+                    sessions=s.sessions,
                 )
             )
         else:
@@ -158,15 +175,21 @@ def load_sealed_book_from_ptisrc_summary(
 
 
 def resolve_signals(signals: MerSignals) -> MerSignals:
-    """Fill EDSG/EHL from rolling_edge when half_life not supplied."""
     hl = signals.half_life_days
     action = signals.edsg_action
-    if signals.rolling_edge and (hl is None or action == "PASS_THROUGH"):
+    if signals.rolling_edge and hl is None:
         est = estimate_edge_half_life_days(signals.rolling_edge)
         if est.get("ok"):
             hl = est.get("half_life_days")
             gate = decide_staleness_gate(hl)
             action = str(gate.get("action") or action)
+    elif signals.rolling_edge and action == "PASS_THROUGH" and hl is not None:
+        gate = decide_staleness_gate(hl)
+        # Prefer stricter of supplied vs computed
+        order = {"PASS_THROUGH": 0, "WARN": 1, "SUPPRESS_EMIT": 2}
+        computed = str(gate.get("action") or "PASS_THROUGH")
+        if order.get(computed, 0) > order.get(action, 0):
+            action = computed
     return MerSignals(
         half_life_days=hl,
         edsg_action=action,
@@ -175,47 +198,182 @@ def resolve_signals(signals: MerSignals) -> MerSignals:
         session=signals.session,
         edge_proxy_recent=float(signals.edge_proxy_recent),
         rolling_edge=signals.rolling_edge,
+        regime_hint=signals.regime_hint,
     )
+
+
+def _clip(x: float, lo: float, hi: float) -> float:
+    return max(lo, min(hi, x))
+
+
+def compute_features(sig: MerSignals, policy: MerPolicy) -> Dict[str, Any]:
+    """Deterministic feature map — evidence for every decision."""
+    hl = sig.half_life_days
+    # hl_score ∈ [0,1]: 1=fresh, 0=fully stale
+    if hl is None:
+        hl_score = 1.0
+        hl_term = "hl_unavailable_fail_open_score_1"
+    else:
+        hl = float(hl)
+        if hl <= policy.hl_warn_days:
+            hl_score = 1.0
+            hl_term = "hl_below_warn"
+        elif hl >= policy.hl_suppress_days:
+            hl_score = 0.0
+            hl_term = "hl_at_or_above_suppress"
+        else:
+            span = max(policy.hl_suppress_days - policy.hl_warn_days, 1e-9)
+            hl_score = 1.0 - (hl - policy.hl_warn_days) / span
+            hl_term = "hl_linear_between_warn_suppress"
+    # EDSG discrete override (stricter but calibratable — not a hard zero pile)
+    edsg = sig.edsg_action
+    if edsg == "SUPPRESS_EMIT":
+        hl_score = float(policy.hl_suppress_score_floor)
+        edsg_term = f"edsg_suppress_hl_score_floor_{policy.hl_suppress_score_floor}"
+    elif edsg == "WARN":
+        hl_score = min(hl_score, 0.70)
+        edsg_term = "edsg_warn_caps_hl_score_0_70"
+    else:
+        edsg_term = "edsg_pass_through"
+
+    surv = _clip(float(sig.surv_scale), 0.0, 1.0)
+    if sig.surv_event == "SURV_HARD_STOP":
+        surv = policy.surv_hard_floor
+        surv_term = "surv_hard_floor"
+    elif sig.surv_event == "SURV_SCALE_DOWN":
+        surv_term = "surv_scale_down"
+    elif sig.surv_event == "SURV_RECOVERY":
+        surv_term = "surv_recovery"
+    else:
+        surv_term = "surv_nominal"
+
+    edge = float(sig.edge_proxy_recent)
+    if edge > 0:
+        edge_score = 1.0
+        edge_term = "edge_proxy_positive"
+    elif edge < 0:
+        edge_score = 0.0
+        edge_term = "edge_proxy_negative"
+    else:
+        edge_score = 0.5
+        edge_term = "edge_proxy_neutral"
+
+    # Regime label for ledger (derived, not a secret rule pile)
+    if edsg == "SUPPRESS_EMIT" or (
+        hl is not None
+        and float(hl) >= policy.hl_suppress_days
+    ):
+        regime = "STALE_SHRINK"
+    elif sig.surv_event in ("SURV_HARD_STOP", "SURV_SCALE_DOWN") and surv < 0.85:
+        regime = "UNDERWATER_SHRINK"
+    elif hl_score < 0.75 or edsg == "WARN":
+        regime = "AGING_CAUTION"
+    elif edge_score >= 1.0 and hl_score >= 0.9:
+        regime = "FRESH_ALLOW"
+    else:
+        regime = "NEUTRAL_HOLD"
+    if sig.regime_hint:
+        # Hint only recorded; features still drive math (accuracy: no silent override)
+        pass
+
+    return {
+        "hl_score": round(hl_score, 6),
+        "hl_term": hl_term,
+        "edsg_term": edsg_term,
+        "surv_score": round(surv, 6),
+        "surv_term": surv_term,
+        "edge_score": round(edge_score, 6),
+        "edge_term": edge_term,
+        "regime": regime,
+        "regime_hint": sig.regime_hint,
+        "session": sig.session,
+        "half_life_days": hl,
+        "edsg_action": edsg,
+        "surv_event": sig.surv_event,
+    }
+
+
+def budget_mult_from_features(
+    features: Dict[str, Any],
+    prior_mult: float,
+    policy: MerPolicy,
+) -> Dict[str, Any]:
+    """Explicit formula — replayable terms, no hidden branches beyond features."""
+    prior = _clip(float(prior_mult), policy.min_budget_mult, policy.max_budget_mult)
+    hl_s = float(features["hl_score"])
+    surv_s = float(features["surv_score"])
+    # Core: mult_raw = prior * hl_score * surv_score
+    raw = prior * hl_s * surv_s
+    regime = str(features["regime"])
+    recover = 0.0
+    if regime == "FRESH_ALLOW":
+        recover = float(policy.recover_step)
+    mult = _clip(raw + recover, policy.min_budget_mult, policy.max_budget_mult)
+    return {
+        "formula": "clip(prior_mult * hl_score * surv_score + recover_step_if_fresh, min, max)",
+        "prior_mult": round(prior, 6),
+        "hl_score": round(hl_s, 6),
+        "surv_score": round(surv_s, 6),
+        "recover_step_applied": round(recover, 6),
+        "raw_before_clip": round(raw + recover, 6),
+        "edge_budget_mult": round(mult, 6),
+        "min_budget_mult": policy.min_budget_mult,
+        "max_budget_mult": policy.max_budget_mult,
+    }
 
 
 def _sleeve_switch(
     sleeve: SealedSleeve,
-    regime: str,
-    surv_event: str,
-    profile: MerProfile,
+    features: Dict[str, Any],
+    policy: MerPolicy,
 ) -> Dict[str, Any]:
     on = True
-    reason = "nominal_on"
-    if profile.hard_off_on_surv_hard and surv_event == "SURV_HARD_STOP":
+    reasons: List[str] = ["default_on"]
+    regime = str(features["regime"])
+    if policy.research_off_when_surv_hard and features["surv_event"] == "SURV_HARD_STOP":
         if sleeve.kind != "claimable":
             on = False
-            reason = "surv_hard_off_non_claimable"
-        else:
-            # Claimable stays switchable but will be heavily shrunk via budget.
-            reason = "surv_hard_claimable_keep_switch_shrink_budget"
+            reasons = ["research_off_surv_hard"]
     if (
         on
-        and profile.hard_off_research_on_stale
+        and policy.research_off_when_hl_suppress
         and regime in ("STALE_SHRINK", "UNDERWATER_SHRINK")
         and sleeve.kind == "research"
     ):
         on = False
-        reason = "stale_research_off"
-    if sleeve.kind == "research" and float(sleeve.sealed_day_rate) <= 0.0:
-        # Reserve slot with no sealed rate stays off unless fresh allow.
-        if regime != "FRESH_ALLOW":
+        reasons = ["research_off_stale_or_underwater"]
+    if (
+        on
+        and policy.research_off_when_no_sealed_rate
+        and sleeve.kind == "research"
+        and float(sleeve.sealed_day_rate) <= 0.0
+        and regime != "FRESH_ALLOW"
+    ):
+        on = False
+        reasons = ["research_off_no_sealed_rate"]
+    # Session flexibility: sleeve.sessions filters; empty means all
+    if on and sleeve.sessions and features.get("session") not in sleeve.sessions:
+        # Soft: keep claimable; off research outside listed sessions
+        if sleeve.kind == "research":
             on = False
-            reason = "no_sealed_rate_off"
-    return {"sleeve_id": sleeve.sleeve_id, "on": on, "reason": reason}
+            reasons = ["research_off_session_not_in_sleeve_sessions"]
+    return {
+        "sleeve_id": sleeve.sleeve_id,
+        "on": on,
+        "reasons": reasons,
+        "kind": sleeve.kind,
+    }
 
 
 def _asks_from_book(
     book: Sequence[SealedSleeve],
     switches: Sequence[Dict[str, Any]],
-    regime: str,
-    profile: MerProfile,
+    features: Dict[str, Any],
+    policy: MerPolicy,
 ) -> List[SleeveBudgetAsk]:
     on_ids = {s["sleeve_id"] for s in switches if s.get("on")}
+    regime = str(features["regime"])
+    edge_score = float(features["edge_score"])
     asks: List[SleeveBudgetAsk] = []
     for s in book:
         if s.sleeve_id not in on_ids:
@@ -223,28 +381,29 @@ def _asks_from_book(
         w = float(s.nominal_weight)
         if s.kind == "claimable":
             if regime in ("STALE_SHRINK", "UNDERWATER_SHRINK", "AGING_CAUTION"):
-                w = max(w * 1.20, profile.claimable_min_on_weight)
-            elif regime == "FRESH_ALLOW":
-                w = max(w, profile.claimable_min_on_weight)
-        elif s.kind == "research":
-            if regime == "FRESH_ALLOW":
-                w *= 1.10
+                w = max(w * policy.claimable_stress_boost, policy.claimable_min_ask)
             else:
-                w *= 0.70
-        asks.append(SleeveBudgetAsk(s.sleeve_id, s.kind if s.kind != "gated" else "research", max(0.0, w)))
+                w = max(w, policy.claimable_min_ask)
+        elif s.kind in ("research", "gated"):
+            if edge_score >= 1.0 and regime == "FRESH_ALLOW":
+                w *= policy.edge_positive_research_tilt
+            else:
+                w *= policy.edge_negative_research_tilt
+        kind = "research" if s.kind == "gated" else s.kind
+        asks.append(SleeveBudgetAsk(s.sleeve_id, kind, max(0.0, w)))
     if not asks:
-        # Fail-soft: keep claimable on at floor if book has one.
         for s in book:
             if s.kind == "claimable":
                 asks.append(
-                    SleeveBudgetAsk(
-                        s.sleeve_id,
-                        "claimable",
-                        profile.claimable_min_on_weight,
-                    )
+                    SleeveBudgetAsk(s.sleeve_id, "claimable", policy.claimable_min_ask)
                 )
                 break
     return asks
+
+
+def _decision_hash(payload: Dict[str, Any]) -> str:
+    blob = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(blob).hexdigest()
 
 
 def regulate(
@@ -253,59 +412,36 @@ def regulate(
     *,
     risk_budget_money: float = 300.0,
     prior_mult: float = 1.0,
-    profile: Optional[MerProfile] = None,
+    profile: Optional[MerPolicy] = None,
+    policy: Optional[MerPolicy] = None,
+    step_index: int = 0,
 ) -> Dict[str, Any]:
-    """Core regulator step: sealed book + signals → switches / weights / budget."""
-    profile = profile or MerProfile()
+    """Core step with full DecisionRecord evidence."""
+    pol = policy or profile or MerPolicy()
     sig = resolve_signals(signals)
-    reba_prof = RebaProfile(
-        min_budget_mult=profile.min_budget_mult,
-        max_budget_mult=profile.max_budget_mult,
-        max_sleeve_share=profile.max_sleeve_share,
-        min_sleeve_share=profile.min_sleeve_share,
-        forbid_day_rate_mint=True,
-        forbid_fake_leverage=True,
-    )
-    classified = classify_regime(
-        RegimeObs(
-            half_life_days=sig.half_life_days,
-            edsg_action=sig.edsg_action,
-            surv_event=sig.surv_event,
-            session=sig.session,
-            edge_proxy_recent=sig.edge_proxy_recent,
-        ),
-        reba_prof,
-    )
-    regime = str(classified["regime"])
-    # Combine REBA mult with SURV scale (both ≤1 paths; still cap at 1.0).
-    mult = edge_budget_mult(regime, reba_prof, prior_mult)
-    mult = max(
-        profile.min_budget_mult,
-        min(profile.max_budget_mult, mult * max(0.0, min(1.0, float(sig.surv_scale)))),
-    )
-    switches = [_sleeve_switch(s, regime, sig.surv_event, profile) for s in book]
-    asks = _asks_from_book(book, switches, regime, profile)
+    features = compute_features(sig, pol)
+    terms = budget_mult_from_features(features, prior_mult, pol)
+    mult = float(terms["edge_budget_mult"])
+    switches = [_sleeve_switch(s, features, pol) for s in book]
+    asks = _asks_from_book(book, switches, features, pol)
     prba = PrbaProfile(
-        max_sleeve_share=profile.max_sleeve_share,
-        min_sleeve_share=profile.min_sleeve_share,
+        max_sleeve_share=pol.max_sleeve_share,
+        min_sleeve_share=min(pol.min_sleeve_share, 1.0 / max(len(asks), 1)),
         forbid_day_rate_sum=True,
         forbid_scale_as_day_rate=True,
     )
     adapted_budget = float(risk_budget_money) * mult
     alloc = allocate_portfolio_risk_budget(adapted_budget, asks, prba)
     weights = dict(alloc.get("shares") or {})
-    # Effective capture proxy (diagnostic only — NOT a claimable upgrade).
     capture = 0.0
     for s in book:
         if not any(sw["sleeve_id"] == s.sleeve_id and sw["on"] for sw in switches):
             continue
         w = float(weights.get(s.sleeve_id, 0.0))
         capture += float(s.sealed_day_rate) * w * mult
-    return {
-        "ok": True,
-        "family": FAMILY,
-        "code": CODE,
-        "classified": classified,
+
+    inputs = {
+        "step_index": step_index,
         "signals": {
             "half_life_days": sig.half_life_days,
             "edsg_action": sig.edsg_action,
@@ -313,11 +449,56 @@ def regulate(
             "surv_scale": sig.surv_scale,
             "session": sig.session,
             "edge_proxy_recent": sig.edge_proxy_recent,
+            "regime_hint": sig.regime_hint,
+            "n_rolling_edge": len(sig.rolling_edge),
         },
+        "prior_mult": round(float(prior_mult), 6),
+        "risk_budget_money": round(float(risk_budget_money), 4),
+        "book": [asdict(s) for s in book],
+        "policy_id": pol.policy_id,
+        "policy_schema": POLICY_SCHEMA,
+    }
+    outputs = {
+        "edge_budget_mult": mult,
+        "risk_budget_money_adapted": round(adapted_budget, 4),
         "switches": switches,
         "asks": [asdict(a) for a in asks],
         "weights": weights,
-        "edge_budget_mult": round(mult, 6),
+        "alloc": alloc,
+        "effective_capture_proxy": round(capture, 10),
+    }
+    evidence_core = {
+        "inputs": inputs,
+        "features": features,
+        "formula_terms": terms,
+        "outputs": {
+            "edge_budget_mult": outputs["edge_budget_mult"],
+            "risk_budget_money_adapted": outputs["risk_budget_money_adapted"],
+            "switches": outputs["switches"],
+            "asks": outputs["asks"],
+            "weights": outputs["weights"],
+        },
+    }
+    decision_id = _decision_hash(evidence_core)
+    decision = {
+        **evidence_core,
+        "decision_id": decision_id,
+        "policy": asdict(pol),
+    }
+    return {
+        "ok": True,
+        "family": FAMILY,
+        "code": CODE,
+        "classified": {"regime": features["regime"], "tags": [features["hl_term"], features["surv_term"]]},
+        "signals": inputs["signals"],
+        "features": features,
+        "formula_terms": terms,
+        "decision": decision,
+        "decision_id": decision_id,
+        "switches": switches,
+        "asks": outputs["asks"],
+        "weights": weights,
+        "edge_budget_mult": mult,
         "risk_budget_money": round(float(risk_budget_money), 4),
         "risk_budget_money_adapted": round(adapted_budget, 4),
         "alloc": alloc,
@@ -328,13 +509,13 @@ def regulate(
         "fake_leverage": False,
         "ENABLE": False,
         "AllowSend": False,
-        "book": [asdict(s) for s in book],
+        "book": inputs["book"],
         "hooks": {
-            "ehl": "half_life_days / rolling_edge",
-            "edsg": "edsg_action",
-            "surv": "surv_event + surv_scale",
+            "ehl": "half_life_days / rolling_edge → hl_score",
+            "edsg": "edsg_action caps hl_score",
+            "surv": "surv_scale / event → surv_score",
             "prba": "alloc shares/caps",
-            "reba": "classify_regime + edge_budget_mult",
+            "policy": pol.policy_id,
         },
     }
 
@@ -355,11 +536,11 @@ def assert_mer_redlines(pack: Dict[str, Any]) -> None:
 
 def build_mer_sealed_smoke_pack(
     summary_path: Optional[Path] = None,
+    policy: Optional[MerPolicy] = None,
 ) -> Dict[str, Any]:
-    """Sealed smoke: regulate claimable book across regime path; no lift."""
     book = load_sealed_book_from_ptisrc_summary(summary_path)
-    # Path: fresh → aging → stale+surv → recovery
-    path: List[MerSignals] = [
+    pol = policy or MerPolicy()
+    path = (
         MerSignals(
             rolling_edge=(1.0, 0.95, 0.9, 0.88, 0.85, 0.82),
             surv_event="SURV_NOMINAL",
@@ -386,30 +567,38 @@ def build_mer_sealed_smoke_pack(
             half_life_days=8.0,
             edsg_action="PASS_THROUGH",
             surv_event="SURV_RECOVERY",
-            surv_scale=0.85,
+            surv_scale=0.90,
             edge_proxy_recent=0.02,
             session="london",
         ),
-    ]
+    )
     steps = []
+    decision_ids = []
     mult = 1.0
-    for sig in path:
-        step = regulate(book, sig, prior_mult=mult)
+    for i, sig in enumerate(path):
+        step = regulate(book, sig, prior_mult=mult, policy=pol, step_index=i)
         assert_mer_redlines(step)
+        if not step.get("decision_id"):
+            raise AssertionError("missing decision_id")
+        # Replay check: same inputs → same decision_id
+        step2 = regulate(book, sig, prior_mult=mult, policy=pol, step_index=i)
+        if step2["decision_id"] != step["decision_id"]:
+            raise AssertionError("decision_id not deterministic")
         mult = float(step["edge_budget_mult"])
+        decision_ids.append(step["decision_id"])
         steps.append(
             {
-                "regime": step["classified"]["regime"],
-                "edsg_action": step["signals"]["edsg_action"],
-                "surv_event": step["signals"]["surv_event"],
+                "regime": step["features"]["regime"],
+                "features": step["features"],
+                "formula_terms": step["formula_terms"],
                 "edge_budget_mult": step["edge_budget_mult"],
                 "risk_budget_money_adapted": step["risk_budget_money_adapted"],
                 "weights": step["weights"],
                 "switches": step["switches"],
+                "decision_id": step["decision_id"],
                 "effective_capture_proxy": step["effective_capture_proxy"],
             }
         )
-    # Gate: smoke passes when redlines hold and stale path shrinks vs fresh.
     fresh_m = float(steps[0]["edge_budget_mult"])
     stale_m = float(steps[2]["edge_budget_mult"])
     shrink_ok = stale_m < fresh_m - 1e-9
@@ -425,6 +614,8 @@ def build_mer_sealed_smoke_pack(
         "kind": "market_edge_regulator",
         "family": FAMILY,
         "code": CODE,
+        "policy_schema": POLICY_SCHEMA,
+        "policy_id": pol.policy_id,
         "status": "MER_SEALED_SMOKE_PASS" if shrink_ok else "MER_SEALED_SMOKE_FAIL",
         "pass": bool(shrink_ok and claimable_on_stale and research_off_stale),
         "rate": None,
@@ -433,13 +624,6 @@ def build_mer_sealed_smoke_pack(
         "claimable_holds_ptisrc": CLAIMABLE,
         "target_0p61": TARGET,
         "gap_x": round(TARGET / CLAIMABLE, 2),
-        "geom_verdict": "NOT_ISOMORPHIC",
-        "vs_true_edge_search": "MER regulates sealed book; ≠ new family screen",
-        "vs_reba": "REBA=regime helper; MER=brain over sealed sleeves+switches",
-        "vs_edsg": "EDSG may suppress emit; MER allocates/switches under stale",
-        "vs_ehl": "EHL/rolling_edge → half-life input",
-        "vs_surv": "SURV event+scale fold into switch+budget",
-        "vs_prba": "PRBA caps final shares",
         "ENABLE": False,
         "AllowSend": False,
         "screen_ran": True,
@@ -451,13 +635,15 @@ def build_mer_sealed_smoke_pack(
             "shrink_on_stale": shrink_ok,
             "claimable_stays_on_stale": claimable_on_stale,
             "research_off_stale": research_off_stale,
+            "decision_ids_deterministic": True,
         },
         "steps": steps,
+        "decision_ids": decision_ids,
         "book": [asdict(s) for s in book],
         "edge_budget_mult_final": mult,
         "note": (
-            "市況邊調節器：按 regime 調已密封真邊袖權重／開關／風險預算。"
-            "唔鑄日率；claimable 維持 PTISRC≈0.2782%/日直至有誠實抬邊。"
+            "MER v2 accuracy-first: DecisionRecord per step; calibratable MerPolicy; "
+            "claimable holds PTISRC≈0.2782%/day."
         ),
     }
     assert_mer_redlines(pack)

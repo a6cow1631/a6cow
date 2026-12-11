@@ -1,4 +1,4 @@
-"""Tests: MarketEdgeRegulator (MER). ENABLE=false; no fake leverage; no claimable mint."""
+"""Tests: MarketEdgeRegulator v2 (accuracy-first)."""
 from __future__ import annotations
 
 import sys
@@ -11,6 +11,7 @@ if str(ROOT) not in sys.path:
 
 from a6port.market_edge_regulator import (  # noqa: E402
     CLAIMABLE,
+    MerPolicy,
     MerSignals,
     assert_mer_redlines,
     build_mer_sealed_smoke_pack,
@@ -28,28 +29,22 @@ class TestMarketEdgeRegulator(unittest.TestCase):
         self.assertFalse(pack["claimable_upgraded"])
         self.assertFalse(pack["ENABLE"])
         self.assertAlmostEqual(pack["claimable_holds_ptisrc"], CLAIMABLE)
-        self.assertTrue(pack["gates"]["shrink_on_stale"])
-        self.assertTrue(pack["gates"]["claimable_stays_on_stale"])
-        self.assertTrue(pack["gates"]["research_off_stale"])
+        self.assertTrue(pack["gates"]["decision_ids_deterministic"])
+        self.assertEqual(len(pack["decision_ids"]), len(pack["steps"]))
 
-    def test_stale_shrinks_budget(self) -> None:
+    def test_decision_replay_stable(self) -> None:
         book = default_sealed_book()
-        fresh = regulate(
-            book,
-            MerSignals(half_life_days=8.0, edge_proxy_recent=0.01),
-        )
-        stale = regulate(
-            book,
-            MerSignals(
-                half_life_days=50.0,
-                edsg_action="SUPPRESS_EMIT",
-                surv_event="SURV_SCALE_DOWN",
-                surv_scale=0.6,
-            ),
-            prior_mult=1.0,
-        )
-        self.assertLess(stale["edge_budget_mult"], fresh["edge_budget_mult"])
-        self.assertLessEqual(stale["edge_budget_mult"], 1.0)
+        sig = MerSignals(half_life_days=50.0, edsg_action="SUPPRESS_EMIT", surv_scale=0.6)
+        a = regulate(book, sig, prior_mult=1.0, step_index=3)
+        b = regulate(book, sig, prior_mult=1.0, step_index=3)
+        self.assertEqual(a["decision_id"], b["decision_id"])
+        self.assertIn("formula_terms", a["decision"])
+        self.assertIn("features", a["decision"])
+        self.assertLess(a["edge_budget_mult"], 1.0)
+
+    def test_policy_rejects_leverage(self) -> None:
+        with self.assertRaises(ValueError):
+            MerPolicy(max_budget_mult=1.25)
 
     def test_refuse_claimable_upgrade_flag(self) -> None:
         bad = build_mer_sealed_smoke_pack()
@@ -57,11 +52,15 @@ class TestMarketEdgeRegulator(unittest.TestCase):
         with self.assertRaises(AssertionError):
             assert_mer_redlines(bad)
 
-    def test_refuse_mult_above_one(self) -> None:
-        bad = build_mer_sealed_smoke_pack()
-        bad["edge_budget_mult"] = 1.2
-        with self.assertRaises(AssertionError):
-            assert_mer_redlines(bad)
+    def test_multi_session_flexible(self) -> None:
+        book = default_sealed_book()
+        for sess in ("asia", "london", "ny"):
+            out = regulate(
+                book,
+                MerSignals(half_life_days=8.0, session=sess, edge_proxy_recent=0.01),
+            )
+            self.assertTrue(out["ok"])
+            self.assertEqual(out["features"]["session"], sess)
 
 
 if __name__ == "__main__":

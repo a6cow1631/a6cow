@@ -116,7 +116,8 @@ def edge_budget_mult(
     elif regime == "AGING_CAUTION":
         m *= profile.shrink_on_warn
     elif regime == "FRESH_ALLOW":
-        m *= profile.widen_on_fresh
+        # Step-recover toward max (有效則加重); never above max_budget_mult≤1.
+        m = max(m * profile.widen_on_fresh, m + 0.25)
     # NEUTRAL_HOLD → hold
     m = max(profile.min_budget_mult, min(profile.max_budget_mult, m))
     return round(m, 6)

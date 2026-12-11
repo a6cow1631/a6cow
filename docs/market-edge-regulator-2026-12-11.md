@@ -1,7 +1,10 @@
-# MarketEdgeRegulator（MER）— 市況邊調節器
+# MarketEdgeRegulator（MER）v1 smoke — superseded by v2
 
 整理時間：2026-12-12 00:05（香港時間 UTC+8）  
 **ENABLE=false**；禁假槓桿；可宣稱維持 **PTISRC ≈0.2782%/日**（本層唔抬邊）。
+
+> **v2 準確優先口徑**（DecisionRecord＋校準對照 OPTIMIZE）見  
+> `docs/market-edge-regulator-2026-12-12.md`。
 
 ## 一句
 

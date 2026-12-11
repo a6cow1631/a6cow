@@ -4,7 +4,7 @@
   "claimable_holds_ptisrc": 0.0027822595329573497,
   "code": "REBA",
   "day_rate_minted": false,
-  "edge_budget_mult_final": 0.4125,
+  "edge_budget_mult_final": 0.625,
   "fake_leverage": false,
   "family": "regime-edge-budget-adaptive-htf",
   "lift": false,
@@ -41,9 +41,9 @@
       }
     },
     {
-      "edge_budget_mult": 0.4125,
+      "edge_budget_mult": 0.625,
       "regime": "FRESH_ALLOW",
-      "risk_budget_money_adapted": 123.75,
+      "risk_budget_money_adapted": 187.5,
       "shares": {
         "ptisrc_fade": 0.5,
         "research_sleeve": 0.5
