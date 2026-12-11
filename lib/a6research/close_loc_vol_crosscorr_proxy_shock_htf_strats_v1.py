@@ -1813,16 +1813,9 @@ def strat_close_loc_vol_crosscorr_proxy_shock_htf(bars: np.ndarray, params: dict
                     if side != 0:
                         stop_dist = max(atr_mult * a, injected, 1e-12)
                         take_dist = stop_dist * rr
-                        sim = _simulate_exits(
-                            bars,
-                            e,
-                            side,
-                            c,
-                            float(stop_dist),
-                            float(take_dist),
-                            time_stop,
-                            n - 1,
-                        )
+                        sim = _safe_sim(e, side, c, stop_dist, take_dist)
+                        if sim is None:
+                            continue
                         trades.append(
                             _Trade(
                                 entry_i=sim.entry_i,
