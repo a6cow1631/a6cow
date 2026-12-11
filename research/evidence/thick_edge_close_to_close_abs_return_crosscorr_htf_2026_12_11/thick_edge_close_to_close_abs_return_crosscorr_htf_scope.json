@@ -1,0 +1,90 @@
+{
+  "tracker": "AC-419",
+  "family": "close-to-close-abs-return-crosscorr-htf",
+  "alias": "CTCARC",
+  "status": "BLOCKED_SELF_HOSTED",
+  "ENABLE": false,
+  "AllowSend": false,
+  "oil_mass": 0.0,
+  "cost_stress_mult": 1.5,
+  "gate_relaxed": false,
+  "n_declared_cells": 24,
+  "n_scanned": 0,
+  "symbols": [
+    "EURUSD",
+    "GBPUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "tfs": [
+    "H1",
+    "H4"
+  ],
+  "modes": [
+    "CtcarcFade",
+    "CtcarcWith",
+    "CtcarcBoth"
+  ],
+  "gates": {
+    "n_is_min": 100,
+    "e_is_floor": 0.03,
+    "is_ratio_min": 0.6,
+    "oos_keep_min": 0.5
+  },
+  "exclusions": [
+    "CTCRC",
+    "ABD",
+    "Parkinson",
+    "QRSRC",
+    "HL",
+    "log-range",
+    "MEIRC",
+    "MEIARC",
+    "ROSATRC",
+    "ROSATARC",
+    "YZRC",
+    "YZARC",
+    "GKRC",
+    "GKARC",
+    "RSRC_realized",
+    "HGRC",
+    "HGARC",
+    "HERC",
+    "HEARC",
+    "ET",
+    "Roll",
+    "FHT",
+    "AR",
+    "CS",
+    "PS",
+    "Amihud",
+    "EDGE",
+    "paused_families",
+    "fake_leverage"
+  ],
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "geom_sha256": "86270cfdb256581299b480f1376a175299702c3d052c1d0e661045893975e669",
+  "blocker": {
+    "code": "BLOCKED_SELF_HOSTED",
+    "need": [
+      "sealed Exness M5 100k npz under research/evidence/wave32_nonoil_2026_12_09/bars/",
+      "wave2/6/9/12/19/mt5_bars via _wave23_bootstrap pyc on C:\\workspace\\a6cow"
+    ],
+    "forbidden": [
+      "cloud_fake_run",
+      "gate_relax",
+      "claim_0_of_24_without_screen"
+    ],
+    "run_when_ready": "python lib/a6research/scripts/run_close_to_close_abs_return_crosscorr_htf_v1.py"
+  },
+  "claimable_holds": 0.002782,
+  "target_daily": 0.00611,
+  "gap_x": 2.2,
+  "upstream": {
+    "ctcrc_pr": 336,
+    "ers_pr": 337,
+    "claimable": "PTISRC"
+  },
+  "next_after_screen": "first-principles-next-non-isomorphic-htf",
+  "ts_hk": "2026-12-11 13:46:54"
+}

@@ -1,0 +1,22 @@
+{
+  "tracker": "AC-419",
+  "family": "close-to-close-abs-return-crosscorr-htf",
+  "status": "BLOCKED_SELF_HOSTED",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "screen_ran": false,
+  "n_scanned": 0,
+  "n_declared": 24,
+  "claimable": 0.2782,
+  "gap_x": 2.2,
+  "next": "first-principles-next-non-isomorphic-htf",
+  "blocker": "BLOCKED_SELF_HOSTED",
+  "run_cmd": "python lib/a6research/scripts/run_close_to_close_abs_return_crosscorr_htf_v1.py",
+  "workspace_when_ready": "C:\\workspace\\a6cow",
+  "local_queue": [
+    "1) CTCRC 24-cell (PR#336)",
+    "2) CTCARC 24-cell (this)",
+    "3) first-principles next non-isomorphic"
+  ],
+  "ts_hk": "2026-12-11 13:46:54",
+  "worker": "bc-10cf9b02-943f-52b6-8c18-0f8925e5bd3c"
+}
