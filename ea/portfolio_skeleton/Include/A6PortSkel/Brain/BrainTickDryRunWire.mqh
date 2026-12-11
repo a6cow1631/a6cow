@@ -1,0 +1,71 @@
+//+------------------------------------------------------------------+
+//| BrainTick B1–B5 DryRun wire scaffold                              |
+//| Aligns docs/braintick-b1b5-dryrun-wire-2026-12-11.md              |
+//| ENABLE=false · AllowSend=false · never OrderSend                  |
+//| Local-with-bars: feed equity into A6BrainDryRunWireOnce.          |
+//| Expectation ≠ guarantee. No sealed 24-cell.                       |
+//+------------------------------------------------------------------+
+#ifndef A6_PORT_SKEL_BRAIN_TICK_DRYRUN_WIRE_MQH
+#define A6_PORT_SKEL_BRAIN_TICK_DRYRUN_WIRE_MQH
+
+#include "TradingBrainTick.mqh"
+
+struct A6BrainDryRunWireReport
+  {
+   bool   b1_ok;
+   bool   b2_ok;
+   bool   b3_mirror_emit;
+   bool   b4_ok;
+   bool   b5_ok;
+   bool   ENABLE;       // always false
+   bool   allow_send;   // always false
+   bool   order_send;   // always false
+   string detail;
+   A6BrainTick tick;
+  };
+
+// B5 latch: refuse any path that would set ENABLE/AllowSend.
+bool A6BrainWireRefuseEnable(const bool enable_req, const bool allow_send_req)
+  {
+   return (enable_req || allow_send_req);
+  }
+
+// B1–B5 once. equity/peak from paper or local AccountInfo (caller).
+// ptisrc_claimable: B3 gate; does not change W33 sealed product rate in tick.
+A6BrainDryRunWireReport A6BrainDryRunWireOnce(const double equity,
+                                              const double /*peak_equity*/,
+                                              const bool core_ok,
+                                              const bool hard_stop,
+                                              const bool ptisrc_claimable)
+  {
+   A6BrainDryRunWireReport rep;
+   rep.ENABLE = false;
+   rep.allow_send = false;
+   rep.order_send = false;
+   rep.b1_ok = (equity > 0.0);
+   rep.b2_ok = true;   // this header + TradingBrainTick.mqh present
+   rep.b3_mirror_emit = ptisrc_claimable;
+   rep.b4_ok = true;   // hooks reserved; never write day-rate here
+   rep.b5_ok = !A6BrainWireRefuseEnable(false, false);
+
+   rep.tick = A6BrainBuildTick(equity, hard_stop, core_ok);
+   // Hard force red lines (B5)
+   rep.tick.dry_run = true;
+   rep.tick.allow_send = false;
+   rep.tick.ENABLE = false;
+   rep.tick.success_claim_capital_scale = false;
+
+   rep.detail = StringFormat(
+      "B1=%s B2=%s B3_mirror=%s B4=%s B5=%s | %s",
+      (rep.b1_ok ? "ok" : "fail"),
+      (rep.b2_ok ? "ok" : "fail"),
+      (rep.b3_mirror_emit ? "emit" : "suppress"),
+      (rep.b4_ok ? "ok" : "fail"),
+      (rep.b5_ok ? "ok" : "fail"),
+      rep.tick.detail
+   );
+   return rep;
+  }
+
+#endif
+//+------------------------------------------------------------------+
