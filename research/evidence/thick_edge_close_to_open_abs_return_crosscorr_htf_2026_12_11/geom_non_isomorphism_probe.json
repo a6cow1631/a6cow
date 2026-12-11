@@ -1,0 +1,26 @@
+{
+  "ENABLE": false,
+  "alias": "CTOARC",
+  "cost_stress_mult": 1.5,
+  "cto_definition": "|ln(O_t/C_{t-1})|",
+  "family": "close-to-open-abs-return-crosscorr-htf",
+  "oil_mass": 0.0,
+  "path_A_polarity_flip": {
+    "corr_rho": -0.1776346122678906,
+    "diverges_from_ctorc": true,
+    "max_abs_rho_ctoarc_minus_ctorc": 1.9065679724041775
+  },
+  "path_B_continuous_large_otc": {
+    "cto_near_zero_otc_large": true,
+    "mean_cto": 0.0,
+    "mean_otc": 0.011928570865273831
+  },
+  "path_C_wide_HL_flat_cto": {
+    "cto_near_zero_park_large": true,
+    "mean_cto": 0.0,
+    "mean_parkinson": 0.06001800972625294
+  },
+  "return_leg": "|r|",
+  "skip_screen": false,
+  "verdict": "NOT_ISOMORPHIC"
+}
