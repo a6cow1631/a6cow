@@ -11,6 +11,7 @@ Tracker：**AC-420**（父 **AC-131**）
 BLOCKER：`BLOCKED_SELF_HOSTED`  
 Evidence：`research/evidence/thick_edge_quoted_relative_spread_abs_return_crosscorr_htf_2026_12_11/`  
 Run（本機）：`python lib/a6research/scripts/run_quoted_relative_spread_abs_return_crosscorr_htf_v1.py`  
+PR：https://github.com/a6cow1631/a6cow/pull/340（stack on #339 CTCARC）  
 geom sha256：`701ca9ac6d7eec57255e214463ab1798d6b3ecaa7536faaa65e9d554be486970`  
 summary sha256：`9645451c67840328f77733b41373cd2b013ad343c3fee5a344668d64b87e8d20`  
 handoff sha256：`1a2edc959a9262a80c98b53e126f2a5f2ef29c377c6c963ceb94e85a946dbb18`
