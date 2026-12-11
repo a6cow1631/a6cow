@@ -5,7 +5,7 @@ Q2W tip. Mechanism: close log-return rolling-std demeaned z → HvFail/Clear/Bot
 ≠ ChaikinVol; ≠ ATR-pct; ≠ Bollinger; ≠ Parkinson; ≠ Donchian; ≠ Keltner; ≠ TSI; ≠ CHOP; ≠ Mass; ≠ Ulcer; ≠ BAR_PATTERN; ≠ MEANREV_STAT.
 Prescreen EURUSD+XAUUSD H1; escalate full 24 only if n_is≥50 ∧ e_is>0.
 ENABLE=false; claimable holds ≈0.2782%/day.
-Next: parkinson-volatility-shock-htf
+Next: rsi-shock-htf
 """
 from __future__ import annotations
 
@@ -72,8 +72,8 @@ TARGET_DAILY_200X = 0.007033
 W33_DAILY = 0.000846
 # After cross-dispersion / cross-corr / cross-vol / cross-beta / risk-on-off / xasset-basis / CALENDAR_OPEN_LIQ_PAUSE / SMT PASS_BELOW / lead-lag / … exhausted + pauses + PASS_BELOW.
 # Next shortest non-paused / non-exhausted if this also fails / below:
-NEXT_FAMILY = "parkinson-volatility-shock-htf"
-NEXT_FAMILY_IF_PASS_BELOW = "parkinson-volatility-shock-htf"
+NEXT_FAMILY = "rsi-shock-htf"
+NEXT_FAMILY_IF_PASS_BELOW = "rsi-shock-htf"
 CALENDAR_PAUSED = True
 SESSION_RANGE_PAUSED = True
 BAR_PATTERN_PAUSED = True
@@ -278,7 +278,7 @@ def build_books(valid_symbols: List[str]) -> List[Dict[str, Any]]:
                         f"look={spec['look_bars']} z_hi={spec['z_hi']} hv_floor={spec['hv_floor']} "
                         f"mode={spec['mode_name']} "
                         f"|hv_z|>=Z_HI and hv_level>=HV_FLOOR -> Clear/Fail "
-                        f"(!= ATR-pct / Bollinger / Donchian / Keltner / HistVol / TSI / CHOP / Mass / Ulcer / idio / dispersion / corr / vol / beta / risk-on-off / lead-lag / basis-z / SMT / calendar-open-liq); "
+                        f"(!= ChaikinVol / ATR-pct / Bollinger / Parkinson / Donchian / Keltner / TSI / CHOP / Mass / Ulcer / idio / dispersion / corr / vol / beta / risk-on-off / lead-lag / basis-z / SMT / calendar-open-liq); "
                         f"clock hold~{hold_h:.0f}h; oil_mass=0"
                     ),
                 }
@@ -951,7 +951,7 @@ def main() -> Dict[str, Any]:
         status = "THICK_EDGE_HVOLHTF_PRESCREEN_FAIL"
         next_step = (
             f"小樣預篩 FAIL → 下一最短非同構訊號生成＝`{NEXT_FAMILY}`"
-            "（parkinson-volatility-shock；≠ TSI／CHOP／Mass／Ulcer／Keltner／Donchian／Bollinger／ATR-pct／ChaikinVol／HistVol／idio／dispersion／corr／vol／β／"
+            "（rsi-shock；≠ TSI／CHOP／Mass／Ulcer／Keltner／Donchian／Bollinger／ATR-pct／ChaikinVol／HistVol／idio／dispersion／corr／vol／β／"
             "risk-on-off／lead-lag／pair-z／SMT／calendar／PTIS×ops sleeves）；"
             "唔放寬閘；唔開暫停系；唔疊閘。"
         )
@@ -982,7 +982,7 @@ def main() -> Dict[str, Any]:
         next_step = (
             "有過閘但日率代理遠低於 0.61%/日 → "
             f"下一最短非暫停＝`{NEXT_FAMILY_IF_PASS_BELOW}`"
-            "（parkinson-volatility-shock；≠ TSI／CHOP／Mass／Ulcer／Keltner／Donchian／Bollinger／ATR-pct／ChaikinVol／HistVol／idio／dispersion／corr／vol／β／risk-on-off／lead-lag／"
+            "（rsi-shock；≠ TSI／CHOP／Mass／Ulcer／Keltner／Donchian／Bollinger／ATR-pct／ChaikinVol／HistVol／idio／dispersion／corr／vol／β／risk-on-off／lead-lag／"
             "pair 基差 z／SMT／calendar-open-liq；oil_mass=0）；"
             "唔放寬閘；唔開暫停系變體。"
         )
@@ -1000,7 +1000,7 @@ def main() -> Dict[str, Any]:
         next_step = (
             "本族 IS-stable 0 → `FAMILY_EXHAUSTED`；"
             f"下一最短非暫停＝`{NEXT_FAMILY}`"
-            "（parkinson-volatility-shock；≠ TSI／CHOP／Mass／Ulcer／Keltner／Donchian／Bollinger／ATR-pct／ChaikinVol／HistVol／idio／dispersion／corr／vol／β／risk-on-off／lead-lag／pair 基差 z；"
+            "（rsi-shock；≠ TSI／CHOP／Mass／Ulcer／Keltner／Donchian／Bollinger／ATR-pct／ChaikinVol／HistVol／idio／dispersion／corr／vol／β／risk-on-off／lead-lag／pair 基差 z；"
             "≠ SMT；≠ calendar-open-liq；中低頻；oil_mass=0）。"
             "CALENDAR_OPEN_LIQ_PAUSE／日曆／session-range／bar／meanrev／開盤缺口／"
             "BAR_OHLC／lead-lag／SMT／xasset-basis／risk-on-off／本族／PTIS×ops 維持；"

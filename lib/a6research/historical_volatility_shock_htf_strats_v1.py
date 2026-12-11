@@ -3,7 +3,7 @@ RESEARCH_ONLY — Thick-edge candidate: historical-volatility-shock HTF.
 
 Distinct from exhausted / paused / below-target families:
   - ≠ chaikin ROC(EMA range); ≠ atr-percentile; ≠ bollinger σ-width; ≠ donchian; ≠ keltner
-  - ≠ parkinson HL-vol; ≠ BAR_PATTERN; ≠ MEANREV_STAT; ≠ SESSION_RANGE
+  - ≠ Parkinson≅QRSRC SKIP; ≠ HL/log-range reopen; ≠ BAR_PATTERN; ≠ MEANREV_STAT; ≠ SESSION_RANGE
 
 Mechanism (frozen before any cell result):
   - r=log(close/close_prev); hv_raw=rolling_std(r,look); demean z → HvFail/Clear/Both
