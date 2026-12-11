@@ -1,19 +1,25 @@
 ﻿# ppo-hist-shock-htf — Track2 Q2Z
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2z-ppo-hist-shock-htf-a730`（stack on Q2Y／#497）  
+整理時間：2026-12-12 02:45（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2z-ppo-hist-shock-htf-a730` · PR #498  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-## 機制
+## 上游
+- #496 RSI：PRESCREEN_FAIL 0／6
+- #497 MACD-hist：PASS_BELOW 2／24 ≈0.0553%/日（唔升級）
 
-- `ppo=100·(EMA_f−EMA_s)/EMA_s`；`hist=ppo−EMA(ppo,sig)`
-- demean → PpoFail／Clear／Both
-- close-only ≠ MACD abs-hist；≠ RSI；≠ HL／log-range；≠ HistVol；≠ Chaikin；≠ TSI；≠ BAR_PATTERN；≠ MEANREV_STAT
+## Tip 修補
+- Wave／seal／role 已正確：`THICK_EDGE_PPO_SHOCK_HTF`
+- FAMILY／NEXT：`ppo-hist-shock-htf` → `trix-shock-htf`（無需 rename 還原）
 
-## 預篩
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **0／6** → 唔升满 24 |
+| 過閘 | **0／6** |
+| 狀態 | `THICK_EDGE_PPOHTF_PRESCREEN_FAIL` |
+| 近失代理 | ≈0.0403%/日（XAUUSD H1 PpoBoth；唔准入） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`trix-shock-htf`。
+下一非同構：`trix-shock-htf`。
