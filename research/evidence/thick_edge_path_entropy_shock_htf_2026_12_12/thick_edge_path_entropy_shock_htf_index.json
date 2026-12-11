@@ -1,0 +1,47 @@
+{
+  "family": "path-entropy-shock-htf",
+  "status": "THICK_EDGE_ENTHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-ENTHTF-H1-EntFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_path_entropy_shock_htf_2026_12_12\\lines\\EURUSD-ENTHTF-H1-EntFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-ENTHTF-H1-EntClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_path_entropy_shock_htf_2026_12_12\\lines\\EURUSD-ENTHTF-H1-EntClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-ENTHTF-H1-EntBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_path_entropy_shock_htf_2026_12_12\\lines\\EURUSD-ENTHTF-H1-EntBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ENTHTF-H1-EntFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_path_entropy_shock_htf_2026_12_12\\lines\\XAUUSD-ENTHTF-H1-EntFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ENTHTF-H1-EntClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_path_entropy_shock_htf_2026_12_12\\lines\\XAUUSD-ENTHTF-H1-EntClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ENTHTF-H1-EntBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_path_entropy_shock_htf_2026_12_12\\lines\\XAUUSD-ENTHTF-H1-EntBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_path_entropy_shock_htf_2026_12_12\\thick_edge_path_entropy_shock_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_path_entropy_shock_htf_2026_12_12\\thick_edge_path_entropy_shock_htf_scope.json"
+}
