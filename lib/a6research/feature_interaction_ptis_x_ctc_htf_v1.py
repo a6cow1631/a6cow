@@ -78,7 +78,17 @@ def ctcrc_screen_ready() -> bool:
             obj = json.loads(p.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        if obj.get("screen_ran") is True and obj.get("blocker_code") != "BLOCKED_SELF_HOSTED":
+        if obj.get("blocker_code") == "BLOCKED_SELF_HOSTED":
+            continue
+        if obj.get("screen_ran") is True:
+            return True
+        status = str(obj.get("status") or "")
+        # Local sealed EXHAUSTED / scanned books count as CTCRC screen completed.
+        if "EXHAUSTED" in status or "PASS" in status:
+            return True
+        headline = obj.get("headline") if isinstance(obj.get("headline"), dict) else {}
+        n_scanned = int(headline.get("n_scanned") or obj.get("n_scanned") or 0)
+        if n_scanned >= 1:
             return True
     return False
 
@@ -175,26 +185,49 @@ def main() -> Dict[str, Any]:
         )
         return summary
 
-    # CTC ready path still does not auto-run without bars — mark blocked.
+    # CTCRC sealed → PXC opened as true-edge next; full 24-cell still needs bars.
     summary = {
         "kind": "feature_interaction_ptis_x_ctc_htf",
         "family": FAMILY,
         "code": CODE,
-        "status": "THICK_EDGE_PXC_BLOCKED_SELF_HOSTED",
+        "status": "PXC_OPENED_AFTER_CEBT_READY_FOR_SCREEN",
         "geom_verdict": "NOT_ISOMORPHIC",
+        "vs_ops_shells": (
+            "≠ SURV/DPS/EHL/ECWA/EDSG/PRBA/CEBT; dual-feature true-edge sleeve"
+        ),
         "success_claim": False,
         "success_claim_3y_100x": False,
         "ENABLE": False,
         "screen_ran": False,
         "n_scanned": 0,
         "n_declared": 24,
+        "opened": True,
         "blocked": True,
         "blocker_code": "BLOCKED_SELF_HOSTED",
+        "blocker_note": "bars/wave runtime required for sealed 24-cell; contract unfrozen",
         "claimable_holds_ptisrc": CLAIMABLE,
         "contract_sha256": contract_sha,
+        "headline_zh": (
+            f"族 {FAMILY}（PXC）已 OPENED（CEBT 後真邊）；CTCRC 前置已滿足；"
+            "待密封 bar 真屏。可宣稱維持 PTISRC ≈0.2782%/日。"
+        ),
         "ts_hk": now_hk(),
     }
     write_json(OUT_DIR / "feature_interaction_ptis_x_ctc_htf_summary.json", summary)
+    write_json(
+        OUT_DIR / "feature_interaction_ptis_x_ctc_htf_handoff.json",
+        {
+            "family": FAMILY,
+            "code": CODE,
+            "status": "PXC_OPENED_AFTER_CEBT_READY_FOR_SCREEN",
+            "opened": True,
+            "screen_ran": False,
+            "n_declared": 24,
+            "claimable": 0.2782,
+            "blocker_code": "BLOCKED_SELF_HOSTED",
+            "ts_hk": now_hk(),
+        },
+    )
     return summary
 
 

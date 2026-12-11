@@ -1,0 +1,58 @@
+{
+  "kind": "cockroach_equity_band_transition_htf_CELL",
+  "cell_id": "CEBT-WideBuf-DropS1toS0-PreS0Seed1k",
+  "family": "cockroach-equity-band-transition-s0-s1-htf",
+  "code": "CEBT",
+  "params": {
+    "hysteresis_profile": "WideBuf",
+    "equity_path": "DropS1toS0",
+    "seed_mode": "PreS0Seed1k",
+    "enter_s1_buffer": 0.05,
+    "exit_s1_buffer": 0.05,
+    "forbid_enable": true,
+    "forbid_allow_send": true,
+    "forbid_day_rate_mint": true
+  },
+  "equities": [
+    53000.0,
+    52500.0,
+    51000.0,
+    49000.0,
+    46000.0,
+    10000.0,
+    12000.0
+  ],
+  "path": {
+    "ok": true,
+    "n_steps": 7,
+    "n_transitions": 2,
+    "final_band": "S0",
+    "last_transition": "EXIT_S1_TO_S0",
+    "intents": [
+      "ENTER_S1",
+      "HOLD_S1",
+      "HOLD_S1",
+      "HOLD_S1",
+      "EXIT_S1_TO_S0",
+      "HOLD_S0",
+      "HOLD_S0"
+    ]
+  },
+  "gate": {
+    "pass": true,
+    "fail_reasons": []
+  },
+  "verdict": "PASS",
+  "day_rate_proxy": 0.0,
+  "claimable_upgrade_candidate": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "ENABLE": false,
+  "AllowSend": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "day_rate_minted": false,
+  "day_rates_summed": false,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "ts_hk": "2026-12-11 23:47:53"
+}
