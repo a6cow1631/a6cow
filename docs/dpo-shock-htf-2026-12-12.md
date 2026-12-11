@@ -12,7 +12,7 @@ Branch：`cursor/q2ac-dpo-shock-htf-a730` · PR #501
 ## Tip 修補
 - `CROSS_DISPEDPOON_EXHAUSTED` → `CROSS_DISPERSION_EXHAUSTED`（rename 誤傷）
 - Wave／seal／role 已正確：`THICK_EDGE_DPO_SHOCK_HTF`
-- FAMILY／NEXT：`dpo-shock-htf` → `fisher-transform-shock-htf`
+- FAMILY／NEXT：`dpo-shock-htf` → `fisher-transform-shock-htf`（**SKIP**）→ `adx-di-shock-htf`
 
 ## 成績
 | 項 | 值 |
@@ -23,4 +23,8 @@ Branch：`cursor/q2ac-dpo-shock-htf-a730` · PR #501
 | 近失代理 | ≈0.0678%/日（XAUUSD H1 DpoClear；唔准入） |
 | claimable | **≈0.2782%/日**（唔升級） |
 
-下一非同構：`fisher-transform-shock-htf`。
+## Fisher SKIP
+isher-transform-shock-htf → `FAMILY_SKIPPED`（MEANREV-adjacent oscillator layer；唔開格）。見 `docs/FISHER_TRANSFORM_SHOCK_SKIP`。
+
+下一非同構非 MEANREV：`adx-di-shock-htf`。
+
