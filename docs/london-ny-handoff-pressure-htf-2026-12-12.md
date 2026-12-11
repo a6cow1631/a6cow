@@ -1,27 +1,21 @@
 # london-ny-handoff-pressure-htf — Track2 Q2H
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2h-lnhp-shock-htf-a730`（stack on Q2G／#466）  
+整理時間：2026-12-12 02:45（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2h-lnhp-shock-htf-a730` · PR #471  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- Q2F SOI #464／Q2G TRVA #466：皆 PRESCREEN_FAIL 0／6
+- Q2I CLVS #472：**SKIP** ≅ track1 #446 `close-location-value-shock` FAMILY_EXHAUSTED（唔重複密封）
 
-- #464 SOI：**PRESCREEN_FAIL 0／6**
-- #466 TRVA：**PRESCREEN_FAIL 0／6**
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | **0／6** → 唔升 24 |
+| 狀態 | `THICK_EDGE_LNHPHTF_PRESCREEN_FAIL` |
+| 近失代理 | ≈0.0470%/日（唔准入） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制（密封前鎖死）
-
-- Handoff＝UTC hour ∈ [15, 18)（窄於 SOI overlap [13,17)）
-- Prefer tick_volume → volume → HL proxy
-- `p_on = Σ(sign(c−o)·V)_handoff / ΣV_handoff`
-- `p_off` 同理 off-handoff；`pressure = p_on − p_off`
-- demean；`lnhp_z`／`lnhp_level` → LnhpFail／Clear／Both
-- ≠ SOI unsigned on／off volume ratio；≠ TRVA same-hour RVOL；≠ MEANREV_STAT；≠ SESSION_RANGE；≠ RVOL thrust
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`close-location-value-shock-htf`。
+Evidence：`research/evidence/thick_edge_london_ny_handoff_pressure_htf_2026_12_12/`  
+下一非同構：`intraday-entropy-shock-htf`（CLVS skipped）。
