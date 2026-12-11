@@ -1,0 +1,42 @@
+{
+  "claim_id": "EQUITY_RISK_SCALE_PTISRC_RECALIB_2026_12_11",
+  "summary_path": "/agent/repos/a6cow/research/evidence/equity_risk_scale_ptisrc_recalib_2026_12_11/equity_risk_scale_ptisrc_recalib_summary.json",
+  "sha256": "704eaa16487275a56133a29e681f23fed008b63ad4cac7c859420fac4d5e8b10",
+  "w33_daily_pct": 0.0846,
+  "ptisrc_daily_pct": 0.27822595329573496,
+  "now_daily_pnl_at_10k_w33": 8.46,
+  "now_daily_pnl_at_10k_ptisrc": 27.82,
+  "equity_for_daily_500_w33": 591016.55,
+  "equity_for_daily_1000_w33": 1182033.1,
+  "equity_for_daily_500_ptisrc": 179710.05,
+  "equity_for_daily_1000_ptisrc": 359420.1,
+  "ptisrc_gap_x_vs_0p61": 2.196056811963006,
+  "ptisrc_3y_multiple": 8.17,
+  "w33_3y_multiple": 1.8952,
+  "local_next_layer_queue": [
+    {
+      "order": 1,
+      "family": "close-to-close-return-crosscorr-htf",
+      "status": "BLOCKED_SELF_HOSTED",
+      "pr": "https://github.com/a6cow1631/a6cow/pull/336",
+      "note": "CTC σ×r 24-cell; geom NOT_ISOMORPHIC; needs sealed Exness M5"
+    },
+    {
+      "order": 2,
+      "family": "close-to-close-abs-return-crosscorr-htf",
+      "status": "QUEUED_AFTER_CTC",
+      "note": "ctc σ × |r|; ≠ CTCRC; ≠ ABD/Parkinson/QRSRC; ≠ MEI/RS/YZ/GK"
+    },
+    {
+      "order": 3,
+      "family": "CLOSE_TO_CLOSE_RETURN_CROSSCORR_LATTICE_PAUSE_THEN_NEXT",
+      "status": "AFTER_CTC_LATTICE",
+      "note": "After ctc×{r,|r|} lattice: pick shortest non-paused non-isomorphic layer by first principles (classical OHLC-vol×r lattice largely done; HL/Parkinson/ABD skipped). Do not reopen paused families; no fake leverage."
+    }
+  ],
+  "ENABLE": false,
+  "AllowSend": false,
+  "success_claim": false,
+  "fake_leverage_used": false,
+  "ctc_blocked_self_hosted": true
+}

@@ -26,13 +26,32 @@ W33_SEALED_DAILY_RATE = 0.000846  # 0.0846%/day ≈ 1.78%/month
 W33_SEED = 10_000.0
 W33_P50_3Y = 18_946.0
 TRADING_DAYS_PER_YEAR = 252
+TRADING_DAYS_3Y = 756
+
+# Claimable thick-edge sleeve stack (PTISRC PASS_BELOW; session_order OOS).
+# Source: thick_edge_perm_temp_impact_share_return_crosscorr_htf summary
+# primary_oos_day_rate ≈ 0.0027822595329573497. ≠ W33 product ENABLE.
+PTISRC_CLAIMABLE_DAILY_RATE = 0.0027822595329573497  # ≈0.2782%/day
+PTISRC_SOURCE = (
+    "thick_edge_perm_temp_impact_share_return_crosscorr_htf_2026_12_10 "
+    "primary_oos_day_rate; PASS_BELOW_0P61; ENABLE=false"
+)
+
+# 3y multiple targets (capability map; expectation≠guarantee).
+TARGET_DAILY_100X = 100.0 ** (1.0 / TRADING_DAYS_3Y) - 1.0  # ≈0.611%/day
+TARGET_DAILY_200X = 200.0 ** (1.0 / TRADING_DAYS_3Y) - 1.0  # ≈0.703%/day
+# Published lock table uses rounded 0.61%/0.70%.
+TARGET_DAILY_100X_PUBLISHED = 0.006110
+TARGET_DAILY_200X_PUBLISHED = 0.007033
 
 DAILY_PROFIT_TARGETS = (500.0, 1000.0)
 EQUITY_CHECKPOINTS = (
     10_000.0,
     50_000.0,
     100_000.0,
+    180_000.0,
     350_000.0,
+    360_000.0,
     525_000.0,
     591_000.0,
     700_000.0,
@@ -60,7 +79,31 @@ RATE_BANDS: Sequence[RateBand] = (
         W33_SEALED_DAILY_RATE,
         "wave33_is_stable / product lock; cost×1.5 oil_mass=0",
     ),
+    RateBand(
+        "ptisrc_claimable_sleeve_stack",
+        None,
+        PTISRC_CLAIMABLE_DAILY_RATE,
+        PTISRC_SOURCE,
+    ),
 )
+
+
+def compound_multiple(daily_rate: float, days: int = TRADING_DAYS_3Y) -> float:
+    if daily_rate <= -1.0:
+        return 0.0
+    return float((1.0 + daily_rate) ** days)
+
+
+def gap_vs_target(daily_rate: float, target: float) -> Dict[str, Any]:
+    return {
+        "daily_rate": daily_rate,
+        "daily_rate_pct": daily_rate * 100.0,
+        "target_daily_rate": target,
+        "target_daily_rate_pct": target * 100.0,
+        "gap_x": None if daily_rate <= 0 else target / daily_rate,
+        "edge_lift_pp": (target - daily_rate) * 100.0,
+        "fake_leverage_used": False,
+    }
 
 
 def days_to_equity(start: float, target: float, daily_rate: float) -> Optional[float]:
@@ -282,6 +325,151 @@ def build_accounting_pack() -> Dict[str, Any]:
             "is_gates_unchanged": True,
         },
         "expectation_not_guarantee": True,
+    }
+
+
+def build_ptisrc_recalib_pack() -> Dict[str, Any]:
+    """Recalibrate paper-equity path with claimable PTISRC vs frozen W33 core.
+
+    W33 remains the only deliverable product core. PTISRC is research claimable
+    sleeve-stack day-rate (PASS_BELOW 0.61%). Scale ≠ broker leverage; ENABLE=false.
+    """
+    w33 = W33_SEALED_DAILY_RATE
+    pt = PTISRC_CLAIMABLE_DAILY_RATE
+    t100 = TARGET_DAILY_100X_PUBLISHED
+    t200 = TARGET_DAILY_200X_PUBLISHED
+    pt_eq_500 = equity_for_daily_profit(500.0, pt) or 0.0
+    pt_eq_1000 = equity_for_daily_profit(1000.0, pt) or 0.0
+    w33_eq_500 = equity_for_daily_profit(500.0, w33) or 0.0
+    w33_eq_1000 = equity_for_daily_profit(1000.0, w33) or 0.0
+    pt_checkpoints = tuple(
+        sorted(
+            set(EQUITY_CHECKPOINTS)
+            | {
+                round(pt_eq_500, -3),  # nearest $1k
+                round(pt_eq_1000, -3),
+            }
+        )
+    )
+    return {
+        "claim_id": "EQUITY_RISK_SCALE_PTISRC_RECALIB_2026_12_11",
+        "ENABLE": False,
+        "AllowSend": False,
+        "fake_leverage_used": False,
+        "success_claim": False,
+        "success_claim_3y_100x": False,
+        "success_claim_3y_200x": False,
+        "expectation_not_guarantee": True,
+        "product_core_frozen": {
+            "name": "W33_M5_EUR_XAU_XAG",
+            "daily_rate": w33,
+            "daily_rate_pct": w33 * 100.0,
+            "note": "Only deliverable product core; paper EquityRiskScale seed path.",
+        },
+        "claimable_sleeve_stack": {
+            "name": "PTISRC_session_order",
+            "daily_rate": pt,
+            "daily_rate_pct": pt * 100.0,
+            "approx_monthly_pct": ((1.0 + pt) ** 21 - 1.0) * 100.0,
+            "source": PTISRC_SOURCE,
+            "note": "Research claimable; PASS_BELOW 0.61%; ≠ product ENABLE.",
+        },
+        "now_at_10k": {
+            "equity_usd": W33_SEED,
+            "w33_expected_daily_pnl_usd": round(absolute_daily_profit(W33_SEED, w33), 2),
+            "ptisrc_expected_daily_pnl_usd": round(absolute_daily_profit(W33_SEED, pt), 2),
+            "ptisrc_gap_to_daily_500_usd": round(
+                500.0 - absolute_daily_profit(W33_SEED, pt), 2
+            ),
+            "ptisrc_gap_to_daily_1000_usd": round(
+                1000.0 - absolute_daily_profit(W33_SEED, pt), 2
+            ),
+            "ptisrc_capital_multiple_to_daily_500": round(pt_eq_500 / W33_SEED, 2),
+            "ptisrc_capital_multiple_to_daily_1000": round(pt_eq_1000 / W33_SEED, 2),
+        },
+        "capital_requirements": {
+            "w33": capital_requirement_table(w33),
+            "ptisrc": capital_requirement_table(pt),
+            "compare_equity_ratio_w33_over_ptisrc": {
+                "daily_500": round(w33_eq_500 / pt_eq_500, 3) if pt_eq_500 else None,
+                "daily_1000": round(w33_eq_1000 / pt_eq_1000, 3) if pt_eq_1000 else None,
+                "note": "Same $ target; higher sealed day-rate → less equity needed.",
+            },
+        },
+        "compound_path_from_10k": {
+            "w33": compound_path_table(W33_SEED, w33),
+            "ptisrc": [
+                {
+                    **row,
+                    "note": (
+                        "Constant PTISRC claimable equity day-rate; "
+                        "EquityRiskScale does not inflate rate."
+                    ),
+                }
+                for row in compound_path_table(W33_SEED, pt)
+            ],
+        },
+        "equity_checkpoint_daily_pnl": {
+            "w33": equity_checkpoint_daily_pnl(w33, pt_checkpoints),
+            "ptisrc": equity_checkpoint_daily_pnl(pt, pt_checkpoints),
+        },
+        "three_year_capability": {
+            "trading_days": TRADING_DAYS_3Y,
+            "w33_multiple": round(compound_multiple(w33), 4),
+            "ptisrc_multiple": round(compound_multiple(pt), 4),
+            "target_100x_daily": t100,
+            "target_200x_daily": t200,
+            "target_100x_daily_exact": TARGET_DAILY_100X,
+            "target_200x_daily_exact": TARGET_DAILY_200X,
+            "gap_w33_vs_100x": gap_vs_target(w33, t100),
+            "gap_w33_vs_200x": gap_vs_target(w33, t200),
+            "gap_ptisrc_vs_100x": gap_vs_target(pt, t100),
+            "gap_ptisrc_vs_200x": gap_vs_target(pt, t200),
+            "note": (
+                "Adding capital scales $ PnL, not 3y multiple. "
+                "Multiple gap needs sealed edge lift; no fake leverage."
+            ),
+        },
+        "rate_band_capital_table": rate_band_capital_table(),
+        "risk_budget_ladder_prod8": risk_budget_ladder(
+            equities=pt_checkpoints, profile=PROD_PROFILE
+        ),
+        "risk_budget_ladder_research40": risk_budget_ladder(
+            equities=pt_checkpoints, profile=RESEARCH_40_PROFILE
+        ),
+        "local_next_layer_queue": [
+            {
+                "order": 1,
+                "family": "close-to-close-return-crosscorr-htf",
+                "status": "BLOCKED_SELF_HOSTED",
+                "pr": "https://github.com/a6cow1631/a6cow/pull/336",
+                "note": "CTC σ×r 24-cell; geom NOT_ISOMORPHIC; needs sealed Exness M5",
+            },
+            {
+                "order": 2,
+                "family": "close-to-close-abs-return-crosscorr-htf",
+                "status": "QUEUED_AFTER_CTC",
+                "note": "ctc σ × |r|; ≠ CTCRC; ≠ ABD/Parkinson/QRSRC; ≠ MEI/RS/YZ/GK",
+            },
+            {
+                "order": 3,
+                "family": "CLOSE_TO_CLOSE_RETURN_CROSSCORR_LATTICE_PAUSE_THEN_NEXT",
+                "status": "AFTER_CTC_LATTICE",
+                "note": (
+                    "After ctc×{r,|r|} lattice: pick shortest non-paused non-isomorphic "
+                    "layer by first principles (classical OHLC-vol×r lattice largely done; "
+                    "HL/Parkinson/ABD skipped). Do not reopen paused families; no fake leverage."
+                ),
+            },
+        ],
+        "red_lines": {
+            "prod_mdd_hard": PROD_PROFILE.mdd_hard,
+            "research_mdd_hard": RESEARCH_40_PROFILE.mdd_hard,
+            "research_does_not_rewrite_prod_events": True,
+            "ctc_no_cloud_fake_screen": True,
+            "is_gates_unchanged": True,
+            "ultrashort_paused": True,
+        },
     }
 
 
