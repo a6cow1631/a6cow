@@ -1,12 +1,12 @@
 # 雲端非 bar 第一性原理地圖＋SKIP 批量 — 2026-12-11
 
-整理時間：2026-12-11 16:55（香港時間 UTC+8）  
-對齊：**AC-427** → **AC-440** L2 → **AC-441** L3 → **AC-443** L4；父 **AC-131**  
+整理時間：2026-12-11 17:05（香港時間 UTC+8）  
+對齊：**AC-427** → **AC-440** L2 → **AC-441** L3 → **AC-443** L4 → **AC-444** L4b；父 **AC-131**  
 **ENABLE=false**；oil_mass=0；cost×1.5；閘唔放寬；**禁假跑 24 格**；可宣稱維持 **PTISRC ≈0.2782%/日**；距 0.61% ≈ **2.20×**。
 
 ## 一句
 
-**古典 HL／log-range 格已閉合 → L1／L2／L3 已鎖 → 本輪 L4＝SORS／KSLD／PSIA／MSER（scaffold＋煙測），同構表親批量 SKIP；VSHC／CMHG 鎖名 L4b。** 本機上線先跑 CTCRC 隊列；**唔**重開已 PAUSE 微結構格。
+**古典 HL／log-range 格已閉合 → L1／L2／L3／L4 已鎖 → 本輪 L4b＝VSHC／CMHG（scaffold＋煙測）；同構表親繼續 SKIP、唔重開 PAUSE。** 本機上線先跑 CTCRC 隊列；**唔**假抬日率。
 
 ---
 
@@ -85,8 +85,8 @@
 | 13 | `kill-switch-ladder-dryrun-htf`（KSLD） | ≠ ERS／hub DD ladder；ops halt intents | 真運維要 | dry-run 煙測 OK |
 | 14 | `paper-soak-integrity-auditor-htf`（PSIA） | ≠ DPS／SURV／CEBT；浸泡帶故障→freeze 建議 | 真浸泡要 | smoke＋單元測 |
 | 15 | `multi-source-equity-reconcile-freeze-htf`（MSER） | ≠ hub sync 改名；feed$ 對帳→RISK_FREEZE | 真多源要 | smoke＋單元測 |
-| 16 | `vps-self-heal-restart-contract-htf`（VSHC） | ≠ heartbeat 改名；完整重啟契約 | VPS 本機要 | **鎖名 only（L4b）** |
-| 17 | `capacity-margin-headroom-gate-htf`（CMHG） | ≠ hub A／B headroom 會計；保證金容量閘 | 真帳戶要 | **鎖名 only（L4b）** |
+| 16 | `vps-self-heal-restart-contract-htf`（VSHC） | ≠ heartbeat 改名；完整重啟契約 | VPS 本機要 | scaffold＋dry-run 煙測（AC-444） |
+| 17 | `capacity-margin-headroom-gate-htf`（CMHG） | ≠ hub A／B headroom 會計；保證金容量閘 | 真帳戶要 | scaffold＋單元／煙測（AC-444） |
 
 ### 3.5 SKIP（唔開格；唔當 0／24）
 
@@ -116,12 +116,13 @@
 | 本地圖 | `docs/cloud-nonbar-first-principles-map-2026-12-11.md` |
 | 下一機制雲端推進（AC-440） | `docs/next-mechanism-cloud-push-2026-12-11.md` |
 | L3 機制層 scaffold（AC-441） | `docs/l3-mechanism-cloud-scaffold-2026-12-11.md` |
-| **L4 機制層 scaffold（AC-443）** | **`docs/l4-mechanism-cloud-scaffold-2026-12-11.md`** |
+| L4 機制層 scaffold（AC-443） | `docs/l4-mechanism-cloud-scaffold-2026-12-11.md` |
+| **L4b VSHC／CMHG scaffold（AC-444）** | **`docs/vshc-cmhg-cloud-scaffold-2026-12-11.md`** |
 | 細本 ERS 紙推 | `docs/equity-risk-scale-small-capital-paper-2026-12-11.md` |
 | LFS 預製包清單 | `docs/sealed-bar-lfs-pack-checklist-2026-12-11.md` |
 | 返機＋autostart | `docs/local-return-to-run-autostart-2026-12-11.md` |
 | 交易大腦 S0→S5 中樞對齊 | `docs/trading-brain-minimal-hub-s0-s5-2026-12-11.md` |
-| Evidence | `…/l3_mechanism_cloud_pack_…`／`l4_mechanism_cloud_pack_2026_12_11/` |
+| Evidence | `…/l4_mechanism_cloud_pack_…`／`l4b_vshc_cmhg_cloud_pack_2026_12_11/` |
 
 ---
 
