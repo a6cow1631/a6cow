@@ -1,0 +1,155 @@
+{
+  "family": "wick-low-coherence-htf",
+  "status": "THICK_EDGE_WLCHTF_PASS_BELOW_0P61",
+  "n_pass": 2,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-WLCHTF-H1-WlcFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\EURUSD-WLCHTF-H1-WlcFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-WLCHTF-H1-WlcClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\EURUSD-WLCHTF-H1-WlcClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-WLCHTF-H1-WlcBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\EURUSD-WLCHTF-H1-WlcBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-WLCHTF-H1-WlcFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\XAUUSD-WLCHTF-H1-WlcFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-WLCHTF-H1-WlcClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\XAUUSD-WLCHTF-H1-WlcClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-WLCHTF-H1-WlcBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\XAUUSD-WLCHTF-H1-WlcBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-WLCHTF-H4-WlcFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\EURUSD-WLCHTF-H4-WlcFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-WLCHTF-H4-WlcClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\EURUSD-WLCHTF-H4-WlcClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-WLCHTF-H4-WlcBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\EURUSD-WLCHTF-H4-WlcBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-WLCHTF-H1-WlcFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\GBPUSD-WLCHTF-H1-WlcFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-WLCHTF-H1-WlcClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\GBPUSD-WLCHTF-H1-WlcClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-WLCHTF-H1-WlcBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\GBPUSD-WLCHTF-H1-WlcBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-WLCHTF-H4-WlcFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\GBPUSD-WLCHTF-H4-WlcFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-WLCHTF-H4-WlcClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\GBPUSD-WLCHTF-H4-WlcClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-WLCHTF-H4-WlcBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\GBPUSD-WLCHTF-H4-WlcBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-WLCHTF-H4-WlcFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\XAUUSD-WLCHTF-H4-WlcFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-WLCHTF-H4-WlcClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\XAUUSD-WLCHTF-H4-WlcClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-WLCHTF-H4-WlcBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\XAUUSD-WLCHTF-H4-WlcBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-WLCHTF-H1-WlcFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\XAGUSD-WLCHTF-H1-WlcFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-WLCHTF-H1-WlcClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\XAGUSD-WLCHTF-H1-WlcClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-WLCHTF-H1-WlcBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\XAGUSD-WLCHTF-H1-WlcBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-WLCHTF-H4-WlcFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\XAGUSD-WLCHTF-H4-WlcFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-WLCHTF-H4-WlcClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\XAGUSD-WLCHTF-H4-WlcClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-WLCHTF-H4-WlcBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\lines\\XAGUSD-WLCHTF-H4-WlcBoth-L12-M1-R18-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\thick_edge_wick_low_coherence_htf_summary.json",
+  "scope_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_wick_low_coherence_htf_2026_12_12\\thick_edge_wick_low_coherence_htf_scope.json"
+}
