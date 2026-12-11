@@ -1,23 +1,26 @@
-# signed-volume-autocorr-proxy-shock-htf — Track2 Q2CP（非指標・簽署量滯後 1 自相關）
+# signed-volume-autocorr-proxy-shock-htf — Track2 Q2CP
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2cp-signed-volume-autocorr-proxy-shock-htf-a730`（stack on Q2CO／#709）  
+整理時間：2026-12-12 05:38（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2cp-signed-volume-autocorr-proxy-shock-htf-a730` · PR #713  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #709 TSA：ZERO_FAMILY_EXHAUSTED 0／24
 
-- #709 TSA：**ZERO_FAMILY_EXHAUSTED 0／24**（近≈0.0862%/d 唔入）；claimable flat
-- **禁**：≠TSA sign-only；≠#654 SFL same-sign rate；MEANREV_STAT；HIGHER_MOMENT_JUMP；BAR_PATTERN
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_SVACHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.0771%/日（唔准入；`XAGUSD-SVACHTF-H1-SvacClear`） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制（≠TSA／SFL）
+## 結論
+預篩命中後全族耗盡 0／24；≠TSA／SFL；唔假槓桿；唔放寬閘。  
+下一：`unsigned-volume-autocorr-proxy-shock-htf`。
 
-- Lillo–Farmer on **signed volume**：`ρ = mean(s·s_lag) / mean(s²)`；demean → SvacFail／Clear／Both
-- ≠ TSA（`ρ` of `sign(s)` only）；≠ SFL（mean(same-sign rate)）；≠ SVP run_len；≠ classic SvacFade／With／Both
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過（含 vs TSA／SFL path divergence）；**待本機預篩密封**。下一＝`unsigned-volume-autocorr-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_signed_volume_autocorr_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_sva_seal_run.log`
