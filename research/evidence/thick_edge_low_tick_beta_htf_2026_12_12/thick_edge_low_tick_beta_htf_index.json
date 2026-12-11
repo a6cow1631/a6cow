@@ -1,0 +1,47 @@
+{
+  "family": "low-tick-beta-htf",
+  "status": "THICK_EDGE_LTBHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-LTBHTF-H1-LtbFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_tick_beta_htf_2026_12_12\\lines\\EURUSD-LTBHTF-H1-LtbFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-LTBHTF-H1-LtbClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_tick_beta_htf_2026_12_12\\lines\\EURUSD-LTBHTF-H1-LtbClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-LTBHTF-H1-LtbBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_tick_beta_htf_2026_12_12\\lines\\EURUSD-LTBHTF-H1-LtbBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LTBHTF-H1-LtbFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_tick_beta_htf_2026_12_12\\lines\\XAUUSD-LTBHTF-H1-LtbFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LTBHTF-H1-LtbClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_tick_beta_htf_2026_12_12\\lines\\XAUUSD-LTBHTF-H1-LtbClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LTBHTF-H1-LtbBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_tick_beta_htf_2026_12_12\\lines\\XAUUSD-LTBHTF-H1-LtbBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_tick_beta_htf_2026_12_12\\thick_edge_low_tick_beta_htf_summary.json",
+  "scope_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_tick_beta_htf_2026_12_12\\thick_edge_low_tick_beta_htf_scope.json"
+}
