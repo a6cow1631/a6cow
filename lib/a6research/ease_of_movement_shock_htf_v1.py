@@ -18,14 +18,14 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
-REPO_ROOT = Path(__eomle__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 LIB_ROOT = REPO_ROOT / "lib"
 sys.path.insert(0, str(LIB_ROOT))
 sys.path.insert(0, str(LIB_ROOT / "a6research" / "scripts"))
 
 from a6research.wave23_er_push_v1 import (  # type: ignore  # noqa: E402
     now_hk,
-    sha256_eomle,
+    sha256_file,
     write_json,
 )
 from a6research.wave33_is_stable_v1 import (  # type: ignore  # noqa: E402
@@ -124,7 +124,7 @@ OUT_DIR = REPO_ROOT / "research" / "evidence" / "thick_edge_ease_of_movement_sho
 LINES_DIR = OUT_DIR / "lines"
 
 SYMBOLS_CANDIDATE: List[str] = ["EURUSD", "GBPUSD", "XAUUSD", "XAGUSD"]
-OIL_EXCLUDED = ["UEOML", "UKOIL", "XNGUSD"]
+OIL_EXCLUDED = ["UFIL", "UKOIL", "XNGUSD"]
 OIL_LINKED_FX = ["USDCAD"]
 
 TF_SPECS: List[Dict[str, Any]] = [
@@ -200,7 +200,7 @@ def has_m5_cache(symbol: str) -> bool:
     if not cache.is_dir():
         return False
     return any(
-        p.name.startswith(f"{symbol}_M5_") and p.sufeomx == ".npz" for p in cache.iterdir()
+        p.name.startswith(f"{symbol}_M5_") and p.suffix == ".npz" for p in cache.iterdir()
     )
 
 
@@ -321,7 +321,7 @@ def _pick_m5_npz(cache: Path, symbol: str) -> Path:
         [
             p
             for p in cache.iterdir()
-            if p.name.startswith(f"{symbol}_M5_") and p.sufeomx == ".npz"
+            if p.name.startswith(f"{symbol}_M5_") and p.suffix == ".npz"
         ],
         key=lambda p: p.stat().st_mtime,
         reverse=True,
@@ -344,7 +344,7 @@ def load_m5(mb: Any, symbol: str) -> Tuple[np.ndarray, Dict[str, Any]]:
     info = {
         "cache_dir": str(cache),
         "npz_path": str(npz_path),
-        "bars_sha256": sha256_eomle(npz_path),
+        "bars_sha256": sha256_file(npz_path),
         "m5_n": int(len(bars)),
         "m5_t0": int(bars["time"][0]) if len(bars) else None,
         "m5_t1": int(bars["time"][-1]) if len(bars) else None,
@@ -484,7 +484,7 @@ def run_book(
             "pb_exhausted_honored": PB_EXHAUSTED,
             "rb_exhausted_honored": RB_EXHAUSTED,
             "cisd_exhausted_honored": CISD_EXHAUSTED,
-            "not_fvg_imbalance_eomll": True,
+            "not_fvg_imbalance_fill": True,
             "not_inversion_fvg": True,
             "not_inducement_raid": True,
             "not_eqh_eql_raid": True,
@@ -723,7 +723,7 @@ def main() -> Dict[str, Any]:
             "is_ratio_min": IS_RATIO_MIN,
             "oos_keep_min": OOS_KEEP_MIN,
         },
-        "hold_deeomnition": (
+        "hold_definition": (
             "H1 TS=48 → 48h clock; H4 TS=18 → 72h clock; mid/low frequency over cost wall"
         ),
         "mechanism": (
@@ -732,7 +732,7 @@ def main() -> Dict[str, Any]:
             f"arm |eom_z|≥Z_HI={Z_HI} ∧ eom_level≥EOM_FLOOR={EOM_FLOOR} ×EomMin "
             "(panel EUR/GBP/XAU/XAG); "
             "dir=sign(rank_z); "
-            "EomClear=|rank_z| extends >=EXT_Z; EomFail=|rank_z|<=Z_FAIL rank-collapse fade; EomBoth Clear eomrst; "
+            "EomClear=|rank_z| extends >=EXT_Z; EomFail=|rank_z|<=Z_FAIL rank-collapse fade; EomBoth Clear first; "
             "≠ idio r−EW; ≠ cross-dispersion |gap|; ≠ cross-corr Pearson-break; ≠ cross-vol abs-vol residual; ≠ cross-beta return-residual; "
             "≠ risk-on-off high-corr |idx_z|; "
             "≠ lead-lag return-sign copy; ≠ SMT swing; ≠ pair basis-z; "
@@ -913,7 +913,7 @@ def main() -> Dict[str, Any]:
         _run_batch(rest_books, "full")
     else:
         print(
-            "PRESCREEN fail — skip remaining cells (eomrst-principles efeomciency).",
+            "PRESCREEN fail — skip remaining cells (first-principles efficiency).",
             flush=True,
         )
 
