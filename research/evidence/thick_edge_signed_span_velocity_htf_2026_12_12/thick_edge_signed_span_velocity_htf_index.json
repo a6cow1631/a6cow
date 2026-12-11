@@ -1,0 +1,47 @@
+{
+  "family": "signed-span-velocity-htf",
+  "status": "THICK_EDGE_SSVHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-SSVHTF-H1-SsvFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_signed_span_velocity_htf_2026_12_12\\lines\\EURUSD-SSVHTF-H1-SsvFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SSVHTF-H1-SsvClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_signed_span_velocity_htf_2026_12_12\\lines\\EURUSD-SSVHTF-H1-SsvClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SSVHTF-H1-SsvBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_signed_span_velocity_htf_2026_12_12\\lines\\EURUSD-SSVHTF-H1-SsvBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SSVHTF-H1-SsvFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_signed_span_velocity_htf_2026_12_12\\lines\\XAUUSD-SSVHTF-H1-SsvFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SSVHTF-H1-SsvClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_signed_span_velocity_htf_2026_12_12\\lines\\XAUUSD-SSVHTF-H1-SsvClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SSVHTF-H1-SsvBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_signed_span_velocity_htf_2026_12_12\\lines\\XAUUSD-SSVHTF-H1-SsvBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_signed_span_velocity_htf_2026_12_12\\thick_edge_signed_span_velocity_htf_summary.json",
+  "scope_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_signed_span_velocity_htf_2026_12_12\\thick_edge_signed_span_velocity_htf_scope.json"
+}
