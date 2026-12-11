@@ -729,9 +729,9 @@ def main() -> Dict[str, Any]:
         "mechanism": (
             "rls-proxy-shock: R=mean(volume-weighted resting liquidity skew); ≠ CRR/QRA/DRP-rebound/OPENING_GAP; "
             "demean ρ; rls_z=z(dem); rls_level=mean(|dem|); "
-            f"arm |rls_z|≥Z_HI={Z_HI} ∧ rls_level≥RLS_FLOOR={RLS_FLOOR} ×DrsMin; "
+            f"arm |rls_z|≥Z_HI={Z_HI} ∧ rls_level≥RLS_FLOOR={RLS_FLOOR} ×RlsMin; "
             "dir=sign(rls_z); "
-            "RlsClear=|qpd_z| extends >=EXT_Z; RlsFail=|qpd_z|<=Z_FAIL collapse fade; RlsBoth Clear first; "
+            "RlsClear=|rls_z| extends >=EXT_Z; RlsFail=|rls_z|<=Z_FAIL collapse fade; RlsBoth Clear first; "
             "≠ QPD #830; ≠ DRS #826; ≠ WKI; ≠ CRR #823; ≠ DRP rebound; ≠ ESC; ≠ CTT; ≠ OPENING_GAP; ≠ RACB; ≠ MEANREV_STAT; ≠ BAR_PATTERN; ≠ classic RlsFade/With/Both; "
             "≠ Kyle; ≠ Amihud; ≠ OFI; ≠ GH; ≠ MRR; ≠ HS; ≠ SFL; ≠ QSP; ≠ MQD; ≠ QRI; ≠ QLT; ≠ ESP; ≠ SRS; ≠ LCP; ≠ BAB; ≠ MOM; ≠ SPP; ≠ DRP; ≠ PID; ≠ RSP; ≠ LDU; ≠ TAI; ≠ TSD; ≠ CTT; ≠ ECP; ≠ MKO; ≠ LAR; ≠ ASP; ≠ PRK; ≠ IAS; ≠ FTX; ≠ IPP; ≠ SFP; ≠ HHR; ≠ SESSION_RANGE; ≠ MEANREV_STAT; ≠ cross-breadth; ≠ HistVol; ≠ ATR-pct; ≠ catalog; ≠ HCW-reopen; ≠ RACB; ≠ ChaikinVol; ≠ Parkinson≅QRSRC SKIP; ≠ Bollinger; ≠ Donchian; ≠ Keltner; ≠ CHOP; ≠ Mass; ≠ Ulcer; "
             "≠ idio r−EW; ≠ cross-dispersion |gap|; ≠ cross-corr Pearson-break; ≠ cross-vol abs-vol residual; ≠ cross-beta return-residual; "
