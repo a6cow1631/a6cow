@@ -1,0 +1,184 @@
+{
+  "kind": "trading_brain_minimal_hub_s0_s5_align",
+  "status": "TRADING_BRAIN_MINIMAL_HUB_ALIGNED",
+  "ENABLE": false,
+  "AllowSend": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "fake_leverage_used": false,
+  "success_claim": false,
+  "success_claim_capital_scale": false,
+  "expectation_not_guarantee": true,
+  "EDGE_LIFT_PAUSE": true,
+  "brain_version_runtime": "v1.2_capability_map_aligned_2026_12_10",
+  "success_north_star": [
+    "small_to_large",
+    "large_stable_output"
+  ],
+  "success_north_star_zh": [
+    "細本可變成大本",
+    "大本要穩定輸出資金"
+  ],
+  "dual_rate": {
+    "product_w33_daily": 0.000846,
+    "product_w33_pct_day": 0.0846,
+    "claimable_ptisrc_daily": 0.0027822595329573497,
+    "claimable_ptisrc_pct_day": 0.2782,
+    "target_0p61_daily": 0.00611008583999495,
+    "gap_x_ptisrc_to_0p61": 2.2,
+    "note": "Do not sum W33+PTISRC; BrainTick product kpi stays W33 until signed change."
+  },
+  "product_core_freeze": {
+    "ok": true,
+    "errors": [],
+    "symbols": [
+      "EURUSD",
+      "XAUUSD",
+      "XAGUSD"
+    ],
+    "cell_ids": [
+      "EURUSD-K0p50-TS72-SS1p25-RR2p000-AF0p50",
+      "XAUUSD-K0p00-TS72-SS1p00-RR2p500-AFNA",
+      "XAGUSD-UKFIX-BOTH-N12-LONG-NYSHORT-K0-TS72-RR2p5"
+    ],
+    "sealed_smooth_daily_rate": 0.000846,
+    "status": "PRODUCT_CORE_FROZEN"
+  },
+  "capital_stages_locked": [
+    {
+      "stage_id": "S0",
+      "name": "seed_paper",
+      "target_equity": 10000.0,
+      "serves": "compounding",
+      "w33_expected_daily_pnl": 8.46,
+      "ptisrc_expected_daily_pnl": 27.8226,
+      "classified": "S0"
+    },
+    {
+      "stage_id": "S1",
+      "name": "small_compound",
+      "target_equity": 50000.0,
+      "serves": "compounding",
+      "w33_expected_daily_pnl": 42.3,
+      "ptisrc_expected_daily_pnl": 139.113,
+      "classified": "S1"
+    },
+    {
+      "stage_id": "S2",
+      "name": "hundred_k",
+      "target_equity": 100000.0,
+      "serves": "compounding",
+      "w33_expected_daily_pnl": 84.6,
+      "ptisrc_expected_daily_pnl": 278.226,
+      "classified": "S2"
+    },
+    {
+      "stage_id": "S3",
+      "name": "feasible_band_floor",
+      "target_equity": 350000.0,
+      "serves": "compounding",
+      "w33_expected_daily_pnl": 296.1,
+      "ptisrc_expected_daily_pnl": 973.7908,
+      "classified": "S3"
+    },
+    {
+      "stage_id": "S4",
+      "name": "daily_500_boundary",
+      "target_equity": 591017.0,
+      "serves": "stable_output",
+      "w33_expected_daily_pnl": 500.0004,
+      "ptisrc_expected_daily_pnl": 1644.3627,
+      "classified": "S4"
+    },
+    {
+      "stage_id": "S5",
+      "name": "daily_1000_boundary",
+      "target_equity": 1182033.0,
+      "serves": "stable_output",
+      "w33_expected_daily_pnl": 999.9999,
+      "ptisrc_expected_daily_pnl": 3288.7226,
+      "classified": "S5"
+    }
+  ],
+  "stage_needles": {
+    "s3_large_band_floor": 350000.0,
+    "s4_w33_equity_for_500": 591017.0,
+    "s5_w33_equity_for_1000": 1182033.0,
+    "s4_ptisrc_equity_for_500": 179710.05,
+    "s5_ptisrc_equity_for_1000": 359420.1,
+    "s4_w33_check": 591016.55,
+    "s5_w33_check": 1182033.1
+  },
+  "seed_paths": {
+    "w33_10k": {
+      "seed_usd": 10000.0,
+      "ers_profile": "prod_mdd8",
+      "stage_at_seed": "S0",
+      "w33_daily_pnl": 8.46,
+      "ptisrc_daily_pnl": 27.8226
+    },
+    "cockroach_1k": {
+      "seed_usd": 1000.0,
+      "ers_profile": "research_mdd40_seed_1k",
+      "research_mdd_hard": 0.4,
+      "stage_label_note": "absolute equity <$10k → still below locked S0 band; report pre-S0/seed_1k",
+      "ptisrc_daily_pnl": 2.7823,
+      "recovery_trading_days_after_mdd40": 183.9,
+      "contract_doc": "docs/cockroach-1k-symmetric-scale-ers-contract-2026-12-11.md"
+    }
+  },
+  "orthogonal_layers": {
+    "ers": "risk_fraction × equity × scale",
+    "survivability_reweight": "sleeve weights (≠ ERS)",
+    "hhso": "holding-horizon stack-opt (≠ HCW entry reopen)",
+    "thick_edge_queue": "CTCRC first after local bars; PXC frozen until CTC"
+  },
+  "local_unblock_shortest_order": [
+    {
+      "step": 1,
+      "action": "Verify sealed M5 100k sha + wave runtime (LFS checklist)"
+    },
+    {
+      "step": 2,
+      "action": "Pack once + upload LFS/Release"
+    },
+    {
+      "step": 3,
+      "action": "Run CTCRC sealed 24-cell (PR#336 queue head)"
+    },
+    {
+      "step": 4,
+      "action": "If CTC passes → unfreeze PXC; else record PASS_BELOW"
+    },
+    {
+      "step": 5,
+      "action": "Optional: MLPTIS → survivability trades replay → HHSO"
+    },
+    {
+      "step": 6,
+      "action": "BrainTick paper ladder W33 + optional PTISRC mirror + $1k profile"
+    },
+    {
+      "step": 7,
+      "action": "Keep AllowSend=false; ENABLE never opened by brain"
+    }
+  ],
+  "aligned_docs": [
+    "docs/trading-brain-minimal-hub-s0-s5-2026-12-11.md",
+    "docs/cockroach-1k-symmetric-scale-ers-contract-2026-12-11.md",
+    "docs/equity-risk-scale-small-capital-paper-2026-12-11.md",
+    "docs/sealed-bar-lfs-pack-checklist-2026-12-11.md",
+    "docs/cloud-nonbar-first-principles-map-2026-12-11.md"
+  ],
+  "runtime_brain_pack_status": "CAPITAL_SCALE_DESIGN_COMPLETE",
+  "red_lines": {
+    "prod_mdd_hard": 0.08,
+    "research_mdd_hard_sim_only": 0.4,
+    "oil_mass": 0,
+    "no_new_edge_families": true,
+    "no_sum_w33_plus_ptisrc": true,
+    "no_fake_24_cell": true
+  },
+  "ts_hk": "2026-12-11 15:17:02",
+  "worker": "bc-1e03557c-6285-5f99-8493-d68a64c3dfcb"
+}
