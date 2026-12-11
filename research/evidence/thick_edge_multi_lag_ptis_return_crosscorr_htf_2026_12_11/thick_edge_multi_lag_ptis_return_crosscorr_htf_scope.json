@@ -1,0 +1,129 @@
+{
+  "family": "multi-lag-ptis-return-crosscorr-htf",
+  "declared_n": 24,
+  "books": [
+    {
+      "cell_id": "EURUSD-MLPTIS-L2-H1-MlptisFade-L24-F6-W24",
+      "symbol": "EURUSD",
+      "timeframe": "H1"
+    },
+    {
+      "cell_id": "EURUSD-MLPTIS-L2-H1-MlptisWith-L24-F6-W24",
+      "symbol": "EURUSD",
+      "timeframe": "H1"
+    },
+    {
+      "cell_id": "EURUSD-MLPTIS-L2-H1-MlptisBoth-L24-F6-W24",
+      "symbol": "EURUSD",
+      "timeframe": "H1"
+    },
+    {
+      "cell_id": "EURUSD-MLPTIS-L2-H4-MlptisFade-L12-F3-W24",
+      "symbol": "EURUSD",
+      "timeframe": "H4"
+    },
+    {
+      "cell_id": "EURUSD-MLPTIS-L2-H4-MlptisWith-L12-F3-W24",
+      "symbol": "EURUSD",
+      "timeframe": "H4"
+    },
+    {
+      "cell_id": "EURUSD-MLPTIS-L2-H4-MlptisBoth-L12-F3-W24",
+      "symbol": "EURUSD",
+      "timeframe": "H4"
+    },
+    {
+      "cell_id": "GBPUSD-MLPTIS-L2-H1-MlptisFade-L24-F6-W24",
+      "symbol": "GBPUSD",
+      "timeframe": "H1"
+    },
+    {
+      "cell_id": "GBPUSD-MLPTIS-L2-H1-MlptisWith-L24-F6-W24",
+      "symbol": "GBPUSD",
+      "timeframe": "H1"
+    },
+    {
+      "cell_id": "GBPUSD-MLPTIS-L2-H1-MlptisBoth-L24-F6-W24",
+      "symbol": "GBPUSD",
+      "timeframe": "H1"
+    },
+    {
+      "cell_id": "GBPUSD-MLPTIS-L2-H4-MlptisFade-L12-F3-W24",
+      "symbol": "GBPUSD",
+      "timeframe": "H4"
+    },
+    {
+      "cell_id": "GBPUSD-MLPTIS-L2-H4-MlptisWith-L12-F3-W24",
+      "symbol": "GBPUSD",
+      "timeframe": "H4"
+    },
+    {
+      "cell_id": "GBPUSD-MLPTIS-L2-H4-MlptisBoth-L12-F3-W24",
+      "symbol": "GBPUSD",
+      "timeframe": "H4"
+    },
+    {
+      "cell_id": "XAUUSD-MLPTIS-L2-H1-MlptisFade-L24-F6-W24",
+      "symbol": "XAUUSD",
+      "timeframe": "H1"
+    },
+    {
+      "cell_id": "XAUUSD-MLPTIS-L2-H1-MlptisWith-L24-F6-W24",
+      "symbol": "XAUUSD",
+      "timeframe": "H1"
+    },
+    {
+      "cell_id": "XAUUSD-MLPTIS-L2-H1-MlptisBoth-L24-F6-W24",
+      "symbol": "XAUUSD",
+      "timeframe": "H1"
+    },
+    {
+      "cell_id": "XAUUSD-MLPTIS-L2-H4-MlptisFade-L12-F3-W24",
+      "symbol": "XAUUSD",
+      "timeframe": "H4"
+    },
+    {
+      "cell_id": "XAUUSD-MLPTIS-L2-H4-MlptisWith-L12-F3-W24",
+      "symbol": "XAUUSD",
+      "timeframe": "H4"
+    },
+    {
+      "cell_id": "XAUUSD-MLPTIS-L2-H4-MlptisBoth-L12-F3-W24",
+      "symbol": "XAUUSD",
+      "timeframe": "H4"
+    },
+    {
+      "cell_id": "XAGUSD-MLPTIS-L2-H1-MlptisFade-L24-F6-W24",
+      "symbol": "XAGUSD",
+      "timeframe": "H1"
+    },
+    {
+      "cell_id": "XAGUSD-MLPTIS-L2-H1-MlptisWith-L24-F6-W24",
+      "symbol": "XAGUSD",
+      "timeframe": "H1"
+    },
+    {
+      "cell_id": "XAGUSD-MLPTIS-L2-H1-MlptisBoth-L24-F6-W24",
+      "symbol": "XAGUSD",
+      "timeframe": "H1"
+    },
+    {
+      "cell_id": "XAGUSD-MLPTIS-L2-H4-MlptisFade-L12-F3-W24",
+      "symbol": "XAGUSD",
+      "timeframe": "H4"
+    },
+    {
+      "cell_id": "XAGUSD-MLPTIS-L2-H4-MlptisWith-L12-F3-W24",
+      "symbol": "XAGUSD",
+      "timeframe": "H4"
+    },
+    {
+      "cell_id": "XAGUSD-MLPTIS-L2-H4-MlptisBoth-L12-F3-W24",
+      "symbol": "XAGUSD",
+      "timeframe": "H4"
+    }
+  ],
+  "ENABLE": false,
+  "blocked": true,
+  "ts_hk": "2026-12-11 15:11:00"
+}

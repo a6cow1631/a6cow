@@ -1,0 +1,195 @@
+"""
+RESEARCH_ONLY — multi-lag-ptis-return-crosscorr-htf scaffold.
+
+Cloud: geometry assert + BLOCKED_SELF_HOSTED (no fake 24-cell).
+Local sealed: run strat after bootstrap when bars+wave ready.
+ENABLE=false. Claimable holds PTISRC ≈0.2782%/day.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Dict
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+LIB_ROOT = REPO_ROOT / "lib"
+sys.path.insert(0, str(LIB_ROOT))
+sys.path.insert(0, str(LIB_ROOT / "a6research" / "scripts"))
+
+from a6research.multi_lag_ptis_return_crosscorr_htf_strats_v1 import (  # noqa: E402
+    FOLLOWON_LAGS,
+    PRIMARY_LAG,
+    assert_multi_lag_ptis_return_crosscorr_htf_geometry,
+    declare_24_cell_books,
+)
+
+HK = timezone(timedelta(hours=8))
+FAMILY = "multi-lag-ptis-return-crosscorr-htf"
+OUT_DIR = (
+    REPO_ROOT
+    / "research"
+    / "evidence"
+    / "thick_edge_multi_lag_ptis_return_crosscorr_htf_2026_12_11"
+)
+CLAIMABLE = 0.002782
+TARGET = 0.00611
+ENABLE = False
+
+
+def now_hk() -> str:
+    return datetime.now(HK).strftime("%Y-%m-%d %H:%M:%S")
+
+
+def write_json(path: Path, obj: Dict[str, Any]) -> str:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    raw = json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
+    path.write_text(raw, encoding="utf-8")
+    h = hashlib.sha256(path.read_bytes()).hexdigest()
+    path.with_suffix(path.suffix + ".sha256").write_text(h + "\n")
+    return h
+
+
+def sealed_bars_ready() -> bool:
+    bars = (
+        REPO_ROOT
+        / "research"
+        / "evidence"
+        / "wave32_nonoil_2026_12_09"
+        / "bars"
+    )
+    need = (
+        "EURUSD_M5_6c37ad6319af.npz",
+        "GBPUSD_M5_60a1e904aba4.npz",
+        "XAUUSD_M5_d9213a8896ae.npz",
+        "XAGUSD_M5_ca2670432792.npz",
+    )
+    return bars.is_dir() and all((bars / n).is_file() for n in need)
+
+
+def wave_runtime_ready() -> bool:
+    a6r = LIB_ROOT / "a6research"
+    names = ("mt5_bars_v1", "wave2_coarse_bt_v1", "wave19_wf_v1")
+    for n in names:
+        if (a6r / f"{n}.py").is_file():
+            continue
+        cache = a6r / "__pycache__"
+        if cache.is_dir() and list(cache.glob(f"{n}.cpython-*.pyc")):
+            continue
+        return False
+    return True
+
+
+def main() -> Dict[str, Any]:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    assert_multi_lag_ptis_return_crosscorr_htf_geometry()
+    books = declare_24_cell_books()
+    bars_ok = sealed_bars_ready()
+    wave_ok = wave_runtime_ready()
+    can_screen = bars_ok and wave_ok
+
+    geom = {
+        "family": FAMILY,
+        "geom_verdict": "NOT_ISOMORPHIC",
+        "vs_ptisrc_lag1": "forward lag>=2 ρ ≇ same-index PTISRC",
+        "primary_lag": PRIMARY_LAG,
+        "followon_lags": list(FOLLOWON_LAGS),
+        "n_declared": len(books),
+        "ts_hk": now_hk(),
+    }
+    geom_sha = write_json(OUT_DIR / "geom_non_isomorphism_probe.json", geom)
+
+    if not can_screen:
+        status = "THICK_EDGE_MLPTIS_BLOCKED_SELF_HOSTED"
+        summary = {
+            "kind": "multi_lag_ptis_return_crosscorr_htf",
+            "status": status,
+            "family": FAMILY,
+            "sleeve_is_stable_pass": False,
+            "near_0p61_claim": False,
+            "success_claim": False,
+            "success_claim_3y_100x": False,
+            "ENABLE": False,
+            "AllowSend": False,
+            "oil_mass": 0.0,
+            "cost_stress_mult": 1.5,
+            "gate_relaxed": False,
+            "no_fake_leverage": True,
+            "geom_verdict": "NOT_ISOMORPHIC",
+            "primary_lag": PRIMARY_LAG,
+            "followon_lags": list(FOLLOWON_LAGS),
+            "n_pass": None,
+            "n_scanned": 0,
+            "n_declared": 24,
+            "screen_ran": False,
+            "blocked": True,
+            "blocker_code": "BLOCKED_SELF_HOSTED",
+            "sealed_bars_ready": bars_ok,
+            "wave_runtime_ready": wave_ok,
+            "claimable_holds_ptisrc": CLAIMABLE,
+            "target_0p61": TARGET,
+            "gap_x": round(TARGET / CLAIMABLE, 2),
+            "passers": [],
+            "headline_zh": (
+                f"族 {FAMILY}（MLPTIS lag={PRIMARY_LAG}）幾何 NOT_ISOMORPHIC（≠ PTISRC）；"
+                "雲端缺密封／wave → BLOCKED_SELF_HOSTED；未跑 24 格、唔宣稱 0／24。"
+                "可宣稱維持 PTISRC ≈0.2782%/日；距 0.61% ≈2.20×。"
+            ),
+            "next_family": "pass-below-sleeve-reweight-survivability-htf",
+            "run_when_ready": (
+                "python lib/a6research/scripts/run_multi_lag_ptis_return_crosscorr_htf_v1.py"
+            ),
+            "workspace_when_ready": r"C:\workspace\a6cow",
+            "geom_sha256": geom_sha,
+            "ts_hk": now_hk(),
+        }
+        sum_sha = write_json(
+            OUT_DIR / "thick_edge_multi_lag_ptis_return_crosscorr_htf_summary.json",
+            summary,
+        )
+        handoff = {
+            "tracker_hint": "AC-427-followon-mlptis",
+            "family": FAMILY,
+            "status": "BLOCKED_SELF_HOSTED",
+            "geom_verdict": "NOT_ISOMORPHIC",
+            "screen_ran": False,
+            "n_declared": 24,
+            "claimable": 0.2782,
+            "primary_lag": PRIMARY_LAG,
+            "summary_sha256": sum_sha,
+            "geom_sha256": geom_sha,
+            "ts_hk": now_hk(),
+        }
+        write_json(
+            OUT_DIR / "thick_edge_multi_lag_ptis_return_crosscorr_htf_handoff.json",
+            handoff,
+        )
+        scope = {
+            "family": FAMILY,
+            "declared_n": 24,
+            "books": [{"cell_id": b["cell_id"], "symbol": b["symbol"], "timeframe": b["timeframe"]} for b in books],
+            "ENABLE": False,
+            "blocked": True,
+            "ts_hk": now_hk(),
+        }
+        write_json(
+            OUT_DIR / "thick_edge_multi_lag_ptis_return_crosscorr_htf_scope.json",
+            scope,
+        )
+        print(
+            f"DONE status={status} geom=NOT_ISOMORPHIC n_declared=24 screen_ran=false",
+            flush=True,
+        )
+        return summary
+
+    # Sealed path reserved: full screen requires wave bind (not claimed on cloud).
+    raise RuntimeError(
+        "sealed bars+wave present but full MLPTIS screen runner not wired in this scaffold; "
+        "use local bind_wave2_helpers path — do not fake results"
+    )
+
+
+if __name__ == "__main__":
+    main()

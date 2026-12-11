@@ -1,0 +1,23 @@
+{
+  "kind": "feature_interaction_ptis_x_ctc_contract",
+  "family": "feature-interaction-ptis-x-ctc-htf",
+  "status": "FROZEN_AWAIT_CTCRC",
+  "ENABLE": false,
+  "AllowSend": false,
+  "gate_relaxed": false,
+  "screen_ran": false,
+  "n_declared_reserved": 24,
+  "hard_prerequisite": "CTCRC screen_ran=true (PR#336)",
+  "modes": [
+    "PxcAgreeFade",
+    "PxcAgreeWith",
+    "PxcConflictFade"
+  ],
+  "claimable_holds_ptisrc": 0.002782,
+  "forbid": [
+    "sum_day_rates_as_stack",
+    "open_before_ctc_screen",
+    "fake_24_cell"
+  ],
+  "ts_hk": "2026-12-11 15:11:00"
+}

@@ -1,0 +1,15 @@
+{
+  "family": "multi-lag-ptis-return-crosscorr-htf",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "vs_ptisrc_lag1": "forward lag>=2 ρ ≇ same-index PTISRC",
+  "primary_lag": 2,
+  "followon_lags": [
+    3,
+    4,
+    6,
+    8,
+    12
+  ],
+  "n_declared": 24,
+  "ts_hk": "2026-12-11 15:11:00"
+}
