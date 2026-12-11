@@ -1,12 +1,26 @@
-# queue-position-decay-proxy-shock-htf (Q2DU)
+# queue-position-decay-proxy-shock-htf — Track2 Q2DU
 
-Track-2 non-indicator tip: OHLC queue-position extremity decay.
+整理時間：2026-12-12 06:55（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2du-queue-position-decay-proxy-shock-htf-a730` · PR #830  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- `loc=(C−L)/(H−L)`; `q=|2·loc−1|`; `decay=max(0,q[i−1]−q[i])/max(q[i−1],ε)`; `Q=mean(decay, WIN=24)`
-- Modes: `QpdFail` / `QpdClear` / `QpdBoth`
-- ≠ DRS #826 range-compression speed; ≠ CRR #823 wick/|Δmid|
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream tip: #826 DRS (pending local seal)
-- Next: `resting-liquidity-skew-proxy-shock-htf`
+## 上游
+- #826 DRS：ZERO_FAMILY_EXHAUSTED 0／24
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_QPDHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.1234%/日（唔准入；`XAUUSD-QPDHTF-H1-QpdFail`） |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+預篩命中後全族耗盡 0／24；≠DRS/#826 ≠CRR；唔假槓桿；唔放寬閘。  
+下一：`resting-liquidity-skew-proxy-shock-htf`。
+
+## Evidence
+`research/evidence/thick_edge_queue_position_decay_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_qpd_seal_run.log`
