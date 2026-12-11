@@ -1,10 +1,11 @@
 {
   "family": "feature-interaction-ptis-x-ctc-htf",
-  "status": "FROZEN_AWAIT_CTCRC",
+  "code": "PXC",
+  "status": "PXC_OPENED_AFTER_CEBT_READY_FOR_SCREEN",
+  "opened": true,
   "screen_ran": false,
   "n_declared": 24,
   "claimable": 0.2782,
-  "summary_sha256": "758d43afed1b0fa1861ef473f458673ef2c1abd8ebb27d524a79476590daf5ea",
-  "contract_sha256": "36b7e2302fb8e8c7e3c534df1d360cb4914e3101a07b399ccb0767ed967254e1",
-  "ts_hk": "2026-12-11 16:44:47"
+  "blocker_code": "BLOCKED_SELF_HOSTED",
+  "ts_hk": "2026-12-11 23:48:33"
 }

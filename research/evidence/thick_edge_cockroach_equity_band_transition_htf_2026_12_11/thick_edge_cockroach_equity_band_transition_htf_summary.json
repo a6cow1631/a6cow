@@ -1,0 +1,313 @@
+{
+  "kind": "cockroach_equity_band_transition_htf_SUMMARY",
+  "family": "cockroach-equity-band-transition-s0-s1-htf",
+  "code": "CEBT",
+  "status": "CEBT_SEALED_NO_LIFT",
+  "n_declared": 24,
+  "n_pass": 24,
+  "n_fail": 0,
+  "best_day_rate": 0.0,
+  "claimable_upgrade": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "claimable_out": 0.0027822595329573497,
+  "target_0p61": 0.00611008583999495,
+  "gap_x": 2.2,
+  "ENABLE": false,
+  "AllowSend": false,
+  "fake_24_cell": false,
+  "day_rate_minted": false,
+  "ops_shell": true,
+  "grid": {
+    "family": "cockroach-equity-band-transition-s0-s1-htf",
+    "code": "CEBT",
+    "hysteresis_profiles": [
+      "Default",
+      "TightBuf",
+      "WideBuf"
+    ],
+    "equity_paths": [
+      "ClimbS0toS1",
+      "DropS1toS0",
+      "OscillateBand",
+      "FlatS0"
+    ],
+    "seed_modes": [
+      "PreS0Seed1k",
+      "StartS0"
+    ],
+    "n_declared": 24,
+    "status": "CEBT_OPENED_AFTER_PRBA"
+  },
+  "cells": [
+    {
+      "cell_id": "CEBT-Default-ClimbS0toS1-PreS0Seed1k",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S1",
+      "n_transitions": 2,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "Default",
+      "equity_path": "ClimbS0toS1",
+      "seed_mode": "PreS0Seed1k"
+    },
+    {
+      "cell_id": "CEBT-Default-ClimbS0toS1-StartS0",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S1",
+      "n_transitions": 1,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "Default",
+      "equity_path": "ClimbS0toS1",
+      "seed_mode": "StartS0"
+    },
+    {
+      "cell_id": "CEBT-Default-DropS1toS0-PreS0Seed1k",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S0",
+      "n_transitions": 2,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "Default",
+      "equity_path": "DropS1toS0",
+      "seed_mode": "PreS0Seed1k"
+    },
+    {
+      "cell_id": "CEBT-Default-DropS1toS0-StartS0",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S0",
+      "n_transitions": 2,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "Default",
+      "equity_path": "DropS1toS0",
+      "seed_mode": "StartS0"
+    },
+    {
+      "cell_id": "CEBT-Default-OscillateBand-PreS0Seed1k",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S1",
+      "n_transitions": 6,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "Default",
+      "equity_path": "OscillateBand",
+      "seed_mode": "PreS0Seed1k"
+    },
+    {
+      "cell_id": "CEBT-Default-OscillateBand-StartS0",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S1",
+      "n_transitions": 5,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "Default",
+      "equity_path": "OscillateBand",
+      "seed_mode": "StartS0"
+    },
+    {
+      "cell_id": "CEBT-Default-FlatS0-PreS0Seed1k",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S0",
+      "n_transitions": 3,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "Default",
+      "equity_path": "FlatS0",
+      "seed_mode": "PreS0Seed1k"
+    },
+    {
+      "cell_id": "CEBT-Default-FlatS0-StartS0",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S0",
+      "n_transitions": 2,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "Default",
+      "equity_path": "FlatS0",
+      "seed_mode": "StartS0"
+    },
+    {
+      "cell_id": "CEBT-TightBuf-ClimbS0toS1-PreS0Seed1k",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S1",
+      "n_transitions": 2,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "TightBuf",
+      "equity_path": "ClimbS0toS1",
+      "seed_mode": "PreS0Seed1k"
+    },
+    {
+      "cell_id": "CEBT-TightBuf-ClimbS0toS1-StartS0",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S1",
+      "n_transitions": 1,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "TightBuf",
+      "equity_path": "ClimbS0toS1",
+      "seed_mode": "StartS0"
+    },
+    {
+      "cell_id": "CEBT-TightBuf-DropS1toS0-PreS0Seed1k",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S0",
+      "n_transitions": 2,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "TightBuf",
+      "equity_path": "DropS1toS0",
+      "seed_mode": "PreS0Seed1k"
+    },
+    {
+      "cell_id": "CEBT-TightBuf-DropS1toS0-StartS0",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S0",
+      "n_transitions": 2,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "TightBuf",
+      "equity_path": "DropS1toS0",
+      "seed_mode": "StartS0"
+    },
+    {
+      "cell_id": "CEBT-TightBuf-OscillateBand-PreS0Seed1k",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S1",
+      "n_transitions": 6,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "TightBuf",
+      "equity_path": "OscillateBand",
+      "seed_mode": "PreS0Seed1k"
+    },
+    {
+      "cell_id": "CEBT-TightBuf-OscillateBand-StartS0",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S1",
+      "n_transitions": 5,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "TightBuf",
+      "equity_path": "OscillateBand",
+      "seed_mode": "StartS0"
+    },
+    {
+      "cell_id": "CEBT-TightBuf-FlatS0-PreS0Seed1k",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S0",
+      "n_transitions": 3,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "TightBuf",
+      "equity_path": "FlatS0",
+      "seed_mode": "PreS0Seed1k"
+    },
+    {
+      "cell_id": "CEBT-TightBuf-FlatS0-StartS0",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S0",
+      "n_transitions": 2,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "TightBuf",
+      "equity_path": "FlatS0",
+      "seed_mode": "StartS0"
+    },
+    {
+      "cell_id": "CEBT-WideBuf-ClimbS0toS1-PreS0Seed1k",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S1",
+      "n_transitions": 2,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "WideBuf",
+      "equity_path": "ClimbS0toS1",
+      "seed_mode": "PreS0Seed1k"
+    },
+    {
+      "cell_id": "CEBT-WideBuf-ClimbS0toS1-StartS0",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S1",
+      "n_transitions": 1,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "WideBuf",
+      "equity_path": "ClimbS0toS1",
+      "seed_mode": "StartS0"
+    },
+    {
+      "cell_id": "CEBT-WideBuf-DropS1toS0-PreS0Seed1k",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S0",
+      "n_transitions": 2,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "WideBuf",
+      "equity_path": "DropS1toS0",
+      "seed_mode": "PreS0Seed1k"
+    },
+    {
+      "cell_id": "CEBT-WideBuf-DropS1toS0-StartS0",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S0",
+      "n_transitions": 2,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "WideBuf",
+      "equity_path": "DropS1toS0",
+      "seed_mode": "StartS0"
+    },
+    {
+      "cell_id": "CEBT-WideBuf-OscillateBand-PreS0Seed1k",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S1",
+      "n_transitions": 6,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "WideBuf",
+      "equity_path": "OscillateBand",
+      "seed_mode": "PreS0Seed1k"
+    },
+    {
+      "cell_id": "CEBT-WideBuf-OscillateBand-StartS0",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S1",
+      "n_transitions": 5,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "WideBuf",
+      "equity_path": "OscillateBand",
+      "seed_mode": "StartS0"
+    },
+    {
+      "cell_id": "CEBT-WideBuf-FlatS0-PreS0Seed1k",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S0",
+      "n_transitions": 3,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "WideBuf",
+      "equity_path": "FlatS0",
+      "seed_mode": "PreS0Seed1k"
+    },
+    {
+      "cell_id": "CEBT-WideBuf-FlatS0-StartS0",
+      "verdict": "PASS",
+      "fail_reasons": [],
+      "final_band": "S0",
+      "n_transitions": 2,
+      "day_rate_proxy": 0.0,
+      "hysteresis_profile": "WideBuf",
+      "equity_path": "FlatS0",
+      "seed_mode": "StartS0"
+    }
+  ],
+  "headline_zh": "族 cockroach-equity-band-transition-s0-s1-htf：過閘 24／24；band dry-run 日率=0 （ops 殼唔 mint）；claimable 維持 ≈0.2782%/日。ENABLE=false。※ 下一真邊＝`feature-interaction-ptis-x-ctc-htf`。",
+  "distance_zh": "族 cockroach-equity-band-transition-s0-s1-htf：過閘 24／24；band dry-run 日率=0 （ops 殼唔 mint）；claimable 維持 ≈0.2782%/日。ENABLE=false。※ 下一真邊＝`feature-interaction-ptis-x-ctc-htf`。",
+  "next_family": "feature-interaction-ptis-x-ctc-htf",
+  "next_shortest_step": "Next after CEBT (ops-shell S0↔S1 hysteresis, no claimable lift expected): feature-interaction-ptis-x-ctc-htf (PXC) — true-edge dual-feature sleeve (!= ops shells SURV/DPS/EHL/ECWA/EDSG/PRBA/CEBT; != PAUSE; CTCRC sealed).",
+  "next_kind": "true_edge_thick_sleeve",
+  "ts_hk": "2026-12-11 23:47:53"
+}

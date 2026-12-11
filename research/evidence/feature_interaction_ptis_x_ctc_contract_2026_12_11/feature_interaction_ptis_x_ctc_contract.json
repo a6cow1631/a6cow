@@ -2,7 +2,7 @@
   "kind": "feature_interaction_ptis_x_ctc_contract",
   "family": "feature-interaction-ptis-x-ctc-htf",
   "code": "PXC",
-  "status": "FROZEN_AWAIT_CTCRC",
+  "status": "READY_FOR_SCREEN",
   "ENABLE": false,
   "AllowSend": false,
   "gate_relaxed": false,
@@ -15,7 +15,7 @@
     "PxcConflictFade"
   ],
   "hard_prerequisite": "CTCRC screen_ran=true (PR#336)",
-  "ctcrc_screen_ready": false,
+  "ctcrc_screen_ready": true,
   "day_rates_sum_forbidden": true,
   "claimable_holds_ptisrc": 0.002782,
   "target_0p61": 0.00611,
@@ -46,5 +46,5 @@
       "mode": "PxcConflictFade"
     }
   ],
-  "ts_hk": "2026-12-11 16:44:47"
+  "ts_hk": "2026-12-11 23:48:33"
 }
