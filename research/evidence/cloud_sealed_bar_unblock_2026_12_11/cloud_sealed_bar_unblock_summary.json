@@ -1,0 +1,55 @@
+{
+  "kind": "cloud_sealed_bar_unblock",
+  "tracker": "AC-427",
+  "status": "CLOUD_SEALED_UNREBUILDABLE",
+  "blocker_code": "BLOCKED_SELF_HOSTED",
+  "ctcrc_pr": 336,
+  "screen_ran": false,
+  "n_declared": 24,
+  "n_scanned": 0,
+  "no_fake_run": true,
+  "gate_relaxed": false,
+  "ENABLE": false,
+  "AllowSend": false,
+  "claimable_holds_ptisrc": 0.002782,
+  "target_0p61": 0.00611,
+  "gap_x": 2.2,
+  "self_hosted_workers": 0,
+  "git_lfs": false,
+  "github_releases": 0,
+  "app_secrets_bar_pack": false,
+  "sealed_m5_100k_in_git": false,
+  "wave_foundation_in_git": false,
+  "wave23_plus_recoverable_side_branch": true,
+  "wave23_plus_on_pr336_ancestry": false,
+  "sealed_need": {
+    "EURUSD_M5_6c37ad6319af.npz": "d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12",
+    "GBPUSD_M5_60a1e904aba4.npz": "331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a",
+    "XAUUSD_M5_d9213a8896ae.npz": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+    "XAGUSD_M5_ca2670432792.npz": "6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27"
+  },
+  "bootstrap_missing": [
+    "mt5_bars_v1",
+    "wave2_coarse_bt_v1",
+    "wave6_wf_v1",
+    "wave9_wf_v1",
+    "wave12_wf_v1",
+    "wave19_wf_v1"
+  ],
+  "shortest_unblock": [
+    "A_local_one_shot_ctcrc",
+    "B_prebuilt_sealed_pack_lfs_or_release",
+    "C_local_autostart_worker_only"
+  ],
+  "cloud_non_bar_work": [
+    "geometry_skip_first_principles_next_layer",
+    "equity_risk_scale_paper_math_locked_ptisrc",
+    "product_freeze_docs",
+    "prebuild_pack_checklist_scripts"
+  ],
+  "local_run_when_ready": "python lib/a6research/scripts/run_close_to_close_return_crosscorr_htf_v1.py",
+  "workspace_when_ready": "C:\\workspace\\a6cow",
+  "docs": "docs/cloud-sealed-bar-unblock-2026-12-11.md",
+  "ts_hk": "2026-12-11 15:05:09",
+  "worker": "bc-1e03557c-6285-5f99-8493-d68a64c3dfcb"
+}
