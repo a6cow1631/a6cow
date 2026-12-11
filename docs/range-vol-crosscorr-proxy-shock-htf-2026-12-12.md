@@ -1,23 +1,27 @@
-# range-vol-crosscorr-proxy-shock-htf — Track2 Q2DD（非指標・range×vol）
+# range-vol-crosscorr-proxy-shock-htf — Track2 Q2DD
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2dd-range-vol-crosscorr-proxy-shock-htf-a730`（stack on Q2DC／#768）  
+整理時間：2026-12-12 06:15（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2dd-range-vol-crosscorr-proxy-shock-htf-a730` · PR #771  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #768 URARC：ZERO_FAMILY_EXHAUSTED 0／24
 
-- #768 URARC：**ZERO_FAMILY_EXHAUSTED 0／24**（近≈0.0957%/d 唔入）；seal `1c8fed0d`；claimable flat
-- **禁**：≠RAC／ARAC／RNGAC／MRC／SRRC／URARC；MEANREV_STAT；≠RACB；≠ATR／HistVol／Keltner／Donchian
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 過閘 | **2／24** |
+| 狀態 | `THICK_EDGE_RVOLCHTF_PASS_BELOW_0P61` |
+| Passers | `XAUUSD-RVOLCHTF-H4-RvolcFail` ≈0.0309%/日；`XAUUSD-RVOLCHTF-H4-RvolcBoth` ≈0.0462%/日 |
+| 最佳日率代理 | ≈0.0462%/日 ≪0.6110%/日 |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制（≠RAC／ARAC／RNGAC／MRC／SRRC／URARC）
+## 結論
+有過閘但日率代理遠低於 0.61%/日；≠RAC/#741 ≠ARAC/#744 ≠RNGAC/#758 ≠MRC/#761 ≠SRRC/#764 ≠URARC/#768；唔假槓桿；唔放寬閘。  
+下一：`wick-vol-crosscorr-proxy-shock-htf`。
 
-- lag-1 中心化：`R=(H−L)/mid`；`ρ = mean((R−μ_R)(V_lag−μ_V)) / √(var_R·var_V)`；demean → RvolcFail／Clear／Both
-- ≠ URARC（R×|r|_lag）；≠ UVARC（V×|r|_lag）；≠ RAC／ARAC／RNGAC／MRC／SRRC
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。本機密封交 **bc-0e091b20**。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`wick-vol-crosscorr-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_range_vol_crosscorr_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_rvc_seal_run.log`
