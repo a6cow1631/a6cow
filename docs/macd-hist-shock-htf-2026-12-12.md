@@ -1,26 +1,24 @@
 ﻿# macd-hist-shock-htf — Track2 Q2Y
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2y-macd-hist-shock-htf-a730`（stack on Q2X／#496）  
+整理時間：2026-12-12 02:43（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2y-macd-hist-shock-htf-a730`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-## 上游
+## Tip 修補
+Wave／seal／role：`MACD_SHOCK` → `MACD_HIST_SHOCK`。
 
-- #494 ChaikinVol：**0／24 EXHAUSTED**
-- #495 HistVol：**0／24 EXHAUSTED**
-- #496 RSI：**PRESCREEN_FAIL 0／6**
-- Parkinson：**SKIP ≅ QRSRC**（確認）
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **1／6** → 升满 24 |
+| 過閘 | **2／24** |
+| 狀態 | `THICK_EDGE_MACDHTF_PASS_BELOW_0P61` |
+| 最佳代理 | ≈0.0553%/日（XAUUSD H4 MacdBoth；准入但 ≪0.61） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制
+過閘線：
+- XAUUSD-MACDHTF-H4-MacdFail
+- XAUUSD-MACDHTF-H4-MacdBoth
 
-- `fast=look//2`；`slow=look`；`sig=look//3`；`hist=(EMA_f−EMA_s)−EMA(macd,sig)`
-- demean → MacdFail／Clear／Both
-- close-only ≠ RSI；≠ HL／log-range；≠ HistVol；≠ Chaikin；≠ TSI；≠ BAR_PATTERN；≠ MEANREV_STAT
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`ppo-hist-shock-htf`。
+下一非同構：`ppo-hist-shock-htf`。
