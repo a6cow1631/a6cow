@@ -222,18 +222,33 @@ def _b4_orthogonal_hooks(
     }
 
 
-def _b5_enable_latch(cfg: DryRunWireConfig) -> Dict[str, Any]:
-    if cfg.enable or cfg.allow_send:
-        raise ValueError("B5 refuses enable/allow_send=true")
-    return {
+def _b5_enable_latch(
+    cfg: DryRunWireConfig,
+    *,
+    applied: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    from a6port.braintick_b5_enable_latch import refuse_enable_request
+
+    refuse_enable_request(
+        enable=cfg.enable, allow_send=cfg.allow_send, order_send=False
+    )
+    out: Dict[str, Any] = {
         "step": WireStep.B5_ENABLE_LATCH.value,
         "ok": True,
         "ENABLE": False,
         "AllowSend": False,
         "order_send": False,
         "latched_by_tick": True,
-        "note": "ENABLE never opened by BrainTick wire",
+        "live_trading_opened": False,
+        "note": "B5 hard latch; ENABLE never opened by BrainTick wire",
     }
+    if applied is not None:
+        out["applied"] = True
+        out["unlock_attempt_rejected"] = applied.get("unlock_attempt_rejected", False)
+        out["rejected_fields"] = applied.get("rejected_fields") or []
+        out["reason"] = applied.get("reason")
+        out["parent_signed"] = applied.get("parent_signed", False)
+    return out
 
 
 def run_dryrun_wire(
@@ -257,6 +272,7 @@ def run_dryrun_wire(
         apply_b3_gate,
     )
     from a6port.braintick_b4_orthogonal_hooks import apply_b4_hooks
+    from a6port.braintick_b5_enable_latch import apply_b5_latch
 
     if hooks is not None and any(h.day_rate_touched for h in hooks):
         raise RuntimeError("B4 hooks must not touch day-rate")
@@ -264,7 +280,6 @@ def run_dryrun_wire(
     b1 = _b1_bind_feed(feed)
     snap = feed.snapshot()
     b2 = _b2_mqh_mirror(cfg, equity=snap["equity"])
-    b5 = _b5_enable_latch(cfg)
 
     tick = build_brain_tick(
         snap["equity"],
@@ -307,6 +322,9 @@ def run_dryrun_wire(
         "b4_surv_event": (b4_res.survivability or {}).get("event"),
         "b4_hhso_mode": (b4_res.hhso or {}).get("mode"),
     }
+    b5_res = apply_b5_latch(tick_d)
+    tick_d = b5_res.tick or tick_d
+    b5 = _b5_enable_latch(cfg, applied=b5_res.to_dict())
 
     if not b2["ok"]:
         status = "BRAINTICK_DRYRUN_WIRE_MQH_MISSING"
