@@ -1,25 +1,26 @@
-# roll-cov-proxy-shock-htf — Track2 Q2CA（非指標・Roll lag-1 報酬共變）
+# roll-cov-proxy-shock-htf — Track2 Q2CA
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2ca-roll-cov-proxy-shock-htf-a730`（stack on Q2BZ／#662）  
+整理時間：2026-12-12 04:55（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2ca-roll-cov-proxy-shock-htf-a730` · PR #664  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #662 VPT：ZERO_FAMILY_EXHAUSTED 0／24
 
-- #660 ABR：**ZERO_FAMILY_EXHAUSTED 0／24**
-- #662 VPT：**ZERO_FAMILY_EXHAUSTED 0／24**（近≈0.0191%/d 唔入；claimable flat）
-- **禁**：outside／inside／NR7／WR7（BAR_PATTERN_PAUSE）
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **1／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_RCVHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.0156%/日（唔准入；`XAGUSD-RCVHTF-H4-RcvBoth`） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制
+## 結論
+預篩命中後全族耗盡 0／24；唔假槓桿；唔放寬閘。  
+下一最短非指標：`corwin-schultz-proxy-shock-htf`。
 
-- `dp=close[t]−close[t−1]`；`g1=Cov(dp, dp_lag)` over `COV_WIN=12`
-- `rcv_bar=max(−g1, 0)`；`rcv=mean(rcv_bar, look)`；demean → RcvFail／Clear／Both
-- ≠ roll-effective-spread climax／fade；≠ ESP／RSP／BAB；≠ VPT；≠ FTX；≠ ABR；≠ Kyle；≠ Amihud；≠ VDE；≠ SFL；≠ MPD；≠ OFI；≠ TAI；≠ IPP；≠ MKO；≠ ASP；≠ QIB；≠ BKP／MSK；≠ MQD；≠ BNP；≠ OVD；≠ WKI；≠ REP；≠ BAR_PATTERN；≠ MEANREV_STAT；≠ SESSION_RANGE；≠ quote-slope-htf；≠ RACB；≠ cross-breadth；≠ HistVol；≠ ATR-pct；≠ catalog；≠ HCW
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`corwin-schultz-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_roll_cov_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_rcv_seal_run.log`
