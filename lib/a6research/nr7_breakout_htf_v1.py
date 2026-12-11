@@ -91,11 +91,12 @@ TARGET_DAILY_200X = 0.007033
 W33_DAILY = 0.000846
 # After cross-dispersion / cross-corr / cross-vol / cross-beta / risk-on-off / xasset-basis / CALENDAR_OPEN_LIQ_PAUSE / SMT PASS_BELOW / lead-lag / … exhausted + pauses + PASS_BELOW.
 # Next shortest non-paused / non-exhausted if this also fails / below:
-NEXT_FAMILY = "bos-structure-break-htf"
-NEXT_FAMILY_IF_PASS_BELOW = "bos-structure-break-htf"
+NEXT_FAMILY = "pullback-continuation-htf"
+NEXT_FAMILY_IF_PASS_BELOW = "pullback-continuation-htf"
 CALENDAR_PAUSED = True
 SESSION_RANGE_PAUSED = True
 BAR_PATTERN_PAUSED = True
+BAR_PATTERN_SKIP = True  # hard-ban inside/NR7/outside/WR7/engulfing/pinbar
 MEANREV_STAT_PAUSED = True
 MEANREV_STAT_BOUNDARY_LEAVE = True  # leave spectral/RLE/ordinal/fisher layer entirely
 SPECTRAL_RLE_ORDINAL_SKIP = True  # #463/#467/#468 boundary SKIP
