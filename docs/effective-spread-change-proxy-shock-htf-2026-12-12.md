@@ -1,12 +1,26 @@
-# effective-spread-change-proxy-shock-htf (Q2DQ)
+# effective-spread-change-proxy-shock-htf — Track2 Q2DQ
 
-Track-2 non-indicator tip: change in contemporaneous effective spread.
+整理時間：2026-12-12 06:47（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2dq-effective-spread-change-proxy-shock-htf-a730` · PR #817  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- `mid=(H+L)/2`; `es=2·|close−mid|/mid`; `E=mean(Δes, WIN=24)`
-- Modes: `EscFail` / `EscClear` / `EscBoth`
-- ≠ ESP #620 level; ≠ ETK #691 Holden effective-tick; ≠ Roll/CSP/RCV; ≠ LSC
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream seal: #813 LSC PRESCREEN_FAIL 0/6 (`ad38f947`)
-- Next: `quote-revision-asymmetry-proxy-shock-htf`
+## 上游
+- #813 LSC：PRESCREEN_FAIL 0／6
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **0／6** → 唔升满 24 |
+| 過閘 | **0／6**（declared 24） |
+| 狀態 | `THICK_EDGE_ESCHTF_PRESCREEN_FAIL` |
+| 近失代理 | 無正代理 |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+EURUSD+XAUUSD H1 預篩 0／6（n_is≥50 ∧ e_is>0）；唔開滿 24；≠ESP-level ≠ETK/#691 ≠Roll/CSP；唔假槓桿；唔放寬閘。  
+下一：`quote-revision-asymmetry-proxy-shock-htf`。
+
+## Evidence
+`research/evidence/thick_edge_effective_spread_change_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_esc_seal_run.log`
