@@ -2,7 +2,8 @@
 
 整理時間：2026-12-11 13:30（香港時間 UTC+8）  
 性質：**紙倉／本金幾何重校**（≠ 日賺已成、≠ ENABLE、≠ 放寬閘、≠ CTC 假跑）  
-**ENABLE=false**；禁假槓桿；期望≠保證；CTC 維持 `BLOCKED_SELF_HOSTED`（PR#336）。
+**ENABLE=false**；禁假槓桿；期望≠保證；CTC 維持 `BLOCKED_SELF_HOSTED`（PR#336）。  
+PR：https://github.com/a6cow1631/a6cow/pull/337（stacked on #336）· branch `cursor/equity-risk-scale-ptisrc-recalib-37fa`
 
 ---
 
