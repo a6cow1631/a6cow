@@ -1,0 +1,47 @@
+{
+  "family": "span-low-coherence-htf",
+  "status": "THICK_EDGE_SLCHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-SLCHTF-H1-SlcFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_span_low_coherence_htf_2026_12_12\\lines\\EURUSD-SLCHTF-H1-SlcFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SLCHTF-H1-SlcClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_span_low_coherence_htf_2026_12_12\\lines\\EURUSD-SLCHTF-H1-SlcClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-SLCHTF-H1-SlcBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_span_low_coherence_htf_2026_12_12\\lines\\EURUSD-SLCHTF-H1-SlcBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SLCHTF-H1-SlcFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_span_low_coherence_htf_2026_12_12\\lines\\XAUUSD-SLCHTF-H1-SlcFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SLCHTF-H1-SlcClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_span_low_coherence_htf_2026_12_12\\lines\\XAUUSD-SLCHTF-H1-SlcClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-SLCHTF-H1-SlcBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_span_low_coherence_htf_2026_12_12\\lines\\XAUUSD-SLCHTF-H1-SlcBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_span_low_coherence_htf_2026_12_12\\thick_edge_span_low_coherence_htf_summary.json",
+  "scope_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_span_low_coherence_htf_2026_12_12\\thick_edge_span_low_coherence_htf_scope.json"
+}
