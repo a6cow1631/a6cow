@@ -1,13 +1,27 @@
-# quote-oc-path-entropy-proxy-shock-htf (Q2EU)
+# quote-oc-path-entropy-proxy-shock-htf — Track2 Q2EU
 
-Track-2 non-indicator tip: Shannon entropy of 5 open→close path bins.
+整理時間：2026-12-12 07:44（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2eu-quote-oc-path-entropy-proxy-shock-htf-a730` · PR #902  
+Tip SHA：`2e66feed`  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- Joint open/close terciles in range: rise-through / fall-through / hold-mid / stay-low / other
-- `H=−Σ p_b log(p_b) / log(5)` over WIN=24
-- Modes: `QocpFail` / `QocpClear` / `QocpBoth`
-- ≠ QHLSE #899 Δhigh/Δlow sequence H; ≠ QCOE #896 signed close−open/range H; ≠ QME #879 U/D/W/N H
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream tip: #899 QHLSE (sealed PASS_BELOW 1/24, ~0.0149%/d not admitted)
-- Next: `quote-range-touch-entropy-proxy-shock-htf`
+## 上游
+- #899 QHLSE：PASS_BELOW_0P61 1／24（proxy ~0.0149%/d 未准入）
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **1／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_QOCPHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈**0.0198%/日**（XAGUSD H4 QocpClear，n_is=25 未過閘）≪0.61% |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+族耗盡 ZERO；≠QHLSE/#899 ≠QCOE/#896 ≠QME/#879；唔假槓桿；唔放寬閘。  
+下一：`quote-range-touch-entropy-proxy-shock-htf`。
+
+## Evidence
+`research/evidence/thick_edge_quote_oc_path_entropy_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_qocp_seal_run.log`
