@@ -6,7 +6,7 @@ Mechanism: H=−Σp log p / log(5), WIN=24; demean → QrteFail/Clear/Both.
 != #902 QOCP; != #899 QHLSE; != #879 QME.
 ENABLE=false; claimable holds ~0.2782%/day.
 Next: quote-close-touch-entropy-proxy-shock-htf
-Upstream #902 QOCP (sealing).
+Upstream #902 QOCP (sealed ZERO 0/24).
 """
 from __future__ import annotations
 

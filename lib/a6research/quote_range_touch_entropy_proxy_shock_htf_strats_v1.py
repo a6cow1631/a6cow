@@ -2,7 +2,7 @@
 RESEARCH_ONLY — Thick-edge candidate: quote-range-touch-entropy-proxy-shock HTF.
 
 Post-catalog NON-INDICATOR tip (5-bin prior-range retouch Shannon entropy).
-Pre-staged while #902 QOCP seals. Banned: ≠ QOCP; ≠ QHLSE; ≠ QME.
+Opened after #902 QOCP ZERO. Banned: ≠ QOCP; ≠ QHLSE; ≠ QME.
 
 Distinct:
   - != QOCP #902 5-bin open→close path Shannon H
