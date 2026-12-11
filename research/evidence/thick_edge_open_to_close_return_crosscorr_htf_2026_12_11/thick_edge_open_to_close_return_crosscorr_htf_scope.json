@@ -1,0 +1,26 @@
+{
+  "family": "open-to-close-return-crosscorr-htf",
+  "alias": "OTCRC",
+  "status": "BLOCKED_SELF_HOSTED",
+  "ENABLE": false,
+  "oil_mass": 0.0,
+  "cost_stress_mult": 1.5,
+  "n_declared_cells": 24,
+  "n_scanned": 0,
+  "screen_ran": false,
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "geom_sha256": "8c7b884b8358ca360c4b46f51c169f5f828420693ad9a7c838640617f6305dec",
+  "blocker": {
+    "code": "BLOCKED_SELF_HOSTED",
+    "run_when_ready": "python lib/a6research/scripts/run_open_to_close_return_crosscorr_htf_v1.py",
+    "forbidden": [
+      "cloud_fake_run",
+      "gate_relax",
+      "claim_0_of_24_without_screen"
+    ]
+  },
+  "claimable_holds": 0.002782,
+  "gap_x": 2.2,
+  "next_after_screen": "open-to-close-abs-return-crosscorr-htf",
+  "ts_hk": "2026-12-11 13:56:46"
+}

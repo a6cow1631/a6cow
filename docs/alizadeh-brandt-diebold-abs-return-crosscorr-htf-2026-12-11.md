@@ -15,3 +15,5 @@ Tracker：父 **AC-131**（上游 Parkinson-abs SKIP PR#341；QRSARC PR#340）
 SKIP：`ALIZADEH_BRANDT_DIEBOLD_ABS_RETURN_CROSSCORR_SKIP`  
 Evidence：`research/evidence/thick_edge_alizadeh_brandt_diebold_abs_return_crosscorr_htf_2026_12_11/`  
 geom sha256：`8a87ccd46efd5e36f90f5416b19c74dff94e6fe1f99a2a3958e5783d999a2314`
+
+PR：https://github.com/a6cow1631/a6cow/pull/342（stack on #341 Parkinson-abs）

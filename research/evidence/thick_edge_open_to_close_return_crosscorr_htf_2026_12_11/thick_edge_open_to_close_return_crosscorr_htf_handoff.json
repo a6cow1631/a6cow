@@ -1,0 +1,12 @@
+{
+  "family": "open-to-close-return-crosscorr-htf",
+  "status": "BLOCKED_SELF_HOSTED",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "screen_ran": false,
+  "claimable": 0.2782,
+  "gap_x": 2.2,
+  "next": "open-to-close-abs-return-crosscorr-htf",
+  "run_cmd": "python lib/a6research/scripts/run_open_to_close_return_crosscorr_htf_v1.py",
+  "ts_hk": "2026-12-11 13:56:46",
+  "worker": "bc-10cf9b02-943f-52b6-8c18-0f8925e5bd3c"
+}
