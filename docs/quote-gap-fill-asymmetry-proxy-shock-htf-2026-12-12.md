@@ -1,15 +1,26 @@
-# quote-gap-fill-asymmetry-proxy-shock-htf (Q2EL)
+# quote-gap-fill-asymmetry-proxy-shock-htf — Track2 Q2EL
 
-Track-2 non-indicator tip: up vs down **bar** open-gap fill asymmetry.
+整理時間：2026-12-12 07:30（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2el-quote-gap-fill-asymmetry-proxy-shock-htf-a730` · PR #876  
+Tip SHA：`794cc580`  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- `g=open[i]−close[i−1]` (every bar; **≠ session OPENING_GAP**)
-- up: `fu=max(0,open−close)/g`; down: `fd=max(0,close−open)/(−g)`
-- `A=log((mean fu)/(mean fd), WIN=24)`
-- Modes: `QgfaFail` / `QgfaClear` / `QgfaBoth`
-- ≠ QSS #873 age staleness skew; ≠ QAD #870 std(age); ≠ QRI #868 refresh rate
-- ≠ OPENING_GAP session/calendar open
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream tip: #873 QSS (sealed PRESCREEN_FAIL)
-- Next: `quote-microstructure-entropy-proxy-shock-htf`
+## 上游
+- #873 QSS：PRESCREEN_FAIL 0／6
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **0／6** → 唔升满 24 |
+| 過閘 | **0／6**（已掃） |
+| 狀態 | `THICK_EDGE_QGFAHTF_PRQGFAREEN_FAIL` |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+小樣預篩 FAIL；≠QSS/#873 ≠QAD/#870 ≠QRI/#868 ≠OPENING_GAP；唔假槓桿；唔放寬閘。  
+下一：`quote-microstructure-entropy-proxy-shock-htf`。
+
+## Evidence
+`research/evidence/thick_edge_quote_gap_fill_asymmetry_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_qgfa_seal_run.log`
