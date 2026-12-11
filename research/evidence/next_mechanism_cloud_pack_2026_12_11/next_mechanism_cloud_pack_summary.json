@@ -1,0 +1,124 @@
+{
+  "kind": "next_mechanism_cloud_pack",
+  "status": "NEXT_MECHANISM_CLOUD_PUSH_COMPLETE",
+  "tracker": "AC-440",
+  "parent": "AC-131",
+  "ENABLE": false,
+  "AllowSend": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "day_rates_summed": false,
+  "claimable_holds_ptisrc": 0.002782,
+  "target_0p61": 0.00611,
+  "gap_x": 2.2,
+  "can_hub_alone_reach_0p61": false,
+  "ohlc_return_crosscorr_queue": "BLOCKED_SELF_HOSTED (CTCRC→…→HHSO bars)",
+  "layer_after_ohlc_queue_L1": {
+    "multi-lag-ptis-return-crosscorr-htf": {
+      "code": "MLPTIS",
+      "status": "THICK_EDGE_MLPTIS_BLOCKED_SELF_HOSTED",
+      "blocker": "BLOCKED_SELF_HOSTED",
+      "screen_ran": false,
+      "geom": "NOT_ISOMORPHIC"
+    },
+    "pass-below-sleeve-reweight-survivability-htf": {
+      "code": "SURV",
+      "status": "TRADES_REPLAY_SMOKE_OK",
+      "screen_ran": false,
+      "note": "trades-only smoke; ≠ 24-cell",
+      "smoke_sha256": "24fafdd8a23a936b4e8a3c5420c1598ef0db1522f762ac42f2e26a65d4260ea9"
+    },
+    "feature-interaction-ptis-x-ctc-htf": {
+      "code": "PXC",
+      "status": "FROZEN_AWAIT_CTCRC",
+      "blocker": "FROZEN_AWAIT_CTCRC",
+      "screen_ran": false
+    },
+    "holding-horizon-cost-wall-stack-opt": {
+      "code": "HHSO",
+      "status": "THICK_EDGE_HHSO_BLOCKED_SELF_HOSTED",
+      "blocker": "BLOCKED_SELF_HOSTED",
+      "screen_ran": false,
+      "geom": "NOT_ISOMORPHIC"
+    }
+  },
+  "layer_L2_post_L1": {
+    "orthogonal-sleeve-stack-optimizer-htf": {
+      "code": "OSSO",
+      "status": "OSSO_SCAFFOLD_CLOUD",
+      "geom": "NOT_ISOMORPHIC",
+      "sha256": "5b52a0392270b2739d15da56c589169dc961c48ec48dfba20e79c282f97a64e3",
+      "screen_ran": false
+    },
+    "drawdown-path-survivability-htf": {
+      "code": "DPS",
+      "status": "DPS_TRADES_SMOKE_OK",
+      "sha256": "1e93a50bcf5700cd3750214311b32e55fcafd0c86617b11a97d23a8b939ddd22",
+      "screen_ran": false,
+      "blocker_24": "BLOCKED_SELF_HOSTED"
+    },
+    "edge-half-life-monitor-htf": {
+      "code": "EHL",
+      "status": "DESIGN_LOCKED_NAME_ONLY",
+      "note": "diagnostic monitor; no day-rate mint; implement after multi-passer",
+      "screen_ran": false
+    }
+  },
+  "isomorphic_skips": {
+    "status": "FAMILY_SKIPPED_ISOMORPHIC",
+    "n_skips": 2,
+    "skips": [
+      {
+        "family": "ptis-lag1-signed-return-crosscorr-rename-htf",
+        "code": "PTISRC_RENAME",
+        "skip_key": "PTIS_LAG1_SIGNED_RETURN_CROSSCORR_RENAME_SKIP",
+        "cong": "PTISRC",
+        "reason": "lag=1 contemporaneous PTIS×r (or positive affine) ≡ PTISRC"
+      },
+      {
+        "family": "ptis-lag1-abs-return-crosscorr-rename-htf",
+        "code": "PTISARC_RENAME",
+        "skip_key": "PTIS_LAG1_ABS_RETURN_CROSSCORR_RENAME_SKIP",
+        "cong": "PTISARC",
+        "reason": "lag=1 contemporaneous PTIS×|r| (or positive affine) ≡ PTISARC"
+      }
+    ],
+    "mlptis_kept_open": {
+      "family": "multi-lag-ptis-return-crosscorr-htf",
+      "code": "MLPTIS",
+      "geom": "NOT_ISOMORPHIC",
+      "blocker": "BLOCKED_SELF_HOSTED",
+      "note": "forward lag≥2 remains distinct; do not SKIP"
+    }
+  },
+  "lfs_readiness": {
+    "status": "GAPS_REMAIN",
+    "ready_for_ctcrc_local": false,
+    "gaps": [
+      "sealed_m5_npz_missing_or_sha_mismatch",
+      "wave_load_order_modules_missing",
+      "git_lfs_track_not_configured_in_tree"
+    ],
+    "missing_modules_count": 27
+  },
+  "why_not_reopen_pause": "PAUSE lattices exhausted 0/24 or PASS_BELOW≪0.61; isomorphic cousins SKIP without screen; next edge is non-iso mechanism / portfolio path.",
+  "still_waiting_local": [
+    "sealed Exness M5 100k npz + wave LOAD_ORDER",
+    "CTCRC→CTCARC→QRSARC→OTC/CTO 24-cell",
+    "MLPTIS / HHSO / PXC sealed screens",
+    "DPS 24-scenario book",
+    "agent worker start (self-hosted)"
+  ],
+  "docs": [
+    "docs/next-mechanism-cloud-push-2026-12-11.md",
+    "docs/orthogonal-sleeve-stack-optimizer-htf-2026-12-11.md",
+    "docs/drawdown-path-survivability-htf-2026-12-11.md",
+    "docs/local-return-to-run-autostart-2026-12-11.md",
+    "docs/PTIS_LAG1_SIGNED_RETURN_CROSSCORR_RENAME_SKIP",
+    "docs/PTIS_LAG1_ABS_RETURN_CROSSCORR_RENAME_SKIP"
+  ],
+  "ts_hk": "2026-12-11 16:44:47",
+  "worker": "bc-b05c21d0-904c-5996-a9fc-0e153b3d39c6"
+}

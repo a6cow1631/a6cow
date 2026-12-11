@@ -1,23 +1,50 @@
 {
   "kind": "feature_interaction_ptis_x_ctc_contract",
   "family": "feature-interaction-ptis-x-ctc-htf",
+  "code": "PXC",
   "status": "FROZEN_AWAIT_CTCRC",
   "ENABLE": false,
   "AllowSend": false,
   "gate_relaxed": false,
   "screen_ran": false,
+  "fake_24_cell": false,
   "n_declared_reserved": 24,
-  "hard_prerequisite": "CTCRC screen_ran=true (PR#336)",
   "modes": [
     "PxcAgreeFade",
     "PxcAgreeWith",
     "PxcConflictFade"
   ],
+  "hard_prerequisite": "CTCRC screen_ran=true (PR#336)",
+  "ctcrc_screen_ready": false,
+  "day_rates_sum_forbidden": true,
   "claimable_holds_ptisrc": 0.002782,
+  "target_0p61": 0.00611,
+  "gap_x": 2.2,
   "forbid": [
     "sum_day_rates_as_stack",
     "open_before_ctc_screen",
-    "fake_24_cell"
+    "fake_24_cell",
+    "relax_gates"
   ],
-  "ts_hk": "2026-12-11 15:11:00"
+  "books_head": [
+    {
+      "cell_id": "EURUSD-H1-PxcAgreeFade",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode": "PxcAgreeFade"
+    },
+    {
+      "cell_id": "EURUSD-H1-PxcAgreeWith",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode": "PxcAgreeWith"
+    },
+    {
+      "cell_id": "EURUSD-H1-PxcConflictFade",
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "mode": "PxcConflictFade"
+    }
+  ],
+  "ts_hk": "2026-12-11 16:44:47"
 }

@@ -1,0 +1,43 @@
+{
+  "ENABLE": false,
+  "claimable_holds_ptisrc": 0.002782,
+  "cost_stress_mult": 1.5,
+  "decision": "SKIP_ISOMORPHIC_BATCH",
+  "fake_24_cell": false,
+  "keep_open": {
+    "blocker": "BLOCKED_SELF_HOSTED",
+    "code": "MLPTIS",
+    "family": "multi-lag-ptis-return-crosscorr-htf",
+    "geom": "NOT_ISOMORPHIC",
+    "note": "forward lag\u22652 remains distinct; do not SKIP"
+  },
+  "kind": "mlptis_isomorphic_cousins_skip_probe",
+  "oil_mass": 0.0,
+  "reason": "Positive affine / rename of lag-1 PTIS\u00d7{r,|r|} is PTISRC/PTISARC; do not reopen PAUSE lattice. MLPTIS lag\u22652 stays open but blocked on bars.",
+  "results": {
+    "corr_rho_lag1_vs_lag2": 0.32661874563778354,
+    "lag1_abs_iso_ptisarc": true,
+    "lag1_signed_iso_ptisrc": true,
+    "max_abs_err_affine_lag1_abs": 8.326672684688674e-16,
+    "max_abs_err_affine_lag1_signed": 6.106226635438361e-16,
+    "mlptis_lag2_not_isomorphic": true
+  },
+  "skip_screen": true,
+  "skips": [
+    {
+      "code": "PTISRC_RENAME",
+      "cong": "PTISRC",
+      "family": "ptis-lag1-signed-return-crosscorr-rename-htf",
+      "reason": "lag=1 contemporaneous PTIS\u00d7r (or positive affine) \u2261 PTISRC",
+      "skip_key": "PTIS_LAG1_SIGNED_RETURN_CROSSCORR_RENAME_SKIP"
+    },
+    {
+      "code": "PTISARC_RENAME",
+      "cong": "PTISARC",
+      "family": "ptis-lag1-abs-return-crosscorr-rename-htf",
+      "reason": "lag=1 contemporaneous PTIS\u00d7|r| (or positive affine) \u2261 PTISARC",
+      "skip_key": "PTIS_LAG1_ABS_RETURN_CROSSCORR_RENAME_SKIP"
+    }
+  ],
+  "status": "FAMILY_SKIPPED_ISOMORPHIC"
+}
