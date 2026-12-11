@@ -1,13 +1,27 @@
-# quote-range-touch-entropy-proxy-shock-htf (Q2EV)
+# quote-range-touch-entropy-proxy-shock-htf — Track2 Q2EV
 
-Track-2 non-indicator tip: Shannon entropy of 5 prior-range retouch bins.
+整理時間：2026-12-12 07:46（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2ev-quote-range-touch-entropy-proxy-shock-htf-a730` · PR #906  
+Tip SHA：`6afe9ed1`  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- Near if `|extreme[i]−extreme[i−1]| ≤ 0.15·prior_range`; high-only / low-only / both / neither / exact-graze
-- `H=−Σ p_b log(p_b) / log(5)` over WIN=24
-- Modes: `QrteFail` / `QrteClear` / `QrteBoth`
-- ≠ QOCP #902 open→close path H; ≠ QHLSE #899 Δhigh/Δlow sign-sequence H; ≠ QME #879 U/D/W/N H
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream tip: #902 QOCP (sealed ZERO 0/24, best proxy ~0.0198%/d not admitted)
-- Next: `quote-close-touch-entropy-proxy-shock-htf`
+## 上游
+- #902 QOCP：ZERO_FAMILY_EXHAUSTED 0／24（best proxy ~0.0198%/d 未准入）
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 過閘 | **1／24** |
+| 狀態 | `THICK_EDGE_QRTEHTF_PASS_BELOW_0P61` |
+| 最佳代理 | ≈**0.0441%/日**（XAUUSD H4 QrteFail）≪0.61% |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+有過閘但日率遠低於 0.61%；≠QOCP/#902 ≠QHLSE/#899 ≠QME/#879；唔假槓桿；唔放寬閘。  
+下一：`quote-close-touch-entropy-proxy-shock-htf`。
+
+## Evidence
+`research/evidence/thick_edge_quote_range_touch_entropy_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_qrte_seal_run.log`
