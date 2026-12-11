@@ -1,0 +1,155 @@
+{
+  "family": "low-open-thrust-htf",
+  "status": "THICK_EDGE_LOTHTF_PASS_BELOW_0P61",
+  "n_pass": 2,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-LOTHTF-H1-LotFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\EURUSD-LOTHTF-H1-LotFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-LOTHTF-H1-LotClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\EURUSD-LOTHTF-H1-LotClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-LOTHTF-H1-LotBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\EURUSD-LOTHTF-H1-LotBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LOTHTF-H1-LotFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\XAUUSD-LOTHTF-H1-LotFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LOTHTF-H1-LotClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\XAUUSD-LOTHTF-H1-LotClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LOTHTF-H1-LotBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\XAUUSD-LOTHTF-H1-LotBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-LOTHTF-H4-LotFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\EURUSD-LOTHTF-H4-LotFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-LOTHTF-H4-LotClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\EURUSD-LOTHTF-H4-LotClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-LOTHTF-H4-LotBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\EURUSD-LOTHTF-H4-LotBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-LOTHTF-H1-LotFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\GBPUSD-LOTHTF-H1-LotFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-LOTHTF-H1-LotClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\GBPUSD-LOTHTF-H1-LotClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-LOTHTF-H1-LotBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\GBPUSD-LOTHTF-H1-LotBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-LOTHTF-H4-LotFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\GBPUSD-LOTHTF-H4-LotFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-LOTHTF-H4-LotClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\GBPUSD-LOTHTF-H4-LotClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-LOTHTF-H4-LotBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\GBPUSD-LOTHTF-H4-LotBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LOTHTF-H4-LotFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\XAUUSD-LOTHTF-H4-LotFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LOTHTF-H4-LotClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\XAUUSD-LOTHTF-H4-LotClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-LOTHTF-H4-LotBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\XAUUSD-LOTHTF-H4-LotBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-LOTHTF-H1-LotFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\XAGUSD-LOTHTF-H1-LotFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-LOTHTF-H1-LotClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\XAGUSD-LOTHTF-H1-LotClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-LOTHTF-H1-LotBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\XAGUSD-LOTHTF-H1-LotBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-LOTHTF-H4-LotFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\XAGUSD-LOTHTF-H4-LotFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-LOTHTF-H4-LotClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\XAGUSD-LOTHTF-H4-LotClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-LOTHTF-H4-LotBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\lines\\XAGUSD-LOTHTF-H4-LotBoth-L12-M1-R18-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\thick_edge_low_open_thrust_htf_summary.json",
+  "scope_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_low_open_thrust_htf_2026_12_12\\thick_edge_low_open_thrust_htf_scope.json"
+}
