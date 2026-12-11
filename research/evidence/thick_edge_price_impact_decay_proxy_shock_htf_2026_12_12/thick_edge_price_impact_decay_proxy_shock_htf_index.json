@@ -1,0 +1,47 @@
+{
+  "family": "price-impact-decay-proxy-shock-htf",
+  "status": "THICK_EDGE_PIDHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_decpided": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-PIDHTF-H1-PidFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_price_impact_decay_proxy_shock_htf_2026_12_12\\lines\\EURUSD-PIDHTF-H1-PidFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-PIDHTF-H1-PidClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_price_impact_decay_proxy_shock_htf_2026_12_12\\lines\\EURUSD-PIDHTF-H1-PidClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-PIDHTF-H1-PidBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_price_impact_decay_proxy_shock_htf_2026_12_12\\lines\\EURUSD-PIDHTF-H1-PidBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-PIDHTF-H1-PidFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_price_impact_decay_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-PIDHTF-H1-PidFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-PIDHTF-H1-PidClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_price_impact_decay_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-PIDHTF-H1-PidClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-PIDHTF-H1-PidBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_price_impact_decay_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-PIDHTF-H1-PidBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_price_impact_decay_proxy_shock_htf_2026_12_12\\thick_edge_price_impact_decay_proxy_shock_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_price_impact_decay_proxy_shock_htf_2026_12_12\\thick_edge_price_impact_decay_proxy_shock_htf_scope.json"
+}
