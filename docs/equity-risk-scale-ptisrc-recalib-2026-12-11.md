@@ -74,13 +74,13 @@ EquityRiskScale 只放大 `risk_fraction` 預算（seed=$10k；步進＋25% 權�
 
 ---
 
-## 5）本機一上線：下一最短未暫停非同構層隊列
+## 5）本機下一層隊列（2026-12-11 23:22 HKT 更新）
 
-1. **`close-to-close-return-crosscorr-htf`（CTC σ×r）** — `BLOCKED_SELF_HOSTED`；PR#336 scaffold；geom NOT_ISOMORPHIC；要密封 Exness M5  
-2. **`close-to-close-abs-return-crosscorr-htf`（ctc × |r|）** — CTC 屏後  
-3. **CTC 格完後** — 第一性原理揀下一最短未暫停非同構層（古典 OHLC-vol×r 格大致完；HL／Parkinson／ABD 已 SKIP）；禁重開暫停族；禁假槓桿  
+1. **`close-to-close-return-crosscorr-htf`（CTC σ×r）** — **本機密封真屏完成**：FAIL **0／22**（宣告 24；runtime skip 2）；ortho base≈0.2565%/日；lift=0；**唔抬邊**；證／成績見 [PR #366](https://github.com/a6cow1631/a6cow/pull/366) · `docs/local-return-ctcrc-queue-sealed-results-2026-12-11.md`；scaffold 仍 #336  
+2. **下一：`close-to-close-abs-return-crosscorr-htf`（ctc × |r|）** — CTC 屏後本機最短未暫停非同構  
+3. **其後** — 第一性原理揀下一最短未暫停非同構層（古典 OHLC-vol×r 格大致完；HL／Parkinson／ABD 已 SKIP）；禁重開暫停族；禁假槓桿  
 
-本機指令（CTC）：`python lib/a6research/scripts/run_close_to_close_return_crosscorr_htf_v1.py` @ `C:\workspace\a6cow`
+可宣稱仍 **PTISRC ≈0.2782%/日**（本紙倉重校不變）。ENABLE=false。
 
 ---
 
