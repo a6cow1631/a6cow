@@ -1,19 +1,22 @@
-# true-strength-index-shock-htf — Track2 Q2Q
+﻿# true-strength-index-shock-htf — Track2 Q2Q
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2q-tsi-shock-htf-a730`（stack on Q2P／#488）  
-**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
+整理時間：2026-12-12 02:32（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2q-tsi-shock-htf-a730` · PR #489  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**（唔升級）。
 
-## 機制
+## 上游
+- Q2P Chop #488：ZERO_FAMILY_EXHAUSTED 0／24
 
-- `r = close−close_prev`；`TSI = 100 · EMA(EMA(r)) / EMA(EMA(|r|))`
-- demean；`tsi_z`／`tsi_level` → TsiFail／Clear／Both
-- ≠ CHOP；≠ Mass；≠ Ulcer；≠ BAR_PATTERN；≠ MEANREV_STAT
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **1／6** → 升满 24 |
+| 過閘 | **1／24** |
+| 狀態 | `THICK_EDGE_TSIHTF_PASS_BELOW_0P61` |
+| 過閘 cell | `XAUUSD-TSIHTF-H4-TsiFail-L12-M1-R18-TS18` |
+| 日率代理 | ≈0.0808%/日 ≪ 0.6110%/日（唔近 0.61；唔升級 claimable） |
+| claimable | **≈0.2782%/日** |
 
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`keltner-width-shock-htf`。
+Evidence：`research/evidence/thick_edge_true_strength_index_shock_htf_2026_12_12/`  
+下一非同構：`keltner-width-shock-htf`。
