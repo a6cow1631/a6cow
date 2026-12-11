@@ -1,0 +1,288 @@
+{
+  "kind": "cloud_nonbar_map_pack",
+  "tracker_hint": "AC-427-followon",
+  "status": "CLOUD_NONBAR_PACK_COMPLETE",
+  "ENABLE": false,
+  "AllowSend": false,
+  "gate_relaxed": false,
+  "fake_24_cell": false,
+  "claimable_holds_ptisrc": 0.002782,
+  "target_0p61": 0.00611,
+  "gap_x": 2.2,
+  "classical_hl_logrange_lattice": "CLOSED_SKIP",
+  "skip_batch_n": 6,
+  "skip_batch": [
+    {
+      "family": "hl-range-return-crosscorr-htf",
+      "code": "HLRC",
+      "verdict": "FAMILY_SKIPPED_ISOMORPHIC",
+      "cong": "QRSRC",
+      "sigma": "(H−L)/M × signed r",
+      "reason": "Identical to quoted-relative-spread×r feature up to naming; lattice closed."
+    },
+    {
+      "family": "hl-range-abs-return-crosscorr-htf",
+      "code": "HLARC",
+      "verdict": "FAMILY_SKIPPED_ISOMORPHIC",
+      "cong": "QRSARC",
+      "sigma": "(H−L)/M × |r|",
+      "reason": "Identical to QRSARC; Parkinson-abs／ABD-abs already SKIP≅QRSARC."
+    },
+    {
+      "family": "log-hl-range-return-crosscorr-htf",
+      "code": "LHLRC",
+      "verdict": "FAMILY_SKIPPED_ISOMORPHIC",
+      "cong": "Parkinson≅ABD≅QRSRC",
+      "sigma": "ln(H/L) × signed r (any positive scale)",
+      "reason": "Positive scale of Parkinson／ABD; already SKIP vs QRSRC lattice."
+    },
+    {
+      "family": "log-hl-range-abs-return-crosscorr-htf",
+      "code": "LHLARC",
+      "verdict": "FAMILY_SKIPPED_ISOMORPHIC",
+      "cong": "PARKARC≅ABDARC≅QRSARC",
+      "sigma": "ln(H/L) × |r| (any positive scale)",
+      "reason": "Positive scale of Parkinson-abs／ABD-abs; lattice closed."
+    },
+    {
+      "family": "garman-klass-oc-free-hl-only-return-crosscorr-htf",
+      "code": "GKHLRC",
+      "verdict": "FAMILY_SKIPPED_ISOMORPHIC",
+      "cong": "Parkinson≅QRSRC",
+      "sigma": "√(0.5·ln(H/L)²) HL-only GK truncation × r",
+      "reason": "Dropping OC terms collapses GK to positive scale of ln(H/L); ≠ full GK (already PAUSE)."
+    },
+    {
+      "family": "garman-klass-oc-free-hl-only-abs-return-crosscorr-htf",
+      "code": "GKHARC",
+      "verdict": "FAMILY_SKIPPED_ISOMORPHIC",
+      "cong": "PARKARC≅QRSARC",
+      "sigma": "HL-only GK truncation × |r|",
+      "reason": "Same collapse on |r| lattice."
+    }
+  ],
+  "local_sealed_queue": [
+    {
+      "order": 1,
+      "family": "close-to-close-return-crosscorr-htf",
+      "pr": 336,
+      "status": "BLOCKED_SELF_HOSTED"
+    },
+    {
+      "order": 2,
+      "family": "close-to-close-abs-return-crosscorr-htf",
+      "pr": 339,
+      "status": "BLOCKED_SELF_HOSTED"
+    },
+    {
+      "order": 3,
+      "family": "quoted-relative-spread-abs-return-crosscorr-htf",
+      "status": "BLOCKED_SELF_HOSTED"
+    },
+    {
+      "order": 4,
+      "family": "open-to-close-return-crosscorr-htf",
+      "status": "BLOCKED_SELF_HOSTED"
+    },
+    {
+      "order": 5,
+      "family": "open-to-close-abs-return-crosscorr-htf",
+      "status": "BLOCKED_SELF_HOSTED"
+    },
+    {
+      "order": 6,
+      "family": "close-to-open-return-crosscorr-htf",
+      "status": "BLOCKED_SELF_HOSTED"
+    },
+    {
+      "order": 7,
+      "family": "close-to-open-abs-return-crosscorr-htf",
+      "status": "BLOCKED_SELF_HOSTED"
+    }
+  ],
+  "post_local_first_principles_next": [
+    {
+      "id": "multi-lag-ptis-return-crosscorr-htf",
+      "why": "≠ lag-1 PTISRC；測 lag≥2／衰減結構；禁重開 PTIS 幾何 climax",
+      "needs_bars": true,
+      "isomorphic_risk": "low"
+    },
+    {
+      "id": "pass-below-sleeve-reweight-survivability-htf",
+      "why": "打唔死小強：對已 PASS_BELOW 袖做回撤條件權重／復原優先；≠ 新微結構 σ",
+      "needs_bars": true,
+      "isomorphic_risk": "low"
+    },
+    {
+      "id": "feature-interaction-ptis-x-ctc-htf",
+      "why": "PTIS×CTC（或 OTC）交互高潮；僅喺 CTC 真屏後；≠ 單特徵格",
+      "needs_bars": true,
+      "isomorphic_risk": "medium"
+    },
+    {
+      "id": "holding-horizon-cost-wall-stack-opt",
+      "why": "持倉期／成本牆對已過閘袖再優化疊加；≠ 重開 holding-cost-wall 微變",
+      "needs_bars": true,
+      "isomorphic_risk": "low"
+    }
+  ],
+  "ers_paper_path": {
+    "ENABLE": false,
+    "AllowSend": false,
+    "fake_leverage_used": false,
+    "success_claim": false,
+    "success_claim_3y_100x": false,
+    "expectation_not_guarantee": true,
+    "note": "Paper path only. EquityRiskScale scales risk_fraction budget; does NOT inflate sealed day-rate.",
+    "needles": {
+      "w33_daily": 0.000846,
+      "ptisrc_daily": 0.0027822595329573497,
+      "target_100x_daily": 0.00611008583999495,
+      "target_200x_daily": 0.007032972306308283,
+      "gap_x_ptisrc_to_100x": 2.1960876645825884,
+      "gap_x_ptisrc_to_200x": 2.527791610739031
+    },
+    "at_seed": {
+      "usd_1000": {
+        "seed_usd": 1000.0,
+        "w33_daily_pnl": 0.846,
+        "ptisrc_daily_pnl": 2.7823,
+        "equity_for_daily_targets_ptisrc": {
+          "100": 35942.01,
+          "500": 179710.05,
+          "1000": 359420.1
+        },
+        "capital_multiple_seed_to_daily_500_ptisrc": 179.71,
+        "days_seed_to_10k_ptisrc": 828.7,
+        "years_seed_to_10k_ptisrc": 3.29,
+        "days_seed_to_180k_ptisrc": 1868.5,
+        "years_seed_to_180k_ptisrc": 7.41,
+        "end_3y_usd_ptisrc": 8169.99,
+        "end_3y_usd_w33": 1895.16,
+        "ers_max_scale_3x_note": "scale≤3 only enlarges risk_fraction budget; sealed day-rate unchanged; ≠ fake leverage on edge %"
+      },
+      "usd_3000": {
+        "seed_usd": 3000.0,
+        "w33_daily_pnl": 2.538,
+        "ptisrc_daily_pnl": 8.3468,
+        "equity_for_daily_targets_ptisrc": {
+          "100": 35942.01,
+          "500": 179710.05,
+          "1000": 359420.1
+        },
+        "capital_multiple_seed_to_daily_500_ptisrc": 59.9,
+        "days_seed_to_10k_ptisrc": 433.3,
+        "years_seed_to_10k_ptisrc": 1.72,
+        "days_seed_to_180k_ptisrc": 1473.1,
+        "years_seed_to_180k_ptisrc": 5.85,
+        "end_3y_usd_ptisrc": 24509.97,
+        "end_3y_usd_w33": 5685.49,
+        "ers_max_scale_3x_note": "scale≤3 only enlarges risk_fraction budget; sealed day-rate unchanged; ≠ fake leverage on edge %"
+      },
+      "usd_10000": {
+        "seed_usd": 10000.0,
+        "w33_daily_pnl": 8.46,
+        "ptisrc_daily_pnl": 27.8226,
+        "equity_for_daily_targets_ptisrc": {
+          "100": 35942.01,
+          "500": 179710.05,
+          "1000": 359420.1
+        },
+        "capital_multiple_seed_to_daily_500_ptisrc": 17.97,
+        "days_seed_to_10k_ptisrc": 0.0,
+        "years_seed_to_10k_ptisrc": 0.0,
+        "days_seed_to_180k_ptisrc": 1039.7,
+        "years_seed_to_180k_ptisrc": 4.13,
+        "end_3y_usd_ptisrc": 81699.89,
+        "end_3y_usd_w33": 18951.64,
+        "ers_max_scale_3x_note": "scale≤3 only enlarges risk_fraction budget; sealed day-rate unchanged; ≠ fake leverage on edge %"
+      }
+    },
+    "compound_milestones_ptisrc": {
+      "from_1000": [
+        {
+          "milestone_usd": 3000.0,
+          "trading_days": 395.4,
+          "years_252td": 1.57
+        },
+        {
+          "milestone_usd": 10000.0,
+          "trading_days": 828.7,
+          "years_252td": 3.29
+        },
+        {
+          "milestone_usd": 50000.0,
+          "trading_days": 1408.0,
+          "years_252td": 5.59
+        },
+        {
+          "milestone_usd": 179710.0,
+          "trading_days": 1868.5,
+          "years_252td": 7.41
+        },
+        {
+          "milestone_usd": 359420.0,
+          "trading_days": 2117.9,
+          "years_252td": 8.4
+        }
+      ]
+    },
+    "years_3y_multiple": {
+      "w33": 1.8951644425488336,
+      "ptisrc": 8.16998879255621
+    },
+    "survivability_research_40": {
+      "mdd_hard": 0.4,
+      "mdd_degrade_start": 0.3,
+      "after_40pct_drawdown_equity_factor": 0.6,
+      "note": "打唔死小強：未歸零即可按同一密封日率複利爬返；加本／ERS 唔補倍數缺口。",
+      "days_to_recover_peak_at_ptisrc": 183.8562913959428,
+      "years_to_recover_peak_at_ptisrc": 0.7295884579204079
+    }
+  },
+  "lfs_pack": {
+    "bars_dir_local": "C:\\workspace\\a6cow\\research\\evidence\\wave32_nonoil_2026_12_09\\bars",
+    "sealed_npz_sha256": {
+      "EURUSD_M5_6c37ad6319af.npz": "d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12",
+      "GBPUSD_M5_60a1e904aba4.npz": "331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a",
+      "XAUUSD_M5_d9213a8896ae.npz": "81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea",
+      "XAGUSD_M5_ca2670432792.npz": "6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27"
+    },
+    "bootstrap_load_order": [
+      "mt5_bars_v1",
+      "cost_screen_v1",
+      "wave1_registry",
+      "wave2_coarse_bt_v1",
+      "wave3_iterate_v1",
+      "wave4_robust_v1",
+      "wave5_revise_v1",
+      "wave6_wf_v1",
+      "wave7_wf_v1",
+      "wave8_wf_v1",
+      "wave9_wf_v1",
+      "wave10_wf_v1",
+      "wave11_wf_v1",
+      "wave12_wf_v1",
+      "wave13_wf_v1",
+      "wave14_combo_v1",
+      "wave15_limit_grid_v1",
+      "wave16_champ_combo_v1",
+      "wave17_wf_v1",
+      "wave18_4line_combo_v1",
+      "wave19_wf_v1",
+      "wave20_5line_combo_v1",
+      "wave21_limit_grid_v1"
+    ],
+    "pycache_dir": "C:\\workspace\\a6cow\\lib\\a6research\\__pycache__",
+    "a6cost": "C:\\workspace\\a6cow\\lib\\a6cost\\exness_cost_params_v1.json",
+    "script_ps1": "scripts/pack_sealed_bars_for_lfs.ps1",
+    "forbid": [
+      "public_feed_substitute",
+      "refetch_different_window",
+      "sha_mismatch",
+      "gate_relax"
+    ]
+  },
+  "ts_hk": "2026-12-11 15:07:06",
+  "worker": "bc-1e03557c-6285-5f99-8493-d68a64c3dfcb"
+}
