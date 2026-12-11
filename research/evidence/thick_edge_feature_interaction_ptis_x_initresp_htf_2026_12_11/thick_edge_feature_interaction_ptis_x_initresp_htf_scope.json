@@ -1,0 +1,29 @@
+{
+  "seal": "THICK_EDGE_P2Q",
+  "family": "feature-interaction-ptis-x-initresp-htf",
+  "code": "P2Q",
+  "valid_symbols": [
+    "EURUSD",
+    "GBPUSD",
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "skipped_symbols": [],
+  "declared_n": 24,
+  "n_books_built": 24,
+  "modes": [
+    "P2qAgreeFade",
+    "P2qAgreeWith",
+    "P2qConflictFade"
+  ],
+  "cost_stress_mult": 1.5,
+  "ENABLE": false,
+  "source_bars": "cached M5 resample H1/H4; force_fetch=false",
+  "cost_overlay": {
+    "n_symbols": 7,
+    "archived_sha256": "84905f7d9d7eba415908bc9b03d74bab4fff359aa45a64f67ab54b8e5aa5f2e4",
+    "pinned_72ec1d04_present": false,
+    "note": "archived7_sha84905 overlay + wave32 live rows; pin 72ec1d04 ABSENT_ON_DISK"
+  },
+  "ts_hk_declared": "2026-12-12 01:05:18"
+}
