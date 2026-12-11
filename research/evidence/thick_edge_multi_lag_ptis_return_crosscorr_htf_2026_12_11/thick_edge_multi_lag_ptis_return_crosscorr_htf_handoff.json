@@ -1,13 +1,15 @@
 {
   "tracker_hint": "AC-427-followon-mlptis",
   "family": "multi-lag-ptis-return-crosscorr-htf",
-  "status": "BLOCKED_SELF_HOSTED",
+  "status": "SCREEN_NOT_WIRED",
   "geom_verdict": "NOT_ISOMORPHIC",
   "screen_ran": false,
   "n_declared": 24,
   "claimable": 0.2782,
   "primary_lag": 2,
-  "summary_sha256": "441762e1ae717da402332e2d9427d2ca29813dacd7581211ed86debef4c6e4f8",
-  "geom_sha256": "5b9c16295a7d4cb0196916d677b753d84ec6a918f46b2bb412afc573f1c8414c",
-  "ts_hk": "2026-12-11 16:44:47"
+  "sealed_bars_ready": true,
+  "wave_runtime_ready": true,
+  "summary_sha256": "fba3bd3c0337b80eeee48ca6a1fa2709fdcc773bb38805cc3b417389bb306bcd",
+  "geom_sha256": "8eccbfd3d702cc9b3aab9c5bdc2c667a5ca71a79688891900762c26e33178dc0",
+  "ts_hk": "2026-12-11 23:24:39"
 }

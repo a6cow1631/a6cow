@@ -184,11 +184,96 @@ def main() -> Dict[str, Any]:
         )
         return summary
 
-    # Sealed path reserved: full screen requires wave bind (not claimed on cloud).
-    raise RuntimeError(
-        "sealed bars+wave present but full MLPTIS screen runner not wired in this scaffold; "
-        "use local bind_wave2_helpers path — do not fake results"
+    # Bars+wave present, but full 24-cell screen not wired — honest WIRE_FAIL (never fake).
+    status = "THICK_EDGE_MLPTIS_SCREEN_NOT_WIRED"
+    summary = {
+        "kind": "multi_lag_ptis_return_crosscorr_htf",
+        "status": status,
+        "family": FAMILY,
+        "sleeve_is_stable_pass": False,
+        "near_0p61_claim": False,
+        "success_claim": False,
+        "success_claim_3y_100x": False,
+        "ENABLE": False,
+        "AllowSend": False,
+        "oil_mass": 0.0,
+        "cost_stress_mult": 1.5,
+        "gate_relaxed": False,
+        "no_fake_leverage": True,
+        "geom_verdict": "NOT_ISOMORPHIC",
+        "primary_lag": PRIMARY_LAG,
+        "followon_lags": list(FOLLOWON_LAGS),
+        "n_pass": None,
+        "n_scanned": 0,
+        "n_declared": 24,
+        "screen_ran": False,
+        "blocked": False,
+        "blocker_code": "SCREEN_NOT_WIRED",
+        "sealed_bars_ready": True,
+        "wave_runtime_ready": True,
+        "scaffold_unwired": True,
+        "claimable_holds_ptisrc": CLAIMABLE,
+        "target_0p61": TARGET,
+        "gap_x": round(TARGET / CLAIMABLE, 2),
+        "passers": [],
+        "headline_zh": (
+            f"族 {FAMILY}（MLPTIS lag={PRIMARY_LAG}）本機密封 bar＋wave 已就緒，"
+            "但全屏 runner 未接線 → SCREEN_NOT_WIRED（唔假跑 24 格）。"
+            "可宣稱維持 PTISRC ≈0.2782%/日；距 0.61% ≈2.20×。ENABLE=false。"
+        ),
+        "next_family": "pass-below-sleeve-reweight-survivability-htf",
+        "run_when_ready": (
+            "python lib/a6research/scripts/run_multi_lag_ptis_return_crosscorr_htf_v1.py"
+        ),
+        "workspace_when_ready": r"C:\workspace\a6cow",
+        "geom_sha256": geom_sha,
+        "ts_hk": now_hk(),
+    }
+    sum_sha = write_json(
+        OUT_DIR / "thick_edge_multi_lag_ptis_return_crosscorr_htf_summary.json",
+        summary,
     )
+    handoff = {
+        "tracker_hint": "AC-427-followon-mlptis",
+        "family": FAMILY,
+        "status": "SCREEN_NOT_WIRED",
+        "geom_verdict": "NOT_ISOMORPHIC",
+        "screen_ran": False,
+        "n_declared": 24,
+        "claimable": 0.2782,
+        "primary_lag": PRIMARY_LAG,
+        "sealed_bars_ready": True,
+        "wave_runtime_ready": True,
+        "summary_sha256": sum_sha,
+        "geom_sha256": geom_sha,
+        "ts_hk": now_hk(),
+    }
+    write_json(
+        OUT_DIR / "thick_edge_multi_lag_ptis_return_crosscorr_htf_handoff.json",
+        handoff,
+    )
+    scope = {
+        "family": FAMILY,
+        "declared_n": 24,
+        "books": [
+            {"cell_id": b["cell_id"], "symbol": b["symbol"], "timeframe": b["timeframe"]}
+            for b in books
+        ],
+        "ENABLE": False,
+        "blocked": False,
+        "scaffold_unwired": True,
+        "ts_hk": now_hk(),
+    }
+    write_json(
+        OUT_DIR / "thick_edge_multi_lag_ptis_return_crosscorr_htf_scope.json",
+        scope,
+    )
+    print(
+        f"DONE status={status} geom=NOT_ISOMORPHIC n_declared=24 screen_ran=false "
+        "sealed_bars_ready=true wave_runtime_ready=true",
+        flush=True,
+    )
+    return summary
 
 
 if __name__ == "__main__":

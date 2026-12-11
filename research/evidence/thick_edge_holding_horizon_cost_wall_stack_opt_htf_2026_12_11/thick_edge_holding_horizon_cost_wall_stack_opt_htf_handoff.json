@@ -2,13 +2,15 @@
   "tracker_hint": "AC-427-followon-hhso",
   "family": "holding-horizon-cost-wall-stack-opt",
   "code": "HHSO",
-  "status": "BLOCKED_SELF_HOSTED",
+  "status": "SCREEN_NOT_WIRED",
   "geom_verdict": "NOT_ISOMORPHIC",
   "screen_ran": false,
   "n_declared": 24,
   "claimable": 0.2782,
   "base_sleeve": "perm-temp-impact-share-return-crosscorr-htf",
-  "summary_sha256": "7438933dfa585ac1cf218a74504efc0ff26eb8e6ec05c115b9b07b7a4116de1b",
-  "geom_sha256": "db7656fdb7df0f596309496d626ad38c706529fafdd6e184478d54bbfbec635e",
-  "ts_hk": "2026-12-11 16:44:47"
+  "sealed_bars_ready": true,
+  "wave_runtime_ready": true,
+  "summary_sha256": "d1d265a0e95a17cfd067bad26d3c8e6b10bc2591be4fa1a6e75dea5a73d7dc8a",
+  "geom_sha256": "35ce8324582b4d1510801b615e1ae997186ead5ae0661a7b56cea1bbb48fbfd9",
+  "ts_hk": "2026-12-11 23:24:40"
 }

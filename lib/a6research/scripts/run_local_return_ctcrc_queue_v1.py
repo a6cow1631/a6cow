@@ -249,6 +249,9 @@ def run_family(step: Dict[str, Any]) -> Dict[str, Any]:
     env["A6COW_ALLOW_SEND"] = "false"
     log_path = OUT / "logs" / f"{step['code']}.log"
     log_path.parent.mkdir(parents=True, exist_ok=True)
+    # Force UTF-8 pipe decode — Windows cp950 chokes on box-drawing / zh in runner logs.
+    env.setdefault("PYTHONIOENCODING", "utf-8")
+    env.setdefault("PYTHONUTF8", "1")
     try:
         proc = subprocess.run(
             [sys.executable, str(script)],
@@ -256,6 +259,8 @@ def run_family(step: Dict[str, Any]) -> Dict[str, Any]:
             env=env,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=None,
         )
     except Exception as exc:  # noqa: BLE001 — record and stop; never fake

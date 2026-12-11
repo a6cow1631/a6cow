@@ -1,6 +1,6 @@
 # 本機返機 CTCRC 解阻劇本 — 2026-12-11
 
-整理時間：2026-12-11 17:00（香港時間 UTC+8）  
+整理時間：2026-12-11 23:24（香港時間 UTC+8）
 Tracker：**AC-445**（父 **AC-131**；接 **AC-444／PR#363** tip）  
 Branch：`cursor/local-return-ctcrc-runbook-92e3`（stack on PR#363）  
 **ENABLE=false**；oil_mass=0；cost×1.5；閘唔放寬；禁假跑 24 格。  

@@ -1,6 +1,6 @@
 # 持倉期／成本牆疊優 — holding-horizon-cost-wall-stack-opt — 2026-12-11
 
-整理時間：2026-12-11 15:45（香港時間 UTC+8）  
+整理時間：2026-12-11 23:24（香港時間 UTC+8）
 對齊：非 bar 雲端續工（AC-427 follow-on）；地圖優先 #4  
 **ENABLE=false**；oil_mass=0；cost×1.5；閘唔放寬；**≠ 重開 `holding-cost-wall-htf` 入場微變**（該族 `PASS_BELOW_0P61`）。
 
@@ -26,3 +26,11 @@ Run：`python lib/a6research/scripts/run_holding_horizon_cost_wall_stack_opt_htf
 ## 紅線
 
 ENABLE=false；禁假跑；禁重開 HCW 入場微變；可宣稱維持 ≈0.2782%/日；ERS／survivability 正交（本族＝出場持倉期，唔改 risk_fraction／袖權重）。
+
+
+---
+
+## 本機就緒核對（2026-12-11 香港時間 UTC+8）
+
+Worker：DESKTOP-PKSLKH3。密封 bar＋wave **就緒**，但全屏 runner **未接線** → SCREEN_NOT_WIRED（WIRE_FAIL；唔假跑 24 格）。  
+可宣稱維持 PTISRC ≈0.2782%/日；ENABLE=false。隊列喺 MLPTIS 硬停（HHSO 同樣未接線）。
