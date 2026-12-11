@@ -11,6 +11,7 @@
 #include "TradingBrainTick.mqh"
 #include "BrainTickB3PtisrcGate.mqh"
 #include "BrainTickB4OrthogonalHooks.mqh"
+#include "BrainTickB5EnableLatch.mqh"
 
 struct A6BrainDryRunWireReport
   {
@@ -51,17 +52,15 @@ A6BrainDryRunWireReport A6BrainDryRunWireOnce(const double equity,
    double peak = (peak_equity > 0.0 ? peak_equity : equity);
    A6BrainB4HooksReport b4 = A6BrainB4ApplyHooks(equity, peak, "HhsoBase");
    rep.b4_ok = (b4.ok && !b4.day_rate_touched && !b4.day_rate_summed);
-   rep.b5_ok = !A6BrainWireRefuseEnable(false, false);
 
    rep.tick = A6BrainBuildTick(equity, hard_stop, core_ok);
-   // Hard force red lines (B5)
-   rep.tick.dry_run = true;
-   rep.tick.allow_send = false;
-   rep.tick.ENABLE = false;
-   rep.tick.success_claim_capital_scale = false;
+   // B5 hard latch (never OrderSend; parent_signed≠auto-open)
+   A6BrainB5LatchReport b5 = A6BrainB5ApplyLatch(rep.tick, false, false);
+   rep.b5_ok = (b5.ok && !b5.ENABLE && !b5.allow_send && !b5.order_send
+               && !A6BrainB5RefuseEnable(false, false, false));
 
    rep.detail = StringFormat(
-      "B1=%s B2=%s B3_mirror=%s (%s) B4=%s (%s) B5=%s | %s",
+      "B1=%s B2=%s B3_mirror=%s (%s) B4=%s (%s) B5=%s (%s) | %s",
       (rep.b1_ok ? "ok" : "fail"),
       (rep.b2_ok ? "ok" : "fail"),
       (rep.b3_mirror_emit ? "emit" : "suppress"),
@@ -69,6 +68,7 @@ A6BrainDryRunWireReport A6BrainDryRunWireOnce(const double equity,
       (rep.b4_ok ? "ok" : "fail"),
       b4.surv_event,
       (rep.b5_ok ? "ok" : "fail"),
+      b5.reason,
       rep.tick.detail
    );
    return rep;
