@@ -10,6 +10,7 @@
 
 #include "TradingBrainTick.mqh"
 #include "BrainTickB3PtisrcGate.mqh"
+#include "BrainTickB4OrthogonalHooks.mqh"
 
 struct A6BrainDryRunWireReport
   {
@@ -34,7 +35,7 @@ bool A6BrainWireRefuseEnable(const bool enable_req, const bool allow_send_req)
 // B1–B5 once. equity/peak from paper or local AccountInfo (caller).
 // ptisrc_claimable: B3 gate; does not change W33 sealed product rate in tick.
 A6BrainDryRunWireReport A6BrainDryRunWireOnce(const double equity,
-                                              const double /*peak_equity*/,
+                                              const double peak_equity,
                                               const bool core_ok,
                                               const bool hard_stop,
                                               const bool ptisrc_claimable)
@@ -47,7 +48,9 @@ A6BrainDryRunWireReport A6BrainDryRunWireOnce(const double equity,
    rep.b2_ok = true;   // this header + TradingBrainTick.mqh present
    A6BrainB3GateReport b3 = A6BrainB3ApplyGate(equity, true, ptisrc_claimable);
    rep.b3_mirror_emit = b3.mirror_emit;
-   rep.b4_ok = true;   // hooks reserved; never write day-rate here
+   double peak = (peak_equity > 0.0 ? peak_equity : equity);
+   A6BrainB4HooksReport b4 = A6BrainB4ApplyHooks(equity, peak, "HhsoBase");
+   rep.b4_ok = (b4.ok && !b4.day_rate_touched && !b4.day_rate_summed);
    rep.b5_ok = !A6BrainWireRefuseEnable(false, false);
 
    rep.tick = A6BrainBuildTick(equity, hard_stop, core_ok);
@@ -58,12 +61,13 @@ A6BrainDryRunWireReport A6BrainDryRunWireOnce(const double equity,
    rep.tick.success_claim_capital_scale = false;
 
    rep.detail = StringFormat(
-      "B1=%s B2=%s B3_mirror=%s (%s) B4=%s B5=%s | %s",
+      "B1=%s B2=%s B3_mirror=%s (%s) B4=%s (%s) B5=%s | %s",
       (rep.b1_ok ? "ok" : "fail"),
       (rep.b2_ok ? "ok" : "fail"),
       (rep.b3_mirror_emit ? "emit" : "suppress"),
       b3.reason,
       (rep.b4_ok ? "ok" : "fail"),
+      b4.surv_event,
       (rep.b5_ok ? "ok" : "fail"),
       rep.tick.detail
    );
