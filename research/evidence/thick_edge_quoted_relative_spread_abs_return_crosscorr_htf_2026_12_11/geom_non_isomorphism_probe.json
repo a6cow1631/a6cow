@@ -1,0 +1,25 @@
+{
+  "ENABLE": false,
+  "alias": "QRSARC",
+  "cost_stress_mult": 1.5,
+  "family": "quoted-relative-spread-abs-return-crosscorr-htf",
+  "intensity": "Q=(H-L)/M",
+  "oil_mass": 0.0,
+  "path_A_polarity_flip": {
+    "corr_rho_qrsarc_qrsrc": -0.02483564959564712,
+    "diverges_from_qrsrc": true,
+    "max_abs_rho_qrsarc_minus_qrsrc": 1.9999999944893831
+  },
+  "path_B_wide_HL_flat_mid": {
+    "mean_ctc": 1.1277784968131435e-11,
+    "mean_q": 0.06000000000000005,
+    "q_large_ctc_near_zero": true
+  },
+  "positive_scale_siblings": {
+    "corr_q_parkinson_intensity": 1.0,
+    "note": "Parkinson/ABD \u00d7|r| expected FAMILY_SKIPPED_ISOMORPHIC after QRSARC (positive-scale \u2245 Q); not a reason to skip QRSARC itself vs QRSRC\u00d7r."
+  },
+  "return_leg": "|r|",
+  "skip_screen": false,
+  "verdict": "NOT_ISOMORPHIC"
+}
