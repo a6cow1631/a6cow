@@ -1,27 +1,22 @@
-# liquidity-dryup-proxy-shock-htf — Track2 Q2AQ（非指標・流動性）
+# liquidity-dryup-proxy-shock-htf — Track2 Q2AQ
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2aq-liquidity-dryup-proxy-shock-htf-a730`（stack on Q2AP／#530）  
+整理時間：2026-12-12 03:25（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2aq-liquidity-dryup-proxy-shock-htf-a730` · PR #534  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #530 ASP：ZERO 0／24
+- #528 QSP：PRESCREEN_FAIL 0／6
+- #525 BAB：PRESCREEN_FAIL 0／6
 
-- #521 ECP：**ZERO 0／24**
-- #525 BAB：**PRESCREEN_FAIL 0／6**
-- #528 QSP：**PRESCREEN_FAIL 0／6**
-- #530 ASP：**ZERO 0／24**
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **0／6** → 唔升满 24 |
+| 過閘 | **0／6** |
+| 狀態 | `THICK_EDGE_LDUHTF_PRESCREEN_FAIL` |
+| 近失代理 | 0（n_is=0 全格） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制
-
-- `r = close returns`；`amihud = |r| / max(tick_volume, 1)`
-- `ldu_raw = mean(amihud, look)`（Amihud 式乾涸／衝擊代理）
-- demean → LduFail／Clear／Both
-- ≠ ASP；≠ QSP；≠ BAB；≠ ECP；≠ HHR；≠ cross-breadth；≠ HistVol；≠ ATR-pct；≠ catalog；≠ HCW 入場重開；≠ RACB；≠ BAR_PATTERN；≠ MEANREV_STAT
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`inventory-pressure-proxy-shock-htf`。
+下一非指標：`inventory-pressure-proxy-shock-htf`。
