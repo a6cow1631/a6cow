@@ -91,8 +91,8 @@ TARGET_DAILY_200X = 0.007033
 W33_DAILY = 0.000846
 # After cross-dispersion / cross-corr / cross-vol / cross-beta / risk-on-off / xasset-basis / CALENDAR_OPEN_LIQ_PAUSE / SMT PASS_BELOW / lead-lag / … exhausted + pauses + PASS_BELOW.
 # Next shortest non-paused / non-exhausted if this also fails / below:
-NEXT_FAMILY = "keltner-walk-htf"
-NEXT_FAMILY_IF_PASS_BELOW = "keltner-walk-htf"
+NEXT_FAMILY = "volume-climax-exhaustion-htf"
+NEXT_FAMILY_IF_PASS_BELOW = "volume-climax-exhaustion-htf"
 CALENDAR_PAUSED = True
 SESSION_RANGE_PAUSED = True
 BAR_PATTERN_PAUSED = True
