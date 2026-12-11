@@ -1,0 +1,47 @@
+{
+  "family": "volume-range-coherence-htf",
+  "status": "THICK_EDGE_VRCHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-VRCHTF-H1-VrcFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_volume_range_coherence_htf_2026_12_12\\lines\\EURUSD-VRCHTF-H1-VrcFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-VRCHTF-H1-VrcClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_volume_range_coherence_htf_2026_12_12\\lines\\EURUSD-VRCHTF-H1-VrcClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-VRCHTF-H1-VrcBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_volume_range_coherence_htf_2026_12_12\\lines\\EURUSD-VRCHTF-H1-VrcBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VRCHTF-H1-VrcFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_volume_range_coherence_htf_2026_12_12\\lines\\XAUUSD-VRCHTF-H1-VrcFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VRCHTF-H1-VrcClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_volume_range_coherence_htf_2026_12_12\\lines\\XAUUSD-VRCHTF-H1-VrcClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-VRCHTF-H1-VrcBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_volume_range_coherence_htf_2026_12_12\\lines\\XAUUSD-VRCHTF-H1-VrcBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_volume_range_coherence_htf_2026_12_12\\thick_edge_volume_range_coherence_htf_summary.json",
+  "scope_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_volume_range_coherence_htf_2026_12_12\\thick_edge_volume_range_coherence_htf_scope.json"
+}
