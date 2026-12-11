@@ -1,0 +1,22 @@
+{
+  "ENABLE": false,
+  "alias": "OTCRC",
+  "cost_stress_mult": 1.5,
+  "family": "open-to-close-return-crosscorr-htf",
+  "oil_mass": 0.0,
+  "otc_definition": "|ln(C_t/O_t)|",
+  "path_A_gap_flat_otc": {
+    "corr_otc_ctc": NaN,
+    "ctc_large_otc_near_zero": true,
+    "mean_ctc": 0.011339309451899855,
+    "mean_otc": 0.0
+  },
+  "path_B_wide_HL_flat_otc": {
+    "mean_otc": 0.0,
+    "mean_parkinson": 0.06001800972625294,
+    "mean_q": 0.060000000000000026,
+    "otc_near_zero_park_large": true
+  },
+  "skip_screen": false,
+  "verdict": "NOT_ISOMORPHIC"
+}
