@@ -1,0 +1,22 @@
+{
+  "ENABLE": false,
+  "cost_stress_mult": 1.5,
+  "ctc_definition": "|ln(C_t/C_{t-1})|",
+  "family": "close-to-close-return-crosscorr-htf",
+  "oil_mass": 0.0,
+  "path_A_close_jumps_tiny_HL": {
+    "corr_ctc_parkinson_intensity": 0.06426342476308632,
+    "corr_ctc_qrsrc_intensity": 0.01781621711970193,
+    "corr_rho_ctc_rho_parkinson": 0.19783989399371432,
+    "corr_rho_ctc_rho_qrsrc": 0.0007637824129028489,
+    "max_abs_rho_ctc_minus_park": 1.0457827841789402
+  },
+  "path_B_wide_HL_flat_closes": {
+    "ctc_near_zero_while_park_large": true,
+    "mean_ctc": 1.1071776940885362e-08,
+    "mean_parkinson": 0.030868112701563068
+  },
+  "skip_screen": false,
+  "verdict": "NOT_ISOMORPHIC",
+  "vs_abd_parkinson_qrsrc": "ABD\u2245Parkinson positive-scale isomorphism does not extend to CTC; CTC ignores H/L and uses only consecutive closes."
+}
