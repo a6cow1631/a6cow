@@ -1,0 +1,47 @@
+{
+  "family": "range-position-kurtosis-htf",
+  "status": "THICK_EDGE_RPKHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-RPKHTF-H1-RpkFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_range_position_kurtosis_htf_2026_12_12\\lines\\EURUSD-RPKHTF-H1-RpkFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-RPKHTF-H1-RpkClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_range_position_kurtosis_htf_2026_12_12\\lines\\EURUSD-RPKHTF-H1-RpkClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-RPKHTF-H1-RpkBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_range_position_kurtosis_htf_2026_12_12\\lines\\EURUSD-RPKHTF-H1-RpkBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-RPKHTF-H1-RpkFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_range_position_kurtosis_htf_2026_12_12\\lines\\XAUUSD-RPKHTF-H1-RpkFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-RPKHTF-H1-RpkClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_range_position_kurtosis_htf_2026_12_12\\lines\\XAUUSD-RPKHTF-H1-RpkClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-RPKHTF-H1-RpkBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_range_position_kurtosis_htf_2026_12_12\\lines\\XAUUSD-RPKHTF-H1-RpkBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_range_position_kurtosis_htf_2026_12_12\\thick_edge_range_position_kurtosis_htf_summary.json",
+  "scope_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_range_position_kurtosis_htf_2026_12_12\\thick_edge_range_position_kurtosis_htf_scope.json"
+}
