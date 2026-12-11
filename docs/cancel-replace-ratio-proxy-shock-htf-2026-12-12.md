@@ -1,12 +1,26 @@
-# cancel-replace-ratio-proxy-shock-htf (Q2DS)
+# cancel-replace-ratio-proxy-shock-htf — Track2 Q2DS
 
-Track-2 non-indicator tip: OHLC cancel/replace ratio proxy.
+整理時間：2026-12-12 06:51（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2ds-cancel-replace-ratio-proxy-shock-htf-a730` · PR #823  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- `wick=max((H−L)−|C−O|,0)`; `repl=|Δmid|`; `R=mean(wick/max(repl,ε·|mid|), WIN=24)`
-- Modes: `CrrFail` / `CrrClear` / `CrrBoth`
-- ≠ QRA #820; ≠ ESC #817; ≠ CTT cancel-share; ≠ QRI
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream seal: #820 QRA ZERO_FAMILY_EXHAUSTED 0/24 (`991e5fae`)
-- Next: `depth-replenish-speed-proxy-shock-htf`
+## 上游
+- #820 QRA：ZERO_FAMILY_EXHAUSTED 0／24
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **1／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_CRRHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.1094%/日（唔准入；`XAUUSD-CRRHTF-H1-CrrBoth`） |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+預篩命中後全族耗盡 0／24；≠QRA/#820 ≠ESC ≠CTT；唔假槓桿；唔放寬閘。  
+下一：`depth-replenish-speed-proxy-shock-htf`。
+
+## Evidence
+`research/evidence/thick_edge_cancel_replace_ratio_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_crr_seal_run.log`
