@@ -1,7 +1,10 @@
-# REBA — Regime / session 識市 → 袖權重／邊預算自適應
+# REBA — Regime helper（市況邊調節器底層）
 
-整理時間：2026-12-12 00:00（香港時間 UTC+8）  
+整理時間：2026-12-12 00:05（香港時間 UTC+8）  
 **ENABLE=false**；禁假槓桿；可宣稱維持 **PTISRC ≈0.2782%/日**（本層唔抬邊）。
+
+> 交易大腦主面＝**MarketEdgeRegulator（MER）** → 見 `docs/market-edge-regulator-2026-12-11.md`。  
+> REBA 只係 regime→asks／budget-mult helper，由 MER 消費。
 
 ## 一句
 
