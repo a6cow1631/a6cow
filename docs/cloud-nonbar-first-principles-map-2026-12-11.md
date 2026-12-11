@@ -69,6 +69,7 @@
 | 本地圖 | `docs/cloud-nonbar-first-principles-map-2026-12-11.md` |
 | 細本 ERS 紙推 | `docs/equity-risk-scale-small-capital-paper-2026-12-11.md` |
 | LFS 預製包清單 | `docs/sealed-bar-lfs-pack-checklist-2026-12-11.md` |
+| 交易大腦 S0→S5 中樞對齊 | `docs/trading-brain-minimal-hub-s0-s5-2026-12-11.md` |
 | Evidence | `research/evidence/cloud_nonbar_map_pack_2026_12_11/` |
 
 ---
