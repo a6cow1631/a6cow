@@ -9,6 +9,7 @@ Tracker：**AC-419**（父 **AC-131**）
 BLOCKER：`BLOCKED_SELF_HOSTED`  
 Evidence：`research/evidence/thick_edge_close_to_close_abs_return_crosscorr_htf_2026_12_11/`  
 Run（本機，CTCRC 之後）：`python lib/a6research/scripts/run_close_to_close_abs_return_crosscorr_htf_v1.py`  
+PR：https://github.com/a6cow1631/a6cow/pull/339（stack on #337 ERS；base CTCRC #336）  
 geom sha256：`86270cfdb256581299b480f1376a175299702c3d052c1d0e661045893975e669`  
 summary sha256：`50132044930f9251b16e54ce3ab635380828f8a0f1cac29c35e3e51bb9723b9a`  
 handoff sha256：`071083d86b0729d6c4b0defb51eed4ebedda8bad79ffaa114a8d99a6742c1674`
