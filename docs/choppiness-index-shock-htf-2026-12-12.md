@@ -1,24 +1,21 @@
-# choppiness-index-shock-htf — Track2 Q2P
+﻿# choppiness-index-shock-htf — Track2 Q2P
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2p-chop-shock-htf-a730`（stack on Q2O／#487）  
+整理時間：2026-12-12 02:32（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2p-chop-shock-htf-a730` · PR #488  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- Q2N Ulcer #486：0／24 EXHAUSTED；Q2O Mass #487：PRESCREEN_FAIL 0／6
 
-- #486 Ulcer：**ZERO_FAMILY_EXHAUSTED 0／24**
-- #487 Mass：**PRESCREEN_FAIL 0／6**
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **1／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_CHOPHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.1071%/日（唔准入；XAUUSD H1 ChopFail） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制（密封前鎖死）
-
-- `CHOP = 100 · log10(ΣTR / (maxH−minL)) / log10(LOOK)`
-- demean；`chop_z`／`chop_level` → ChopFail／Clear／Both
-- ≠ Mass；≠ Ulcer；≠ path-entropy；≠ BAR_PATTERN；≠ MEANREV_STAT；≠ SESSION_RANGE
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`true-strength-index-shock-htf`。
+Evidence：`research/evidence/thick_edge_choppiness_index_shock_htf_2026_12_12/`  
+下一非同構：`true-strength-index-shock-htf`（#489）。
