@@ -1,0 +1,47 @@
+{
+  "family": "overlap-density-proxy-shock-htf",
+  "status": "THICK_EDGE_OVDHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_decovded": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-OVDHTF-H1-OvdFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overlap_density_proxy_shock_htf_2026_12_12\\lines\\EURUSD-OVDHTF-H1-OvdFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-OVDHTF-H1-OvdClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overlap_density_proxy_shock_htf_2026_12_12\\lines\\EURUSD-OVDHTF-H1-OvdClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-OVDHTF-H1-OvdBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overlap_density_proxy_shock_htf_2026_12_12\\lines\\EURUSD-OVDHTF-H1-OvdBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OVDHTF-H1-OvdFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overlap_density_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-OVDHTF-H1-OvdFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OVDHTF-H1-OvdClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overlap_density_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-OVDHTF-H1-OvdClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-OVDHTF-H1-OvdBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overlap_density_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-OVDHTF-H1-OvdBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overlap_density_proxy_shock_htf_2026_12_12\\thick_edge_overlap_density_proxy_shock_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_overlap_density_proxy_shock_htf_2026_12_12\\thick_edge_overlap_density_proxy_shock_htf_scope.json"
+}
