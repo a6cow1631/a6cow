@@ -6,7 +6,7 @@ Mechanism: R=mean(u),24; demean → QfiFail/Clear/Both.
 != #865 QLS; != #862 QUC; != #841 QPI.
 ENABLE=false; claimable holds ~0.2782%/day.
 Next: quote-age-dispersion-proxy-shock-htf
-Upstream #865 QLS (pending seal).
+Upstream #865 QLS (sealed PRESCREEN_FAIL).
 """
 from __future__ import annotations
 
