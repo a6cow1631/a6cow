@@ -29,7 +29,7 @@
 
 | 步 | 名 | Scaffold | 本機有 bar／帳戶 |
 |---|---|---|---|
-| **B1** | 權益餵入 | `PaperEquityFeed`（紙循環終值） | `LocalAccountEquityFeed` ← AccountInfo／權益快照 |
+| **B1** | 權益餵入 | `PaperEquityFeed` 日循環（預設 $1k×**0.2782%/日**）／`PaperEquitySnapshot` | `LocalAccountEquityFeed` ← AccountInfo／權益快照 |
 | **B2** | MQH 鏡像 | 檢查 `TradingBrainTick.mqh` 存在 | 每日 `A6BrainTickToJson` 落 EVENTS；禁 OrderSend |
 | **B3** | PTISRC 鏡像閘 | `ptisrc_still_claimable` 開／關 | 袖堆疊仍可宣稱先 emit；否則 suppress |
 | **B4** | 正交掛鈎 | survivability／HHSO stub；`day_rate_touched` 必拒 | 可選呼叫；唔塞入 tick 日率 |
@@ -52,6 +52,7 @@ EquityFeed.snapshot
 | 層 | 路徑 |
 |---|---|
 | Python wire | `lib/a6port/braintick_dryrun_wire.py` |
+| B1 紙權益循環 | `lib/a6port/paper_equity_feed.py` · `docs/paper-equity-feed-b1-2026-12-11.md` |
 | Runner | `lib/a6research/scripts/run_braintick_b1b5_dryrun_wire_v1.py` |
 | MQH wire | `ea/portfolio_skeleton/Include/A6PortSkel/Brain/BrainTickDryRunWire.mqh` |
 | MQH tick | `…/Brain/TradingBrainTick.mqh` |

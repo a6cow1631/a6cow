@@ -12,19 +12,19 @@ from dataclasses import asdict, dataclass, field
 from enum import Enum
 from typing import Any, Dict, List, Optional, Protocol
 
-from a6port.braintick_paper_loop import (
-    PaperLoopConfig,
-    enrich_tick_dual_kpi,
-    run_paper_tick_loop,
-)
+from a6port.braintick_paper_loop import enrich_tick_dual_kpi
 from a6port.cockroach_1k_symmetric_scale import CLAIMABLE_PTISRC
 from a6port.equity_gap_accounting import (
     PTISRC_CLAIMABLE_DAILY_RATE,
     W33_SEALED_DAILY_RATE,
 )
 from a6port.equity_risk_scale import PROD_PROFILE, RiskScaleProfile
+from a6port.paper_equity_feed import PaperEquitySnapshot
 from a6port.product_core_freeze import load_freeze, validate_freeze
 from a6port.trading_brain import build_brain_tick
+
+# Backward-compatible alias: static one-shot B1 snapshot
+PaperEquityFeed = PaperEquitySnapshot
 
 
 class WireStep(str, Enum):
@@ -38,20 +38,6 @@ class WireStep(str, Enum):
 class EquityFeed(Protocol):
     def snapshot(self) -> Dict[str, float]:
         """Return {equity, peak_equity}."""
-
-
-@dataclass
-class PaperEquityFeed:
-    """B1 default: replay last paper-loop equity (no bars)."""
-
-    equity: float
-    peak_equity: float
-
-    def snapshot(self) -> Dict[str, float]:
-        return {
-            "equity": float(self.equity),
-            "peak_equity": float(self.peak_equity),
-        }
 
 
 @dataclass
@@ -277,17 +263,21 @@ def run_dryrun_wire(
 
 def build_dryrun_wire_pack() -> Dict[str, Any]:
     """Cloud pack: paper-feed wire + local-stub contract + landing checklist."""
-    # Drive a short paper loop to get a realistic equity/peak
-    paper = run_paper_tick_loop(
-        PaperLoopConfig(
-            seed_path="w33_10k",
-            compound_track="w33",
+    # B1 cycling feed (claimable 0.2782%/day) → one snapshot for single wire smoke
+    from a6port.paper_equity_feed import PaperEquityFeed as CyclingFeed
+    from a6port.paper_equity_feed import PaperEquityFeedConfig
+
+    cycle = CyclingFeed(
+        PaperEquityFeedConfig(
+            seed_usd=1000.0,
+            daily_rate=PTISRC_CLAIMABLE_DAILY_RATE,
             max_days=63,
             sample_every=63,
+            use_cockroach_ers=True,
         )
-    )
-    final = paper["final"]
-    feed = PaperEquityFeed(equity=final["equity"], peak_equity=final["equity"])
+    ).run_cycle(wire_each_day=False)
+    final = cycle["final"]
+    feed = PaperEquitySnapshot(equity=final["equity"], peak_equity=final["peak_equity"])
     wired = run_dryrun_wire(feed)
 
     # Claimable off → B3 suppresses mirror
@@ -382,7 +372,7 @@ def assert_dryrun_wire_contract() -> None:
     # B4 day-rate touch must raise
     try:
         run_dryrun_wire(
-            PaperEquityFeed(10_000.0, 10_000.0),
+            PaperEquitySnapshot(10_000.0, 10_000.0),
             hooks=[
                 OrthogonalHook(
                     name="bad",
@@ -403,6 +393,7 @@ __all__ = [
     "LocalAccountEquityFeed",
     "OrthogonalHook",
     "PaperEquityFeed",
+    "PaperEquitySnapshot",
     "WireStep",
     "assert_dryrun_wire_contract",
     "build_dryrun_wire_pack",
