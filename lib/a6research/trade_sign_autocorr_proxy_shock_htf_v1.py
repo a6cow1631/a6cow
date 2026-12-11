@@ -737,7 +737,7 @@ def main() -> Dict[str, Any]:
             "TsaClear=|tsa_z| extends >=EXT_Z; TsaFail=|tsa_z|<=Z_FAIL collapse fade; TsaBoth Clear first; "
             "Δλ steepening ≠ tsa-htf; ≠ QSP; ≠ MQD; ≠ QRI; ≠ QLT; ≠ ESP; ≠ SRS; ≠ TSAR; ≠ LCP; ≠ BAB; ≠ MOM; ≠ SPP; ≠ DRP; ≠ PID; ≠ RSP; ≠ LDU; ≠ TAI; ≠ TSD; ≠ CTT; ≠ ECP; ≠ MKO; ≠ LAR; ≠ ASP; ≠ PRK; ≠ IAS; ≠ FTX; ≠ IPP; ≠ SFP; ≠ HHR; ≠ SESSION_RANGE; ≠ MEANREV_STAT; ≠ cross-breadth; ≠ HistVol; ≠ ATR-pct; ≠ catalog; ≠ HCW-reopen; ≠ RACB; ≠ ChaikinVol; ≠ Parkinson≅QRSRC SKIP; ≠ Bollinger; ≠ Donchian; ≠ Keltner; ≠ CHOP; ≠ Mass; ≠ Ulcer; "
             "≠ idio r−EW; ≠ cross-dispersion |gap|; ≠ cross-corr Pearson-break; ≠ cross-vol abs-vol residual; ≠ cross-beta return-residual; "
-            "≠ risk-on-off hitsa-corr |idx_z|; "
+            "≠ risk-on-off high-corr |idx_z|; "
             "≠ lead-lag return-sign copy; ≠ SMT swing; ≠ pair basis-z; "
             "≠ week/month/quarter-open liquidity; ≠ calendar / session-range / bar / "
             "meanrev-stat / OPENING_GAP / BAR_OHLC / HCW / overlap / event / rollover / PTIS ops sleeves"

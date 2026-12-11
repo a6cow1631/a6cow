@@ -111,7 +111,7 @@ def set_ref_bars(ref_symbol: str, tf: str, bars: np.ndarray) -> None:
 def _atr(bars: np.ndarray, atr_len: int) -> np.ndarray:
     _require_helpers()
     assert _true_range is not None and _sma is not None
-    tr = _true_range(bars["hitsa"], bars["low"], bars["close"])
+    tr = _true_range(bars["high"], bars["low"], bars["close"])
     return _sma(tr, atr_len)
 
 
