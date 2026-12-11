@@ -1,0 +1,47 @@
+{
+  "family": "bar-overlap-velocity-htf",
+  "status": "THICK_EDGE_BOVHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-BOVHTF-H1-BovFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_bar_overlap_velocity_htf_2026_12_12\\lines\\EURUSD-BOVHTF-H1-BovFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-BOVHTF-H1-BovClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_bar_overlap_velocity_htf_2026_12_12\\lines\\EURUSD-BOVHTF-H1-BovClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-BOVHTF-H1-BovBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_bar_overlap_velocity_htf_2026_12_12\\lines\\EURUSD-BOVHTF-H1-BovBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BOVHTF-H1-BovFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_bar_overlap_velocity_htf_2026_12_12\\lines\\XAUUSD-BOVHTF-H1-BovFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BOVHTF-H1-BovClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_bar_overlap_velocity_htf_2026_12_12\\lines\\XAUUSD-BOVHTF-H1-BovClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BOVHTF-H1-BovBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_bar_overlap_velocity_htf_2026_12_12\\lines\\XAUUSD-BOVHTF-H1-BovBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_bar_overlap_velocity_htf_2026_12_12\\thick_edge_bar_overlap_velocity_htf_summary.json",
+  "scope_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_bar_overlap_velocity_htf_2026_12_12\\thick_edge_bar_overlap_velocity_htf_scope.json"
+}
