@@ -1,26 +1,26 @@
-# half-spread-resilience-proxy-shock-htf — Track2 Q2BK（非指標・半點差韌性）
+# half-spread-resilience-proxy-shock-htf — Track2 Q2BK
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2bk-half-spread-resilience-proxy-shock-htf-a730`（stack on Q2BJ／#620）  
+整理時間：2026-12-12 04:16（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2bk-half-spread-resilience-proxy-shock-htf-a730` · PR #626  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #620 ESP：ZERO_FAMILY_EXHAUSTED 0／24
 
-- #612 RSP：**PRESCREEN_FAIL 0／6**
-- #615 PID：**PRESCREEN_FAIL 0／6**
-- #620 ESP：**ZERO 0／24**（claimable flat）
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **4／6** → 升满 24 |
+| 過閘 | **2／24** |
+| 狀態 | `THICK_EDGE_HSRHTF_PASS_BELOW_0P61` |
+| 最佳日率代理 | ≈0.0448%/日（`XAUUSD-HSRHTF-H1-HsrFail`；唔升級） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制
+## 結論
+有過閘但遠低於 0.61%/日 → PASS_BELOW；唔假槓桿；唔放寬閘。  
+下一最短非指標：`liquidity-consumption-proxy-shock-htf`。
 
-- `hs = (H−L)/(2·close)`；`widen = hs_lag − hs_lag2`
-- `rec = max(0, −Δhs) / widen` if `widen>0` else 0
-- `hsr = mean(rec, look)`；demean → HsrFail／Clear／Both
-- ≠ ESP；≠ SPP；≠ DRP；≠ PID；≠ RSP；≠ ECP；≠ BAB；≠ CTT；≠ MKO；≠ LAR；≠ ASP；≠ PRK；≠ QLT；≠ QSP；≠ QRI；≠ IAS；≠ TSD；≠ LDU；≠ FTX；≠ IPP；≠ TAI；≠ SFP；≠ HHR；≠ MOM；≠ SESSION_RANGE；≠ MEANREV_STAT；≠ BAR_PATTERN；≠ RACB；≠ cross-breadth；≠ HistVol；≠ ATR-pct；≠ catalog；≠ HCW
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`liquidity-consumption-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_half_spread_resilience_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_hsr_seal_run.log`
