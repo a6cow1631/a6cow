@@ -23,6 +23,7 @@ from a6port.trading_brain import (  # noqa: E402
     sentence1_progress,
     sentence2_ready,
     serving_mode,
+    stage_band_label,
     stage_ladder_ticks,
 )
 
@@ -36,6 +37,9 @@ class TestCapitalStages(unittest.TestCase):
         self.assertEqual(classify_stage(350_000).stage_id, "S3")
         self.assertEqual(classify_stage(591_017).stage_id, "S4")
         self.assertEqual(classify_stage(1_182_033).stage_id, "S5")
+        self.assertEqual(stage_band_label(1_000), "pre_S0_seed")
+        self.assertEqual(stage_band_label(10_000), "S0")
+        self.assertEqual(stage_band_label(50_000), "S1")
 
     def test_stage_targets_match_lock_geometry(self) -> None:
         by_id = {s.stage_id: s for s in CAPITAL_STAGES}

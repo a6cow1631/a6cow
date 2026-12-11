@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from a6port.equity_gap_accounting import (
     PTISRC_CLAIMABLE_DAILY_RATE,
@@ -27,6 +27,7 @@ SURV_DEGRADE_START = 0.30
 SURV_HARD = 0.40
 SURV_MIN_SCALE = 0.50
 SURV_CORR_MAX = 0.45
+SURV_RECOVERY_STREAK = 3  # consecutive MDD declines → SURV_RECOVERY
 
 # Align HHSO scaffold (≠ HCW entry reopen)
 HHSO_MODES = ("HhsoTight", "HhsoBase", "HhsoWide")
@@ -49,6 +50,7 @@ class SurvivabilityProfile:
     hard: float = SURV_HARD
     min_scale: float = SURV_MIN_SCALE
     corr_max: float = SURV_CORR_MAX
+    recovery_streak: int = SURV_RECOVERY_STREAK
 
 
 @dataclass
@@ -58,6 +60,8 @@ class B4HooksConfig:
     hhso_mode: str = "HhsoBase"
     surv_profile: SurvivabilityProfile = field(default_factory=SurvivabilityProfile)
     sleeves: Tuple[Dict[str, Any], ...] = DEFAULT_SLEEVES
+    # Optional MDD history (oldest→newest). Used for SURV_RECOVERY only.
+    mdd_history: Optional[Tuple[float, ...]] = None
     enable: bool = False
     allow_send: bool = False
 
@@ -105,20 +109,61 @@ def survivability_scale(mdd: float, profile: SurvivabilityProfile) -> Tuple[floa
     return float(scale), "SURV_SCALE_DOWN", False
 
 
+def recovery_streak_met(
+    mdd_history: Optional[Sequence[float]],
+    streak: int = SURV_RECOVERY_STREAK,
+) -> bool:
+    """True when MDD declines for `streak` consecutive steps (paper path)."""
+    if not mdd_history or len(mdd_history) < streak + 1:
+        return False
+    tail = list(mdd_history[-(streak + 1) :])
+    return all(tail[i + 1] < tail[i] - 1e-12 for i in range(streak))
+
+
+def _prefer_stable_sleeves(
+    sleeves: Tuple[Dict[str, Any], ...],
+    scale: float,
+) -> Dict[str, float]:
+    """Recovery bias: overweight claimable/product, underweight research."""
+    scored: List[Tuple[str, float, float]] = []
+    for s in sleeves:
+        sid = str(s["sleeve_id"])
+        nw = float(s.get("nominal_weight", 0.0))
+        kind = str(s.get("kind", "research"))
+        bias = 1.25 if kind in ("claimable", "product") else 0.75
+        scored.append((sid, nw * bias, nw))
+    total = sum(x[1] for x in scored) or 1.0
+    weights: Dict[str, float] = {}
+    for sid, biased, _nw in scored:
+        weights[sid] = round((biased / total) * scale, 6)
+    return weights
+
+
 def reweight_sleeves(
     sleeves: Tuple[Dict[str, Any], ...],
     equity: float,
     peak_equity: float,
     profile: Optional[SurvivabilityProfile] = None,
+    mdd_history: Optional[Sequence[float]] = None,
 ) -> Dict[str, Any]:
     profile = profile or SurvivabilityProfile()
     mdd = mdd_from_equity(equity, peak_equity)
     scale, event, block = survivability_scale(mdd, profile)
-    weights: Dict[str, float] = {}
-    for s in sleeves:
-        sid = str(s["sleeve_id"])
-        nw = float(s.get("nominal_weight", 0.0))
-        weights[sid] = round(nw * scale, 6)
+    recovery = False
+    if (
+        not block
+        and mdd > 0.0
+        and recovery_streak_met(mdd_history, profile.recovery_streak)
+    ):
+        event = "SURV_RECOVERY"
+        recovery = True
+        weights = _prefer_stable_sleeves(sleeves, scale)
+    else:
+        weights = {}
+        for s in sleeves:
+            sid = str(s["sleeve_id"])
+            nw = float(s.get("nominal_weight", 0.0))
+            weights[sid] = round(nw * scale, 6)
     return {
         "kind": "survivability_reweight",
         "applied": True,
@@ -127,10 +172,14 @@ def reweight_sleeves(
         "scale": round(scale, 6),
         "event": event,
         "block_new_entries": block,
+        "recovery": recovery,
         "weights": weights,
         "profile": asdict(profile),
         "orthogonal_to": "equity_risk_scale (risk_fraction vs sleeve weights)",
-        "detail": "sleeve weights; ≠ day-rate; ≠ ERS risk_budget",
+        "detail": (
+            "sleeve weights; ≠ day-rate; ≠ ERS risk_budget"
+            + ("; recovery prefers stable sleeves" if recovery else "")
+        ),
     }
 
 
@@ -198,7 +247,13 @@ def apply_b4_hooks(
     hhso: Optional[Dict[str, Any]] = None
 
     if cfg.survivability_enabled:
-        surv = reweight_sleeves(cfg.sleeves, equity, peak_equity, cfg.surv_profile)
+        surv = reweight_sleeves(
+            cfg.sleeves,
+            equity,
+            peak_equity,
+            cfg.surv_profile,
+            mdd_history=cfg.mdd_history,
+        )
         hooks.append(
             {
                 "name": "survivability_reweight",
@@ -208,6 +263,7 @@ def apply_b4_hooks(
                 "detail": surv["detail"],
                 "event": surv["event"],
                 "scale": surv["scale"],
+                "recovery": surv.get("recovery", False),
             }
         )
         kpi["b4_surv_event"] = surv["event"]
@@ -215,6 +271,7 @@ def apply_b4_hooks(
         kpi["b4_surv_mdd"] = surv["mdd"]
         kpi["b4_surv_block_new"] = surv["block_new_entries"]
         kpi["b4_surv_weights"] = surv["weights"]
+        kpi["b4_surv_recovery"] = bool(surv.get("recovery"))
     else:
         hooks.append(
             {
@@ -370,6 +427,17 @@ def build_b4_orthogonal_hooks_pack() -> Dict[str, Any]:
     # Nominal path
     tick_ok = build_brain_tick(1000.0, peak_equity=1000.0).to_dict()
     nom = apply_b4_hooks(tick_ok, 1000.0, 1000.0)
+    # SURV_RECOVERY paper path: declining MDD streak while still underwater
+    # equity=850 peak=1000 → mdd=0.15 < degrade_start; history declines
+    hist = (0.28, 0.24, 0.20, 0.15)
+    tick_rec = build_brain_tick(850.0, peak_equity=1000.0).to_dict()
+    rec = apply_b4_hooks(
+        tick_rec,
+        850.0,
+        1000.0,
+        B4HooksConfig(mdd_history=hist),
+    )
+    assert rec.survivability is not None
     # HHSO modes distinct
     modes = {m: hhso_horizon_bars(HHSO_BASE_TS_H1, m) for m in HHSO_MODES}
     return {
@@ -397,6 +465,13 @@ def build_b4_orthogonal_hooks_pack() -> Dict[str, Any]:
             "scale": hard.survivability["scale"],
             "block_new": hard.survivability["block_new_entries"],
             "mdd": hard.survivability["mdd"],
+        },
+        "oneshot_recovery": {
+            "event": rec.survivability["event"],
+            "recovery": rec.survivability.get("recovery"),
+            "mdd": rec.survivability["mdd"],
+            "weights": rec.survivability["weights"],
+            "sealed": rec.tick["kpi"]["sealed_daily_rate"] if rec.tick else None,
         },
         "hhso_modes_h1": modes,
         "paper_path": {
@@ -440,6 +515,19 @@ def assert_b4_orthogonal_hooks_contract() -> None:
         raise RuntimeError("sealed mutated")
     if abs(r.tick["kpi"]["sealed_daily_rate"] - W33_SEALED_DAILY_RATE) > 1e-12:
         raise RuntimeError("sealed not W33")
+    # Recovery path must not touch day-rate
+    hist = (0.28, 0.24, 0.20, 0.15)
+    r2 = apply_b4_hooks(
+        build_brain_tick(850.0, peak_equity=1000.0).to_dict(),
+        850.0,
+        1000.0,
+        B4HooksConfig(mdd_history=hist),
+    )
+    assert r2.survivability is not None
+    if r2.survivability["event"] != "SURV_RECOVERY":
+        raise RuntimeError("expected SURV_RECOVERY")
+    if r2.day_rate_touched:
+        raise RuntimeError("recovery touched day-rate")
     # hard stop
     hard = apply_b4_hooks(
         build_brain_tick(600.0, peak_equity=1000.0).to_dict(), 600.0, 1000.0
