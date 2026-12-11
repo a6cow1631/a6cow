@@ -1,24 +1,21 @@
-# execution-cost-proxy-shock-htf — Track2 Q2AM（非指標・執行）
+﻿# execution-cost-proxy-shock-htf — Track2 Q2AM
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2am-execution-cost-proxy-shock-htf-a730`（stack on Q2AL／#517）  
+整理時間：2026-12-12 03:14（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2am-execution-cost-proxy-shock-htf-a730` · PR #521  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #517 HHR：PRESCREEN_FAIL 0／6
+- #513 cross-breadth：ZERO 0／24
 
-- #513 cross-breadth：**ZERO 0／24**
-- #517 holding-horizon-regime：**PRESCREEN_FAIL 0／6**
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **3／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_ECPHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.0604%/日（XAGUSD H4 EcpFail；唔准入） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制
-
-- `ecp_bar = (high−low) / max(|Δclose|, sig·|close|)`（單位淨位移所付相對區間＝摩擦／成本代理）
-- demean → EcpFail／Clear／Both
-- ≠ HHR；≠ cross-breadth；≠ HistVol；≠ ATR-pct；≠ catalog；≠ HCW 入場重開；≠ RACB；≠ BAR_PATTERN；≠ MEANREV_STAT
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`bid-ask-bounce-proxy-shock-htf`。
+下一非指標：`bid-ask-bounce-proxy-shock-htf`。
