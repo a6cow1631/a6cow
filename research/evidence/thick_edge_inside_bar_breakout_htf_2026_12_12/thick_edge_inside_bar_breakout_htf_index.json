@@ -1,0 +1,47 @@
+{
+  "family": "inside-bar-breakout-htf",
+  "status": "THICK_EDGE_IBBHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-IBBHTF-H1-IbbFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_inside_bar_breakout_htf_2026_12_12\\lines\\EURUSD-IBBHTF-H1-IbbFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-IBBHTF-H1-IbbClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_inside_bar_breakout_htf_2026_12_12\\lines\\EURUSD-IBBHTF-H1-IbbClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-IBBHTF-H1-IbbBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_inside_bar_breakout_htf_2026_12_12\\lines\\EURUSD-IBBHTF-H1-IbbBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-IBBHTF-H1-IbbFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_inside_bar_breakout_htf_2026_12_12\\lines\\XAUUSD-IBBHTF-H1-IbbFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-IBBHTF-H1-IbbClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_inside_bar_breakout_htf_2026_12_12\\lines\\XAUUSD-IBBHTF-H1-IbbClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-IBBHTF-H1-IbbBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_inside_bar_breakout_htf_2026_12_12\\lines\\XAUUSD-IBBHTF-H1-IbbBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_inside_bar_breakout_htf_2026_12_12\\thick_edge_inside_bar_breakout_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_inside_bar_breakout_htf_2026_12_12\\thick_edge_inside_bar_breakout_htf_scope.json"
+}
