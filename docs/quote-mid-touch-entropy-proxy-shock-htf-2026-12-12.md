@@ -1,13 +1,27 @@
-# quote-mid-touch-entropy-proxy-shock-htf (Q2EY)
+# quote-mid-touch-entropy-proxy-shock-htf — Track2 Q2EY
 
-Track-2 non-indicator tip: Shannon entropy of 5 bar-mid vs prior-range touch bins.
+整理時間：2026-12-12 07:51（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2ey-quote-mid-touch-entropy-proxy-shock-htf-a730` · PR #916  
+Tip SHA：`d1d77a3b`  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- Midpoint `0.5·(high+low)` vs prior high/low/mid: tag high / tag low / tag mid / inside-lower / inside-upper
-- `H=−Σ p_b log(p_b) / log(5)` over WIN=24
-- Modes: `QmteFail` / `QmteClear` / `QmteBoth`
-- ≠ QOTE #913 open-vs-prior-range touch H; ≠ QCTE #909 close-vs-prior-range touch H; ≠ QME #879 U/D/W/N H
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream tip: #913 QOTE (sealed ZERO 0/24, best proxy ~0.1722%/d not admitted)
-- Next: `quote-body-touch-entropy-proxy-shock-htf`
+## 上游
+- #913 QOTE：ZERO_FAMILY_EXHAUSTED 0／24（best proxy ~0.1722%/d 未准入）
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_QMTEHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈**0.0472%/日**（XAUUSD H1 QmteBoth，IS≪OOS 未過閘）≪0.61% |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+族耗盡 ZERO；≠QOTE/#913 ≠QCTE/#909 ≠QME/#879；唔假槓桿；唔放寬閘。  
+下一：`quote-body-touch-entropy-proxy-shock-htf`。
+
+## Evidence
+`research/evidence/thick_edge_quote_mid_touch_entropy_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_qmte_seal_run.log`
