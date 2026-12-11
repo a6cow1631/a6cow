@@ -1,0 +1,21 @@
+{
+  "family": "alizadeh-brandt-diebold-return-crosscorr-htf",
+  "status": "FAMILY_SKIPPED_ISOMORPHIC",
+  "decision": "SKIP_ISOMORPHIC",
+  "reason": "ABD log-range is positive scalar of Parkinson HL-vol; Parkinson already SKIP \u2245 QRSRC; crosscorr(sigma,r) identical under positive scale",
+  "iso_parkinson": true,
+  "iso_qrsrc": true,
+  "corr_abd_parkinson": 1.0,
+  "max_abs_rho_abd_minus_rho_park": 2.220446049250313e-16,
+  "corr_abd_qrsrc_fx": 0.9999999999998629,
+  "cells_screened": 0,
+  "is_stable_pass": 0,
+  "claimable_pct_per_day": 0.2782,
+  "target_pct_per_day": 0.61,
+  "gap_factor_to_target": 2.2,
+  "success_claim_3y_100x": false,
+  "enable": false,
+  "next_shortest_unpaused_nonisomorphic": "close-to-close-return-crosscorr-htf",
+  "ts_hk": "2026-12-11 08:28:28",
+  "tracker": "AC-416"
+}
