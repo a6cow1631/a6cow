@@ -173,7 +173,28 @@ def _b3_ptisrc_mirror_gate(cfg: DryRunWireConfig) -> Dict[str, Any]:
 
 def _b4_orthogonal_hooks(
     hooks: Optional[List[OrthogonalHook]] = None,
+    *,
+    equity: Optional[float] = None,
+    peak_equity: Optional[float] = None,
+    applied: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
+    if hooks is not None and any(h.day_rate_touched for h in hooks):
+        raise RuntimeError("B4 hooks must not touch day-rate")
+    if applied is not None:
+        out = {
+            "step": WireStep.B4_ORTHOGONAL_HOOKS.value,
+            "ok": True,
+            "hooks": applied.get("hooks") or [],
+            "day_rate_injected": False,
+            "day_rate_touched": False,
+            "day_rate_summed": False,
+            "survivability": applied.get("survivability"),
+            "hhso": applied.get("hhso"),
+            "applied": True,
+            "note": "B4 orthogonal weights/horizon; sealed day-rate untouched; no rate sum",
+        }
+        return out
+    # Probe-only stub when called without equity (legacy path)
     hooks = hooks or [
         OrthogonalHook(
             name="survivability_reweight",
@@ -188,13 +209,15 @@ def _b4_orthogonal_hooks(
             detail="holding-horizon stack-opt; ≠ day-rate; ≠ HCW entry reopen",
         ),
     ]
-    if any(h.day_rate_touched for h in hooks):
-        raise RuntimeError("B4 hooks must not touch day-rate")
     return {
         "step": WireStep.B4_ORTHOGONAL_HOOKS.value,
         "ok": True,
         "hooks": [asdict(h) for h in hooks],
         "day_rate_injected": False,
+        "day_rate_touched": False,
+        "day_rate_summed": False,
+        "equity": equity,
+        "peak_equity": peak_equity,
         "note": "Hooks reserved; not folded into tick sealed rate",
     }
 
@@ -233,11 +256,14 @@ def run_dryrun_wire(
         PtisrcClaimState,
         apply_b3_gate,
     )
+    from a6port.braintick_b4_orthogonal_hooks import apply_b4_hooks
+
+    if hooks is not None and any(h.day_rate_touched for h in hooks):
+        raise RuntimeError("B4 hooks must not touch day-rate")
 
     b1 = _b1_bind_feed(feed)
     snap = feed.snapshot()
     b2 = _b2_mqh_mirror(cfg, equity=snap["equity"])
-    b4 = _b4_orthogonal_hooks(hooks)
     b5 = _b5_enable_latch(cfg)
 
     tick = build_brain_tick(
@@ -260,6 +286,17 @@ def run_dryrun_wire(
     b3["claimable_rate"] = gated.claimable_rate
     b3["claimable_pct_day"] = gated.claimable_pct_day
 
+    b4_res = apply_b4_hooks(
+        tick_d, snap["equity"], snap["peak_equity"]
+    )
+    tick_d = b4_res.tick or tick_d
+    b4 = _b4_orthogonal_hooks(
+        hooks,
+        equity=snap["equity"],
+        peak_equity=snap["peak_equity"],
+        applied=b4_res.to_dict(),
+    )
+
     tick_d["exec"] = {
         **dict(tick_d.get("exec") or {}),
         "dry_run": True,
@@ -267,6 +304,8 @@ def run_dryrun_wire(
         "order_send": False,
         "wire": "B1-B5",
         "b3_reason": gated.reason,
+        "b4_surv_event": (b4_res.survivability or {}).get("event"),
+        "b4_hhso_mode": (b4_res.hhso or {}).get("mode"),
     }
 
     if not b2["ok"]:
