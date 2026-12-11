@@ -1,23 +1,26 @@
-# unsigned-volume-return-crosscorr-proxy-shock-htf — Track2 Q2CU（非指標・無符號量×回報互相關）
+# unsigned-volume-return-crosscorr-proxy-shock-htf — Track2 Q2CU
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2cu-unsigned-volume-return-crosscorr-proxy-shock-htf-a730`（stack on Q2CT／#734）  
+整理時間：2026-12-12 05:53（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2cu-unsigned-volume-return-crosscorr-proxy-shock-htf-a730` · PR #737  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #734 TSARC：ZERO_FAMILY_EXHAUSTED 0／24
 
-- #734 TSARC：**ZERO_FAMILY_EXHAUSTED 0／24**（近≈0.1462%/d 唔入）；claimable flat
-- **禁**：≠TSARC／SVRC／UVAC 同構；MEANREV_STAT；HIGHER_MOMENT_JUMP；BAR_PATTERN
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **1／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_UVRCHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.0350%/日（唔准入；`XAGUSD-UVRCHTF-H1-UvrcFail`） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制（≠TSARC／SVRC／UVAC）
+## 結論
+預篩命中後全族耗盡 0／24；≠TSARC／SVRC／UVAC；唔假槓桿；唔放寬閘。  
+下一：`return-autocorr-proxy-shock-htf`。
 
-- lag-1 中心化互相關：`ρ = mean((V−μ_V)(r_lag−μ_r)) / √(var_V·var_r)`；demean → UvrcFail／Clear／Both
-- ≠ TSARC（σ×|r_lag|）；≠ SVRC（s×r_lag）；≠ UVAC（V 自相關）；≠ classic UvrcFade／With／Both
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過（含 vs TSARC／SVRC／UVAC path divergence）；**待本機預篩密封**。下一＝`return-autocorr-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_unsigned_volume_return_crosscorr_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_uvrc_seal_run.log`
