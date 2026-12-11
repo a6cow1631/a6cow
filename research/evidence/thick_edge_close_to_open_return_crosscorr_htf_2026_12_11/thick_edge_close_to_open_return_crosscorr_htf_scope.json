@@ -1,0 +1,31 @@
+{
+  "family": "close-to-open-return-crosscorr-htf",
+  "alias": "CTORC",
+  "status": "BLOCKED_SELF_HOSTED",
+  "ENABLE": false,
+  "oil_mass": 0.0,
+  "cost_stress_mult": 1.5,
+  "n_declared_cells": 24,
+  "n_scanned": 0,
+  "screen_ran": false,
+  "modes": [
+    "CtorcFade",
+    "CtorcWith",
+    "CtorcBoth"
+  ],
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "geom_sha256": "adb1775ef64c228360dfa7f19cc62cd03132cf80d7c8f85245200878ef2bc7f7",
+  "blocker": {
+    "code": "BLOCKED_SELF_HOSTED",
+    "run_when_ready": "python lib/a6research/scripts/run_close_to_open_return_crosscorr_htf_v1.py",
+    "forbidden": [
+      "cloud_fake_run",
+      "gate_relax",
+      "claim_0_of_24_without_screen"
+    ]
+  },
+  "claimable_holds": 0.002782,
+  "gap_x": 2.2,
+  "next_after_screen": "close-to-open-abs-return-crosscorr-htf",
+  "ts_hk": "2026-12-11 14:00:27"
+}
