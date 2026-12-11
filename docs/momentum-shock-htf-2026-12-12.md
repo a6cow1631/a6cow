@@ -1,25 +1,25 @@
 ﻿# momentum-shock-htf — Track2 Q2AF
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2af-momentum-shock-htf-a730`（stack on Q2AE／#503）  
+整理時間：2026-12-12 02:57（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2af-momentum-shock-htf-a730` · PR #505  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #503 ROC：PASS_BELOW 1／24 ≈0.0391%/日（唔升級）
+- #502 Fisher：CLOSED／SKIP
 
-- #501 DPO：**PRESCREEN_FAIL 0／6**
-- #502 Fisher：**CLOSED／SKIP**（track1 BOUNDARY／MEANREV）
-- #503 ROC：**PASS_BELOW 1／24 ≈0.0391%/日（唔升級）**
+## Tip 修補
+- Wave／seal／role 已正確：`THICK_EDGE_MOMENTUM_SHOCK_HTF`
+- FAMILY／NEXT：`momentum-shock-htf` → `adx-di-shock-htf`（無需 rename 還原）
 
-## 機制
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **0／6** → 唔升满 24 |
+| 過閘 | **0／6** |
+| 狀態 | `THICK_EDGE_MOMHTF_PRESCREEN_FAIL` |
+| 近失代理 | ≈0.0271%/日（XAUUSD H1 MomClear；唔准入） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-- `mom_raw[i]=close[i]−close[i−look]`（絕對 n-period Momentum；**≠ ROC 百分比**）
-- demean → MomFail／Clear／Both
-- ≠ ROC；≠ DPO；≠ Fisher／MEANREV；≠ CMO；≠ TRIX；≠ PPO；≠ MACD；≠ RSI；≠ HL／log-range；≠ HistVol；≠ BAR_PATTERN；≠ MEANREV_STAT
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`adx-di-shock-htf`。
+下一非同構：`adx-di-shock-htf`。
