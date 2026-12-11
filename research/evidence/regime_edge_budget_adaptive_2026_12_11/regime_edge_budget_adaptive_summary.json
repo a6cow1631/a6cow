@@ -1,0 +1,54 @@
+{
+  "AllowSend": false,
+  "ENABLE": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "code": "REBA",
+  "day_rate_minted": false,
+  "edge_budget_mult_final": 0.625,
+  "fake_leverage": false,
+  "family": "regime-edge-budget-adaptive-htf",
+  "lift": false,
+  "note": "Scaffold+smoke: adapts sleeve asks and edge budget under regime. Does not lift claimable PTISRC \u22480.2782%/day by itself.",
+  "pass": true,
+  "rate": null,
+  "status": "REBA_SMOKE_PASS",
+  "steps": [
+    {
+      "edge_budget_mult": 1.0,
+      "regime": "FRESH_ALLOW",
+      "risk_budget_money_adapted": 300.0,
+      "shares": {
+        "ptisrc_fade": 0.5,
+        "research_sleeve": 0.5
+      }
+    },
+    {
+      "edge_budget_mult": 0.75,
+      "regime": "AGING_CAUTION",
+      "risk_budget_money_adapted": 225.0,
+      "shares": {
+        "ptisrc_fade": 0.5,
+        "research_sleeve": 0.5
+      }
+    },
+    {
+      "edge_budget_mult": 0.375,
+      "regime": "STALE_SHRINK",
+      "risk_budget_money_adapted": 112.5,
+      "shares": {
+        "ptisrc_fade": 0.5,
+        "research_sleeve": 0.5
+      }
+    },
+    {
+      "edge_budget_mult": 0.625,
+      "regime": "FRESH_ALLOW",
+      "risk_budget_money_adapted": 187.5,
+      "shares": {
+        "ptisrc_fade": 0.5,
+        "research_sleeve": 0.5
+      }
+    }
+  ],
+  "target_0p61": 0.00611008583999495
+}

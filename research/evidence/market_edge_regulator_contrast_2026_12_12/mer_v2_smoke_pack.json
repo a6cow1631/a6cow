@@ -1,0 +1,284 @@
+{
+  "AllowSend": false,
+  "ENABLE": false,
+  "book": [
+    {
+      "gated": true,
+      "kind": "claimable",
+      "nominal_weight": 0.7,
+      "sealed_day_rate": 0.0027822595329573497,
+      "sessions": [
+        "asia",
+        "london",
+        "ny"
+      ],
+      "sleeve_id": "ptisrc_session_order",
+      "source": "C:/workspace/a6cow/research/evidence/thick_edge_perm_temp_impact_share_return_crosscorr_htf_2026_12_10/thick_edge_perm_temp_impact_share_return_crosscorr_htf_summary.json"
+    },
+    {
+      "gated": true,
+      "kind": "research",
+      "nominal_weight": 0.3,
+      "sealed_day_rate": 0.0,
+      "sessions": [
+        "asia",
+        "london",
+        "ny"
+      ],
+      "sleeve_id": "gated_research_reserve",
+      "source": "reserve_slot_no_claim"
+    }
+  ],
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "claimable_upgraded": false,
+  "code": "MER",
+  "day_rate_minted": false,
+  "day_rates_summed": false,
+  "decision_ids": [
+    "6a5d16b4e02759c2695145f55d86c971e70fee098b261c170f071df137d58770",
+    "308f7208de2bcfb0625bddce40700d1374de91e623b71c34f9c5fca555d2987e",
+    "c19e97007aa2c7c944d816d48a99b62d03feadd789efc6f7268adb9137d3433b",
+    "a2f93df838909c3f030bfc7ef65599840861c3997fc506077167f40eb63ee819"
+  ],
+  "edge_budget_mult_final": 0.515,
+  "fake_24_cell": false,
+  "fake_leverage": false,
+  "family": "market-edge-regulator-htf",
+  "gap_x": 2.2,
+  "gates": {
+    "claimable_stays_on_stale": true,
+    "decision_ids_deterministic": true,
+    "research_off_stale": true,
+    "shrink_on_stale": true
+  },
+  "kind": "market_edge_regulator",
+  "lift": false,
+  "note": "MER v2 accuracy-first: DecisionRecord per step; calibratable MerPolicy; claimable holds PTISRC\u22480.2782%/day.",
+  "pass": true,
+  "policy_id": "mer_policy_v2_default",
+  "policy_schema": "mer_policy_v2",
+  "rate": null,
+  "screen_ran": true,
+  "status": "MER_SEALED_SMOKE_PASS",
+  "steps": [
+    {
+      "decision_id": "6a5d16b4e02759c2695145f55d86c971e70fee098b261c170f071df137d58770",
+      "edge_budget_mult": 1.0,
+      "effective_capture_proxy": 0.0013911298,
+      "features": {
+        "edge_score": 1.0,
+        "edge_term": "edge_proxy_positive",
+        "edsg_action": "PASS_THROUGH",
+        "edsg_term": "edsg_pass_through",
+        "half_life_days": 17.4639,
+        "hl_score": 1.0,
+        "hl_term": "hl_below_warn",
+        "regime": "FRESH_ALLOW",
+        "regime_hint": null,
+        "session": "london",
+        "surv_event": "SURV_NOMINAL",
+        "surv_score": 1.0,
+        "surv_term": "surv_nominal"
+      },
+      "formula_terms": {
+        "edge_budget_mult": 1.0,
+        "formula": "clip(prior_mult * hl_score * surv_score + recover_step_if_fresh, min, max)",
+        "hl_score": 1.0,
+        "max_budget_mult": 1.0,
+        "min_budget_mult": 0.35,
+        "prior_mult": 1.0,
+        "raw_before_clip": 1.2,
+        "recover_step_applied": 0.2,
+        "surv_score": 1.0
+      },
+      "regime": "FRESH_ALLOW",
+      "risk_budget_money_adapted": 300.0,
+      "switches": [
+        {
+          "kind": "claimable",
+          "on": true,
+          "reasons": [
+            "default_on"
+          ],
+          "sleeve_id": "ptisrc_session_order"
+        },
+        {
+          "kind": "research",
+          "on": true,
+          "reasons": [
+            "default_on"
+          ],
+          "sleeve_id": "gated_research_reserve"
+        }
+      ],
+      "weights": {
+        "gated_research_reserve": 0.5,
+        "ptisrc_session_order": 0.5
+      }
+    },
+    {
+      "decision_id": "308f7208de2bcfb0625bddce40700d1374de91e623b71c34f9c5fca555d2987e",
+      "edge_budget_mult": 1.0,
+      "effective_capture_proxy": 0.0027822595,
+      "features": {
+        "edge_score": 0.5,
+        "edge_term": "edge_proxy_neutral",
+        "edsg_action": "PASS_THROUGH",
+        "edsg_term": "edsg_pass_through",
+        "half_life_days": 3.0,
+        "hl_score": 1.0,
+        "hl_term": "hl_below_warn",
+        "regime": "NEUTRAL_HOLD",
+        "regime_hint": null,
+        "session": "ny",
+        "surv_event": "SURV_NOMINAL",
+        "surv_score": 1.0,
+        "surv_term": "surv_nominal"
+      },
+      "formula_terms": {
+        "edge_budget_mult": 1.0,
+        "formula": "clip(prior_mult * hl_score * surv_score + recover_step_if_fresh, min, max)",
+        "hl_score": 1.0,
+        "max_budget_mult": 1.0,
+        "min_budget_mult": 0.35,
+        "prior_mult": 1.0,
+        "raw_before_clip": 1.0,
+        "recover_step_applied": 0.0,
+        "surv_score": 1.0
+      },
+      "regime": "NEUTRAL_HOLD",
+      "risk_budget_money_adapted": 300.0,
+      "switches": [
+        {
+          "kind": "claimable",
+          "on": true,
+          "reasons": [
+            "default_on"
+          ],
+          "sleeve_id": "ptisrc_session_order"
+        },
+        {
+          "kind": "research",
+          "on": false,
+          "reasons": [
+            "research_off_no_sealed_rate"
+          ],
+          "sleeve_id": "gated_research_reserve"
+        }
+      ],
+      "weights": {
+        "ptisrc_session_order": 1.0
+      }
+    },
+    {
+      "decision_id": "c19e97007aa2c7c944d816d48a99b62d03feadd789efc6f7268adb9137d3433b",
+      "edge_budget_mult": 0.35,
+      "effective_capture_proxy": 0.0009737908,
+      "features": {
+        "edge_score": 0.0,
+        "edge_term": "edge_proxy_negative",
+        "edsg_action": "SUPPRESS_EMIT",
+        "edsg_term": "edsg_suppress_hl_score_floor_0.55",
+        "half_life_days": 50.0,
+        "hl_score": 0.55,
+        "hl_term": "hl_at_or_above_suppress",
+        "regime": "STALE_SHRINK",
+        "regime_hint": null,
+        "session": "asia",
+        "surv_event": "SURV_SCALE_DOWN",
+        "surv_score": 0.6,
+        "surv_term": "surv_scale_down"
+      },
+      "formula_terms": {
+        "edge_budget_mult": 0.35,
+        "formula": "clip(prior_mult * hl_score * surv_score + recover_step_if_fresh, min, max)",
+        "hl_score": 0.55,
+        "max_budget_mult": 1.0,
+        "min_budget_mult": 0.35,
+        "prior_mult": 1.0,
+        "raw_before_clip": 0.33,
+        "recover_step_applied": 0.0,
+        "surv_score": 0.6
+      },
+      "regime": "STALE_SHRINK",
+      "risk_budget_money_adapted": 105.0,
+      "switches": [
+        {
+          "kind": "claimable",
+          "on": true,
+          "reasons": [
+            "default_on"
+          ],
+          "sleeve_id": "ptisrc_session_order"
+        },
+        {
+          "kind": "research",
+          "on": false,
+          "reasons": [
+            "research_off_stale_or_underwater"
+          ],
+          "sleeve_id": "gated_research_reserve"
+        }
+      ],
+      "weights": {
+        "ptisrc_session_order": 1.0
+      }
+    },
+    {
+      "decision_id": "a2f93df838909c3f030bfc7ef65599840861c3997fc506077167f40eb63ee819",
+      "edge_budget_mult": 0.515,
+      "effective_capture_proxy": 0.0007164318,
+      "features": {
+        "edge_score": 1.0,
+        "edge_term": "edge_proxy_positive",
+        "edsg_action": "PASS_THROUGH",
+        "edsg_term": "edsg_pass_through",
+        "half_life_days": 8.0,
+        "hl_score": 1.0,
+        "hl_term": "hl_below_warn",
+        "regime": "FRESH_ALLOW",
+        "regime_hint": null,
+        "session": "london",
+        "surv_event": "SURV_RECOVERY",
+        "surv_score": 0.9,
+        "surv_term": "surv_recovery"
+      },
+      "formula_terms": {
+        "edge_budget_mult": 0.515,
+        "formula": "clip(prior_mult * hl_score * surv_score + recover_step_if_fresh, min, max)",
+        "hl_score": 1.0,
+        "max_budget_mult": 1.0,
+        "min_budget_mult": 0.35,
+        "prior_mult": 0.35,
+        "raw_before_clip": 0.515,
+        "recover_step_applied": 0.2,
+        "surv_score": 0.9
+      },
+      "regime": "FRESH_ALLOW",
+      "risk_budget_money_adapted": 154.5,
+      "switches": [
+        {
+          "kind": "claimable",
+          "on": true,
+          "reasons": [
+            "default_on"
+          ],
+          "sleeve_id": "ptisrc_session_order"
+        },
+        {
+          "kind": "research",
+          "on": true,
+          "reasons": [
+            "default_on"
+          ],
+          "sleeve_id": "gated_research_reserve"
+        }
+      ],
+      "weights": {
+        "gated_research_reserve": 0.5,
+        "ptisrc_session_order": 0.5
+      }
+    }
+  ],
+  "target_0p61": 0.00611008583999495
+}

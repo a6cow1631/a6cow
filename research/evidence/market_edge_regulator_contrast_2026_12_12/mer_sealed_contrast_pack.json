@@ -1,0 +1,673 @@
+{
+  "AllowSend": false,
+  "ENABLE": false,
+  "accuracy": {
+    "decision_ids_head": [
+      "a24868f76f55e0816f98ca551e9a0aa055802e587b0ac127a86f6a585fb9884b",
+      "eede1e068ffb9f498528d47c719044fef8de083b37e79d92ed2fd5a5226d378e",
+      "c555269d2974ec3286607795ea025eb24a5f425890797b71bc6d7681c809f549",
+      "a83328a691d28fadf5733bcb861536930e2b271db3bb828c0b68ff7b9b448ef2",
+      "622c3304d0eb460d1ed48447445a4eaabedf8570249006a1d61f54bc303c4b7c",
+      "2e0f1dda0ef5f34d4761944823481f4cfb1c97e43e9d6b6080a5c67fa1a6d105",
+      "25b2e7125b9cc23ae9886b10d02cf4dab6364f22f4827e41f3c4f5e7102e8494",
+      "9328023aecfeeb125fd08dea8dd42654389bb3a635a2b58866aed0e49e73d3fe"
+    ],
+    "false_shrink_rate": 0.054054,
+    "false_widen_rate": 0.0,
+    "replayable_decisions": true
+  },
+  "arm_mer": {
+    "AllowSend": false,
+    "ENABLE": false,
+    "alive": true,
+    "claimable_upgraded": false,
+    "day_rate_minted": false,
+    "decision_ids_head": [
+      "a24868f76f55e0816f98ca551e9a0aa055802e587b0ac127a86f6a585fb9884b",
+      "eede1e068ffb9f498528d47c719044fef8de083b37e79d92ed2fd5a5226d378e",
+      "c555269d2974ec3286607795ea025eb24a5f425890797b71bc6d7681c809f549",
+      "a83328a691d28fadf5733bcb861536930e2b271db3bb828c0b68ff7b9b448ef2",
+      "622c3304d0eb460d1ed48447445a4eaabedf8570249006a1d61f54bc303c4b7c",
+      "2e0f1dda0ef5f34d4761944823481f4cfb1c97e43e9d6b6080a5c67fa1a6d105",
+      "25b2e7125b9cc23ae9886b10d02cf4dab6364f22f4827e41f3c4f5e7102e8494",
+      "9328023aecfeeb125fd08dea8dd42654389bb3a635a2b58866aed0e49e73d3fe"
+    ],
+    "diagnostic_path_day_rate": -0.000364781,
+    "edge_budget_mult_final": 1.0,
+    "fake_leverage": false,
+    "false_shrink_denom_fresh_pos": 37,
+    "false_shrink_n": 2,
+    "false_shrink_rate": 0.054054,
+    "false_widen_denom_stale_neg": 30,
+    "false_widen_n": 0,
+    "false_widen_rate": 0.0,
+    "final_equity": 9432.9558,
+    "final_mdd": 0.182412,
+    "hard_block_days": 0,
+    "max_mdd": 0.208512,
+    "mer_on": true,
+    "n_days": 160,
+    "n_decisions": 160,
+    "path_tail": [
+      {
+        "applied_r": 0.90853,
+        "day": "2026-11-27",
+        "decision_id": "24cdf850e68d7d8bd2c25cb45dab891954b40722a61cdf9c429242c9d2fbbd0d",
+        "edge_budget_mult": 1.0,
+        "equity": 9546.3664,
+        "features": {
+          "edge_score": 0.5,
+          "edge_term": "edge_proxy_neutral",
+          "edsg_action": "PASS_THROUGH",
+          "edsg_term": "edsg_pass_through",
+          "half_life_days": 8.0,
+          "hl_score": 1.0,
+          "hl_term": "hl_below_warn",
+          "regime": "NEUTRAL_HOLD",
+          "regime_hint": "FRESH_ALLOW",
+          "session": "ny",
+          "surv_event": "SURV_NOMINAL",
+          "surv_score": 1.0,
+          "surv_term": "surv_nominal"
+        },
+        "formula_terms": {
+          "edge_budget_mult": 1.0,
+          "formula": "clip(prior_mult * hl_score * surv_score + recover_step_if_fresh, min, max)",
+          "hl_score": 1.0,
+          "max_budget_mult": 1.0,
+          "min_budget_mult": 0.55,
+          "prior_mult": 1.0,
+          "raw_before_clip": 1.0,
+          "recover_step_applied": 0.0,
+          "surv_score": 1.0
+        },
+        "mdd": 0.172582,
+        "peak": 11537.5436,
+        "raw_r": 1.81706,
+        "regime": "FRESH_ALLOW",
+        "session": "ny",
+        "surv_event": "SURV_NOMINAL",
+        "surv_scale": 1.0,
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      },
+      {
+        "applied_r": -1.045735,
+        "day": "2026-12-01",
+        "decision_id": "dab4718cc9ea19f4e0f3ff72103c7b7bb46e4072dca2c551281d01790f6927c3",
+        "edge_budget_mult": 1.0,
+        "equity": 9446.5367,
+        "features": {
+          "edge_score": 0.5,
+          "edge_term": "edge_proxy_neutral",
+          "edsg_action": "PASS_THROUGH",
+          "edsg_term": "edsg_pass_through",
+          "half_life_days": 8.0,
+          "hl_score": 1.0,
+          "hl_term": "hl_below_warn",
+          "regime": "NEUTRAL_HOLD",
+          "regime_hint": "FRESH_ALLOW",
+          "session": "asia",
+          "surv_event": "SURV_NOMINAL",
+          "surv_score": 1.0,
+          "surv_term": "surv_nominal"
+        },
+        "formula_terms": {
+          "edge_budget_mult": 1.0,
+          "formula": "clip(prior_mult * hl_score * surv_score + recover_step_if_fresh, min, max)",
+          "hl_score": 1.0,
+          "max_budget_mult": 1.0,
+          "min_budget_mult": 0.55,
+          "prior_mult": 1.0,
+          "raw_before_clip": 1.0,
+          "recover_step_applied": 0.0,
+          "surv_score": 1.0
+        },
+        "mdd": 0.181235,
+        "peak": 11537.5436,
+        "raw_r": -2.09147,
+        "regime": "FRESH_ALLOW",
+        "session": "asia",
+        "surv_event": "SURV_NOMINAL",
+        "surv_scale": 1.0,
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      },
+      {
+        "applied_r": 1.954265,
+        "day": "2026-12-04",
+        "decision_id": "7b78f38991ca85b478db5dcf844ff46180cd026f850a860336de22740074a077",
+        "edge_budget_mult": 1.0,
+        "equity": 9631.1471,
+        "features": {
+          "edge_score": 1.0,
+          "edge_term": "edge_proxy_positive",
+          "edsg_action": "PASS_THROUGH",
+          "edsg_term": "edsg_pass_through",
+          "half_life_days": 8.0,
+          "hl_score": 1.0,
+          "hl_term": "hl_below_warn",
+          "regime": "FRESH_ALLOW",
+          "regime_hint": "FRESH_ALLOW",
+          "session": "london",
+          "surv_event": "SURV_RECOVERY",
+          "surv_score": 0.95,
+          "surv_term": "surv_recovery"
+        },
+        "formula_terms": {
+          "edge_budget_mult": 1.0,
+          "formula": "clip(prior_mult * hl_score * surv_score + recover_step_if_fresh, min, max)",
+          "hl_score": 1.0,
+          "max_budget_mult": 1.0,
+          "min_budget_mult": 0.55,
+          "prior_mult": 1.0,
+          "raw_before_clip": 1.35,
+          "recover_step_applied": 0.4,
+          "surv_score": 0.95
+        },
+        "mdd": 0.165234,
+        "peak": 11537.5436,
+        "raw_r": 3.90853,
+        "regime": "FRESH_ALLOW",
+        "session": "london",
+        "surv_event": "SURV_NOMINAL",
+        "surv_scale": 1.0,
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      },
+      {
+        "applied_r": -2.09147,
+        "day": "2026-12-09",
+        "decision_id": "cd7f150e5347e3418c4e38f9a1d6f5e79ba3d30dbda79f21f920860cf4da161b",
+        "edge_budget_mult": 1.0,
+        "equity": 9429.7145,
+        "features": {
+          "edge_score": 1.0,
+          "edge_term": "edge_proxy_positive",
+          "edsg_action": "PASS_THROUGH",
+          "edsg_term": "edsg_pass_through",
+          "half_life_days": 8.0,
+          "hl_score": 1.0,
+          "hl_term": "hl_below_warn",
+          "regime": "FRESH_ALLOW",
+          "regime_hint": "FRESH_ALLOW",
+          "session": "ny",
+          "surv_event": "SURV_RECOVERY",
+          "surv_score": 0.95,
+          "surv_term": "surv_recovery"
+        },
+        "formula_terms": {
+          "edge_budget_mult": 1.0,
+          "formula": "clip(prior_mult * hl_score * surv_score + recover_step_if_fresh, min, max)",
+          "hl_score": 1.0,
+          "max_budget_mult": 1.0,
+          "min_budget_mult": 0.55,
+          "prior_mult": 1.0,
+          "raw_before_clip": 1.35,
+          "recover_step_applied": 0.4,
+          "surv_score": 0.95
+        },
+        "mdd": 0.182693,
+        "peak": 11537.5436,
+        "raw_r": -4.18294,
+        "regime": "FRESH_ALLOW",
+        "session": "ny",
+        "surv_event": "SURV_NOMINAL",
+        "surv_scale": 1.0,
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      },
+      {
+        "applied_r": 0.034373,
+        "day": "2026-12-10",
+        "decision_id": "4e1ca4bdb2915146e7f0f7720993c3426071cdc9a7999d35789c301857e214ea",
+        "edge_budget_mult": 1.0,
+        "equity": 9432.9558,
+        "features": {
+          "edge_score": 0.5,
+          "edge_term": "edge_proxy_neutral",
+          "edsg_action": "PASS_THROUGH",
+          "edsg_term": "edsg_pass_through",
+          "half_life_days": 8.0,
+          "hl_score": 1.0,
+          "hl_term": "hl_below_warn",
+          "regime": "NEUTRAL_HOLD",
+          "regime_hint": "FRESH_ALLOW",
+          "session": "asia",
+          "surv_event": "SURV_NOMINAL",
+          "surv_score": 1.0,
+          "surv_term": "surv_nominal"
+        },
+        "formula_terms": {
+          "edge_budget_mult": 1.0,
+          "formula": "clip(prior_mult * hl_score * surv_score + recover_step_if_fresh, min, max)",
+          "hl_score": 1.0,
+          "max_budget_mult": 1.0,
+          "min_budget_mult": 0.55,
+          "prior_mult": 1.0,
+          "raw_before_clip": 1.0,
+          "recover_step_applied": 0.0,
+          "surv_score": 1.0
+        },
+        "mdd": 0.182412,
+        "peak": 11537.5436,
+        "raw_r": 0.068745,
+        "regime": "FRESH_ALLOW",
+        "session": "asia",
+        "surv_event": "SURV_NOMINAL",
+        "surv_scale": 1.0,
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      }
+    ],
+    "peak_equity": 11537.5436,
+    "policy_id": "mer_cal_min0.55_rec0.4_fl0.55"
+  },
+  "arm_no_mer": {
+    "AllowSend": false,
+    "ENABLE": false,
+    "alive": true,
+    "claimable_upgraded": false,
+    "day_rate_minted": false,
+    "decision_ids_head": [],
+    "diagnostic_path_day_rate": -0.0013156246,
+    "edge_budget_mult_final": 1.0,
+    "fake_leverage": false,
+    "false_shrink_denom_fresh_pos": 37,
+    "false_shrink_n": 0,
+    "false_shrink_rate": 0.0,
+    "false_widen_denom_stale_neg": 30,
+    "false_widen_n": 0,
+    "false_widen_rate": 0.0,
+    "final_equity": 8100.6684,
+    "final_mdd": 0.322457,
+    "hard_block_days": 0,
+    "max_mdd": 0.345342,
+    "mer_on": false,
+    "n_days": 160,
+    "n_decisions": 0,
+    "path_tail": [
+      {
+        "applied_r": 0.819261,
+        "day": "2026-11-27",
+        "decision_id": null,
+        "edge_budget_mult": 1.0,
+        "equity": 8200.8574,
+        "features": null,
+        "formula_terms": null,
+        "mdd": 0.314077,
+        "peak": 11955.9512,
+        "raw_r": 1.81706,
+        "regime": "FRESH_ALLOW",
+        "session": "ny",
+        "surv_event": "SURV_SCALE_DOWN",
+        "surv_scale": 0.901744,
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      },
+      {
+        "applied_r": -0.972129,
+        "day": "2026-12-01",
+        "decision_id": null,
+        "edge_budget_mult": 1.0,
+        "equity": 8121.1345,
+        "features": null,
+        "formula_terms": null,
+        "mdd": 0.320745,
+        "peak": 11955.9512,
+        "raw_r": -2.09147,
+        "regime": "FRESH_ALLOW",
+        "session": "asia",
+        "surv_event": "SURV_SCALE_DOWN",
+        "surv_scale": 0.929613,
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      },
+      {
+        "applied_r": 1.751555,
+        "day": "2026-12-04",
+        "decision_id": null,
+        "edge_budget_mult": 1.0,
+        "equity": 8263.3806,
+        "features": null,
+        "formula_terms": null,
+        "mdd": 0.308848,
+        "peak": 11955.9512,
+        "raw_r": 3.90853,
+        "regime": "FRESH_ALLOW",
+        "session": "london",
+        "surv_event": "SURV_SCALE_DOWN",
+        "surv_scale": 0.896273,
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      },
+      {
+        "applied_r": -1.998944,
+        "day": "2026-12-09",
+        "decision_id": null,
+        "edge_budget_mult": 1.0,
+        "equity": 8098.2002,
+        "features": null,
+        "formula_terms": null,
+        "mdd": 0.322664,
+        "peak": 11955.9512,
+        "raw_r": -4.18294,
+        "regime": "FRESH_ALLOW",
+        "session": "ny",
+        "surv_event": "SURV_SCALE_DOWN",
+        "surv_scale": 0.95576,
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      },
+      {
+        "applied_r": 0.030478,
+        "day": "2026-12-10",
+        "decision_id": null,
+        "edge_budget_mult": 1.0,
+        "equity": 8100.6684,
+        "features": null,
+        "formula_terms": null,
+        "mdd": 0.322457,
+        "peak": 11955.9512,
+        "raw_r": 0.068745,
+        "regime": "FRESH_ALLOW",
+        "session": "asia",
+        "surv_event": "SURV_SCALE_DOWN",
+        "surv_scale": 0.886682,
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      }
+    ],
+    "peak_equity": 11955.9512,
+    "policy_id": "mer_cal_min0.55_rec0.4_fl0.55"
+  },
+  "book": [
+    {
+      "gated": true,
+      "kind": "claimable",
+      "nominal_weight": 0.5,
+      "sealed_day_rate": 0.0013911297664786749,
+      "sessions": [
+        "asia",
+        "london",
+        "ny"
+      ],
+      "sleeve_id": "ptisrc_fade",
+      "source": "C:/workspace/a6cow/research/evidence/thick_edge_perm_temp_impact_share_return_crosscorr_htf_2026_12_10/cand_ptisrc-XAUUSD-PTISRCHTF-H1-PtisrcFade-L24-F6-W24-I24-M12-TS48_trades.json"
+    },
+    {
+      "gated": true,
+      "kind": "claimable",
+      "nominal_weight": 0.5,
+      "sealed_day_rate": 0.0013911297664786749,
+      "sessions": [
+        "asia",
+        "london",
+        "ny"
+      ],
+      "sleeve_id": "ptisrc_both",
+      "source": "C:/workspace/a6cow/research/evidence/thick_edge_perm_temp_impact_share_return_crosscorr_htf_2026_12_10/cand_ptisrc-XAUUSD-PTISRCHTF-H1-PtisrcBoth-L24-F6-W24-I24-M12-TS48_trades.json"
+    }
+  ],
+  "calibration": {
+    "best_policy_id": "mer_cal_min0.55_rec0.4_fl0.55",
+    "n_trials": 18,
+    "top_trials": [
+      {
+        "delta_max_mdd": -0.13683,
+        "equity_ratio": 1.164466,
+        "false_shrink_rate": 0.054054,
+        "false_widen_rate": 0.0,
+        "hl_suppress_days": 42.0,
+        "label": "OPTIMIZE_EDGE",
+        "min_budget_mult": 0.55,
+        "optimize": true,
+        "policy_id": "mer_cal_min0.55_rec0.4_fl0.55",
+        "preserve": true,
+        "recover_step": 0.4,
+        "score": 0.549082
+      },
+      {
+        "delta_max_mdd": -0.13683,
+        "equity_ratio": 1.164466,
+        "false_shrink_rate": 0.054054,
+        "false_widen_rate": 0.0,
+        "hl_suppress_days": 42.0,
+        "label": "OPTIMIZE_EDGE",
+        "min_budget_mult": 0.55,
+        "optimize": true,
+        "policy_id": "mer_cal_min0.55_rec0.4_fl0.7",
+        "preserve": true,
+        "recover_step": 0.4,
+        "score": 0.549082
+      },
+      {
+        "delta_max_mdd": -0.13683,
+        "equity_ratio": 1.164466,
+        "false_shrink_rate": 0.054054,
+        "false_widen_rate": 0.0,
+        "hl_suppress_days": 42.0,
+        "label": "OPTIMIZE_EDGE",
+        "min_budget_mult": 0.55,
+        "optimize": true,
+        "policy_id": "mer_cal_min0.55_rec0.4_fl0.85",
+        "preserve": true,
+        "recover_step": 0.4,
+        "score": 0.549082
+      },
+      {
+        "delta_max_mdd": -0.13683,
+        "equity_ratio": 1.162533,
+        "false_shrink_rate": 0.081081,
+        "false_widen_rate": 0.0,
+        "hl_suppress_days": 42.0,
+        "label": "OPTIMIZE_EDGE",
+        "min_budget_mult": 0.55,
+        "optimize": true,
+        "policy_id": "mer_cal_min0.55_rec0.25_fl0.55",
+        "preserve": true,
+        "recover_step": 0.25,
+        "score": 0.492128
+      },
+      {
+        "delta_max_mdd": -0.13683,
+        "equity_ratio": 1.162533,
+        "false_shrink_rate": 0.081081,
+        "false_widen_rate": 0.0,
+        "hl_suppress_days": 42.0,
+        "label": "OPTIMIZE_EDGE",
+        "min_budget_mult": 0.55,
+        "optimize": true,
+        "policy_id": "mer_cal_min0.55_rec0.25_fl0.7",
+        "preserve": true,
+        "recover_step": 0.25,
+        "score": 0.492128
+      },
+      {
+        "delta_max_mdd": -0.13683,
+        "equity_ratio": 1.162533,
+        "false_shrink_rate": 0.081081,
+        "false_widen_rate": 0.0,
+        "hl_suppress_days": 42.0,
+        "label": "OPTIMIZE_EDGE",
+        "min_budget_mult": 0.55,
+        "optimize": true,
+        "policy_id": "mer_cal_min0.55_rec0.25_fl0.85",
+        "preserve": true,
+        "recover_step": 0.25,
+        "score": 0.492128
+      },
+      {
+        "delta_max_mdd": -0.087303,
+        "equity_ratio": 1.109999,
+        "false_shrink_rate": 0.054054,
+        "false_widen_rate": 0.0,
+        "hl_suppress_days": 42.0,
+        "label": "OPTIMIZE_EDGE",
+        "min_budget_mult": 0.7,
+        "optimize": true,
+        "policy_id": "mer_cal_min0.7_rec0.4_fl0.55",
+        "preserve": true,
+        "recover_step": 0.4,
+        "score": 0.318799
+      },
+      {
+        "delta_max_mdd": -0.087303,
+        "equity_ratio": 1.109999,
+        "false_shrink_rate": 0.054054,
+        "false_widen_rate": 0.0,
+        "hl_suppress_days": 42.0,
+        "label": "OPTIMIZE_EDGE",
+        "min_budget_mult": 0.7,
+        "optimize": true,
+        "policy_id": "mer_cal_min0.7_rec0.4_fl0.7",
+        "preserve": true,
+        "recover_step": 0.4,
+        "score": 0.318799
+      }
+    ]
+  },
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "claimable_upgraded": false,
+  "code": "MERABX",
+  "config": {
+    "allow_send": false,
+    "enable": false,
+    "frac_aging": 0.2,
+    "frac_fresh": 0.35,
+    "frac_recovery": 0.15,
+    "frac_stale": 0.3,
+    "risk_frac": 0.01,
+    "seed_equity": 10000.0,
+    "shrink_mult_threshold": 0.85,
+    "stale_edge_fade": 0.55,
+    "stale_loss_amplify": 1.75,
+    "wide_mult_threshold": 0.85
+  },
+  "day_rate_minted": false,
+  "day_rates_summed": false,
+  "fake_24_cell": false,
+  "fake_leverage": false,
+  "family": "market-edge-regulator-sealed-contrast-htf",
+  "kind": "market_edge_regulator_sealed_contrast",
+  "lift": false,
+  "mer_smoke_pass": true,
+  "n_days": 160,
+  "note": "Accuracy-first MERABX: calibrated MerPolicy; DecisionRecord path; false_shrink=0.054054, false_widen=0.0; verdict=OPTIMIZE_EDGE.",
+  "optimize_edge": true,
+  "pass": true,
+  "policy": {
+    "claimable_min_ask": 0.3,
+    "claimable_stress_boost": 1.12,
+    "edge_negative_research_tilt": 0.75,
+    "edge_positive_research_tilt": 1.08,
+    "forbid_claimable_upgrade_here": true,
+    "forbid_day_rate_mint": true,
+    "forbid_fake_leverage": true,
+    "hl_suppress_days": 42.0,
+    "hl_suppress_score_floor": 0.55,
+    "hl_warn_days": 21.0,
+    "max_budget_mult": 1.0,
+    "max_sleeve_share": 0.5,
+    "min_budget_mult": 0.55,
+    "min_sleeve_share": 0.05,
+    "policy_id": "mer_cal_min0.55_rec0.4_fl0.55",
+    "recover_step": 0.4,
+    "research_off_when_hl_suppress": true,
+    "research_off_when_no_sealed_rate": true,
+    "research_off_when_surv_hard": true,
+    "surv_hard_floor": 0.0
+  },
+  "preserve_edge": true,
+  "rate": null,
+  "screen_ran": true,
+  "sealed_at_utc": "2026-12-11T16:05:15.609206+00:00",
+  "status": "MERABX_OPTIMIZE_EDGE",
+  "target_0p61": 0.00611008583999495,
+  "verdict": {
+    "claimable_upgraded": false,
+    "delta_final_equity": 1332.2874,
+    "delta_max_mdd": -0.13683,
+    "delta_path_day_rate": 0.0009508436,
+    "equity_better": true,
+    "equity_ok": true,
+    "equity_ratio": 1.164466,
+    "false_shrink_ok": true,
+    "false_shrink_rate": 0.054054,
+    "false_widen_ok": true,
+    "false_widen_rate": 0.0,
+    "label": "OPTIMIZE_EDGE",
+    "mdd_better": true,
+    "mdd_strict": true,
+    "note": "PRESERVE/OPTIMIZE gated on MDD + equity ratio + false_shrink/widen. \u2260 claimable day-rate upgrade.",
+    "optimize": true,
+    "preserve": true,
+    "score": 0.549082,
+    "thresholds": {
+      "max_false_shrink": 0.25,
+      "max_false_widen": 0.15,
+      "min_equity_ratio": 0.9,
+      "require_mdd_strict": true
+    }
+  }
+}
