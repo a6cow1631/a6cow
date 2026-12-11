@@ -36,8 +36,8 @@ Self-hosted 離線都唔停——喺 L3（PRBA／EDSG／ECWA／CEBT）之後，�
 | L4#13 | kill-switch-ladder-dryrun | KSLD | dry-run 煙測 |
 | L4#14 | paper-soak-integrity-auditor | PSIA | smoke＋測 |
 | L4#15 | multi-source-equity-reconcile-freeze | MSER | smoke＋測 |
-| L4b#16 | vps-self-heal-restart-contract | VSHC | 鎖名 only |
-| L4b#17 | capacity-margin-headroom-gate | CMHG | 鎖名 only |
+| L4b#16 | vps-self-heal-restart-contract | VSHC | → AC-444 scaffold |
+| L4b#17 | capacity-margin-headroom-gate | CMHG | → AC-444 scaffold |
 
 主推下一刀（有 bar 後）仍係 **CTCRC 隊列頭**；雲端主產物係 L4＋SKIP。
 

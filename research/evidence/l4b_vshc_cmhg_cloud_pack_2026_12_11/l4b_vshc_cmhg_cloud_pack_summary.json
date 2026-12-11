@@ -1,0 +1,62 @@
+{
+  "kind": "l4b_vshc_cmhg_cloud_pack",
+  "status": "L4B_VSHC_CMHG_CLOUD_SCAFFOLD_COMPLETE",
+  "tracker": "AC-444",
+  "parent": "AC-131",
+  "prior": "AC-443 / PR#362",
+  "ENABLE": false,
+  "AllowSend": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "day_rates_summed": false,
+  "day_rate_minted": false,
+  "claimable_holds_ptisrc": 0.002782,
+  "target_0p61": 0.00611,
+  "gap_x": 2.2,
+  "can_hub_alone_reach_0p61": false,
+  "layer_L4b": {
+    "vps-self-heal-restart-contract-htf": {
+      "code": "VSHC",
+      "status": "VSHC_DRYRUN_SMOKE_OK",
+      "geom": "NOT_ISOMORPHIC",
+      "sha256": "5acf5f9e67880f4822abb906557a9c4e8a1f71c4ce78bc0184e1df306f612788",
+      "screen_ran": false,
+      "blocker_live_vps": "BLOCKED_SELF_HOSTED",
+      "note": "≠ heartbeat rename; DETECT→DRAIN→RESTART→RECONCILE→RESUME_PAPER"
+    },
+    "capacity-margin-headroom-gate-htf": {
+      "code": "CMHG",
+      "status": "CMHG_SMOKE_OK",
+      "geom": "NOT_ISOMORPHIC",
+      "sha256": "0a81c1862f496375fa64d528ae7bbd337ec58cb8c68d4d041c8baec8c7735eef",
+      "screen_ran": false,
+      "blocker_live_account": "BLOCKED_SELF_HOSTED",
+      "note": "≠ hub A/B headroom; FREEZE_NEW/THROTTLE on margin/capacity"
+    }
+  },
+  "skipped_cousins_not_reopened": [
+    "self-heal-heartbeat-rename-htf",
+    "hub-headroom-gap-as-day-rate-htf",
+    "session-range-entry-reopen-htf"
+  ],
+  "why_not_mint_day_rate": "VSHC=uptime/restart ops; CMHG=freeze/throttle on margin/capacity. Neither produces microstruct σ or lifts claimable PTISRC.",
+  "still_waiting_local": [
+    "sealed Exness M5 100k npz + wave LOAD_ORDER",
+    "CTCRC→… OHLC queue 24-cell",
+    "VSHC live VPS fault injection",
+    "CMHG live broker free-margin feed",
+    "agent worker start (self-hosted)"
+  ],
+  "docs": [
+    "docs/vshc-cmhg-cloud-scaffold-2026-12-11.md",
+    "docs/vps-self-heal-restart-contract-htf-2026-12-11.md",
+    "docs/capacity-margin-headroom-gate-htf-2026-12-11.md",
+    "docs/cloud-nonbar-first-principles-map-2026-12-11.md",
+    "docs/SELF_HEAL_HEARTBEAT_RENAME_SKIP",
+    "docs/HUB_HEADROOM_GAP_AS_DAY_RATE_SKIP"
+  ],
+  "ts_hk": "2026-12-11 16:55:47",
+  "worker": "bc-798cc5f6-1949-507e-bc8d-0ed9536d2efe"
+}
