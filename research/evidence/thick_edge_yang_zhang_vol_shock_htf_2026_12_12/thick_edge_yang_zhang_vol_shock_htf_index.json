@@ -1,0 +1,47 @@
+{
+  "family": "yang-zhang-vol-shock-htf",
+  "status": "THICK_EDGE_YZHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-YZHTF-H1-YzFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_yang_zhang_vol_shock_htf_2026_12_12\\lines\\EURUSD-YZHTF-H1-YzFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-YZHTF-H1-YzClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_yang_zhang_vol_shock_htf_2026_12_12\\lines\\EURUSD-YZHTF-H1-YzClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-YZHTF-H1-YzBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_yang_zhang_vol_shock_htf_2026_12_12\\lines\\EURUSD-YZHTF-H1-YzBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-YZHTF-H1-YzFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_yang_zhang_vol_shock_htf_2026_12_12\\lines\\XAUUSD-YZHTF-H1-YzFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-YZHTF-H1-YzClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_yang_zhang_vol_shock_htf_2026_12_12\\lines\\XAUUSD-YZHTF-H1-YzClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-YZHTF-H1-YzBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_yang_zhang_vol_shock_htf_2026_12_12\\lines\\XAUUSD-YZHTF-H1-YzBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_yang_zhang_vol_shock_htf_2026_12_12\\thick_edge_yang_zhang_vol_shock_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_yang_zhang_vol_shock_htf_2026_12_12\\thick_edge_yang_zhang_vol_shock_htf_scope.json"
+}
