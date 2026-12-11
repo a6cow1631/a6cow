@@ -1,0 +1,17 @@
+{
+  "status": "THICK_EDGE_DPSHTF_PASS_PATH_NO_CLAIMABLE_LIFT",
+  "family": "drawdown-path-survivability-htf",
+  "code": "DPS",
+  "screen_ran": true,
+  "n_pass": 22,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "claimable_upgraded": false,
+  "claimable": 0.2782,
+  "primary_oos_day_rate": 0.0015826882337699705,
+  "ENABLE": false,
+  "next_family": "edge-half-life-monitor-htf",
+  "distance_zh": "族 drawdown-path-survivability-htf：過閘 22／24；路徑指標過閘但 HistPath 日率 proxy≈0.1583% 唔升級 claimable（維持 ≈0.2782%/日）。ENABLE=false。※ 下一＝`edge-half-life-monitor-htf`。",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_drawdown_path_survivability_htf_2026_12_11\\thick_edge_drawdown_path_survivability_htf_summary.json",
+  "ts_hk": "2026-12-11 23:36:36"
+}

@@ -1,0 +1,37 @@
+{
+  "seal": "THICK_EDGE_DPS",
+  "family": "drawdown-path-survivability-htf",
+  "code": "DPS",
+  "declared_n": 24,
+  "grid": {
+    "family": "drawdown-path-survivability-htf",
+    "code": "DPS",
+    "metric_foci": [
+      "MaxMddCap",
+      "TuWCap",
+      "RecoveryHalfLife"
+    ],
+    "dd_scenarios": [
+      "HistPath",
+      "Shock20",
+      "Shock30",
+      "Shock40"
+    ],
+    "sleeve_subsets": [
+      "PtisrcOnly",
+      "PtisrcPlusHhsoBase"
+    ],
+    "n_declared": 24,
+    "caps": {
+      "max_mdd_cap": 0.4,
+      "tuw_frac_cap": 0.55,
+      "recovery_median_cap": 40
+    }
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "no_fake_leverage": true,
+  "forbid_day_rate_mint": true,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "ts_hk_declared": "2026-12-11 23:36:35"
+}

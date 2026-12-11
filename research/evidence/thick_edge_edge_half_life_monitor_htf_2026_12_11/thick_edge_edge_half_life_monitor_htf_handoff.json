@@ -1,0 +1,15 @@
+{
+  "status": "THICK_EDGE_EHLHTF_PASS_DIAGNOSTIC_NO_CLAIMABLE_LIFT",
+  "family": "edge-half-life-monitor-htf",
+  "code": "EHL",
+  "screen_ran": true,
+  "n_pass": 24,
+  "n_scanned": 24,
+  "claimable_upgraded": false,
+  "claimable": 0.2782,
+  "ENABLE": false,
+  "next_family": "execution-cost-wall-adaptive-htf",
+  "distance_zh": "族 edge-half-life-monitor-htf：診斷過閘 24／24；半生期診斷唔 mint 日率；claimable 維持 ≈0.2782%/日。ENABLE=false。※ 下一＝`execution-cost-wall-adaptive-htf`。",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_edge_half_life_monitor_htf_2026_12_11\\thick_edge_edge_half_life_monitor_htf_summary.json",
+  "ts_hk": "2026-12-11 23:38:26"
+}

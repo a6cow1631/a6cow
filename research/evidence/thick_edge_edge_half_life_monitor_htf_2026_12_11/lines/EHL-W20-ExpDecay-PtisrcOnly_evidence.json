@@ -1,0 +1,28 @@
+{
+  "kind": "edge_half_life_monitor_htf_CELL",
+  "cell_id": "EHL-W20-ExpDecay-PtisrcOnly",
+  "family": "edge-half-life-monitor-htf",
+  "code": "EHL",
+  "params": {
+    "window": 20,
+    "model": "ExpDecay",
+    "sleeve_subset": "PtisrcOnly",
+    "forbid_day_rate_mint": true,
+    "forbid_calendar_pause_reopen": true
+  },
+  "measure": {
+    "ok": true,
+    "half_life_days": 0.0,
+    "rho_lag1": -0.527424,
+    "mean_r": 0.015681,
+    "day_rate_proxy_diag": 0.00015681
+  },
+  "gate": {
+    "pass": true,
+    "fail_reasons": []
+  },
+  "ENABLE": false,
+  "day_rate_minted": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "ts_hk": "2026-12-11 23:38:26"
+}

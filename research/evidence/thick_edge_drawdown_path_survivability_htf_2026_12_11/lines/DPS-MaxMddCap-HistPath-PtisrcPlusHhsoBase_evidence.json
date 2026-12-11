@@ -1,0 +1,50 @@
+{
+  "kind": "drawdown_path_survivability_htf_CELL",
+  "cell_id": "DPS-MaxMddCap-HistPath-PtisrcPlusHhsoBase",
+  "family": "drawdown-path-survivability-htf",
+  "code": "DPS",
+  "params": {
+    "metric_focus": "MaxMddCap",
+    "dd_scenario": "HistPath",
+    "sleeve_subset": "PtisrcPlusHhsoBase",
+    "max_mdd_cap": 0.4,
+    "tuw_frac_cap": 0.55,
+    "recovery_median_cap": 40,
+    "shock_frac": 0.0,
+    "forbid_new_sigma": true,
+    "forbid_day_rate_mint": true
+  },
+  "metrics": {
+    "ok": true,
+    "n_steps": 160,
+    "max_mdd": 0.099888,
+    "time_under_water_days": 137,
+    "longest_tuw_days": 28,
+    "deep_mdd_days": 0,
+    "severe_mdd_days": 0,
+    "hard_mdd_days": 0,
+    "n_drawdown_episodes": 16,
+    "median_recovery_days": 4,
+    "final_equity": 12600.2024,
+    "alive": true,
+    "thresholds": {
+      "deep_mdd": 0.2,
+      "severe_mdd": 0.3,
+      "hard_mdd": 0.4
+    }
+  },
+  "gate": {
+    "pass": true,
+    "fail_reasons": []
+  },
+  "surv_summary": {
+    "final_equity": 12600.2024,
+    "max_mdd": 0.099888,
+    "day_rate_proxy": 0.00158268823376997
+  },
+  "ENABLE": false,
+  "AllowSend": false,
+  "day_rate_minted": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "ts_hk": "2026-12-11 23:36:35"
+}

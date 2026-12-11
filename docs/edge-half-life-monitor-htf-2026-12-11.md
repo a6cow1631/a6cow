@@ -1,14 +1,27 @@
-# 邊半衰期監察 — edge-half-life-monitor-htf — 2026-12-11
+# 邊衰減半生期監測 — edge-half-life-monitor-htf — 2026-12-11
 
-整理時間：2026-12-11 16:40（香港時間 UTC+8）  
-性質：**L2 鎖名（設計 only）**  
-碼：**EHL**  
-**ENABLE=false**；**唔 mint 日率**。
+整理時間：2026-12-11 23:37（香港時間 UTC+8）  
+對齊：AC-448；上游 SURV／DPS 存活層無抬邊  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**；**禁**把半生期 mint 日率。
 
-## 一句
+**族 `edge-half-life-monitor-htf`（碼 EHL）幾何 `NOT_ISOMORPHIC`。本機密封 24 格診斷：`PASS_DIAGNOSTIC_NO_CLAIMABLE_LIFT` **24／24**。唔升級 claimable。**
 
-**監察可宣稱邊喺 OOS／滾動窗衰減有幾快——診斷層，唔係新入場 σ。**
+STATUS：`THICK_EDGE_EHLHTF_PASS_DIAGNOSTIC_NO_CLAIMABLE_LIFT`  
+Evidence：`research/evidence/thick_edge_edge_half_life_monitor_htf_2026_12_11/`  
+Run：`python lib/a6research/scripts/run_edge_half_life_monitor_htf_v1.py`
 
-前置：多 passer／CTCRC 真屏後先實作 runner。而家只鎖名，避免空轉重開 PAUSE。
+---
 
-紅線：success_claim*=false；禁把半衰期「優化」成假邊。
+## 成績
+
+| 項 | 值 |
+|---|---|
+| 過閘／已掃 | **24／24** |
+| claimable_upgraded | false |
+| claimable | **≈0.2782%/日** |
+
+軸：window∈{20,40,60,80} × model∈{ExpDecay,LinearSlope,SignPersist} × subset∈{PtisrcOnly,PtisrcPlusHhsoBase}
+
+## 下一最短
+
+下一＝**ECWA**（`execution-cost-wall-adaptive-htf`）— 自適應成本牆；≠ HCW 入場；≠ HHSO 持倉期。

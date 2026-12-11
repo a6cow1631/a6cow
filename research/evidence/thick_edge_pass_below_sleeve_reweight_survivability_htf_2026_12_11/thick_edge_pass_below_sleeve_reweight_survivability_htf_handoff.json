@@ -1,0 +1,21 @@
+{
+  "status": "THICK_EDGE_SURVHTF_PASS_SURVIVAL_NO_CLAIMABLE_LIFT",
+  "family": "pass-below-sleeve-reweight-survivability-htf",
+  "code": "SURV",
+  "screen_ran": true,
+  "n_pass": 24,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "primary_oos_day_rate": 0.0015826882337699705,
+  "claimable_upgraded": false,
+  "claimable": 0.2782,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "hit_0p61": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "next_family": "drawdown-path-survivability-htf",
+  "distance_zh": "族 pass-below-sleeve-reweight-survivability-htf：過閘 24／24（存活增益格 24）；HistPath 無可升級日率（best_hist≈0.1583%；claimable 維持 ≈0.2782%/日）。禁假槓桿。ENABLE=false。※ 下一＝`drawdown-path-survivability-htf`。",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pass_below_sleeve_reweight_survivability_htf_2026_12_11",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_pass_below_sleeve_reweight_survivability_htf_2026_12_11\\thick_edge_pass_below_sleeve_reweight_survivability_htf_summary.json",
+  "ts_hk": "2026-12-11 23:33:52"
+}
