@@ -6,7 +6,7 @@ Mechanism: S=log((mean age|up)/(mean age|down),24); demean → QssFail/Clear/Bot
 != #870 QAD; != #868 QRI; != #865 QLS.
 ENABLE=false; claimable holds ~0.2782%/day.
 Next: quote-gap-fill-asymmetry-proxy-shock-htf
-Upstream #870 QAD (pending seal).
+Upstream #870 QAD (sealed PRESCREEN_FAIL).
 """
 from __future__ import annotations
 
