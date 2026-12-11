@@ -29,18 +29,17 @@
 cd C:\workspace\a6cow
 agent worker start
 git fetch origin
-# tip：next-mechanism 或已合併主線／CTCRC 枝
-$env:PYTHONPATH = "C:\workspace\a6cow\lib"
-python lib\a6research\scripts\check_sealed_lfs_readiness_v1.py
-# 若 READY_FOR_CTCRC：
-python lib\a6research\scripts\run_close_to_close_return_crosscorr_htf_v1.py
+# tip：local-return-ctcrc-runbook 或已合併主線
+powershell -ExecutionPolicy Bypass -File .\scripts\local_return_ctcrc_queue.ps1
 ```
+
+（腳本內已含就緒核對＋CTCRC→後續隊列；詳見 `docs/local-return-ctcrc-unblock-runbook-2026-12-11.md`。）
 
 可選一次解雲端：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\pack_sealed_bars_for_lfs.ps1
-# 再按 checklist §4 做 git lfs track + push／Release
+# .gitattributes 已 LFS track sealed_cloud_pack_*；再 commit／push／Release
 ```
 
 ---

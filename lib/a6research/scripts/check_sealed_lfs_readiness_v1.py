@@ -129,11 +129,19 @@ def main() -> Dict[str, Any]:
         ROOT / "docs" / "local-return-to-run-autostart-2026-12-11.md"
     ).is_file()
     autostart_cmd = (ROOT / "scripts" / "local_autostart_worker_notes.cmd").is_file()
+    queue_ps1 = (ROOT / "scripts" / "local_return_ctcrc_queue.ps1").is_file()
+    queue_cmd = (ROOT / "scripts" / "local_return_ctcrc_queue.cmd").is_file()
+    queue_runner = (
+        ROOT / "lib" / "a6research" / "scripts" / "run_local_return_ctcrc_queue_v1.py"
+    ).is_file()
+    runbook_doc = (
+        ROOT / "docs" / "local-return-ctcrc-unblock-runbook-2026-12-11.md"
+    ).is_file()
     gitattributes = ROOT / ".gitattributes"
     lfs_tracked = False
     if gitattributes.is_file():
         txt = gitattributes.read_text(encoding="utf-8", errors="ignore")
-        lfs_tracked = "sealed_cloud_pack" in txt or "filter=lfs" in txt
+        lfs_tracked = "sealed_cloud_pack" in txt and "filter=lfs" in txt
 
     bars_ok = all(r["present"] and r["sha_ok"] for r in bars)
     mods_ok = all(m["ok"] for m in mods)
@@ -151,6 +159,33 @@ def main() -> Dict[str, Any]:
         gaps.append("autostart_notes_doc_missing")
     if not pack_ps1:
         gaps.append("pack_sealed_bars_for_lfs.ps1_missing")
+    if not queue_ps1 or not queue_runner:
+        gaps.append("local_return_ctcrc_queue_runbook_missing")
+    if not runbook_doc:
+        gaps.append("local_return_ctcrc_unblock_runbook_doc_missing")
+
+    # Tree-config gaps (LFS track / runbook) vs local-only gaps (bars / wave pyc).
+    tree_gaps = [
+        g
+        for g in gaps
+        if g
+        in (
+            "git_lfs_track_not_configured_in_tree",
+            "autostart_notes_doc_missing",
+            "pack_sealed_bars_for_lfs.ps1_missing",
+            "local_return_ctcrc_queue_runbook_missing",
+            "local_return_ctcrc_unblock_runbook_doc_missing",
+        )
+    ]
+    local_only_gaps = [
+        g
+        for g in gaps
+        if g
+        in (
+            "sealed_m5_npz_missing_or_sha_mismatch",
+            "wave_load_order_modules_missing",
+        )
+    ]
 
     summary = {
         "kind": "sealed_lfs_readiness",
@@ -170,17 +205,26 @@ def main() -> Dict[str, Any]:
         "checklist_doc": checklist,
         "autostart_notes_doc": autostart_notes,
         "autostart_cmd_stub": autostart_cmd,
+        "queue_ps1": queue_ps1,
+        "queue_cmd": queue_cmd,
+        "queue_runner": queue_runner,
+        "runbook_doc": runbook_doc,
         "git_lfs_tracked_hint": lfs_tracked,
         "gaps": gaps,
+        "tree_config_gaps": tree_gaps,
+        "local_only_gaps": local_only_gaps,
+        "tree_config_ready": len(tree_gaps) == 0,
+        "cloud_ops_day_rate_headroom": 0,
         "local_shortest_queue": [
             "agent worker start",
-            "powershell -File scripts/pack_sealed_bars_for_lfs.ps1  # if packing for cloud",
-            "PYTHONPATH=lib python lib/a6research/scripts/run_close_to_close_return_crosscorr_htf_v1.py",
+            "powershell -ExecutionPolicy Bypass -File .\\scripts\\local_return_ctcrc_queue.ps1",
+            "# optional pack for cloud: powershell -File .\\scripts\\pack_sealed_bars_for_lfs.ps1",
         ],
         "claimable_holds_ptisrc": 0.002782,
         "docs": [
             "docs/sealed-bar-lfs-pack-checklist-2026-12-11.md",
             "docs/local-return-to-run-autostart-2026-12-11.md",
+            "docs/local-return-ctcrc-unblock-runbook-2026-12-11.md",
         ],
         "ts_hk": now_hk(),
     }

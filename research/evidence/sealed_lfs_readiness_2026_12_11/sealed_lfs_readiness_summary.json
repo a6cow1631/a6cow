@@ -73,21 +73,32 @@
   "checklist_doc": true,
   "autostart_notes_doc": true,
   "autostart_cmd_stub": true,
-  "git_lfs_tracked_hint": false,
+  "queue_ps1": true,
+  "queue_cmd": true,
+  "queue_runner": true,
+  "runbook_doc": true,
+  "git_lfs_tracked_hint": true,
   "gaps": [
     "sealed_m5_npz_missing_or_sha_mismatch",
-    "wave_load_order_modules_missing",
-    "git_lfs_track_not_configured_in_tree"
+    "wave_load_order_modules_missing"
   ],
+  "tree_config_gaps": [],
+  "local_only_gaps": [
+    "sealed_m5_npz_missing_or_sha_mismatch",
+    "wave_load_order_modules_missing"
+  ],
+  "tree_config_ready": true,
+  "cloud_ops_day_rate_headroom": 0,
   "local_shortest_queue": [
     "agent worker start",
-    "powershell -File scripts/pack_sealed_bars_for_lfs.ps1  # if packing for cloud",
-    "PYTHONPATH=lib python lib/a6research/scripts/run_close_to_close_return_crosscorr_htf_v1.py"
+    "powershell -ExecutionPolicy Bypass -File .\\scripts\\local_return_ctcrc_queue.ps1",
+    "# optional pack for cloud: powershell -File .\\scripts\\pack_sealed_bars_for_lfs.ps1"
   ],
   "claimable_holds_ptisrc": 0.002782,
   "docs": [
     "docs/sealed-bar-lfs-pack-checklist-2026-12-11.md",
-    "docs/local-return-to-run-autostart-2026-12-11.md"
+    "docs/local-return-to-run-autostart-2026-12-11.md",
+    "docs/local-return-ctcrc-unblock-runbook-2026-12-11.md"
   ],
-  "ts_hk": "2026-12-11 16:44:47"
+  "ts_hk": "2026-12-11 17:00:04"
 }
