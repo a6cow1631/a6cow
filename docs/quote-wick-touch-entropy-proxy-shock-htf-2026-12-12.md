@@ -1,15 +1,28 @@
-# quote-wick-touch-entropy-proxy-shock-htf (Q2FA)
+# quote-wick-touch-entropy-proxy-shock-htf — Track2 Q2FA
 
-Track-2 non-indicator tip: Shannon entropy of 5 wick vs prior-range touch bins.
+整理時間：2026-12-12 07:55（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2fa-quote-wick-touch-entropy-proxy-shock-htf-a730` · PR #923  
+Tip SHA：`cca39bae`  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- Upper wick `[max(open,close), high]` and lower wick `[low, min(open,close)]` vs prior high/low/mid
-- Body contact does not count as a wick touch
-- Bins: upper-wick tags prior high only / lower-wick tags prior low only / both / wick tags prior mid only / no wick touch
-- `band=0.14·prior_range`; `H=−Σ p_b log(p_b) / log(5)` over WIN=24
-- Modes: `QwteFail` / `QwteClear` / `QwteBoth`
-- ≠ QBTE #920 candle-body vs prior-range touch H; ≠ QMTE #916 bar-mid vs prior-range touch H; ≠ QME #879 U/D/W/N H
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream tip: #920 QBTE (sealed ZERO 0/24, best proxy ~0.0514%/d not admitted)
-- Next: `quote-typical-touch-entropy-proxy-shock-htf`
+## 上游
+- #920 QBTE：ZERO_FAMILY_EXHAUSTED 0／24（best proxy ~0.0514%/d 未准入）
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 預篩命中 | XAUUSD H1 QwteFail n_is=226 e_is=+0.0184；XAUUSD H1 QwteClear n_is=50 e_is=+0.3027 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_QWTEHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈**0.1221%/日**（XAUUSD H1 QwteBoth，IS≪OOS 未過閘）≪0.61% |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+族耗盡 ZERO；≠QBTE/#920 ≠QMTE/#916 ≠QME/#879；唔假槓桿；唔放寬閘。  
+下一：`quote-typical-touch-entropy-proxy-shock-htf`。
+
+## Evidence
+`research/evidence/thick_edge_quote_wick_touch_entropy_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_qwte_seal_run.log`
