@@ -1,0 +1,23 @@
+{
+  "family": "parkinson-abs-return-crosscorr-htf",
+  "status": "FAMILY_SKIPPED_ISOMORPHIC",
+  "decision": "SKIP_ISOMORPHIC",
+  "skip_key": "PARKINSON_ABS_RETURN_CROSSCORR_SKIP",
+  "reason": "Parkinson HL-vol is positive scalar of ABD; FX-like Park≅Q; crosscorr(σ,|r|) identical under positive scale → Park-abs ≅ QRSARC (PR#340) ≅ ABD-abs; no new screen.",
+  "iso_qrsarc": true,
+  "iso_abd_abs": true,
+  "corr_park_qrsrc_fx": 0.9999999999998599,
+  "corr_rho_park_rho_q": 0.9999999999998761,
+  "max_abs_rho_park_minus_rho_abd": 1.6653345369377348e-16,
+  "cells_screened": 0,
+  "is_stable_pass": 0,
+  "claimable_pct_per_day": 0.2782,
+  "target_pct_per_day": 0.61,
+  "gap_factor_to_target": 2.2,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "next_shortest": "alizadeh-brandt-diebold-abs-return-crosscorr-htf",
+  "headline_zh": "族 parkinson-abs-return-crosscorr-htf（Parkinson×|r|）≅ QRSARC／ABD-abs → FAMILY_SKIPPED_ISOMORPHIC；未開 24 格。可宣稱維持 PTISRC ≈0.2782%/日；距 0.61% ≈2.20×。下一＝ABD-abs（預期同樣 SKIP）。",
+  "geom_sha256": "cde4825ece8a317a0247daa2ca3a159ee41e9da7b1583a501389dc7db758f007",
+  "ts_hk": "2026-12-11 13:54:02"
+}
