@@ -1,24 +1,26 @@
-# volume-burstiness-proxy-shock-htf — Track2 Q2BR（非指標・成交量突發）
+# volume-burstiness-proxy-shock-htf — Track2 Q2BR
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2br-volume-burstiness-proxy-shock-htf-a730`（stack on Q2BQ／#639）  
+整理時間：2026-12-12 04:35（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2br-volume-burstiness-proxy-shock-htf-a730` · PR #640  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #639 LFP：PRESCREEN_FAIL 0／6
 
-- #638 BKP：**PRESCREEN_FAIL 0／6**
-- #639 LFP：**PRESCREEN_FAIL 0／6**（claimable flat）
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **3／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_VBPHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.0562%/日（唔准入；`EURUSD-VBPHTF-H4-VbpFail`） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制
+## 結論
+本族 IS-stable 0 → `FAMILY_EXHAUSTED`；唔假槓桿；唔放寬閘。  
+下一最短非指標：`range-efficiency-proxy-shock-htf`。
 
-- `Fano = var(TV, look) / max(mean(TV, look), ε)`（成交量突發／burstiness；≠ TAI 強度；≠ LFP 1−HHI）
-- demean → VbpFail／Clear／Both
-- ≠ TAI；≠ LFP；≠ TSD；≠ LDU；≠ SFP；≠ BKP；≠ LCP；≠ QSL；≠ MQD；≠ ESP；≠ SRS；≠ HSR；≠ BAB；≠ MOM；≠ SPP；≠ DRP；≠ PID；≠ RSP；≠ CTT；≠ ECP；≠ MKO；≠ LAR；≠ ASP；≠ PRK；≠ QLT；≠ QSP；≠ QRI；≠ IAS；≠ FTX；≠ IPP；≠ HHR；≠ SESSION_RANGE；≠ MEANREV_STAT；≠ quote-slope-htf；≠ BAR_PATTERN；≠ RACB；≠ cross-breadth；≠ HistVol；≠ ATR-pct；≠ catalog；≠ HCW
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`range-efficiency-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_volume_burstiness_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_vbp_seal_run.log`
