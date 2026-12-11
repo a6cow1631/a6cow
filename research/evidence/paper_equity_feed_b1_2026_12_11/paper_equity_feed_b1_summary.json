@@ -1,0 +1,191 @@
+{
+  "kind": "paper_equity_feed_b1_pack",
+  "status": "PAPER_EQUITY_FEED_B1_COMPLETE",
+  "ENABLE": false,
+  "AllowSend": false,
+  "connect_real_account": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "fake_leverage_used": false,
+  "success_claim": false,
+  "expectation_not_guarantee": true,
+  "claimable_ptisrc_pct_day": 0.2782,
+  "product_w33_pct_day": 0.0846,
+  "paths": {
+    "b1_1k_ptisrc_252d": {
+      "status": "PAPER_EQUITY_FEED_B1_CYCLE_OK",
+      "seed_usd": 1000.0,
+      "daily_rate_pct": 0.2782,
+      "ers_profile": "research_mdd40_seed_1k",
+      "stage_first_hit_day": {
+        "S0": 0
+      },
+      "hard_latched_day": null,
+      "final": {
+        "paper_day": 252,
+        "equity": 2014.066567,
+        "peak_equity": 2014.066567,
+        "daily_rate": 0.0027822595329573497,
+        "daily_rate_pct": 0.2782,
+        "ptisrc_expected_daily_pnl": 5.6037,
+        "w33_expected_daily_pnl": 1.7039,
+        "stage_id": "S0",
+        "ers_scale": 2.0,
+        "ers_event": "RISK_SCALE_NONE",
+        "ers_risk_budget_money": 40.28133133241602,
+        "hard_stop": false,
+        "ENABLE": false,
+        "AllowSend": false,
+        "connect_real_account": false,
+        "fake_24_cell": false,
+        "day_rate_inflated_by_ers": false
+      },
+      "n_samples": 7,
+      "n_wire_samples": 7,
+      "wire_head": {
+        "paper_day": 0,
+        "status": "BRAINTICK_DRYRUN_WIRE_OK",
+        "stage_id": "S0",
+        "serving": "compounding",
+        "ENABLE": false,
+        "B1_feed_type": "PaperEquitySnapshot",
+        "B5_ok": true,
+        "kpi_ptisrc_pnl": 2.7823,
+        "kpi_w33_pnl": 0.846
+      },
+      "wire_tail": {
+        "paper_day": 252,
+        "status": "BRAINTICK_DRYRUN_WIRE_OK",
+        "stage_id": "S0",
+        "serving": "compounding",
+        "ENABLE": false,
+        "B1_feed_type": "PaperEquitySnapshot",
+        "B5_ok": true,
+        "kpi_ptisrc_pnl": 5.6037,
+        "kpi_w33_pnl": 1.7039
+      },
+      "ENABLE": false
+    },
+    "b1_1k_mdd40_stress": {
+      "status": "PAPER_EQUITY_FEED_B1_CYCLE_OK",
+      "seed_usd": 1000.0,
+      "daily_rate_pct": 0.2782,
+      "ers_profile": "research_mdd40_seed_1k",
+      "stage_first_hit_day": {
+        "S0": 0
+      },
+      "hard_latched_day": 15,
+      "final": {
+        "paper_day": 40,
+        "equity": 669.410481,
+        "peak_equity": 1042.556576,
+        "daily_rate": 0.0027822595329573497,
+        "daily_rate_pct": 0.2782,
+        "ptisrc_expected_daily_pnl": 1.8625,
+        "w33_expected_daily_pnl": 0.5663,
+        "stage_id": "S0",
+        "ers_scale": 0.5,
+        "ers_event": "RISK_SCALE_HARD_STOP",
+        "ers_risk_budget_money": 3.3470524072728907,
+        "hard_stop": true,
+        "ENABLE": false,
+        "AllowSend": false,
+        "connect_real_account": false,
+        "fake_24_cell": false,
+        "day_rate_inflated_by_ers": false
+      },
+      "n_samples": 6,
+      "n_wire_samples": 6,
+      "wire_head": {
+        "paper_day": 0,
+        "status": "BRAINTICK_DRYRUN_WIRE_OK",
+        "stage_id": "S0",
+        "serving": "compounding",
+        "ENABLE": false,
+        "B1_feed_type": "PaperEquitySnapshot",
+        "B5_ok": true,
+        "kpi_ptisrc_pnl": 2.7823,
+        "kpi_w33_pnl": 0.846
+      },
+      "wire_tail": {
+        "paper_day": 40,
+        "status": "BRAINTICK_DRYRUN_WIRE_OK",
+        "stage_id": "S0",
+        "serving": "compounding",
+        "ENABLE": false,
+        "B1_feed_type": "PaperEquitySnapshot",
+        "B5_ok": true,
+        "kpi_ptisrc_pnl": 1.8625,
+        "kpi_w33_pnl": 0.5663
+      },
+      "ENABLE": false
+    },
+    "b1_10k_w33_control": {
+      "status": "PAPER_EQUITY_FEED_B1_CYCLE_OK",
+      "seed_usd": 10000.0,
+      "daily_rate_pct": 0.0846,
+      "ers_profile": "prod_mdd8",
+      "stage_first_hit_day": {
+        "S0": 0
+      },
+      "hard_latched_day": null,
+      "final": {
+        "paper_day": 63,
+        "equity": 10547.201464,
+        "peak_equity": 10547.201464,
+        "daily_rate": 0.000846,
+        "daily_rate_pct": 0.0846,
+        "ptisrc_expected_daily_pnl": 29.3451,
+        "w33_expected_daily_pnl": 8.9229,
+        "stage_id": "S0",
+        "ers_scale": 1.0,
+        "ers_event": "RISK_SCALE_NONE",
+        "ers_risk_budget_money": 105.47201463893255,
+        "hard_stop": false,
+        "ENABLE": false,
+        "AllowSend": false,
+        "connect_real_account": false,
+        "fake_24_cell": false,
+        "day_rate_inflated_by_ers": false
+      },
+      "n_samples": 2,
+      "n_wire_samples": 2,
+      "wire_head": {
+        "paper_day": 0,
+        "status": "BRAINTICK_DRYRUN_WIRE_OK",
+        "stage_id": "S0",
+        "serving": "compounding",
+        "ENABLE": false,
+        "B1_feed_type": "PaperEquitySnapshot",
+        "B5_ok": true,
+        "kpi_ptisrc_pnl": 27.8226,
+        "kpi_w33_pnl": 8.46
+      },
+      "wire_tail": {
+        "paper_day": 63,
+        "status": "BRAINTICK_DRYRUN_WIRE_OK",
+        "stage_id": "S0",
+        "serving": "compounding",
+        "ENABLE": false,
+        "B1_feed_type": "PaperEquitySnapshot",
+        "B5_ok": true,
+        "kpi_ptisrc_pnl": 29.3451,
+        "kpi_w33_pnl": 8.9229
+      },
+      "ENABLE": false
+    }
+  },
+  "red_lines": {
+    "no_real_account": true,
+    "ENABLE": false,
+    "ers_does_not_inflate_day_rate": true,
+    "no_fake_24_cell": true
+  },
+  "docs": [
+    "docs/paper-equity-feed-b1-2026-12-11.md",
+    "docs/braintick-b1b5-dryrun-wire-2026-12-11.md",
+    "docs/braintick-paper-loop-contract-2026-12-11.md"
+  ],
+  "ts_hk": "2026-12-11 15:34:39",
+  "worker": "bc-1e03557c-6285-5f99-8493-d68a64c3dfcb"
+}
