@@ -92,7 +92,7 @@ def _volume_series(bars: np.ndarray) -> np.ndarray:
 
 
 # Close-to-close (2009) coefficients for σ² = a(u²+d²) + b c².
-def open_to_close_return_crosscorr_series(
+def close_to_open_return_crosscorr_series(
     bars: np.ndarray,
     win: int = CTORC_WIN,
 ) -> Tuple[np.ndarray, np.ndarray]:
@@ -289,7 +289,7 @@ def assert_close_to_open_return_crosscorr_htf_geometry() -> None:
         bars_hi["low"][i] = lo_px
         bars_hi["close"][i] = c
         bars_hi["tick_volume"][i] = 100.0
-    rho_hi, _ = open_to_close_return_crosscorr_series(bars_hi, win=CTORC_WIN)
+    rho_hi, _ = close_to_open_return_crosscorr_series(bars_hi, win=CTORC_WIN)
     warm = CTORC_WIN + 2
     if np.any(np.isfinite(rho_hi[:warm])):
         raise RuntimeError("warm")
@@ -303,7 +303,7 @@ def assert_close_to_open_return_crosscorr_htf_geometry() -> None:
         bars_flat["low"][i] = base - half
         bars_flat["close"][i] = base
         bars_flat["tick_volume"][i] = 100.0
-    rho_flat, _ = open_to_close_return_crosscorr_series(bars_flat, win=CTORC_WIN)
+    rho_flat, _ = close_to_open_return_crosscorr_series(bars_flat, win=CTORC_WIN)
     if float(np.nanmean(np.abs(rho_flat[warm:]))) > 0.12:
         raise RuntimeError("flat must be weak")
     from a6research.rogers_satchell_return_crosscorr_htf_strats_v1 import (
@@ -409,7 +409,7 @@ def strat_close_to_open_return_crosscorr_htf(bars: np.ndarray, params: dict[str,
         raise ValueError("look/fade_max/ctorc_win invalid")
 
     atr = _atr(bars, atr_len)
-    intensity, shock_signs = open_to_close_return_crosscorr_series(
+    intensity, shock_signs = close_to_open_return_crosscorr_series(
         bars, win=ctorc_win
     )
     intens_fill = np.abs(np.nan_to_num(intensity, nan=0.0))
@@ -480,7 +480,7 @@ __all__ = [
     "CTORC_WIN",
     "assert_close_to_open_return_crosscorr_htf_geometry",
     "bind_wave2_helpers",
-    "open_to_close_return_crosscorr_series",
+    "close_to_open_return_crosscorr_series",
     "bounce_signs",
     "is_ctorc_climax",
     "find_ctorc_fade",
