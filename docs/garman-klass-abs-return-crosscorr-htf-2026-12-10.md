@@ -61,6 +61,6 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - handoff sha256：`84e0ac24cfa8256fdbfb4b45b7236158ebf4cb67f75bcc482fc0619746aebcd2`
 - `lib/a6research/garman_klass_abs_return_crosscorr_htf_v1.py`／`garman_klass_abs_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/garman-klass-abs-return-crosscorr-htf-ba4d`
-- PR：（開 PR 後回填；stack on #327）
+- PR：https://github.com/a6cow1631/a6cow/pull/328（stack on #327）
 - 手交 ts_hk：`2026-12-11 08:11:04`
 - PAUSE：`GARMAN_KLASS_ABS_RETURN_CROSSCORR_PAUSE`
