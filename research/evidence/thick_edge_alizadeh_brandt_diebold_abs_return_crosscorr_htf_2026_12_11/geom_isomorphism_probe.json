@@ -1,0 +1,44 @@
+{
+  "ENABLE": false,
+  "alias": "ABDARC",
+  "cost_stress_mult": 1.5,
+  "decision": "SKIP_ISOMORPHIC",
+  "family": "alizadeh-brandt-diebold-abs-return-crosscorr-htf",
+  "intensity": "ABD ln(H/L); Parkinson=ABD/sqrt(4 ln 2); QRSARC Q=(H-L)/M; |r|",
+  "iso_parkinson_abs": true,
+  "iso_qrsarc": true,
+  "next_if_skip": "open-to-close-return-crosscorr-htf",
+  "oil_mass": 0.0,
+  "reason": "ABD log-range is positive scalar of Parkinson; FX-like ABD\u2245Q; crosscorr(\u03c3,|r|) identical under positive scale \u2192 ABD-abs \u2245 Parkinson-abs \u2245 QRSARC; no new screen.",
+  "results": {
+    "crosscorr_abs_identity": {
+      "corr_rho_abd_rho_park": 0.9999999999999999,
+      "corr_rho_abd_rho_q": 0.9999999999998702,
+      "corr_rho_park_rho_q": 0.9999999999998704,
+      "max_abs_rho_abd_minus_rho_park": 2.220446049250313e-16
+    },
+    "fx_like": {
+      "abd_is_positive_scale_of_parkinson": true,
+      "corr_abd_parkinson": 1.0000000000000002,
+      "corr_abd_qrsrc": 0.9999999999998717,
+      "corr_parkinson_qrsrc": 0.9999999999998717,
+      "max_abs_err_park_minus_c_abd": 4.336808689942018e-19,
+      "mean_rel_range": 0.0020097002777751147,
+      "spearman_abd_parkinson": 1.0,
+      "spearman_abd_qrsrc": 1.0
+    },
+    "wide_range": {
+      "abd_is_positive_scale_of_parkinson": true,
+      "corr_abd_parkinson": 1.0,
+      "corr_abd_qrsrc": 0.9999999786355392,
+      "corr_parkinson_qrsrc": 0.999999978635539,
+      "max_abs_err_park_minus_c_abd": 6.938893903907228e-18,
+      "mean_rel_range": 0.04273683002090735,
+      "spearman_abd_parkinson": 1.0,
+      "spearman_abd_qrsrc": 1.0
+    }
+  },
+  "skip_key": "ALIZADEH_BRANDT_DIEBOLD_ABS_RETURN_CROSSCORR_SKIP",
+  "skip_screen": true,
+  "status": "FAMILY_SKIPPED_ISOMORPHIC"
+}

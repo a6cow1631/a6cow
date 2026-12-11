@@ -17,3 +17,5 @@ Evidence：`research/evidence/thick_edge_parkinson_abs_return_crosscorr_htf_2026
 geom sha256：`cde4825ece8a317a0247daa2ca3a159ee41e9da7b1583a501389dc7db758f007`  
 summary sha256：`0317fcb294bd1bfdc0754ca658ad39097ab29df5fb835de787575d7f444f8410`  
 handoff sha256：`bcce61fe9ef36077fd73f0a6eb67a33da5ccfd8e5429446616be1a42b9c4405c`
+
+PR：https://github.com/a6cow1631/a6cow/pull/341（stack on #340 QRSARC）
