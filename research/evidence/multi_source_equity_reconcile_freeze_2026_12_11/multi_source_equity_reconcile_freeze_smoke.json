@@ -1,0 +1,116 @@
+{
+  "kind": "multi_source_equity_reconcile_freeze",
+  "family": "multi-source-equity-reconcile-freeze-htf",
+  "code": "MSER",
+  "status": "MSER_SMOKE_OK",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "vs_hub_multi_source_sync": "hub sync checks freeze/ERS/equity agree for tick; MSER reconciles feed$ and emits RISK_FREEZE",
+  "vs_cebt": "CEBT=band hysteresis; MSER=cross-feed drift freeze",
+  "vs_psia": "PSIA=single-stream soak faults; MSER=cross-source $ reconcile",
+  "is_hub_sync_rename": false,
+  "ENABLE": false,
+  "AllowSend": false,
+  "screen_ran": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "day_rates_summed": false,
+  "day_rate_minted": false,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "target_0p61": 0.00611008583999495,
+  "gap_x": 2.2,
+  "aligned_case": {
+    "ok": true,
+    "feeds": {
+      "broker": 10050.0,
+      "paper": 10048.0,
+      "ledger": 10049.0
+    },
+    "drifts": [
+      {
+        "a": "broker",
+        "b": "paper",
+        "abs_drift": 2.0,
+        "rel_drift": 0.000199,
+        "breach": false
+      },
+      {
+        "a": "broker",
+        "b": "ledger",
+        "abs_drift": 1.0,
+        "rel_drift": 9.95e-05,
+        "breach": false
+      },
+      {
+        "a": "paper",
+        "b": "ledger",
+        "abs_drift": 1.0,
+        "rel_drift": 9.951e-05,
+        "breach": false
+      }
+    ],
+    "risk_freeze": false,
+    "intent": "RISK_OK",
+    "profile": {
+      "max_rel_drift": 0.002,
+      "max_abs_drift": 25.0,
+      "forbid_enable": true,
+      "forbid_day_rate_mint": true
+    },
+    "ENABLE": false,
+    "AllowSend": false,
+    "day_rate_minted": false,
+    "affects": "none",
+    "affects_day_rate": false,
+    "vs_hub_sync": "hub sync=doc/ERS agree; MSER=feed$ reconcile→freeze"
+  },
+  "drift_case": {
+    "ok": true,
+    "feeds": {
+      "broker": 10050.0,
+      "paper": 9800.0,
+      "ledger": 10040.0
+    },
+    "drifts": [
+      {
+        "a": "broker",
+        "b": "paper",
+        "abs_drift": 250.0,
+        "rel_drift": 0.02487562,
+        "breach": true
+      },
+      {
+        "a": "broker",
+        "b": "ledger",
+        "abs_drift": 10.0,
+        "rel_drift": 0.00099502,
+        "breach": false
+      },
+      {
+        "a": "paper",
+        "b": "ledger",
+        "abs_drift": 240.0,
+        "rel_drift": 0.02390438,
+        "breach": true
+      }
+    ],
+    "risk_freeze": true,
+    "intent": "RISK_FREEZE",
+    "profile": {
+      "max_rel_drift": 0.002,
+      "max_abs_drift": 25.0,
+      "forbid_enable": true,
+      "forbid_day_rate_mint": true
+    },
+    "ENABLE": false,
+    "AllowSend": false,
+    "day_rate_minted": false,
+    "affects": "risk_scale_increase_blocked",
+    "affects_day_rate": false,
+    "vs_hub_sync": "hub sync=doc/ERS agree; MSER=feed$ reconcile→freeze"
+  },
+  "blocker_for_live_feeds": "BLOCKED_SELF_HOSTED",
+  "note": "Smoke only. RISK_FREEZE blocks risk increases — does not mint day-rate; claimable stays PTISRC ≈0.2782%/day.",
+  "ts_hk": "2026-12-11 16:53:01"
+}
