@@ -1,13 +1,26 @@
-# quote-side-hit-entropy-proxy-shock-htf (Q2EO)
+# quote-side-hit-entropy-proxy-shock-htf — Track2 Q2EO
 
-Track-2 non-indicator tip: Shannon entropy of ask/mid/bid close-location hits.
+整理時間：2026-12-12 07:37（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2eo-quote-side-hit-entropy-proxy-shock-htf-a730` · PR #885  
+Tip SHA：`29d6639e`  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- `loc=(close−low)/(high−low)`; ask-hit (>2/3) / mid / bid-hit (<1/3)
-- `H=−Σ p_b log(p_b) / log(3)` over WIN=24
-- Modes: `QsheFail` / `QsheClear` / `QsheBoth`
-- ≠ QUTE #882 5-bin Δmid-type H; ≠ QME #879 U/D/W/N H; ≠ VENT #797 volume H
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream tip: #882 QUTE (sealing)
-- Next: `quote-range-position-entropy-proxy-shock-htf`
+## 上游
+- #882 QUTE：PASS_BELOW 2／24
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **1／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_QSHEHTF_ZERO_FAMILY_EXHAUSTED` |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+族耗盡 ZERO；≠QUTE/#882 ≠QME/#879 ≠VENT/#797；唔假槓桿；唔放寬閘。  
+下一：`quote-range-position-entropy-proxy-shock-htf`。
+
+## Evidence
+`research/evidence/thick_edge_quote_side_hit_entropy_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_qshe_seal_run.log`
