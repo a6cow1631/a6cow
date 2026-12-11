@@ -1,0 +1,155 @@
+{
+  "family": "mid-reversion-half-life-proxy-shock-htf",
+  "status": "THICK_EDGE_MRHHTF_PASS_BELOW_0P61",
+  "n_pass": 1,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-MRHHTF-H1-MrhFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\EURUSD-MRHHTF-H1-MrhFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-MRHHTF-H1-MrhClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\EURUSD-MRHHTF-H1-MrhClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-MRHHTF-H1-MrhBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\EURUSD-MRHHTF-H1-MrhBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-MRHHTF-H1-MrhFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-MRHHTF-H1-MrhFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-MRHHTF-H1-MrhClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-MRHHTF-H1-MrhClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-MRHHTF-H1-MrhBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-MRHHTF-H1-MrhBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-MRHHTF-H4-MrhFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\EURUSD-MRHHTF-H4-MrhFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-MRHHTF-H4-MrhClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\EURUSD-MRHHTF-H4-MrhClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-MRHHTF-H4-MrhBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\EURUSD-MRHHTF-H4-MrhBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-MRHHTF-H1-MrhFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\GBPUSD-MRHHTF-H1-MrhFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-MRHHTF-H1-MrhClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\GBPUSD-MRHHTF-H1-MrhClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-MRHHTF-H1-MrhBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\GBPUSD-MRHHTF-H1-MrhBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-MRHHTF-H4-MrhFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\GBPUSD-MRHHTF-H4-MrhFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-MRHHTF-H4-MrhClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\GBPUSD-MRHHTF-H4-MrhClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-MRHHTF-H4-MrhBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\GBPUSD-MRHHTF-H4-MrhBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-MRHHTF-H4-MrhFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-MRHHTF-H4-MrhFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-MRHHTF-H4-MrhClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-MRHHTF-H4-MrhClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-MRHHTF-H4-MrhBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-MRHHTF-H4-MrhBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-MRHHTF-H1-MrhFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\XAGUSD-MRHHTF-H1-MrhFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-MRHHTF-H1-MrhClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\XAGUSD-MRHHTF-H1-MrhClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-MRHHTF-H1-MrhBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\XAGUSD-MRHHTF-H1-MrhBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-MRHHTF-H4-MrhFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\XAGUSD-MRHHTF-H4-MrhFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-MRHHTF-H4-MrhClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\XAGUSD-MRHHTF-H4-MrhClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-MRHHTF-H4-MrhBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\lines\\XAGUSD-MRHHTF-H4-MrhBoth-L12-M1-R18-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\thick_edge_mid_reversion_half_life_proxy_shock_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_mid_reversion_half_life_proxy_shock_htf_2026_12_12\\thick_edge_mid_reversion_half_life_proxy_shock_htf_scope.json"
+}
