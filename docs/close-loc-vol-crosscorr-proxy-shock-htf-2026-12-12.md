@@ -1,23 +1,26 @@
-# close-loc-vol-crosscorr-proxy-shock-htf — Track2 Q2DG（非指標・close-loc×vol）
+# close-loc-vol-crosscorr-proxy-shock-htf — Track2 Q2DG
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2dg-close-loc-vol-crosscorr-proxy-shock-htf-a730`（stack on Q2DF／#777）  
+整理時間：2026-12-12 06:22（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2dg-close-loc-vol-crosscorr-proxy-shock-htf-a730` · PR #780  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #777 BVOLC：ZERO_FAMILY_EXHAUSTED 0／23（含 IndexError）
 
-- #777 BVOLC：**ZERO_FAMILY_EXHAUSTED 0／23**（近≈0.1121%/d 唔入；1 cell IndexError GBPUSD-H1-BvolcBoth）；seal `3b11bebc`；claimable flat
-- **禁**：≠RVOLC／WVOLC／BVOLC；MEANREV_STAT；≠RACB；≠classic CLV；≠BAR_PATTERN
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 過閘 | **0／24**（完整掃完；`_safe_sim` harden 生效） |
+| 狀態 | `THICK_EDGE_CLVOLCHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.1172%/日（唔准入；`XAUUSD-CLVOLCHTF-H1-ClvolcFail`） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制（≠RVOLC／WVOLC／BVOLC）
+## 結論
+預篩命中後全族耗盡 0／24；≠RVOLC/#771 ≠WVOLC/#774 ≠BVOLC/#777；唔假槓桿；唔放寬閘。  
+下一：`gap-vol-crosscorr-proxy-shock-htf`。
 
-- lag-1 中心化：`CL=2*((C−L)/(H−L))−1`；`ρ = mean((CL−μ)(V_lag−μ_V)) / √(var_CL·var_V)`；demean → ClvolcFail／Clear／Both
-- Harden：`_safe_sim` bounds＋IndexError catch（防 Both 格短序列崩）
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。本機密封交 **bc-0e091b20**。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`gap-vol-crosscorr-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_close_loc_vol_crosscorr_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_clvc_seal_run.log`
