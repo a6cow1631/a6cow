@@ -6,7 +6,7 @@ Mechanism: S=log((mean Lu)/(mean Ld),24); demean → QlsFail/Clear/Both.
 != #862 QUC; != #860 QTA; != #830 QPD.
 ENABLE=false; claimable holds ~0.2782%/day.
 Next: quote-refresh-intensity-proxy-shock-htf
-Upstream #862 QUC (pending seal).
+Upstream #862 QUC (sealed PRESCREEN_FAIL).
 """
 from __future__ import annotations
 
