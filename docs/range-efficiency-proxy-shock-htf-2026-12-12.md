@@ -1,24 +1,26 @@
-# range-efficiency-proxy-shock-htf — Track2 Q2BS（非指標・區間效率）
+# range-efficiency-proxy-shock-htf — Track2 Q2BS
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2bs-range-efficiency-proxy-shock-htf-a730`（stack on Q2BR／#640）  
+整理時間：2026-12-12 04:37（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2bs-range-efficiency-proxy-shock-htf-a730` · PR #641  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #640 VBP：ZERO_FAMILY_EXHAUSTED 0／24
 
-- #639 LFP：**PRESCREEN_FAIL 0／6**
-- #640 VBP：**ZERO 0／24**（claimable flat）
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **1／6** → 升满 24 |
+| 過閘 | **1／24** |
+| 狀態 | `THICK_EDGE_REPHTF_PASS_BELOW_0P61` |
+| 最佳日率代理 | ≈0.0139%/日（`XAUUSD-REPHTF-H4-RepBoth`；唔升級） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制
+## 結論
+有過閘但遠低於 0.61%/日 → PASS_BELOW；唔假槓桿；唔放寬閘。  
+下一最短非指標：`wick-imbalance-proxy-shock-htf`。
 
-- `eff = |close[i]−close[i−L]| / max(Σ(H−L), ε)`（淨位移／路徑區間；≠ LCP 單 bar body/range）
-- demean → RepFail／Clear／Both
-- ≠ LCP；≠ MOM；≠ VBP；≠ LFP；≠ BKP；≠ ESP；≠ BAB；≠ SRS；≠ HSR；≠ SPP；≠ DRP；≠ PID；≠ RSP；≠ TAI；≠ TSD；≠ LDU；≠ SFP；≠ QSL；≠ MQD；≠ CTT；≠ ECP；≠ MKO；≠ LAR；≠ ASP；≠ PRK；≠ QLT；≠ QSP；≠ QRI；≠ IAS；≠ FTX；≠ IPP；≠ HHR；≠ SESSION_RANGE；≠ MEANREV_STAT；≠ quote-slope-htf；≠ BAR_PATTERN；≠ RACB；≠ cross-breadth；≠ HistVol；≠ ATR-pct；≠ catalog；≠ HCW
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`wick-imbalance-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_range_efficiency_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_rep_seal_run.log`
