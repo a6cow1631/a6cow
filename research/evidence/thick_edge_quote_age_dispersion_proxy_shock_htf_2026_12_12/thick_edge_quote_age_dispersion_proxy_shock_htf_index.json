@@ -1,0 +1,47 @@
+{
+  "family": "quote-age-dispersion-proxy-shock-htf",
+  "status": "THICK_EDGE_QADHTF_PRQADREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-QADHTF-H1-QadFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_quote_age_dispersion_proxy_shock_htf_2026_12_12\\lines\\EURUSD-QADHTF-H1-QadFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-QADHTF-H1-QadClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_quote_age_dispersion_proxy_shock_htf_2026_12_12\\lines\\EURUSD-QADHTF-H1-QadClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-QADHTF-H1-QadBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_quote_age_dispersion_proxy_shock_htf_2026_12_12\\lines\\EURUSD-QADHTF-H1-QadBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-QADHTF-H1-QadFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_quote_age_dispersion_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-QADHTF-H1-QadFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-QADHTF-H1-QadClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_quote_age_dispersion_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-QADHTF-H1-QadClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-QADHTF-H1-QadBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_quote_age_dispersion_proxy_shock_htf_2026_12_12\\lines\\XAUUSD-QADHTF-H1-QadBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_quote_age_dispersion_proxy_shock_htf_2026_12_12\\thick_edge_quote_age_dispersion_proxy_shock_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_quote_age_dispersion_proxy_shock_htf_2026_12_12\\thick_edge_quote_age_dispersion_proxy_shock_htf_scope.json"
+}
