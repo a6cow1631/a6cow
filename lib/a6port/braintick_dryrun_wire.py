@@ -12,8 +12,6 @@ from dataclasses import asdict, dataclass, field
 from enum import Enum
 from typing import Any, Dict, List, Optional, Protocol
 
-from a6port.braintick_paper_loop import enrich_tick_dual_kpi
-from a6port.cockroach_1k_symmetric_scale import CLAIMABLE_PTISRC
 from a6port.equity_gap_accounting import (
     PTISRC_CLAIMABLE_DAILY_RATE,
     W33_SEALED_DAILY_RATE,
@@ -145,17 +143,31 @@ def _b2_mqh_mirror(cfg: DryRunWireConfig, equity: float = 10_000.0) -> Dict[str,
 
 
 def _b3_ptisrc_mirror_gate(cfg: DryRunWireConfig) -> Dict[str, Any]:
-    allow = bool(cfg.ptisrc_mirror_enabled and cfg.ptisrc_still_claimable)
+    from a6port.braintick_b3_ptisrc_gate import (
+        B3GateConfig,
+        PtisrcClaimState,
+        decide_mirror_emit,
+    )
+
+    b3cfg = B3GateConfig(
+        mirror_enabled=cfg.ptisrc_mirror_enabled,
+        claim=PtisrcClaimState(still_claimable=cfg.ptisrc_still_claimable),
+    )
+    allow, reason = decide_mirror_emit(b3cfg)
     return {
         "step": WireStep.B3_PTISRC_MIRROR.value,
         "ok": True,
         "mirror_emit": allow,
+        "reason": reason,
         "ptisrc_still_claimable": cfg.ptisrc_still_claimable,
         "claimable_rate": PTISRC_CLAIMABLE_DAILY_RATE if allow else None,
+        "claimable_pct_day": round(PTISRC_CLAIMABLE_DAILY_RATE * 100.0, 4)
+        if allow
+        else None,
         "product_sealed_untouched": True,
         "product_sealed_rate": W33_SEALED_DAILY_RATE,
         "no_sum_w33_plus_ptisrc": True,
-        "note": "Mirror kpi only; never overwrite W33 sealed product kpi",
+        "note": "B3 PTISRC gate; mirror kpi only; never overwrite W33 sealed",
     }
 
 
@@ -216,10 +228,15 @@ def run_dryrun_wire(
     if not core_ok:
         raise RuntimeError(f"freeze failed: {core_errors}")
 
+    from a6port.braintick_b3_ptisrc_gate import (
+        B3GateConfig,
+        PtisrcClaimState,
+        apply_b3_gate,
+    )
+
     b1 = _b1_bind_feed(feed)
     snap = feed.snapshot()
     b2 = _b2_mqh_mirror(cfg, equity=snap["equity"])
-    b3 = _b3_ptisrc_mirror_gate(cfg)
     b4 = _b4_orthogonal_hooks(hooks)
     b5 = _b5_enable_latch(cfg)
 
@@ -230,23 +247,18 @@ def run_dryrun_wire(
         freeze_doc=freeze,
     )
     tick_d = tick.to_dict()
-    if b3["mirror_emit"]:
-        tick_d = enrich_tick_dual_kpi(
-            tick_d,
-            snap["equity"],
-            seed_path="dryrun_wire",
-            compound_track="w33",
-        )
-    else:
-        # Still force red lines on tick
-        tick_d["ENABLE"] = False
-        tick_d["AllowSend"] = False
-        tick_d["success_claim"] = False
-        tick_d["success_claim_capital_scale"] = False
-        kpi = dict(tick_d.get("kpi") or {})
-        kpi["ptisrc_mirror_suppressed"] = True
-        kpi["product_sealed_daily_rate"] = W33_SEALED_DAILY_RATE
-        tick_d["kpi"] = kpi
+    b3cfg = B3GateConfig(
+        mirror_enabled=cfg.ptisrc_mirror_enabled,
+        claim=PtisrcClaimState(still_claimable=cfg.ptisrc_still_claimable),
+    )
+    gated = apply_b3_gate(tick_d, snap["equity"], b3cfg, seed_path="dryrun_wire")
+    tick_d = gated.tick or tick_d
+    b3 = _b3_ptisrc_mirror_gate(cfg)
+    b3["mirror_emit"] = gated.mirror_emit
+    b3["reason"] = gated.reason
+    b3["applied"] = True
+    b3["claimable_rate"] = gated.claimable_rate
+    b3["claimable_pct_day"] = gated.claimable_pct_day
 
     tick_d["exec"] = {
         **dict(tick_d.get("exec") or {}),
@@ -254,6 +266,7 @@ def run_dryrun_wire(
         "allow_send": False,
         "order_send": False,
         "wire": "B1-B5",
+        "b3_reason": gated.reason,
     }
 
     if not b2["ok"]:
@@ -343,7 +356,7 @@ def build_dryrun_wire_pack() -> Dict[str, Any]:
         "success_claim": False,
         "success_claim_capital_scale": False,
         "expectation_not_guarantee": True,
-        "claimable_holds_ptisrc": CLAIMABLE_PTISRC,
+        "claimable_holds_ptisrc": PTISRC_CLAIMABLE_DAILY_RATE,
         "product_w33_daily": W33_SEALED_DAILY_RATE,
         "aligned_paper_loop": "docs/braintick-paper-loop-contract-2026-12-11.md",
         "wire_paper_feed": wired.to_dict(),

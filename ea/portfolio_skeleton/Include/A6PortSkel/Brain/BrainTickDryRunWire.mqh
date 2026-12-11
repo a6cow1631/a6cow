@@ -9,6 +9,7 @@
 #define A6_PORT_SKEL_BRAIN_TICK_DRYRUN_WIRE_MQH
 
 #include "TradingBrainTick.mqh"
+#include "BrainTickB3PtisrcGate.mqh"
 
 struct A6BrainDryRunWireReport
   {
@@ -44,7 +45,8 @@ A6BrainDryRunWireReport A6BrainDryRunWireOnce(const double equity,
    rep.order_send = false;
    rep.b1_ok = (equity > 0.0);
    rep.b2_ok = true;   // this header + TradingBrainTick.mqh present
-   rep.b3_mirror_emit = ptisrc_claimable;
+   A6BrainB3GateReport b3 = A6BrainB3ApplyGate(equity, true, ptisrc_claimable);
+   rep.b3_mirror_emit = b3.mirror_emit;
    rep.b4_ok = true;   // hooks reserved; never write day-rate here
    rep.b5_ok = !A6BrainWireRefuseEnable(false, false);
 
@@ -56,10 +58,11 @@ A6BrainDryRunWireReport A6BrainDryRunWireOnce(const double equity,
    rep.tick.success_claim_capital_scale = false;
 
    rep.detail = StringFormat(
-      "B1=%s B2=%s B3_mirror=%s B4=%s B5=%s | %s",
+      "B1=%s B2=%s B3_mirror=%s (%s) B4=%s B5=%s | %s",
       (rep.b1_ok ? "ok" : "fail"),
       (rep.b2_ok ? "ok" : "fail"),
       (rep.b3_mirror_emit ? "emit" : "suppress"),
+      b3.reason,
       (rep.b4_ok ? "ok" : "fail"),
       (rep.b5_ok ? "ok" : "fail"),
       rep.tick.detail
