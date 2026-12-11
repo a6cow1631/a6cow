@@ -1,0 +1,47 @@
+{
+  "family": "gapless-continuation-htf",
+  "status": "THICK_EDGE_GLCHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-GLCHTF-H1-GlcFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_gapless_continuation_htf_2026_12_12\\lines\\EURUSD-GLCHTF-H1-GlcFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-GLCHTF-H1-GlcClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_gapless_continuation_htf_2026_12_12\\lines\\EURUSD-GLCHTF-H1-GlcClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-GLCHTF-H1-GlcBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_gapless_continuation_htf_2026_12_12\\lines\\EURUSD-GLCHTF-H1-GlcBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-GLCHTF-H1-GlcFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_gapless_continuation_htf_2026_12_12\\lines\\XAUUSD-GLCHTF-H1-GlcFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-GLCHTF-H1-GlcClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_gapless_continuation_htf_2026_12_12\\lines\\XAUUSD-GLCHTF-H1-GlcClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-GLCHTF-H1-GlcBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_gapless_continuation_htf_2026_12_12\\lines\\XAUUSD-GLCHTF-H1-GlcBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_gapless_continuation_htf_2026_12_12\\thick_edge_gapless_continuation_htf_summary.json",
+  "scope_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_gapless_continuation_htf_2026_12_12\\thick_edge_gapless_continuation_htf_scope.json"
+}
