@@ -1,24 +1,27 @@
-# return-autocorr-proxy-shock-htf — Track2 Q2CV（非指標・回報自相關）
+# return-autocorr-proxy-shock-htf — Track2 Q2CV
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2cv-return-autocorr-proxy-shock-htf-a730`（stack on Q2CU／#737）  
+整理時間：2026-12-12 05:55（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2cv-return-autocorr-proxy-shock-htf-a730` · PR #741  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #737 UVRC：ZERO_FAMILY_EXHAUSTED 0／24
 
-- #737 UVRC：**ZERO_FAMILY_EXHAUSTED 0／24**（近≈0.0350%/d 唔入）；claimable flat
-- **禁**：MEANREV_STAT 統計均值回歸族再開；≠RACB；≠UVRC／UVAC／SVRC／TSARC
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_RACHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.0285%/日（唔准入；`XAUUSD-RACHTF-H4-RacClear`） |
+| claimable | **≈0.2782%/日**（唔升級） |
+| MEANREV_STAT | BAN／pause honored |
 
-## 機制（微結構 lag-1 return ρ；≠MEANREV_STAT）
+## 結論
+預篩命中後全族耗盡 0／24；≠UVRC／UVAC；BAN MEANREV_STAT；唔假槓桿；唔放寬閘。  
+下一：`abs-return-autocorr-proxy-shock-htf`。
 
-- lag-1 中心化自相關：`ρ = mean((r−μ)(r_lag−μ)) / var(r)`；r=Δmid/mid；demean → RacFail／Clear／Both
-- 唔係 mean-reversion fade-of-level／OU／z-score-to-mean sleeve
-- ≠ UVRC（V×r_lag）；≠ UVAC（V 自相關）；≠ RACB
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過（含 vs UVRC／UVAC path divergence）；**待本機預篩密封**。下一＝`abs-return-autocorr-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_return_autocorr_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_rac_seal_run.log`
