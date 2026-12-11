@@ -1,0 +1,132 @@
+{
+  "kind": "l3_mechanism_cloud_pack",
+  "status": "L3_MECHANISM_CLOUD_SCAFFOLD_COMPLETE",
+  "tracker": "AC-441",
+  "parent": "AC-131",
+  "prior": "AC-440 / PR#360",
+  "ENABLE": false,
+  "AllowSend": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "success_claim": false,
+  "success_claim_3y_100x": false,
+  "day_rates_summed": false,
+  "claimable_holds_ptisrc": 0.002782,
+  "target_0p61": 0.00611,
+  "gap_x": 2.2,
+  "can_hub_alone_reach_0p61": false,
+  "layer_L3": {
+    "portfolio-risk-budget-allocator-htf": {
+      "code": "PRBA",
+      "status": "PRBA_SCAFFOLD_CLOUD",
+      "geom": "NOT_ISOMORPHIC",
+      "sha256": "cbc4eea6fabf1f8eb30d22f54536fe1662388930c8c8a1ed6a918465c6cd04dd",
+      "screen_ran": false,
+      "blocker_24": "BLOCKED_SELF_HOSTED"
+    },
+    "edge-decay-staleness-gate-htf": {
+      "code": "EDSG",
+      "status": "EDSG_SCAFFOLD_CLOUD",
+      "geom": "NOT_ISOMORPHIC",
+      "sha256": "13dbd8927da2ce95cc42fca8ad9caecc66ee34e3321fb1ad7ebf773a7964beec",
+      "screen_ran": false,
+      "blocker_sealed_oos": "BLOCKED_SELF_HOSTED",
+      "note": "≠ THICK_EDGE_CALENDAR_PAUSE; calendar cousin SKIP'd"
+    },
+    "execution-cost-wall-adaptive-htf": {
+      "code": "ECWA",
+      "status": "ECWA_SCAFFOLD_CLOUD",
+      "geom": "NOT_ISOMORPHIC",
+      "sha256": "0e1a5da5e1d958e8e7ea162cbdca5fa6e27bce8b9ab0ca4b631f4f1b3c60043e",
+      "screen_ran": false,
+      "blocker_sealed_fills": "BLOCKED_SELF_HOSTED"
+    },
+    "cockroach-equity-band-transition-s0-s1-htf": {
+      "code": "CEBT",
+      "status": "CEBT_DRYRUN_SMOKE_OK",
+      "geom": "NOT_ISOMORPHIC",
+      "sha256": "4eb36964c644355145c2a1492fc7e261f9d2d0f3763fe79c9044dd289f385c2d",
+      "screen_ran": false,
+      "blocker_live_feed": "BLOCKED_SELF_HOSTED"
+    }
+  },
+  "isomorphic_skips": {
+    "status": "FAMILY_SKIPPED_ISOMORPHIC",
+    "n_skips": 5,
+    "skips": [
+      {
+        "family": "multi-sleeve-correlation-throttle-htf",
+        "code": "MSCT",
+        "cong": "OSSO"
+      },
+      {
+        "family": "osso-soft-throttle-rename-htf",
+        "code": "OSSO_SOFT",
+        "cong": "OSSO"
+      },
+      {
+        "family": "edge-decay-calendar-gate-htf",
+        "code": "EDCG",
+        "cong": "THICK_EDGE_CALENDAR_PAUSE"
+      },
+      {
+        "family": "hcw-entry-cost-wall-reopen-htf",
+        "code": "HCW_REOPEN",
+        "cong": "holding-cost-wall-htf PASS_BELOW / entry CLEAR-FAIL"
+      },
+      {
+        "family": "ers-day-rate-scaled-budget-htf",
+        "code": "ERS_DR",
+        "cong": "fake_leverage_day_rate_mint"
+      }
+    ],
+    "keep_open": [
+      {
+        "family": "portfolio-risk-budget-allocator-htf",
+        "code": "PRBA",
+        "note": "cap/floor budget$ split; ≠ ERS/RVB/OSSO"
+      },
+      {
+        "family": "edge-decay-staleness-gate-htf",
+        "code": "EDSG",
+        "note": "≠ calendar PAUSE; actionable sibling of EHL"
+      },
+      {
+        "family": "execution-cost-wall-adaptive-htf",
+        "code": "ECWA",
+        "note": "≠ HCW entry; ≠ HHSO time_stop"
+      },
+      {
+        "family": "cockroach-equity-band-transition-s0-s1-htf",
+        "code": "CEBT",
+        "note": "S0↔S1 hysteresis dry-run; ≠ 1k ERS ladders"
+      }
+    ],
+    "sha256": "ab7162b4084a72fdd9b5797197f1072dca41064ab5537a611bce42d1ca8ff18e"
+  },
+  "why_not_reopen_pause": "L3 mechanisms are portfolio/execution/stage protocols — not microstruct σ reopen. Calendar/HCW/MSCT≅OSSO cousins SKIP without screen.",
+  "still_waiting_local": [
+    "sealed Exness M5 100k npz + wave LOAD_ORDER",
+    "CTCRC→… OHLC queue 24-cell",
+    "PRBA multi-passer sealed book",
+    "EDSG sealed OOS half-life path",
+    "ECWA sealed fill tape",
+    "CEBT LocalAccountEquityFeed",
+    "agent worker start (self-hosted)"
+  ],
+  "docs": [
+    "docs/l3-mechanism-cloud-scaffold-2026-12-11.md",
+    "docs/cloud-nonbar-first-principles-map-2026-12-11.md",
+    "docs/portfolio-risk-budget-allocator-htf-2026-12-11.md",
+    "docs/edge-decay-staleness-gate-htf-2026-12-11.md",
+    "docs/execution-cost-wall-adaptive-htf-2026-12-11.md",
+    "docs/cockroach-equity-band-transition-s0-s1-htf-2026-12-11.md",
+    "docs/MULTI_SLEEVE_CORR_THROTTLE_OSSO_SKIP",
+    "docs/OSSO_SOFT_THROTTLE_RENAME_SKIP",
+    "docs/EDGE_DECAY_CALENDAR_GATE_SKIP",
+    "docs/HCW_ENTRY_COST_WALL_REOPEN_SKIP",
+    "docs/ERS_DAY_RATE_SCALED_BUDGET_SKIP"
+  ],
+  "ts_hk": "2026-12-11 16:49:24",
+  "worker": "bc-c4ac371a-64cd-563d-9451-52f38d99d44d"
+}

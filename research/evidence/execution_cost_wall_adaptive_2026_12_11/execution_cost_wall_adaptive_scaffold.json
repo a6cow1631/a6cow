@@ -1,0 +1,64 @@
+{
+  "kind": "execution_cost_wall_adaptive",
+  "family": "execution-cost-wall-adaptive-htf",
+  "code": "ECWA",
+  "status": "ECWA_SCAFFOLD_CLOUD",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "vs_hcw": "HCW=entry CLEAR/FAIL; ECWA=post-entry participation adapt",
+  "vs_hhso": "HHSO=time_stop Tight/Base/Wide; ECWA≠ holding-horizon reopen",
+  "reopens_hcw_entry": false,
+  "reopens_hhso_time_stop": false,
+  "ENABLE": false,
+  "AllowSend": false,
+  "screen_ran": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "cost_mult": 1.5,
+  "day_rates_summed": false,
+  "day_rate_minted": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "target_0p61": 0.00611008583999495,
+  "gap_x": 2.2,
+  "adapted": {
+    "ok": true,
+    "participation": 0.825,
+    "n_fills": 3,
+    "steps": [
+      {
+        "i": 0,
+        "slip_ratio": 1.5,
+        "action": "SHRINK",
+        "participation": 0.75,
+        "clip": 0.75
+      },
+      {
+        "i": 1,
+        "slip_ratio": 0.5,
+        "action": "WIDEN",
+        "participation": 0.825,
+        "clip": 0.825
+      },
+      {
+        "i": 2,
+        "slip_ratio": 1.0,
+        "action": "HOLD",
+        "participation": 0.825,
+        "clip": 0.825
+      }
+    ],
+    "profile": {
+      "wall_atr_floor": 0.15,
+      "cost_mult": 1.5,
+      "slip_widen_ratio": 1.25,
+      "slip_tighten_ratio": 0.75,
+      "min_participation": 0.25,
+      "max_participation": 1.0,
+      "forbid_hcw_entry_reopen": true,
+      "forbid_hhso_time_stop_reopen": true
+    },
+    "day_rate_minted": false
+  },
+  "blocker_for_sealed_fills": "BLOCKED_SELF_HOSTED",
+  "note": "Scaffold only. Adapts clip size under cost×1.5 — does not lift claimable PTISRC ≈0.2782%/day or reopen HCW entry.",
+  "ts_hk": "2026-12-11 16:49:24"
+}

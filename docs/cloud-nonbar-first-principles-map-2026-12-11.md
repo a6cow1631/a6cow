@@ -1,12 +1,12 @@
 # 雲端非 bar 第一性原理地圖＋SKIP 批量 — 2026-12-11
 
-整理時間：2026-12-11 15:20（香港時間 UTC+8）  
-對齊：**AC-427** 解阻後雲端續工；父 **AC-131**  
+整理時間：2026-12-11 16:55（香港時間 UTC+8）  
+對齊：**AC-427** → **AC-440** L2 → **AC-441** L3；父 **AC-131**  
 **ENABLE=false**；oil_mass=0；cost×1.5；閘唔放寬；**禁假跑 24 格**；可宣稱維持 **PTISRC ≈0.2782%/日**；距 0.61% ≈ **2.20×**。
 
 ## 一句
 
-**古典 HL／log-range 格已閉合 → 再批量 SKIP 6 個同構族（唔開格）。** 本機上線先跑 CTCRC 隊列；屏後第一性原理下一層＝多滯後 PTIS／過閘袖存活權重／特徵交互／持倉期成本牆疊優——**唔**重開已 PAUSE 微結構格。
+**古典 HL／log-range 格已閉合 → L1／L2 已鎖 → 本輪 L3＝PRBA／EDSG／ECWA／CEBT（scaffold＋煙測），同構表親批量 SKIP。** 本機上線先跑 CTCRC 隊列；**唔**重開已 PAUSE 微結構格。
 
 ---
 
@@ -68,12 +68,26 @@
 | 6 | `drawdown-path-survivability-htf`（DPS） | 沉水時間×深度；≠ 峰值 MDD only | 24 情景要 | trades smoke OK |
 | 7 | `edge-half-life-monitor-htf`（EHL） | 邊衰減診斷；唔 mint 日率 | 後置 | **鎖名 only** |
 
-### 3.3 本輪 SKIP（唔開格）
+### 3.3 L3（L2 之後；AC-441 鎖名＋scaffold）
+
+| 優先 | 族／工包 | 點解唔同構 | 要 bar？ | 雲端狀態 |
+|---:|---|---|---|---|
+| 8 | `portfolio-risk-budget-allocator-htf`（PRBA） | ≠ ERS／RVB／OSSO；濃度硬頂＋多樣性軟底 | 多 passer 要 | scaffold＋單元測 |
+| 9 | `edge-decay-staleness-gate-htf`（EDSG） | ≠ 日曆 PAUSE；EHL 可行動閘 | 密封 OOS 要 | scaffold＋單元測 |
+| 10 | `execution-cost-wall-adaptive-htf`（ECWA） | ≠ HCW 入場；≠ HHSO 持倉期 | 密封成交要 | scaffold＋單元測 |
+| 11 | `cockroach-equity-band-transition-s0-s1-htf`（CEBT） | ≠ 1k ERS 階梯；S0↔S1 滯後 dry-run | 真帳戶要 | dry-run 煙測 OK |
+
+### 3.4 SKIP（唔開格；唔當 0／24）
 
 | 族 | ≅ | 原因 |
 |---|---|---|
-| `ptis-lag1-signed-return-crosscorr-rename` | PTISRC | lag=1／正仿射 |
-| `ptis-lag1-abs-return-crosscorr-rename` | PTISARC | lag=1 ×\|r\|／正仿射 |
+| `ptis-lag1-signed-return-crosscorr-rename` | PTISRC | lag=1／正仿射（AC-440） |
+| `ptis-lag1-abs-return-crosscorr-rename` | PTISARC | lag=1 ×\|r\|／正仿射（AC-440） |
+| `multi-sleeve-correlation-throttle-htf` | OSSO | corr_max 准入集相同（AC-441） |
+| `osso-soft-throttle-rename-htf` | OSSO | 改名／軟硬閘同構（AC-441） |
+| `edge-decay-calendar-gate-htf` | THICK_EDGE_CALENDAR_PAUSE | 日曆入場重開禁（AC-441） |
+| `hcw-entry-cost-wall-reopen-htf` | HCW 入場 | 禁重開；改 ECWA（AC-441） |
+| `ers-day-rate-scaled-budget-htf` | fake leverage | scale≠日率宣稱路徑（AC-441） |
 
 **禁：** 重開 preferences 內所有 `*_PAUSE`；禁假槓桿抬日％；禁把 SKIP 當 0／24。
 
@@ -85,11 +99,12 @@
 |---|---|
 | 本地圖 | `docs/cloud-nonbar-first-principles-map-2026-12-11.md` |
 | 下一機制雲端推進（AC-440） | `docs/next-mechanism-cloud-push-2026-12-11.md` |
+| **L3 機制層 scaffold（AC-441）** | **`docs/l3-mechanism-cloud-scaffold-2026-12-11.md`** |
 | 細本 ERS 紙推 | `docs/equity-risk-scale-small-capital-paper-2026-12-11.md` |
 | LFS 預製包清單 | `docs/sealed-bar-lfs-pack-checklist-2026-12-11.md` |
 | 返機＋autostart | `docs/local-return-to-run-autostart-2026-12-11.md` |
 | 交易大腦 S0→S5 中樞對齊 | `docs/trading-brain-minimal-hub-s0-s5-2026-12-11.md` |
-| Evidence | `research/evidence/cloud_nonbar_map_pack_2026_12_11/`／`next_mechanism_cloud_pack_2026_12_11/` |
+| Evidence | `…/cloud_nonbar_map_pack_…`／`next_mechanism_cloud_pack_…`／`l3_mechanism_cloud_pack_2026_12_11/` |
 
 ---
 
