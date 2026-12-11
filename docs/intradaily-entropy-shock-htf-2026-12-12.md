@@ -1,25 +1,22 @@
-# intradaily-entropy-shock-htf — Track2 Q2J
+﻿# intradaily-entropy-shock-htf — Track2 Q2J
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2j-ies-shock-htf-a730`（stack on Q2H／#471 sealed tip）  
+整理時間：2026-12-12 02:25（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2j-ies-shock-htf-a730` · PR #475  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- Q2H LNHP #471：PRESCREEN_FAIL 0／6
+- Q2I CLVS #472：SKIP ≅ track1 #446
 
-- #471 LNHP：**PRESCREEN_FAIL 0／6**
-- #472 CLVS：**SKIP** ≅ track1 #446
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | **0／6** → 唔升 24 |
+| 狀態 | `THICK_EDGE_IESHTF_PRESCREEN_FAIL` |
+| 近失代理 | ≈0.1414%/日（唔准入；XAUUSD IesBoth） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制（密封前鎖死）
-
-- Prefer tick_volume → volume → HL proxy
-- LOOK 內按 UTC hour：`p_h = V_h / ΣV`；`H = −Σ p_h ln p_h`
-- demean；`ies_z`／`ies_level` → IesFail／Clear／Both
-- ≠ path-entropy（binary up／down sign H）；≠ CLV；≠ LNHP；≠ MEANREV_STAT；≠ SESSION_RANGE
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`force-index-shock-htf`。
+Mechanism：UTC-hour volume Shannon H demeaned z → IesFail/Clear/Both（≠ path-entropy sign H）。  
+Evidence：`research/evidence/thick_edge_intradaily_entropy_shock_htf_2026_12_12/`  
+下一非同構：`force-index-shock-htf`（#477）。
