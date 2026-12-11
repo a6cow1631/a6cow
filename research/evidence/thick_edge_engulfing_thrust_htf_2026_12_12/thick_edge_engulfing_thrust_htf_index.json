@@ -1,0 +1,47 @@
+{
+  "family": "engulfing-thrust-htf",
+  "status": "THICK_EDGE_ENGHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-ENGHTF-H1-EngFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_engulfing_thrust_htf_2026_12_12\\lines\\EURUSD-ENGHTF-H1-EngFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-ENGHTF-H1-EngClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_engulfing_thrust_htf_2026_12_12\\lines\\EURUSD-ENGHTF-H1-EngClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-ENGHTF-H1-EngBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_engulfing_thrust_htf_2026_12_12\\lines\\EURUSD-ENGHTF-H1-EngBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ENGHTF-H1-EngFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_engulfing_thrust_htf_2026_12_12\\lines\\XAUUSD-ENGHTF-H1-EngFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ENGHTF-H1-EngClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_engulfing_thrust_htf_2026_12_12\\lines\\XAUUSD-ENGHTF-H1-EngClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-ENGHTF-H1-EngBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_engulfing_thrust_htf_2026_12_12\\lines\\XAUUSD-ENGHTF-H1-EngBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_engulfing_thrust_htf_2026_12_12\\thick_edge_engulfing_thrust_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_engulfing_thrust_htf_2026_12_12\\thick_edge_engulfing_thrust_htf_scope.json"
+}
