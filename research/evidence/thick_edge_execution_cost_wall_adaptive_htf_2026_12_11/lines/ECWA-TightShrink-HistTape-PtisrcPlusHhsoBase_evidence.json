@@ -1,0 +1,65 @@
+{
+  "kind": "execution_cost_wall_adaptive_htf_CELL",
+  "cell_id": "ECWA-TightShrink-HistTape-PtisrcPlusHhsoBase",
+  "family": "execution-cost-wall-adaptive-htf",
+  "code": "ECWA",
+  "params": {
+    "profile_name": "TightShrink",
+    "slip_tape": "HistTape",
+    "sleeve_subset": "PtisrcPlusHhsoBase",
+    "cost_mult": 1.5,
+    "wall_atr_floor": 0.15,
+    "slip_widen_ratio": 1.1,
+    "slip_tighten_ratio": 0.6,
+    "min_participation": 0.2,
+    "max_participation": 1.0,
+    "forbid_hcw_entry_reopen": true,
+    "forbid_hhso_time_stop_reopen": true,
+    "forbid_day_rate_mint": true
+  },
+  "n_trades": 416,
+  "expected_wall_proxy": 0.04573501,
+  "adapted": {
+    "ok": true,
+    "participation": 1.0,
+    "n_fills": 416,
+    "n_shrink": 0,
+    "n_widen": 0,
+    "n_hold": 416,
+    "day_rate_minted": false
+  },
+  "replay_adaptive": {
+    "n_days": 160,
+    "mean_r": 0.15826882,
+    "day_rate_proxy": 0.0015826882,
+    "final_equity": 12600.2024,
+    "max_mdd": 0.099888,
+    "alive": true
+  },
+  "replay_fixed": {
+    "n_days": 160,
+    "mean_r": 0.15826882,
+    "day_rate_proxy": 0.0015826882,
+    "final_equity": 12600.2024,
+    "max_mdd": 0.099888,
+    "alive": true
+  },
+  "delta_day_rate_vs_fixed": 0.0,
+  "gate": {
+    "pass": true,
+    "fail_reasons": []
+  },
+  "verdict": "PASS",
+  "claimable_upgrade_candidate": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "ENABLE": false,
+  "AllowSend": false,
+  "reopens_hcw_entry": false,
+  "reopens_hhso_time_stop": false,
+  "fake_24_cell": false,
+  "gate_relaxed": false,
+  "cost_mult": 1.5,
+  "day_rate_minted": false,
+  "day_rates_summed": false,
+  "ts_hk": "2026-12-11 23:41:48"
+}

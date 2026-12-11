@@ -1,0 +1,17 @@
+{
+  "kind": "execution_cost_wall_adaptive_htf_HANDOFF",
+  "family": "execution-cost-wall-adaptive-htf",
+  "code": "ECWA",
+  "status": "ECWA_SEALED_NO_LIFT",
+  "n_pass": 24,
+  "n_fail": 0,
+  "hist_tape_best_day_rate": 0.0015826882,
+  "claimable_upgrade": false,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "claimable_out": 0.0027822595329573497,
+  "gap_x": 2.2,
+  "ENABLE": false,
+  "next_family": "edge-decay-staleness-gate-htf",
+  "distance_zh": "族 execution-cost-wall-adaptive-htf：過閘 24／24；HistTape 日率≈0.1583%/日 ≪ claimable ≈0.2782%/日；唔升級。ENABLE=false。※ 下一＝`edge-decay-staleness-gate-htf`。",
+  "ts_hk": "2026-12-11 23:41:48"
+}
