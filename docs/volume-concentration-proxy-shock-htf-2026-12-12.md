@@ -1,12 +1,26 @@
-# volume-concentration-proxy-shock-htf (Q2DK)
+# volume-concentration-proxy-shock-htf — Track2 Q2DK
 
-Track-2 non-indicator tip: window volume HHI concentration.
+整理時間：2026-12-12 06:31（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2dk-volume-concentration-proxy-shock-htf-a730` · PR #794  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- `C = Σ (V_i / ΣV)^2` over WIN=24 (causal)
-- Modes: `VconcFail` / `VconcClear` / `VconcBoth`
-- ≠ #785 RELVB; ≠ #791 SVBURST; ≠ ×vol crosscorr; ≠ OPENING_GAP
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream seal: #791 SVBURST PRESCREEN_FAIL 0/6 (`25c050d8`)
-- Next: `volume-entropy-proxy-shock-htf` (pivot away from volume-burst family if PRESCREEN_FAIL continues)
+## 上游
+- #791 SVBURST：PRESCREEN_FAIL 0／6
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_VCONCHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.0445%/日（唔准入；`XAUUSD-VCONCHTF-H1-VconcClear`） |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+預篩命中後全族耗盡 0／24；≠RELVB/#785 ≠SVBURST/#791 ≠×vol ≠gap；唔假槓桿；唔放寬閘。  
+下一：`volume-entropy-proxy-shock-htf`。
+
+## Evidence
+`research/evidence/thick_edge_volume_concentration_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_vcon_seal_run.log`
