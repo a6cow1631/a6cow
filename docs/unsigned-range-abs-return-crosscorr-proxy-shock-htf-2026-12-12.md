@@ -1,23 +1,26 @@
-# unsigned-range-abs-return-crosscorr-proxy-shock-htf — Track2 Q2DC（非指標・R×|r|）
+# unsigned-range-abs-return-crosscorr-proxy-shock-htf — Track2 Q2DC
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2dc-unsigned-range-abs-return-crosscorr-proxy-shock-htf-a730`（stack on Q2DB／#764）  
+整理時間：2026-12-12 06:13（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2dc-unsigned-range-abs-return-crosscorr-proxy-shock-htf-a730` · PR #768  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #764 SRRC：ZERO_FAMILY_EXHAUSTED 0／24
 
-- #764 SRRC：**ZERO_FAMILY_EXHAUSTED 0／24**（近≈0.0592%/d 唔入）；seal `286b787d`；claimable flat
-- **禁**：≠RAC／ARAC／RNGAC／MRC／SRRC；MEANREV_STAT；≠RACB；≠ATR／HistVol／Keltner／Donchian
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_URARCHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.0957%/日（唔准入；`XAGUSD-URARCHTF-H1-UrarcClear`） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制（≠RAC／ARAC／RNGAC／MRC／SRRC）
+## 結論
+預篩命中後全族耗盡 0／24；≠RAC/#741 ≠ARAC/#744 ≠RNGAC/#758 ≠MRC/#761 ≠SRRC/#764；唔假槓桿；唔放寬閘。  
+下一：`range-vol-crosscorr-proxy-shock-htf`。
 
-- lag-1 中心化：`R=(H−L)/mid`；`ρ = mean((R−μ_R)(|r|_lag−μ_|r|)) / √(var_R·var_|r|)`；demean → UrarcFail／Clear／Both
-- ≠ SRRC（Sr×r_lag）；≠ MRC（r×R_lag）；≠ RAC／ARAC／RNGAC
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。本機密封交 **bc-0e091b20**。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`range-vol-crosscorr-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_unsigned_range_abs_return_crosscorr_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_urarc_seal_run.log`
