@@ -1,24 +1,26 @@
-# impact-term-structure-proxy-shock-htf — Track2 Q2CK（非指標・短／長 π 差）
+# impact-term-structure-proxy-shock-htf — Track2 Q2CK
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2ck-impact-term-structure-proxy-shock-htf-a730`（stack on Q2CJ／#693）  
+整理時間：2026-12-12 05:24（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2ck-impact-term-structure-proxy-shock-htf-a730` · PR #694  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #693 ICV：PRESCREEN_FAIL 0／6
 
-- #692 LIM：**ZERO_FAMILY_EXHAUSTED 0／24**
-- #693 ICV：**PRESCREEN_FAIL 0／6**（近≈0.0742%/d 唔入；claimable flat）
-- **禁**：≠KYL／LIM／ICV 同構；LIM／#619 LOT 變體；holden-edge≅ETK；HIGHER_MOMENT_JUMP_PAUSE；ESP；BAR_PATTERN_PAUSE
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **0／6** → 唔升满 24 |
+| 過閘 | **0／6** |
+| 狀態 | `THICK_EDGE_ITSHTF_PRESCREEN_FAIL` |
+| 近失代理 | ≈0.0025%/日（唔准入；`XAUUSD-ITSHTF-H1-ItsClear`） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制（≠KYL／LIM／ICV）
+## 結論
+小樣預篩 FAIL；唔假槓桿；唔放寬閘。  
+下一：`huang-stoll-proxy-shock-htf`。
 
-- `τ = π_S − π_L`（H1 Hs=4／Hl=12）；`intensity = |mean(τ)|`；demean → ItsFail／Clear／Both
-- ≠ KYL（線性 |ΔP|/|Σs|）；≠ LIM／#619（|ΔP|/√V）；≠ ICV（π-vs-size |κ|）；≠ PTIS；≠ IAS；≠ classic ItsFade／With／Both
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`huang-stoll-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_impact_term_structure_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_its_seal_run.log`
