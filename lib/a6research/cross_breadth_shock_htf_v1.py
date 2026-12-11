@@ -108,8 +108,19 @@ BPR_EXHAUSTED = True
 PB_EXHAUSTED = True
 RB_EXHAUSTED = True
 CISD_EXHAUSTED = True
+CROSS_DISPERSION_EXHAUSTED = True
+CROSS_CORR_EXHAUSTED = True
+CROSS_VOL_EXHAUSTED = True
+CROSS_BETA_PASS_BELOW = True
 
-OUT_DIR = REPO_ROOT / "research" / "evidence" / "thick_edge_cross_breadth_shock_htf_2026_12_10"
+ENABLE = False
+CLAIMABLE = 0.002782
+PRESCREEN_SYMBOLS = ["EURUSD", "XAUUSD"]
+PRESCREEN_TF = "H1"
+PRESCREEN_MIN_N_IS = 50
+PRESCREEN_MIN_E_IS = 0.0
+
+OUT_DIR = REPO_ROOT / "research" / "evidence" / "thick_edge_cross_breadth_shock_htf_2026_12_12"
 LINES_DIR = OUT_DIR / "lines"
 
 SYMBOLS_CANDIDATE: List[str] = ["EURUSD", "GBPUSD", "XAUUSD", "XAGUSD"]
@@ -181,7 +192,6 @@ def cell_id(symbol: str, spec: Dict[str, Any]) -> str:
         f"-{spec['mode_name']}"
         f"-L{int(spec['look_bars'])}-M{int(spec['cb_min_bars'])}"
         f"-R{int(spec['retest_max'])}-TS{int(spec['time_stop_bars'])}"
-        f"-REF{ref}"
     )
 
 
@@ -451,14 +461,14 @@ def run_book(
             "net_cap": net_cap(e_is, e_oos),
             "is_stable": gate,
             "bars_n": int(len(bars)),
-            "ref_bars_n": int(len(ref_bars)),
+            "peer_m5_n": {ps: int(len(bar_cache[ps][0])) for ps in peers},
             "span_days": span_days,
             "tpd_oos_measured": tpd_oos,
             "clock_hold_hours": hold_h,
             "day_rate_proxy_is_1pct_risk": proxy_is,
             "day_rate_proxy_oos_1pct_risk": proxy_oos,
             "m5": m5_info,
-            "ref_m5": ref_info,
+            "peer_m5": {ps: bar_cache[ps][1] for ps in peers},
             "cost_stress_mult": COST_MULT,
             "stop_rule": "max(2*ATR, atr_matched_cost_floor)",
             "take_rule": "precommitted_rr * stop",
@@ -842,46 +852,81 @@ def main() -> Dict[str, Any]:
             flush=True,
         )
 
+    probe_books = [
+        b
+        for b in books
+        if b["symbol"] in PRESCREEN_SYMBOLS and b["timeframe"] == PRESCREEN_TF
+    ]
+    rest_books = [b for b in books if b not in probe_books]
     print(
-        f"THICK_EDGE_CBSHTF books n={len(books)} "
-        f"valid={universe['valid_symbols']} skipped={universe['skipped_symbols']} "
-        f"pairs={universe.get('cbs_pairs')} modes={list(MODE_NAMES)} "
-        f"look_bars={LOOK_H1} cb_min_bars_h1={CB_MIN_H1} cb_min_bars_h4={CB_MIN_H4}",
+        f"THICK_EDGE_CBSHTF prescreen n={len(probe_books)} "
+        f"syms={PRESCREEN_SYMBOLS} tf={PRESCREEN_TF} "
+        f"gate n_is>={PRESCREEN_MIN_N_IS} e_is>{PRESCREEN_MIN_E_IS}; "
+        f"full_books={len(books)} valid={universe['valid_symbols']} "
+        f"modes={list(MODE_NAMES)}",
         flush=True,
     )
     rows: List[Dict[str, Any]] = []
     bar_cache: Dict[str, Tuple[np.ndarray, Dict[str, Any]]] = {}
-    for i, book in enumerate(books):
-        hid = f"H-CBSHTF-{book['cell_id']}-20261210-DRAFT"
-        w19.ACTIVE_CANDIDATES[hid] = {
-            "role": "THICK_EDGE_CROSS_BREADTH_SHOCK_HTF",
-            "symbol_key": book["symbol"],
-            "family": book["family"],
-            "counts_for_stop_line": True,
-            "counts_for_hard_gate": False,
-            "origin": f"thick-edge-cross-breadth-shock-htf: {book['hypothesis']}",
-            "runner": book["runner"],
-            "params": deepcopy(book["params"]),
-            "mechanism": book["hypothesis"],
-        }
-        print(f"  [{i+1}/{len(books)}] {book['cell_id']}", flush=True)
-        row = run_book(
-            w19,
-            mb,
-            book,
-            hid,
-            eur_atr_by_tf[book["timeframe"]],
-            bar_cache,
-        )
-        flag = "PASS" if row.get("is_stable_pass") else "FAIL"
+
+    def _run_batch(batch: List[Dict[str, Any]], label: str) -> None:
+        for i, book in enumerate(batch):
+            hid = f"H-CBSHTF-{book['cell_id']}-20261212"
+            w19.ACTIVE_CANDIDATES[hid] = {
+                "role": "THICK_EDGE_CROSS_BREADTH_SHOCK_HTF",
+                "symbol_key": book["symbol"],
+                "family": book["family"],
+                "counts_for_stop_line": True,
+                "counts_for_hard_gate": False,
+                "origin": f"thick-edge-cross-breadth-shock-htf: {book['hypothesis']}",
+                "runner": book["runner"],
+                "params": deepcopy(book["params"]),
+                "mechanism": book["hypothesis"],
+            }
+            print(
+                f"  [{label} {i+1}/{len(batch)}] {book['cell_id']}",
+                flush=True,
+            )
+            row = run_book(
+                w19,
+                mb,
+                book,
+                hid,
+                eur_atr_by_tf[book["timeframe"]],
+                bar_cache,
+            )
+            flag = "PASS" if row.get("is_stable_pass") else "FAIL"
+            print(
+                f"    {flag} n_is={row.get('n_is')} e_is={row.get('e_r_is')} "
+                f"e_oos={row.get('e_r_oos')} net_cap={row.get('net_cap')} "
+                f"proxy_oos={row.get('day_rate_proxy_oos_1pct_risk')} "
+                f"reasons={row.get('fail_reasons')}",
+                flush=True,
+            )
+            rows.append(row)
+
+    _run_batch(probe_books, "pre")
+    probe_rows = list(rows)
+    prescreen_hits = [
+        r
+        for r in probe_rows
+        if r.get("scanned")
+        and int(r.get("n_is") or 0) >= PRESCREEN_MIN_N_IS
+        and float(r.get("e_r_is") or 0.0) > PRESCREEN_MIN_E_IS
+    ]
+    escalated = bool(prescreen_hits)
+    print(
+        f"PRESCREEN hits={len(prescreen_hits)}/{len(probe_rows)} "
+        f"escalate_full24={escalated}",
+        flush=True,
+    )
+    if escalated:
+        _run_batch(rest_books, "full")
+    else:
         print(
-            f"    {flag} n_is={row.get('n_is')} e_is={row.get('e_r_is')} "
-            f"e_oos={row.get('e_r_oos')} net_cap={row.get('net_cap')} "
-            f"proxy_oos={row.get('day_rate_proxy_oos_1pct_risk')} "
-            f"reasons={row.get('fail_reasons')}",
+            "PRESCREEN fail — skip remaining cells (first-principles efficiency).",
             flush=True,
         )
-        rows.append(row)
 
     scanned = [r for r in rows if r.get("scanned")]
     skipped_rows = [r for r in rows if not r.get("scanned")]
@@ -914,7 +959,23 @@ def main() -> Dict[str, Any]:
     near_target = bool(cap.get("near_0p61_claim"))
     edge_lift_pause = not near_target
 
-    if near_target:
+    if not escalated:
+        status = "THICK_EDGE_CBSHTF_PRESCREEN_FAIL"
+        next_step = (
+            f"小樣預篩 FAIL → 下一最短非同構訊號生成＝`{NEXT_FAMILY}`"
+            "（持倉期 regime（非指標）；≠ catalog／cross-beta／breadth／risk-on-off／lead-lag／"
+            "pair-z／SMT／calendar／PTIS×ops sleeves）；"
+            "唔放寬閘；唔開暫停系；唔疊閘。"
+        )
+        distance_zh = (
+            f"厚邊族 cross-breadth-shock-htf：小樣預篩 FAIL "
+            f"({len(prescreen_hits)}／{len(probe_rows)}；"
+            f"門檻 n_is≥{PRESCREEN_MIN_N_IS} ∧ e_is>{PRESCREEN_MIN_E_IS})；"
+            f"唔開滿 24。唔升級（維持 ≈{CLAIMABLE*100:.4f}%/日）。"
+            f"※ 下一真邊＝`{NEXT_FAMILY}`。 ENABLE=false。"
+        )
+        next_family = NEXT_FAMILY
+    elif near_target:
         status = "THICK_EDGE_CBSHTF_NEAR_0P61_PROXY"
         next_step = (
             "日率代理接近 0.61%/日 → 下一步＝組合摺入＋密封（另票）；"
@@ -942,7 +1003,7 @@ def main() -> Dict[str, Any]:
             f"最佳日率代理≈{cap['best_day_rate_proxy_1pct_risk']*100:.4f}%/日，"
             f"距 0.6110%/日 仲差 ≈{gap_pp:.4f} 個百分點／日"
             f"（約 {cap['gap_multiple_to_100x_vs_proxy']}×）。"
-            f"success_claim=false。"
+            f"唔升級（維持 ≈{CLAIMABLE*100:.4f}%/日）。success_claim=false。"
         )
         next_family = NEXT_FAMILY_IF_PASS_BELOW
     else:
@@ -963,6 +1024,7 @@ def main() -> Dict[str, Any]:
             f"近失代理≈{_proxy*100:.4f}%/日 ≪0.6110%/日；"
             f"相對 W33 仍要 ≈7.22× 邊抬先到 0.61%/日；"
             f"本族無密封過閘線。"
+            f"唔升級（維持 ≈{CLAIMABLE*100:.4f}%/日）。"
             f"success_claim_3y_100x=false。ENABLE=false。"
         )
         next_family = NEXT_FAMILY
@@ -988,6 +1050,20 @@ def main() -> Dict[str, Any]:
         "quarter_open_exhausted": QUARTER_OPEN_EXHAUSTED,
         "xasset_basis_exhausted": XASSET_BASIS_EXHAUSTED,
         "risk_on_off_exhausted": RISK_ON_OFF_EXHAUSTED,
+        "cross_beta_pass_below": CROSS_BETA_PASS_BELOW,
+        "cross_vol_exhausted": CROSS_VOL_EXHAUSTED,
+        "cross_corr_exhausted": CROSS_CORR_EXHAUSTED,
+        "cross_dispersion_exhausted": CROSS_DISPERSION_EXHAUSTED,
+        "claimable_holds": CLAIMABLE,
+        "claimable_out": CLAIMABLE,
+        "prescreen": {
+            "symbols": list(PRESCREEN_SYMBOLS),
+            "tf": PRESCREEN_TF,
+            "min_n_is": PRESCREEN_MIN_N_IS,
+            "min_e_is": PRESCREEN_MIN_E_IS,
+            "hits": len(prescreen_hits),
+            "escalated": bool(escalated),
+        },
         "month_open_exhausted": MONTH_OPEN_EXHAUSTED,
         "week_open_exhausted": WEEK_OPEN_EXHAUSTED,
         "mq_exhausted": MQ_EXHAUSTED,
