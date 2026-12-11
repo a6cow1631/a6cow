@@ -61,6 +61,6 @@ R1–R13+ 全守（ENABLE=false；cost×1.5；oil_mass=0；唔放寬；唔重開
 - handoff sha256：`f940e2dc1844b9239740c59bc75707a59bd7553660ee9296835e2f0b07f1914d`
 - `lib/a6research/yang_zhang_abs_return_crosscorr_htf_v1.py`／`yang_zhang_abs_return_crosscorr_htf_strats_v1.py`
 - 分支：`cursor/yang-zhang-abs-return-crosscorr-htf-ba4d`
-- PR：（開 PR 後回填；stack on #329）
+- PR：https://github.com/a6cow1631/a6cow/pull/330（stack on #329）
 - 手交 ts_hk：`2026-12-11 08:15:27`
 - PAUSE：`YANG_ZHANG_ABS_RETURN_CROSSCORR_PAUSE`
