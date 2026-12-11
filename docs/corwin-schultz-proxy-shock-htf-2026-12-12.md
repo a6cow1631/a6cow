@@ -1,25 +1,26 @@
-# corwin-schultz-proxy-shock-htf — Track2 Q2CB（非指標・Corwin–Schultz HL 價差）
+# corwin-schultz-proxy-shock-htf — Track2 Q2CB
 
-整理時間：2026-12-12（香港時間 UTC+8）  
-Branch：`cursor/q2cb-corwin-schultz-proxy-shock-htf-a730`（stack on Q2CA／#664）  
+整理時間：2026-12-12 04:59（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2cb-corwin-schultz-proxy-shock-htf-a730` · PR #667  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
+- #664 RCV：ZERO_FAMILY_EXHAUSTED 0／24
 
-- #662 VPT：**ZERO_FAMILY_EXHAUSTED 0／24**
-- #664 RCV：**ZERO_FAMILY_EXHAUSTED 0／24**（近≈0.0156%/d 唔入；claimable flat）
-- **禁**：outside／inside／NR7／WR7（BAR_PATTERN_PAUSE）
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_CSPHTF_ZERO_FAMILY_EXHAUSTED` |
+| 近失代理 | ≈0.0236%/日（唔准入；`XAUUSD-CSPHTF-H4-CspFail`） |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 機制
+## 結論
+預篩命中後全族耗盡 0／24；唔假槓桿；唔放寬閘。  
+下一最短非指標：`edge-spread-proxy-shock-htf`。
 
-- Corwin–Schultz（2012）兩棒 HL：`β`／`γ`／`α` → `S=2(e^α−1)/(1+e^α)`（無效／S<0 → 0）
-- `csp=mean(S, look)`；demean → CspFail／Clear／Both
-- ≠ CS climax／fade HTF；≠ RCV Roll −g1；≠ roll-effective-spread；≠ ESP／RSP／BAB；≠ VPT；≠ FTX；≠ ABR；≠ Kyle；≠ Amihud；≠ VDE；≠ SFL；≠ MPD；≠ OFI；≠ TAI；≠ IPP；≠ MKO；≠ ASP；≠ QIB；≠ BKP／MSK；≠ MQD；≠ BNP；≠ OVD；≠ WKI；≠ REP；≠ BAR_PATTERN；≠ MEANREV_STAT；≠ SESSION_RANGE；≠ quote-slope-htf；≠ RACB；≠ cross-breadth；≠ HistVol；≠ ATR-pct；≠ catalog；≠ HCW
-
-## 預篩
-
-EURUSD＋XAUUSD H1；`n_is≥50 ∧ e_is>0` 先升 24 格。
-
-## 狀態
-
-Scaffold＋幾何 assert 過；**待本機預篩密封**。下一＝`edge-spread-proxy-shock-htf`。
+## Evidence
+`research/evidence/thick_edge_corwin_schultz_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_csp_seal_run.log`
