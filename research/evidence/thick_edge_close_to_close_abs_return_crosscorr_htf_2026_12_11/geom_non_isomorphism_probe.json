@@ -1,0 +1,29 @@
+{
+  "ENABLE": false,
+  "alias": "CTCARC",
+  "cost_stress_mult": 1.5,
+  "ctc_definition": "|ln(C_t/C_{t-1})|",
+  "family": "close-to-close-abs-return-crosscorr-htf",
+  "oil_mass": 0.0,
+  "path_A_close_jumps_tiny_HL": {
+    "corr_ctc_parkinson_intensity": -0.004987790077746323,
+    "corr_ctc_qrsrc_intensity": -0.003140345543789786,
+    "corr_rho_ctcarc_rho_ctcrc": -0.21780163167715988,
+    "corr_rho_ctcarc_rho_parkinson_abs": 0.25661345391755874,
+    "corr_rho_ctcarc_rho_qrsrc_abs": 0.2432114577067942,
+    "max_abs_rho_ctcarc_minus_park": 1.4471627098283364
+  },
+  "path_B_wide_HL_flat_closes": {
+    "ctc_near_zero_while_park_large": true,
+    "mean_ctc": 1.1239185386978482e-08,
+    "mean_parkinson": 0.030069148149689563
+  },
+  "path_C_polarity_flip_signed_vs_abs": {
+    "diverges_from_ctcrc": true,
+    "max_abs_rho_ctcarc_minus_ctcrc": 1.9999999979436063
+  },
+  "return_leg": "|r| = |(M_t-M_{t-1})/M_{t-1}|",
+  "skip_screen": false,
+  "verdict": "NOT_ISOMORPHIC",
+  "vs_abd_parkinson_qrsrc_ctcrc": "ABD\u2245Parkinson positive-scale isomorphism does not extend to CTC; CTC ignores H/L. CTCARC(|r|) \u2260 CTCRC(signed r) under polarity flips."
+}
