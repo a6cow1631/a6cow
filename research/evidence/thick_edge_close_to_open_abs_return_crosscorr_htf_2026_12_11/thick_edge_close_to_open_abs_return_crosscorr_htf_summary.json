@@ -1,0 +1,19 @@
+{
+  "kind": "close_to_open_abs_return_crosscorr_htf",
+  "status": "THICK_EDGE_CTOARCHTF_BLOCKED_SELF_HOSTED",
+  "family": "close-to-open-abs-return-crosscorr-htf",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "screen_ran": false,
+  "n_scanned": 0,
+  "n_declared": 24,
+  "blocked": true,
+  "blocker_code": "BLOCKED_SELF_HOSTED",
+  "claimable_holds_ptisrc": 0.002782,
+  "gap_x": 2.2,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "headline_zh": "\u65cf CTOARC\uff08|ln(O_t/C_{t\u22121})|\u00d7|r|\uff09\u5e7e\u4f55 \u2260 CTORC\uff0fOTCRC\uff0fOTCARC\uff0fCTCRC\uff0fHL\uff1bBLOCKED_SELF_HOSTED\uff1b\u672a\u8dd1 24 \u683c\u3002\u53ef\u5ba3\u7a31 \u22480.2782%/\u65e5\uff1b\u7f3a\u53e3 \u22482.20\u00d7\u3002\u53e4\u5178 OHLC-vol\u00d7{r,|r|} \u683c\u5b8c\u3002",
+  "next_family": "close-to-close-return-crosscorr-htf",
+  "geom_sha256": "14adbc8c4b83c99e38cf2fdb393a4e9c06bec8dac79d25aacc7c8135e67fd157",
+  "ts_hk": "2026-12-11 14:06:39"
+}

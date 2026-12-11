@@ -1,0 +1,13 @@
+{
+  "family": "close-to-open-abs-return-crosscorr-htf",
+  "status": "BLOCKED_SELF_HOSTED",
+  "geom_verdict": "NOT_ISOMORPHIC",
+  "screen_ran": false,
+  "claimable": 0.2782,
+  "gap_x": 2.2,
+  "next": "close-to-close-return-crosscorr-htf",
+  "next_note": "classical OHLC-vol lattice done; local CTCRC 24-cell",
+  "run_cmd": "python lib/a6research/scripts/run_close_to_open_abs_return_crosscorr_htf_v1.py",
+  "ts_hk": "2026-12-11 14:06:39",
+  "worker": "bc-10cf9b02-943f-52b6-8c18-0f8925e5bd3c"
+}
