@@ -12,7 +12,7 @@ Branch：`cursor/q2ac-dpo-shock-htf-a730` · PR #501
 ## Tip 修補
 - `CROSS_DISPEDPOON_EXHAUSTED` → `CROSS_DISPERSION_EXHAUSTED`（rename 誤傷）
 - Wave／seal／role 已正確：`THICK_EDGE_DPO_SHOCK_HTF`
-- FAMILY／NEXT：`dpo-shock-htf` → `fisher-transform-shock-htf`（**SKIP**）→ `adx-di-shock-htf`
+- FAMILY／NEXT：`dpo-shock-htf` → `fisher-transform-shock-htf`（**SKIP**）→ `roc-shock-htf`
 
 ## 成績
 | 項 | 值 |
@@ -26,5 +26,6 @@ Branch：`cursor/q2ac-dpo-shock-htf-a730` · PR #501
 ## Fisher SKIP
 isher-transform-shock-htf → `FAMILY_SKIPPED`（MEANREV-adjacent oscillator layer；唔開格）。見 `docs/FISHER_TRANSFORM_SHOCK_SKIP`。
 
-下一非同構非 MEANREV：`adx-di-shock-htf`。
+下一非同構非 MEANREV：`roc-shock-htf`。
+
 
