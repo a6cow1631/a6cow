@@ -80,4 +80,4 @@ Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars
 #1128, #1104, and #1101 stay out of ancestry. #1128 stays held. No second Track 2 mechanism was opened.  
 ZERO_FAMILY_EXHAUSTED does not upgrade claimable.  
 Local seal finished 2026-12-12 17:10 HKT.
-Seal commit：pending. The following commit records this SHA. The seal commit is not moved.
+Seal commit：`1a1149ccc1253067898d60b5f7a16123755d2182`. The following commit records this SHA. The seal commit is not moved.
