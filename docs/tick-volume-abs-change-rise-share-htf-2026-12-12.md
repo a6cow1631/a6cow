@@ -1,9 +1,9 @@
 # tick-volume-abs-change-rise-share-htf — Track 1 TVACRS
 
-整理時間：2026-12-12 14:26（香港時間 UTC+8）  
+整理時間：2026-12-12 14:27（香港時間 UTC+8）  
 Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-rise-share-htf-3a4a`  
-Open tip：recorded by the following commit  
+Open tip：`2da82fca494ae3a9f23beff353573e02a49e7203`  
 Screen commit：`5b25db6f5fec87c77d7778ca26c249d120410551`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PRESCREEN_FAIL is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
@@ -20,18 +20,18 @@ Cloud PRESCREEN_FAIL is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. 
 ## 機制
 - Live series：sign(window close displacement) × fraction of pairs where the absolute tick-volume change rises.
 - Change series is the first difference of tick volume: `Δtv[j] = tv[j] − tv[j−1]`. An absolute-change rise is `|Δtv[j]| > |Δtv[j−1]|`. This is not sealed #1125, which counts a rise of the signed change series.
-- Level is the rolling mean of that abs-change-rise-share. Floor 0.49. EURUSD H1 median ≈0.4867. XAUUSD H1 median ≈0.4924.
+- Level is the rolling mean of that abs-change-rise-share. Floor 0.49. Local EURUSD H1 median ≈0.4867. Local XAUUSD H1 median ≈0.4924.
 - `compute_tvacrs_z_level` builds `prev = abs(tv[j−1]−tv[j−2])` and `cur = abs(tv[j]−tv[j−1])` and counts `cur > prev`. The strategy calls that series at line 565.
-- Rolling level is not nearly constant. EURUSD std ≈0.0503, IQR ≈0.0701, near-median share ≈0.163. XAUUSD std ≈0.0486, IQR ≈0.0644, near-median share ≈0.167.
-- H1 Spearman versus sealed #1127 ≈0.0356 on EURUSD and ≈−0.0212 on XAUUSD. Pair inversion ≈48.8% and ≈50.6%.
-- Versus sealed change-sign persist ≈−0.0444 and ≈0.0087. Pair inversion ≈51.5% and ≈49.7%.
-- Versus sealed #1125 signed change-rise-share ≈−0.2601 and ≈−0.1176. Pair inversion ≈58.9% and ≈54.0%.
-- Versus sealed #1126 ≈−0.0342 and ≈−0.0169. Versus size memory ≈−0.1325 and ≈−0.0345. Versus size rank ≈0.1804 and ≈0.0994. Versus #1123 ≈−0.1269 and ≈−0.0408. Versus #1124 ≈0.1102 and ≈0.0830.
+- Local rolling level is not nearly constant. EURUSD n=8297, median ≈0.4867, std ≈0.0503, IQR ≈0.0682, near-median share ≈0.165. XAUUSD n=8294, median ≈0.4924, std ≈0.0482, IQR ≈0.0625, near-median share ≈0.170. Neither book meets the nearly-constant hold.
+- Local H1 Spearman versus sealed #1127 ≈0.0377 on EURUSD and ≈−0.0150 on XAUUSD. Pair inversion ≈48.5% and ≈49.9%.
+- Versus sealed change-sign persist ≈−0.0452 and ≈0.0003. Pair inversion ≈51.5% and ≈49.9%.
+- Versus sealed #1125 signed change-rise-share ≈−0.2599 and ≈−0.1140. Pair inversion ≈58.7% and ≈54.1%.
+- Versus sealed #1126 ≈−0.0335 and ≈−0.0288. Pair inversion ≈51.9% and ≈51.1%.
 - Not a monotonic rescale and not a near-perfect inverse. Screen proceeds.
 - Modes：TvacrsFail／TvacrsClear／TvacrsBoth
 
 ## 成績
-Cloud screen. Not a seal.
+Local rerun. Cloud PRESCREEN_FAIL 0/6 is not this seal.
 
 | 項 | 值 |
 |---|---|
@@ -45,4 +45,5 @@ Cloud screen. Not a seal.
 
 ## Evidence
 `research/evidence/thick_edge_tick_volume_abs_change_rise_share_htf_2026_12_12/`  
-cloud run log：`research/evidence/_tvacrs_prescreen_run.log`
+local run log：`research/evidence/_tvacrs_seal_run.log`  
+Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false.
