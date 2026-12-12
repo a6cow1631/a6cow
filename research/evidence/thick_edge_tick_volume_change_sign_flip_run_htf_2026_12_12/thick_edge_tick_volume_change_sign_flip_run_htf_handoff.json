@@ -234,7 +234,7 @@
       "tpd_oos_measured": 0.31578947368421045,
       "day_rate_proxy_oos_1pct_risk": 0.00032934121787416834,
       "clock_hold_hours": 72.0,
-      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_sign_flip_run_htf_2026_12_12\\lines\\XAUUSD-TVCSFRHTF-H4-TvcsfrFail-L12-M1-R18-TS18_evidence.json"
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_sign_flip_run_htf_2026_12_12\\lines\\XAUUSD-TVCSFRHTF-H4-TvcsfrFail-L12-M1-R18-TS18_evidence.json"
     },
     {
       "cell_id": "XAUUSD-TVCSFRHTF-H4-TvcsfrBoth-L12-M1-R18-TS18",
@@ -254,14 +254,14 @@
       "tpd_oos_measured": 0.3216374269005847,
       "day_rate_proxy_oos_1pct_risk": 0.00044332508910794775,
       "clock_hold_hours": 72.0,
-      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_sign_flip_run_htf_2026_12_12\\lines\\XAUUSD-TVCSFRHTF-H4-TvcsfrBoth-L12-M1-R18-TS18_evidence.json"
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_sign_flip_run_htf_2026_12_12\\lines\\XAUUSD-TVCSFRHTF-H4-TvcsfrBoth-L12-M1-R18-TS18_evidence.json"
     }
   ],
   "next_shortest_step": "有過閘但日率代理遠低於 0.61%/日 → 下一最短非暫停＝`tick-volume-change-flip-share-htf`（tick-volume-change-sign-flip-run；≠ tick-volume-change-sign-flip-run／idio／dispersion／corr／vol／β／risk-on-off／lead-lag／pair 基差 z／SMT／calendar-open-liq；oil_mass=0）；唔放寬閘；唔開暫停系變體。",
   "next_family": "tick-volume-change-flip-share-htf",
   "distance_zh": "厚邊族 tick-volume-change-sign-flip-run-htf：過閘 2／24；最佳日率代理≈0.0443%/日，距 0.6110%/日 仲差 ≈0.5667 個百分點／日（約 13.782211181177344×）。唔升級（維持 ≈0.2782%/日）。success_claim=false。",
-  "evidence_dir": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_sign_flip_run_htf_2026_12_12",
-  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_sign_flip_run_htf_2026_12_12\\thick_edge_tick_volume_change_sign_flip_run_htf_summary.json",
-  "ts_hk": "2026-12-12 14:16:34",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_sign_flip_run_htf_2026_12_12",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_sign_flip_run_htf_2026_12_12\\thick_edge_tick_volume_change_sign_flip_run_htf_summary.json",
+  "ts_hk": "2026-12-12 14:18:44",
   "handoff_to": "tick-volume-change-flip-share-htf"
 }
