@@ -99,5 +99,5 @@ Status：`THICK_EDGE_TVACHWSRHTF_PRESCREEN_FAIL` **0／6**. Declared 24. Best no
 Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad6319af.npz` sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12`. XAUUSD `XAUUSD_M5_d9213a8896ae.npz` sha256 `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. GBPUSD `GBPUSD_M5_60a1e904aba4.npz` sha256 `331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a`. XAGUSD `XAGUSD_M5_ca2670432792.npz` sha256 `6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27`. Local log `research/evidence/_tvachwsr_seal_run.log`. Local recheck log `research/evidence/_tvachwsr_seal_recheck.log`. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_half_window_size_ratio_htf_2026_12_12/`.
 
 Runner next family, not opened：`tick-volume-abs-change-half-window-max-ratio-htf`. Half-window max ratio stays unopened. Floor-isolation, order, #1128, and pop stay held.
-Local seal commit pending. The following commit records this SHA. The seal commit is not moved.
+Local seal commit 96e5a56f07f2c2a1cec887d915703831eef719fd. The following commit records this SHA. The seal commit is not moved.
 Do not merge. Cloud screen is not the seal. Half-window max ratio stays unopened.
