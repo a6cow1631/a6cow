@@ -1,0 +1,47 @@
+{
+  "family": "tick-volume-down-run-htf",
+  "status": "THICK_EDGE_TVDRHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-TVDRHTF-H1-TvdrFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_down_run_htf_2026_12_12\\lines\\EURUSD-TVDRHTF-H1-TvdrFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TVDRHTF-H1-TvdrClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_down_run_htf_2026_12_12\\lines\\EURUSD-TVDRHTF-H1-TvdrClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TVDRHTF-H1-TvdrBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_down_run_htf_2026_12_12\\lines\\EURUSD-TVDRHTF-H1-TvdrBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVDRHTF-H1-TvdrFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_down_run_htf_2026_12_12\\lines\\XAUUSD-TVDRHTF-H1-TvdrFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVDRHTF-H1-TvdrClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_down_run_htf_2026_12_12\\lines\\XAUUSD-TVDRHTF-H1-TvdrClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVDRHTF-H1-TvdrBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_down_run_htf_2026_12_12\\lines\\XAUUSD-TVDRHTF-H1-TvdrBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_down_run_htf_2026_12_12\\thick_edge_tick_volume_down_run_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_down_run_htf_2026_12_12\\thick_edge_tick_volume_down_run_htf_scope.json"
+}
