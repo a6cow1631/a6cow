@@ -77,5 +77,5 @@ Best nonpass proxy ≈0.0116%/day on `XAUUSD-TVACPTIHTF-H1-TvacptiFail-L24-M2-R4
 Claimable stays 0.2782. ENABLE=false. near_0p61_claim=false. success_claim_3y_100x=false.
 Cloud log `research/evidence/_tvacpti_prescreen_run.log` left uncommitted. Probe `lib/a6research/scripts/_probe_tvacpti.py` and probe log left uncommitted. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_peak_trough_isolation_htf_2026_12_12/`.
 Runner next family, not opened: `tick-volume-abs-change-peak-trough-floor-isolation-htf`.
-Cloud screen SHA is recorded by the following commit. The screen commit is not moved.
+Cloud screen SHA `38e39b0844334d4b7a2ed4e518a8f071d2fc41d2`. The screen commit is not moved. This commit records that SHA.
 Do not merge. Peak-trough order stays held. Peak-trough contrast stays sealed. Early-share stays held. #1128 and pop stay held. No second tip.
