@@ -3,6 +3,7 @@
 整理時間：2026-12-12 13:50（香港時間 UTC+8）  
 Worker：cloud · Exness M5  
 Branch：`cursor/tick-volume-change-rise-run-htf-3a4a`  
+Screen commit：`d146da35920a8cc51379a5c5125f7c3178db1fd7`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PRESCREEN_FAIL is not a seal. Geometry is not a daily rate and is not the seal.
 
