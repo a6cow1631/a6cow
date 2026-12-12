@@ -1,12 +1,11 @@
 # tick-volume-abs-change-half-window-max-ratio-htf — Track 1 TVACHWMR
 
-整理時間：2026-12-12 20:34（香港時間 UTC+8）  
-Worker：cloud screen · Exness M5  
+整理時間：2026-12-12 20:42（香港時間 UTC+8）  
+Worker：local desk seal DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-half-window-max-ratio-htf-3a4a`  
-Cloud screen：PRESCREEN_FAIL 0／6. Full 24 stayed closed.  
-Cloud screen SHA `ac7ce26a4db99a81f82b66cb6280a15db0d9e057`. Cloud screen is not the seal.  
+Local screen：PRESCREEN_FAIL 0／6. Full 24 stayed closed.  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
-Cloud screen is not a seal. Local desk seal on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
+Cloud screen is not a seal. The local desk ran the screen and the seal. Geometry is not a daily rate.
 
 ## Upstream
 - #1192 TVACHWSR：local seal PRESCREEN_FAIL 0／6. Accepted head `b5ec77f781699e4320cc5a0e1f59466fc0bdc78b`
@@ -32,7 +31,7 @@ Cloud screen is not a seal. Local desk seal on DESKTOP-PKSLKH3 is the seal. Geom
 - ENABLE=false. ALLOW_SEND=false. CLAIMABLE=0.002782.
 
 ## Rolling level
-Cloud H1 probe min_children=8.
+Cloud H1 probe min_children=8. Those cloud figures are not the desk seal.
 - EURUSD H1：n=8295, median ≈1.2485, std ≈1.2452, IQR ≈0.7090, near-median share ≈0.019. Not nearly constant. p10 ≈0.8573, p90 ≈2.8913.
 - XAUUSD H1：n=8285, median ≈1.2326, std ≈1.0347, IQR ≈0.5739, near-median share ≈0.023. Not nearly constant. p10 ≈0.8378, p90 ≈2.1833.
 - Probe versus generated maxdiff 0 on both books at min_children=8. Sealed #1192 size-ratio rebuild maxdiff 0. H4 look=12 is finite, EURUSD n=2137, XAUUSD n=2232.
@@ -76,7 +75,32 @@ Cloud screen SHA `ac7ce26a4db99a81f82b66cb6280a15db0d9e057`. This SHA is the scr
 Best nonpass proxy ≈0.0633%/day on `XAUUSD-TVACHWMRHTF-H1-TvacHwmrFail-L24-M2-R48-TS48`, n_is=108, e_is=−0.1446, e_oos=+0.2257, proxy 0.0006333959810013154, not admitted. No passer cleared 0.611%/day.
 Claimable stays 0.2782. ENABLE=false. ALLOW_SEND=false. near_0p61_claim=false. success_claim_3y_100x=false.
 Cloud log `research/evidence/_tvachwmr_prescreen_run.log` left uncommitted. Probe `lib/a6research/scripts/_probe_tvachwmr.py` left uncommitted. Probe log `research/evidence/_tvachwmr_probe_run.log` left uncommitted. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_half_window_max_ratio_htf_2026_12_12/`.
-The cloud screen is not the seal. Hand this tip for the local desk seal on DESKTOP-PKSLKH3.
+The cloud screen is not the seal. The local desk seal is the seal.
+
+## Local screen
+Local desk seal on DESKTOP-PKSLKH3. Cloud screen is not the seal.
+Identity recheck cleared before the screen. Geometry assert GEOM_OK. Live rolling half-window max ratio matches the frozen later-half peak over earlier-half peak rebuild, maxdiff 0. Sealed #1192 size-ratio, late-share, peak-lag, post-peak-share, and isolation rebuilds match those sealed modules, maxdiff 0. Live level differs from sealed #1192 size-ratio, late-share, time-centroid, post-peak-share, median-gap, median-time, peak-lag, and isolation. Strategy calls `compute_tvachwmr_z_level(bars, look)`. ENABLE=false. ALLOW_SEND=false. CLAIMABLE=0.002782. Floor 1.25. LOOK_H1=24. LOOK_H4=12.
+
+Local screen H1 resample min_children=4. Seed 1194. EURUSD n=8297, median ≈1.247980, std ≈1.253349, IQR ≈0.709686, near-median ≈0.019284, mean level ≈1.648610. XAUUSD n=8294, median ≈1.233517, std ≈1.034887, IQR ≈0.574307, near-median ≈0.023511, mean level ≈1.488564. Nearly constant did not fire. H4 finite n: EURUSD 2137, XAUUSD 2232. Cloud identity figures used min_children=8 and are not the desk seal. Local min_children=8 reprint matched the cloud identity figures within the same books.
+
+Hold if |Spearman| ≥0.995 or pair inversion ≤0.01 or ≥0.99, or a near-perfect inverse, complement, nearly constant level, or sealed size-form hold. NAMED_HOLDS []. NEIGHBOR_HOLDS []. SEALED_SIZE_HOLDS []. SCREEN_OK True.
+- Local H1 versus sealed #1192 size-ratio Spearman ≈0.883063 / 0.873888, inversion ≈0.146650 / 0.152550.
+- Versus sealed #1144 late-share ≈0.671643 / 0.721160, inversion ≈0.255500 / 0.226950. Versus held early-share ≈−0.671643 / −0.721160, inversion ≈0.744500 / 0.773050. Not a near-perfect inverse.
+- Versus sealed #1175 time-centroid ≈0.665248 / 0.713348, inversion ≈0.256200 / 0.230550. Versus sealed #1146 median-time ≈0.643677 / 0.707001.
+- Versus sealed #1190 post-peak-share ≈−0.361876 / −0.434344, inversion ≈0.621650 / 0.655600. Versus sealed #1142 peak-lag ≈0.524512 / 0.589574.
+- Versus sealed #1188 isolation ≈0.374370 / 0.245289. Versus sealed #1186 contrast ≈0.550826 / 0.446674. Versus sealed #1184 margin ≈0.272541 / 0.199493. Versus sealed #1181 switch ≈−0.001674 / −0.117238. Versus sealed #1179 sign ≈0.373695 / 0.361428. Versus sealed #1177 separation ≈−0.005596 / 0.001503. Versus held #1178 order ≈0.457811 / 0.482754, inversion ≈0.340957 / 0.331148.
+- Versus sealed trough-lag ≈−0.156549 / −0.114570. Versus sealed last-to-mean ≈0.529593 / 0.599033. Versus held pop share ≈−0.105897 / −0.073230. Versus held volume late-share #1082 ≈0.616113 / 0.652593. Closest sealed size form was median-gap ≈0.687276 / 0.667506, inversion ≈0.243800 / 0.256550.
+- Unopened half-window median ratio was recorded only: Spearman ≈0.521216 / 0.524090, inversion ≈0.324300 / 0.313250. It was not a hold and was not opened.
+
+Complements stayed inside the gates. The reported #1192 Spearman near 0.88 / 0.87 with inversion near 0.15 stayed inside the standing rescale, inverse, complement, constancy, and size-form rule. The monotonic rescale hold did not fire.
+
+Local prescreen hits **0／6**. EURUSD H1 Fail n_is=121 e_is=−0.1755；Clear n_is=34 e_is=+0.1293；Both n_is=129 e_is=−0.2204. XAUUSD H1 Fail n_is=108 e_is=−0.1446；Clear n_is=28 e_is=−0.0333；Both n_is=115 e_is=−0.1311. No cell cleared n_is≥50 and e_is>0. Full 24 stayed closed. The hard screen rejected the Clear cell for n_is=34 and for IS≪OOS. That hard-screen rejection is separate from the standing hit rule.
+
+Status：`THICK_EDGE_TVACHWMRHTF_PRESCREEN_FAIL` **0／6**. Declared 24. Best nonpass proxy ≈**0.0633%/day** on `XAUUSD-TVACHWMRHTF-H1-TvacHwmrFail-L24-M2-R48-TS48`, n_is=108, e_is=−0.1446, e_oos=+0.2257, proxy 0.0006333959810013154, not admitted. The hard screen rejected that cell for e_is≤0 and IS≪OOS is_ratio=−0.641<0.6. Claimable stays 0.2782. ENABLE=false. ALLOW_SEND=false. near_0p61_claim=false. success_claim_3y_100x=false.
+
+Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad6319af.npz` sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12`. XAUUSD `XAUUSD_M5_d9213a8896ae.npz` sha256 `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. GBPUSD `GBPUSD_M5_60a1e904aba4.npz` sha256 `331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a`. XAGUSD `XAGUSD_M5_ca2670432792.npz` sha256 `6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27`. Local log `research/evidence/_tvachwmr_seal_run.log`. Local recheck log `research/evidence/_tvachwmr_seal_recheck.log`. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_half_window_max_ratio_htf_2026_12_12/`. Local screen finished 2026-12-12 20:41 HKT.
 
 Runner next family, not opened：`tick-volume-abs-change-half-window-median-ratio-htf`. Half-window median ratio stays unopened. Floor-isolation, order, half-window size ratio, #1128, and pop stay held.
+Local seal commit is recorded by the following commit. The seal commit is not moved.
+Do not merge. Cloud screen is not the seal. Half-window median ratio stays unopened.
 Do not merge #1192 or any earlier PR.
