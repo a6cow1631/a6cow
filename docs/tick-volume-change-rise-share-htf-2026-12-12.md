@@ -5,6 +5,7 @@ Worker：local DESKTOP-PKSLKH3 · Exness M5
 Branch：`cursor/tick-volume-change-rise-share-htf-3a4a`  
 Open tip：`0814bb4c681ed713a1805291c459e38b31522bb2`  
 Screen commit：`3c8fa2e8f6c1b73725444a05b1efd4fc4a6da6e3`  
+Seal SHA：`4eb58b47d76ff47480645418999b079bf421ef49`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PRESCREEN_FAIL is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
