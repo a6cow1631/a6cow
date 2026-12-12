@@ -68,5 +68,5 @@ Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad631
 
 Runner next family, not opened：`next-class-chosen-at-seal`. This tip does not name the next class. No second class. #1210 stays accepted. #1211 stays a separate desk seal. #1128 stays held. Pop stays held. Floor-isolation and order stay held. Half size-rise count agreement stays held.
 
-Local seal commit is recorded in the following commit. The seal commit is not moved.
+Local seal commit `df6d86893e842a2109fe9ba40007cc178e97bd44`. The following commit records this SHA. The seal commit is not moved.
 Do not merge. Cloud screen did not run. The next class stays unopened.
