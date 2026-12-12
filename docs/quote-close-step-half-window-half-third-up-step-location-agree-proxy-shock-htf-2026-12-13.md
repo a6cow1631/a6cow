@@ -47,7 +47,7 @@ Best scanned nonpass proxy is 0.00018038431069599726, about 0.0180%/day, on `XAG
 
 The local screen printed EURUSD H1 bars=8344 and EURUSD H4 bars=2160.
 
-Local seal commit is recorded by the following commit. The seal commit is not moved.
+Local seal commit `c69b5f0c7d3f393392fef76be0af6d4a47093eea`. The following commit records this SHA. The seal commit is not moved.
 
 Runner next family, not opened：`next-class-chosen-at-seal`. This tip does not name the next class. No second class.
 
