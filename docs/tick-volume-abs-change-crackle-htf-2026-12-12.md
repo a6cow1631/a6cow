@@ -4,7 +4,7 @@
 Worker：cloud prescreen · Exness M5  
 Branch：`cursor/tick-volume-abs-change-crackle-htf-3a4a`  
 Open tip：handed for the local desk seal  
-Screen commit：pending  
+Screen commit：`50a8879065ce97d5ecc91089274d1a3669fa983f`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud ZERO_FAMILY_EXHAUSTED is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
@@ -68,3 +68,4 @@ Bar caches：`research/evidence/wave32_nonoil_2026_12_09/bars`, force_fetch=fals
 Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, nonzero-diff run, dir-sign-run, and #1082 volume-level late share stay held with no PR. #1128 stays held. Size-skew was not opened. Turn-density was not opened. Pop was not opened.  
 ZERO_FAMILY_EXHAUSTED does not upgrade claimable.  
 Cloud screen finished 2026-12-12 16:45 HKT. The local desk seal has not run.
+Screen commit：`50a8879065ce97d5ecc91089274d1a3669fa983f`. The following commit records this SHA. The screen commit is not moved.
