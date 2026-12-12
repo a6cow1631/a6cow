@@ -2,9 +2,10 @@
 
 整理時間：2026-12-12 11:45（香港時間 UTC+8）  
 Worker：DESKTOP-PKSLKH3 · Exness M5  
-Branch：`cursor/q2gw-quote-absolute-return-time-centroid-proxy-shock-htf-a730`  
-Base：`cursor/q2gu-quote-volume-curvature-proxy-shock-htf-a730` · stack_on #1066  
+Branch：`cursor/q2gw-quote-absolute-return-time-centroid-proxy-shock-htf-a730` · PR #1068  
+Base：`cursor/q2gu-quote-volume-curvature-proxy-shock-htf-a730`  
 Seal parent：`05a8bf03228b2a9e5a5634a2cd8f38b61089a9b2`  
+GitHub stack_on #1066 was refused because #1067 already sits above #1066. This PR is not stacked on unsealed #1067.  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
