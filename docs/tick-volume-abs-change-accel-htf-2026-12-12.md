@@ -3,7 +3,7 @@
 整理時間：2026-12-12 16:26（香港時間 UTC+8）  
 Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-accel-htf-3a4a`  
-Open tip：pending SHA-record head  
+Open tip：records the seal SHA below  
 Screen commit：`21ad2672f33975884902574d872fbe0bbf87a1be`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PRESCREEN_FAIL is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
@@ -69,3 +69,4 @@ Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars
 Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, nonzero-diff run, dir-sign-run, and #1082 volume-level late share stay held with no PR. #1128 stays held. Size-skew was not opened. Turn-density was not opened. Jerk was not opened.  
 PRESCREEN_FAIL does not upgrade claimable.  
 Local seal finished 2026-12-12 16:26 HKT.
+Seal commit：`a3d1d9b9563bb454235bbc765624ab8fd5038d5b`. The following commit records this SHA. The seal commit is not moved.
