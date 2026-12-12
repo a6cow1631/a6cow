@@ -79,4 +79,4 @@ Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars
 Held pop, #1128, last-step sign agreement, and #1082 volume-level late share stay held with no new PR. Size-skew was not opened. Early-share was not opened.  
 ZERO_FAMILY_EXHAUSTED does not upgrade claimable.  
 Local seal finished 2026-12-12 19:03 HKT.  
-Seal commit：pending. The following commit records this SHA. The seal commit is not moved.
+Seal commit：`3dad44300f4f1a21c2035927602556c26252da9f`. The following commit records this SHA. The seal commit is not moved.
