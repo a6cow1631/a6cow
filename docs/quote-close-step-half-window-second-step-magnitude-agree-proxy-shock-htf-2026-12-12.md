@@ -1,9 +1,9 @@
 # quote-close-step-half-window-second-step-magnitude-agree-proxy-shock-htf — Track 2 Q2IK
 
-整理時間：2026-12-12 22:12（香港時間 UTC+8）  
+整理時間：2026-12-12 22:19（香港時間 UTC+8）  
 Branch：`cursor/q2ik-quote-close-step-half-window-second-step-magnitude-agree-proxy-shock-htf-a730`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
-Cloud screen did not run and is not the seal. Geometry is not a daily rate. Local desk seal is not run.  
+Cloud screen did not run and is not the seal. Geometry is not a daily rate. Local desk seal ZERO_FAMILY_EXHAUSTED 0/24.  
 Do not merge.
 
 ## 上游
@@ -71,8 +71,17 @@ Do not merge.
 - Forty named paths cleared geometry. One survived the neighbor holds. The handed path is white period-4 amp 0.010 seed 17, scale 0.012. Nearest mean abs ≈0.20050761421319796 versus sealed close half-window bin agreement. That margin is a thin clear of the 0.20 hold.
 
 ## Screen
-Cloud screen did not run and is not the seal. Wrapper import fails because `wave23_er_push_v1` is absent. Wave32 M5 caches are absent. Public bars were not downloaded. No hit count. The local desk screen is the screen of record. Live H1 maxdiff is unmeasured.
+Cloud screen did not run and is not the seal. The local desk screen is the screen of record.
+
+Geometry reprint early = 1.0, late ≈0.233333, std ≈0.492497, n=394. GEOM_OK. Late stayed below 0.35. Handed live series matches the handoff definition, maxdiff 0. Versus sealed close half-window bin agreement, local mean abs ≈0.200508, Spearman ≈0.591700, inversion ≈0.060212. Local nearest mean abs stayed at or above 0.20. Versus sealed #1189 mean abs ≈0.210660. Versus sealed #1180 mean abs ≈0.218274. Versus sealed #1207 mean abs ≈0.624365. GEOM_HOLDS []. H1 EURUSD n=8344 and XAUUSD n=8341. Rolling level is not nearly constant. RAW_HOLDS []. NEIGHBOR_HOLDS []. Local H1 resample `min_children=4`. H4 `min_children=8`. Local inversion seed 1210. Live H1 series does not reprint sealed #1180, #1189, #1207, close half-window bin agreement, close-path tortuosity, or held last-step sign agreement. EURUSD live maxdiff versus sealed #1180 is 1, finite 8318, disagree 2092. XAUUSD live maxdiff versus sealed #1180 is 1, finite 8315, disagree 2201. Identity vector matches sealed #1180. That match is not the hold. The straight line scores 1 here and 1 on sealed close half-window bin agreement. That shared window is not a hold. Period-6 and the static parabola still separate this class from sealed close half-window bin agreement.
+
+Local prescreen hits **2／6**. EURUSD H1 Fail n_is=95 e_is=−0.0009 e_oos=−0.0780；Clear n_is=56 e_is=+0.0889 e_oos=−0.8431；Both n_is=97 e_is=+0.1608 e_oos=−0.1181. XAUUSD H1 Fail n_is=112 e_is=−0.2121 e_oos=+0.1444；Clear n_is=52 e_is=−0.0111 e_oos=−0.2776；Both n_is=113 e_is=−0.2388 e_oos=+0.2090. EURUSD Clear and EURUSD Both have n_is≥50 and e_is>0, so the full 24 opened. Both admitted cells failed the hard screen on OOS decay. Full 24 pass 0/24.
+
+Status：`THICK_EDGE_QCSHWSSMAHTF_ZERO_FAMILY_EXHAUSTED` **0／24**. Best nonpass proxy ≈**0.1236%/day** on `EURUSD-QCSHWSSMAHTF-H4-QcshwssmaFail-L12-M1-R18-TS18`, n_is=156, e_is=−0.105506, e_oos=+0.288212, proxy 0.0012356138036201292, not admitted. Closest nonpass by the runner closeness score is `GBPUSD-QCSHWSSMAHTF-H1-QcshwssmaBoth-L24-M2-R48-TS48`, n_is=88, e_is=+0.143976, e_oos=+0.074943, proxy 0.0002202213050924035, failed n_is<100. No cell cleared the hard screen. Any admit below 0.611%/day is rejected. Claimable stays 0.2782. ENABLE=false. ALLOW_SEND=false. near_0p61_claim=false. success_claim_3y_100x=false.
+
+Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad6319af.npz` sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12`. XAUUSD `XAUUSD_M5_d9213a8896ae.npz` sha256 `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. GBPUSD `GBPUSD_M5_60a1e904aba4.npz` sha256 `331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a`. XAGUSD `XAGUSD_M5_ca2670432792.npz` sha256 `6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27`. Local log `research/evidence/_qcshwssma_seal_run.log`. Local recheck log `research/evidence/_qcshwssma_seal_recheck.log`. Evidence directory `research/evidence/thick_edge_quote_close_step_half_window_second_step_magnitude_agree_proxy_shock_htf_2026_12_12/`. Public bars were not downloaded.
 
 Runner next family, not opened：`next-class-chosen-at-seal`. This tip does not name the next class. No class after second-step magnitude agreement is opened from this tip. Sixth-last size-change magnitude, larger open-end step magnitude, half path-length magnitude, half median-step magnitude, seventh-last through tenth-last, fifth-last, last-step sign, run-length, and sign-run stay closed. No second class. #1207 stays accepted. #1128 stays held. Pop stays held. Floor-isolation and order stay held.
 
+Local seal commit pending. The following commit records this SHA. The seal commit is not moved.
 Do not merge. Cloud screen did not run. The next class stays unopened.
