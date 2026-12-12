@@ -5,6 +5,7 @@ Worker：local DESKTOP-PKSLKH3 · Exness M5
 Branch：`cursor/tick-volume-abs-change-rise-run-htf-3a4a`  
 Open tip：`a5368d19c46fe1ea5e9033a4f2db52784e515ae7`  
 Screen commit：`88babdaee690ac7bcd078b5656f417af146d8aea`  
+Seal SHA：`0d5cd1953d41c1fa95ddc0adeb30d651a0603f03`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PRESCREEN_FAIL is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
@@ -46,4 +47,5 @@ Local rerun. Cloud PRESCREEN_FAIL 0/6 is not this seal.
 ## Evidence
 `research/evidence/thick_edge_tick_volume_abs_change_rise_run_htf_2026_12_12/`  
 local run log：`research/evidence/_tvacrr_seal_run.log`  
-Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false.
+Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false.  
+Seal SHA：`0d5cd1953d41c1fa95ddc0adeb30d651a0603f03`. The following commit records this SHA. Local seal finished 2026-12-12 14:32 HKT. Runner next family tick-volume-abs-change-fall-share-htf was not started. #1128 stays held.
