@@ -1,9 +1,10 @@
 # tick-volume-abs-change-open-step-coupling-htf — Track 1 TVACOSC
 
-整理時間：2026-12-12 23:05（香港時間 UTC+8）  
+整理時間：2026-12-12 22:58（香港時間 UTC+8）  
 Worker：local cache · Exness M5  
 Branch：`cursor/tick-volume-abs-change-open-step-coupling-htf-3a4a`  
 Cloud screen：`THICK_EDGE_TVACOSCHTF_PRESCREEN_FAIL` 0／6. Full 24 not opened.  
+Local desk seal：`THICK_EDGE_TVACOSCHTF_PRESCREEN_FAIL` 0／6. Full 24 stayed closed.  
 Cloud screen SHA `3cb02e25612e17f939ee8b3b4b1ae8922023b368`. Cloud screen is not the seal. The local desk seal is the seal.  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Geometry is not a daily rate.
@@ -81,5 +82,36 @@ Evidence source `local_npz_cache_force_fetch_false`. EURUSD bars sha256 `d676daa
 
 Runner next family, not opened：`none-open-step-coupling-opened-this-tip`. Lag-8 stays held. Lag-9 and later lags stay closed. Floor-isolation, order, half-window ratios, #1128, and pop stay held.
 Cloud screen is not the seal. Do not treat the cloud PRESCREEN_FAIL 0/6 as the seal.
-Do not merge #1213, #1214, #1212, #1211, or any earlier PR.
-Do not reseal #1213.
+
+## Local screen
+Local desk seal on DESKTOP-PKSLKH3. Cloud screen is not the seal.
+Identity, geometry, neighbor, and locked H4 look=12 pair-floor recheck cleared before the screen. Geometry assert GEOM_OK. Live rolling open-step coupling matches the frozen rebuild, maxdiff 0 at min_children=8 and at screen min_children=4. The rebuild pairs `|Δtv[j]|` with the later-bar open step `|open[j] − open[j−1]|`, maps Pearson to `(corr+1)/2`, and takes the rolling mean. Kept #1213 body-coupling matches the sealed #1213 module, maxdiff 0. Live level differs from sealed #1213 body-coupling, sealed #1211 level-coupling, sealed close-step coupling, sealed range coupling, sealed wick coupling, sealed #1209 lag-7, sealed #1208 lag-6, sealed #1206 lag-5, sealed #1140 lag-4, sealed #1137 lag-3, sealed #1136 lag-2, sealed change-size memory, sealed #1204 std-ratio, sealed #1202 MAD-ratio, sealed #1200 IQR-ratio, sealed #1198 min-ratio, sealed #1196 median-ratio, sealed #1194 max-ratio, sealed #1192 size-ratio, late-share, time-centroid, post-peak-share, isolation, contrast, margin, switch, sign, separation, accel, max-share, held #1178 order, and held pop. Strategy calls `compute_tvacosc_z_level(bars, look)`. ENABLE=false. ALLOW_SEND=false. CLAIMABLE=0.002782. Floor 0.59. LOOK_H1=24. LOOK_H4=12.
+
+Local min_children=8 reprint matched the handoff identity figures within rounding. EURUSD H1 bars 8342. EURUSD n=8295, median ≈0.589123, std ≈0.086314, IQR ≈0.120692, near-median ≈0.099699. XAUUSD H1 bars 8332. XAUUSD n=8285, median ≈0.598888, std ≈0.093176, IQR ≈0.130331, near-median ≈0.084731. Nearly constant did not fire. Versus sealed change-size memory Spearman ≈0.455538 / 0.472604, inversion ≈0.343500 / 0.331650. Versus sealed #1213 body-coupling ≈0.202601 / 0.150588, inversion ≈0.428500 / 0.445850, maxdiff ≈0.413011 / 0.484461. Versus sealed close-step coupling ≈0.220902 / 0.154872, inversion ≈0.423750 / 0.446950, maxdiff ≈0.413379 / 0.483527. Versus sealed #1211 ≈0.413412 / 0.359617. Local seed 1215 inversion is the desk inversion. The cloud inversion figures are not the desk seal.
+
+Local screen H1 resample min_children=4. Seed 1215. EURUSD H1 bars 8344. EURUSD n=8297, median ≈0.588716, std ≈0.086489, IQR ≈0.121722, near-median ≈0.099795. XAUUSD H1 bars 8341. XAUUSD n=8294, median ≈0.598487, std ≈0.093676, IQR ≈0.131938, near-median ≈0.084037. Nearly constant did not fire. H4 finite n: EURUSD 2137, XAUUSD 2232. Locked H4 look=12 formed 11 pairs on every measured window. Finite pairs stayed 11, above the 4-pair floor. Windows below 4 pairs: 0. The local screen printed EURUSD H1 bars=8344 and EURUSD H4 bars=2160.
+
+Hold if live maxdiff is 0 versus a sealed series, or if |Spearman| ≥0.995, or if pair inversion ≤0.01 or ≥0.99, or a near-perfect inverse, complement, or nearly constant level. NAMED_HOLDS []. NEIGHBOR_HOLDS []. SEALED_SIZE_HOLDS []. REPRINT_HOLDS []. PAIR_HOLDS []. SCREEN_OK True. SCREEN_OK_ALL True.
+- Local H1 versus sealed change-size memory Spearman ≈0.455585 / 0.469843, inversion ≈0.342250 / 0.333250, maxdiff ≈0.374138 / 0.338118.
+- Versus sealed #1213 body-coupling ≈0.204235 / 0.157161, inversion ≈0.427600 / 0.443900, maxdiff ≈0.413011 / 0.484461.
+- Versus sealed #1211 level-coupling ≈0.414365 / 0.361894, maxdiff ≈0.440677 / 0.455662.
+- Versus sealed close-step coupling ≈0.222338 / 0.162137, inversion ≈0.423250 / 0.442900, maxdiff ≈0.413379 / 0.483527.
+- Versus sealed range coupling ≈0.287194 / 0.161686, maxdiff ≈0.505991 / 0.499871.
+- Versus sealed wick coupling ≈0.290869 / 0.030919, maxdiff ≈0.486399 / 0.481055.
+- Versus sealed #1209 lag-7 ≈−0.075751 / −0.054616, inversion ≈0.530350 / 0.519550, maxdiff ≈0.414676 / 0.506683.
+- Versus sealed #1204 std-ratio ≈0.229725 / 0.014638. Versus sealed #1194 max-ratio ≈0.209055 / 0.019464.
+- Complements stayed inside the gates. Lag-8 stays held. Range-ratio, #1178 order, pop, #1128, and floor-isolation stay held.
+
+The monotonic rescale hold did not fire. The closest named neighbor by absolute Spearman on the screen resample is sealed change-size memory on XAUUSD at ≈0.469843. EURUSD closest is sealed change-size memory at ≈0.455585, then sealed #1211 level-coupling at ≈0.414365. Spearman stayed below 0.995. Pair inversion stayed above 0.01 and below 0.99. Live maxdiff stayed above 0.
+
+Local prescreen hits **0／6**. EURUSD H1 Fail n_is=115 e_is=−0.0287；Clear n_is=33 e_is=−0.3012；Both n_is=121 e_is=−0.1119. XAUUSD H1 Fail n_is=117 e_is=−0.0344；Clear n_is=27 e_is=+0.2559；Both n_is=126 e_is=−0.0077. No cell has n_is≥50 and e_is>0, so the full 24 stayed closed. XAUUSD Clear has e_is>0 but n_is=27, below 50, and e_oos is negative. The local cell counts matched the cloud prescreen figures. That match does not make the cloud screen the seal. The local screen used the standing H1 resample min_children=4.
+
+Status：`THICK_EDGE_TVACOSCHTF_PRESCREEN_FAIL` **0／6**. Declared 24. Best scanned nonpass proxy is 0.0. Least-negative scanned OOS proxy is about −0.0056%/day on `XAUUSD-TVACOSCHTF-H1-TvacoscClear-L24-M2-R48-TS48`, n_is=27, e_is=+0.2559, e_oos=−0.0964, proxy −5.637213978370324e-05, not admitted, below 0.611%/day. No cell cleared 0.611%/day. Claimable stays 0.2782. ENABLE=false. ALLOW_SEND=false. near_0p61_claim=false. success_claim_3y_100x=false.
+
+Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad6319af.npz` sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12`. XAUUSD `XAUUSD_M5_d9213a8896ae.npz` sha256 `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. GBPUSD `GBPUSD_M5_60a1e904aba4.npz` sha256 `331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a`. XAGUSD `XAGUSD_M5_ca2670432792.npz` sha256 `6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27`. GBPUSD and XAGUSD were not scanned because the prescreen stayed closed. Local log `research/evidence/_tvacosc_seal_run.log`. Local recheck log `research/evidence/_tvacosc_seal_recheck.log`. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_open_step_coupling_htf_2026_12_12/`. Local screen finished 2026-12-12 22:58 HKT.
+
+Runner next family, not opened：`none-open-step-coupling-opened-this-tip`. Lag-8 stays held. Lag-9 and later lags stay closed. Floor-isolation, order, half-window ratios, range-ratio, #1128, and pop stay held.
+The following commit records the local seal SHA. The seal commit is not moved.
+Do not merge. Cloud screen is not the seal.
+Do not merge #1214, #1213, #1212, #1211, #1210, or any earlier PR.
+Do not reseal #1214, #1213, #1212, #1211, or #1210.
