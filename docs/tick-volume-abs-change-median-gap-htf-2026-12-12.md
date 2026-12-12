@@ -5,6 +5,7 @@ Worker：local DESKTOP-PKSLKH3 · Exness M5
 Branch：`cursor/tick-volume-abs-change-median-gap-htf-3a4a`  
 Open tip：`6c0efe5ef9a94012745d8007328683e75439531a`  
 Screen commit：`39461f58fe09d1eeb0de045ea704755ca5df1af8`  
+Seal SHA：`cf94072a89b236a5611a6b47239b27bd2dfc8e3e`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PRESCREEN_FAIL is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
@@ -49,4 +50,5 @@ Local rerun. Cloud PRESCREEN_FAIL is not this seal.
 local run log：`research/evidence/_tvacmg_seal_run.log`  
 Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false.  
 Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This seal does not reopen them. #1128 stays held. Size-skew was not opened. Turn-density was not opened.  
-PRESCREEN_FAIL does not upgrade claimable.
+PRESCREEN_FAIL does not upgrade claimable.  
+Seal SHA：`cf94072a89b236a5611a6b47239b27bd2dfc8e3e`. The following commit records this SHA. Local seal finished 2026-12-12 15:45 HKT. Runner next family tick-volume-abs-change-turn-density-htf was not started.
