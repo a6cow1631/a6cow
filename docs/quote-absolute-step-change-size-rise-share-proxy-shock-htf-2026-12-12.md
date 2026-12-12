@@ -49,4 +49,23 @@ Cloud screen is not the seal. Geometry is not a daily rate and is not the seal. 
 Nearest sealed series it is not: CSSD #1085 close-step size dispersion, corr ≈−0.3376. QASCSP #1100 is the previous live series and corr ≈0.0120.
 
 ## 成績
-Local seal has not been run. This tip is handed for local seal. Geometry is not a daily rate.
+Local DESKTOP-PKSLKH3 reseal, 2026-12-12 12:56（香港時間 UTC+8）.
+Geometry is not a daily rate and is not the seal. Cloud tip has no committed screen evidence.
+
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **0／6** → 唔開滿 24 |
+| 過閘 | **0／6** |
+| 狀態 | `THICK_EDGE_QASCSRHTF_PRQASCSRSEEN_FAIL`（runner status string；gate is n_is≥50 ∧ e_is>0, hits 0/6） |
+| 最佳非過閘日率代理 | ≈**0.0576%/日**（XAUUSD H1 QascsrClear，n_is=68，e_is=−0.0411，e_oos=+0.3394；未過 admission）≪0.61% |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+All six prescreen cells have e_is ≤ 0.
+
+## Cloud vs local
+- Cloud：tip handed without a committed prescreen result. Not a seal. Geometry is not a seal.
+- Local：prescreen fail 0／6. This is the seal.
+
+## Evidence
+`research/evidence/thick_edge_quote_absolute_step_change_size_rise_share_proxy_shock_htf_2026_12_12/`  
+local run log：`research/evidence/_qascsr_seal_run.log`
