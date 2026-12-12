@@ -1,0 +1,89 @@
+EURUSD H1 bars=8344 atr_med=0.00109571
+EURUSD H4 bars=2160 atr_med=0.00223571
+THICK_EDGE_QCSHWHUSSAHTF prescreen n=6 syms=['EURUSD', 'XAUUSD'] tf=H1 gate n_is>=50 e_is>0.0; full_books=24 valid=['EURUSD', 'GBPUSD', 'XAUUSD', 'XAGUSD'] modes=['QcshwhussaFail', 'QcshwhussaClear', 'QcshwhussaBoth']
+  [pre 1/6] EURUSD-QCSHWHUSSAHTF-H1-QcshwhussaFail-L24-M2-R48-TS48
+    FAIL n_is=105 e_is=-0.335549635941376 e_oos=-0.23014091605696996 net_cap=-0.335549635941376 proxy_oos=-0.000902160222195251 reasons=['e_is<=0 (-0.3355)', 'e_oos<=0 (-0.2301)']
+  [pre 2/6] EURUSD-QCSHWHUSSAHTF-H1-QcshwhussaClear-L24-M2-R48-TS48
+    FAIL n_is=47 e_is=-0.25891248015003276 e_oos=-0.6406962025316489 net_cap=-0.6406962025316489 proxy_oos=-0.0011772894916787424 reasons=['n_is<100 (47)', 'e_is<=0 (-0.2589)', 'e_oos<=0 (-0.6407)']
+  [pre 3/6] EURUSD-QCSHWHUSSAHTF-H1-QcshwhussaBoth-L24-M2-R48-TS48
+    FAIL n_is=107 e_is=-0.37920524323475735 e_oos=-0.1982925942714772 net_cap=-0.37920524323475735 proxy_oos=-0.000789459243888144 reasons=['e_is<=0 (-0.3792)', 'e_oos<=0 (-0.1983)']
+  [pre 4/6] XAUUSD-QCSHWHUSSAHTF-H1-QcshwhussaFail-L24-M2-R48-TS48
+    FAIL n_is=108 e_is=0.006483607011219372 e_oos=0.16782454192371477 net_cap=0.006483607011219372 proxy_oos=0.0005495115746600762 reasons=['e_is_knife<0.03 (0.0065)', 'IS≪OOS is_ratio=0.039<0.6']
+  [pre 5/6] XAUUSD-QCSHWHUSSAHTF-H1-QcshwhussaClear-L24-M2-R48-TS48
+    FAIL n_is=37 e_is=-0.0521089452700514 e_oos=-0.011833912411266126 net_cap=-0.0521089452700514 proxy_oos=-1.66063022954912e-05 reasons=['n_is<100 (37)', 'e_is<=0 (-0.0521)', 'e_oos<=0 (-0.0118)']
+  [pre 6/6] XAUUSD-QCSHWHUSSAHTF-H1-QcshwhussaBoth-L24-M2-R48-TS48
+    FAIL n_is=110 e_is=-0.05549325654568781 e_oos=0.274967399066572 net_cap=-0.05549325654568781 proxy_oos=0.0009003317793051959 reasons=['e_is<=0 (-0.0555)', 'IS≪OOS is_ratio=-0.202<0.6']
+PRQCSHWHUSSASEEN hdrs=1/6 escalate_full24=True
+  [full 1/18] EURUSD-QCSHWHUSSAHTF-H4-QcshwhussaFail-L12-M1-R18-TS18
+    FAIL n_is=134 e_is=-0.12262455621330635 e_oos=0.26143883229398185 net_cap=-0.12262455621330635 proxy_oos=0.001072797658205315 reasons=['e_is<=0 (-0.1226)', 'IS≪OOS is_ratio=-0.469<0.6']
+  [full 2/18] EURUSD-QCSHWHUSSAHTF-H4-QcshwhussaClear-L12-M1-R18-TS18
+    FAIL n_is=26 e_is=0.014751648598741958 e_oos=-0.8204005105058721 net_cap=-0.8204005105058721 proxy_oos=-0.0006029483166698482 reasons=['n_is<100 (26)', 'e_is_knife<0.03 (0.0148)', 'e_oos<=0 (-0.8204)', 'OOS_decay oos_keep=-55.614<0.5']
+  [full 3/18] EURUSD-QCSHWHUSSAHTF-H4-QcshwhussaBoth-L12-M1-R18-TS18
+    FAIL n_is=135 e_is=-0.06847034679749753 e_oos=0.14585919796800717 net_cap=-0.06847034679749753 proxy_oos=0.0006074571565595127 reasons=['e_is<=0 (-0.0685)', 'IS≪OOS is_ratio=-0.469<0.6']
+  [full 4/18] GBPUSD-QCSHWHUSSAHTF-H1-QcshwhussaFail-L24-M2-R48-TS48
+    FAIL n_is=116 e_is=-0.18564309868376483 e_oos=-0.03535351942030212 net_cap=-0.18564309868376483 proxy_oos=-0.0001363519803507273 reasons=['e_is<=0 (-0.1856)', 'e_oos<=0 (-0.0354)']
+  [full 5/18] GBPUSD-QCSHWHUSSAHTF-H1-QcshwhussaClear-L24-M2-R48-TS48
+    FAIL n_is=42 e_is=-0.03827625497241697 e_oos=-0.013761066824569181 net_cap=-0.03827625497241697 proxy_oos=-2.2745951795733767e-05 reasons=['n_is<100 (42)', 'e_is<=0 (-0.0383)', 'e_oos<=0 (-0.0138)']
+  [full 6/18] GBPUSD-QCSHWHUSSAHTF-H1-QcshwhussaBoth-L24-M2-R48-TS48
+    FAIL n_is=116 e_is=-0.15978102971824737 e_oos=0.03863803438776643 net_cap=-0.15978102971824737 proxy_oos=0.000149019746605653 reasons=['e_is<=0 (-0.1598)', 'IS≪OOS is_ratio=-4.135<0.6']
+  [full 7/18] GBPUSD-QCSHWHUSSAHTF-H4-QcshwhussaFail-L12-M1-R18-TS18
+    FAIL n_is=148 e_is=-0.12502802681289762 e_oos=-0.06820935040738345 net_cap=-0.12502802681289762 proxy_oos=-0.0002923257874602148 reasons=['e_is<=0 (-0.1250)', 'e_oos<=0 (-0.0682)']
+  [full 8/18] GBPUSD-QCSHWHUSSAHTF-H4-QcshwhussaClear-L12-M1-R18-TS18
+    FAIL n_is=24 e_is=-0.26795097000727786 e_oos=0.1017129718064936 net_cap=-0.26795097000727786 proxy_oos=8.718254726270879e-05 reasons=['n_is<100 (24)', 'e_is<=0 (-0.2680)', 'IS≪OOS is_ratio=-2.634<0.6']
+  [full 9/18] GBPUSD-QCSHWHUSSAHTF-H4-QcshwhussaBoth-L12-M1-R18-TS18
+    FAIL n_is=154 e_is=-0.1827826823430071 e_oos=0.034643330690694814 net_cap=-0.1827826823430071 proxy_oos=0.00015271345773857305 reasons=['e_is<=0 (-0.1828)', 'IS≪OOS is_ratio=-5.276<0.6']
+  [full 10/18] XAUUSD-QCSHWHUSSAHTF-H4-QcshwhussaFail-L12-M1-R18-TS18
+    FAIL n_is=137 e_is=-0.21938566810752214 e_oos=0.1475252557394874 net_cap=-0.21938566810752214 proxy_oos=0.0006039045556587204 reasons=['e_is<=0 (-0.2194)', 'IS≪OOS is_ratio=-1.487<0.6']
+  [full 11/18] XAUUSD-QCSHWHUSSAHTF-H4-QcshwhussaClear-L12-M1-R18-TS18
+    FAIL n_is=20 e_is=0.21438259463802994 e_oos=0.31356711900046197 net_cap=0.21438259463802994 proxy_oos=0.0001283608089475575 reasons=['n_is<100 (20)']
+  [full 12/18] XAUUSD-QCSHWHUSSAHTF-H4-QcshwhussaBoth-L12-M1-R18-TS18
+    FAIL n_is=141 e_is=-0.16600829929188707 e_oos=0.09501808135704701 net_cap=-0.16600829929188707 proxy_oos=0.0004056327449745281 reasons=['e_is<=0 (-0.1660)', 'IS≪OOS is_ratio=-1.747<0.6']
+  [full 13/18] XAGUSD-QCSHWHUSSAHTF-H1-QcshwhussaFail-L24-M2-R48-TS48
+    FAIL n_is=131 e_is=-0.32999647907797586 e_oos=-0.1097380475652557 net_cap=-0.32999647907797586 proxy_oos=-0.0003460072410459121 reasons=['e_is<=0 (-0.3300)', 'e_oos<=0 (-0.1097)']
+  [full 14/18] XAGUSD-QCSHWHUSSAHTF-H1-QcshwhussaClear-L24-M2-R48-TS48
+    FAIL n_is=44 e_is=0.38357198304459955 e_oos=-0.5196000618069284 net_cap=-0.5196000618069284 proxy_oos=-0.0009405136144295387 reasons=['n_is<100 (44)', 'e_oos<=0 (-0.5196)', 'OOS_decay oos_keep=-1.355<0.5']
+  [full 15/18] XAGUSD-QCSHWHUSSAHTF-H1-QcshwhussaBoth-L24-M2-R48-TS48
+    FAIL n_is=133 e_is=-0.24925868313701494 e_oos=-0.15859371749532056 net_cap=-0.24925868313701494 proxy_oos=-0.0005093107787539287 reasons=['e_is<=0 (-0.2493)', 'e_oos<=0 (-0.1586)']
+  [full 16/18] XAGUSD-QCSHWHUSSAHTF-H4-QcshwhussaFail-L12-M1-R18-TS18
+    FAIL n_is=143 e_is=-0.25487083944445 e_oos=-0.07825256734179818 net_cap=-0.25487083944445 proxy_oos=-0.0003290568698084699 reasons=['e_is<=0 (-0.2549)', 'e_oos<=0 (-0.0783)']
+  [full 17/18] XAGUSD-QCSHWHUSSAHTF-H4-QcshwhussaClear-L12-M1-R18-TS18
+    FAIL n_is=19 e_is=-0.13364495732180662 e_oos=-0.40745948038981866 net_cap=-0.40745948038981866 proxy_oos=-0.0003569567154615543 reasons=['n_is<100 (19)', 'e_is<=0 (-0.1336)', 'e_oos<=0 (-0.4075)']
+  [full 18/18] XAGUSD-QCSHWHUSSAHTF-H4-QcshwhussaBoth-L12-M1-R18-TS18
+    FAIL n_is=143 e_is=-0.3318789892480412 e_oos=-0.04524988526795035 net_cap=-0.3318789892480412 proxy_oos=-0.00019027855712934344 reasons=['e_is<=0 (-0.3319)', 'e_oos<=0 (-0.0452)']
+QCSHWHUSSA status=THICK_EDGE_QCSHWHUSSAHTF_ZERO_FAMILY_EXHAUSTED pass=0/24 declared=24 near_0p61=False proxy=0.001072797658205315
+{
+  "ok": true,
+  "status": "THICK_EDGE_QCSHWHUSSAHTF_ZERO_FAMILY_EXHAUSTED",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "near_0p61_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 0.001072797658205315,
+    "best_cell_id": "EURUSD-QCSHWHUSSAHTF-H4-QcshwhussaFail-L12-M1-R18-TS18",
+    "proxy_source": "best_positive_oos_proxy_nonpass_not_admitted",
+    "gap_daily_to_100x": 0.005037202341794685,
+    "gap_multiple_to_100x_vs_proxy": 5.695389016994527,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "distance_zh": "厚邊族 quote-close-step-half-window-half-up-step-span-agree-proxy-shock-htf：IS-stable 過閘 0／已掃 24（宣告 24）。近失代理≈0.1073%/日 ≪0.6110%/日；唔升級（維持 ≈0.2782%/日）。success_claim_3y_100x=false。ENABLE=false。",
+  "next_shortest_step": "本族 IS-stable 0 → `FAMILY_EXHAUSTED`；下一最短非暫停＝`next-class-chosen-at-seal`（quote-close-step-half-window-half-up-step-span-agree／非指標流動性；≠ catalog／ESP／SVRCR／LCP／QUC／MQD／SVRC／TSA／tsrc-htf／SPP／DRP／PID／RSP／ECP／BAB／CTT／MKO／LAR／ASP／PRK／QLT／QSP／QRI／IAS／TSD／LDU／FTX／IPP／TAI／SFP／HHR／breadth／TSI／CHOP／Mass／Ulcer／Keltner／Donchian／Bollinger／ATR-pct／ChaikinVol／HistVol／RSI／MACD／PPO／TRIX／CMO／DPO／Fisher／ROC／MOM／idio／dispersion／corr／vol／β／risk-on-off／lead-lag／pair 基差 z；≠ SMT；≠ calendar-open-liq；中低頻；oil_mass=0）。CALENDAR_OPEN_LIQ_PAUSE／日曆／session-range／bar／meanrev／開盤缺口／BAR_OHLC／lead-lag／SMT／xasset-basis／risk-on-off／本族／PTIS×ops 維持；唔假槓桿；唔放寬閘；唔問用戶。",
+  "next_family": "next-class-chosen-at-seal",
+  "calendar_open_liq_pause": true,
+  "leadlag_paused": true,
+  "smt_pass_below": true,
+  "xasset_basis_exhausted": true,
+  "risk_on_off_exhausted": true,
+  "cross_beta_pass_below": true,
+  "cross_vol_exhausted": true,
+  "cross_corr_exhausted": true,
+  "cross_dispersion_exhausted": true
+}
