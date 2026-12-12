@@ -1,9 +1,9 @@
 # tick-volume-abs-change-lag3-memory-htf — Track 1 TVACL3
 
-整理時間：2026-12-12 15:45（香港時間 UTC+8）  
+整理時間：2026-12-12 15:33（香港時間 UTC+8）  
 Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-lag3-memory-htf-3a4a`  
-Open tip：recorded by the following commit  
+Open tip：`c1570011bc6803ed63beb2942dbaf853cbc1b451`  
 Screen commit：`cfa0afd38d6a78fea69b13f25495c5ec039a01c2`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud ZERO_FAMILY_EXHAUSTED is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
@@ -31,22 +31,23 @@ All checks used sealed wave32 H1.
 - Live series：sign(window close displacement) × lag-3 Pearson of look-window absolute tick-volume changes, mapped to (corr+1)/2.
 - Change series is the first difference of tick volume: `Δtv[j] = tv[j] − tv[j−1]`. Memory is Pearson of `|Δtv[j]|` with `|Δtv[j−3]|`.
 - Sealed #1136 is the lag-2 Pearson of those same absolute changes. Sealed change-size memory is the lag-1 Pearson.
-- Level is the rolling mean of that lag-3 memory. Floor 0.49. EURUSD H1 median ≈0.4914. XAUUSD H1 median ≈0.5045.
-- `compute_tvacl3_z_level` correlates `|Δtv|` with the value three steps earlier. The strategy calls that series at line 579.
-- Rolling level is not nearly constant. EURUSD std ≈0.0741, IQR ≈0.1038, near-median share ≈0.107. XAUUSD std ≈0.0664, IQR ≈0.0903, near-median share ≈0.121.
-- H1 Spearman versus sealed #1136 ≈−0.0083 on EURUSD and ≈−0.0495 on XAUUSD.
-- Versus sealed lag-1 change-size memory ≈0.0138 and ≈−0.2801. Versus #1135 ≈−0.1354 and ≈−0.1820. Versus #1133 ≈0.0815 and ≈0.0977. Versus #1134 ≈−0.1408 and ≈−0.1378.
-- Versus #1130 ≈0.0593 and ≈0.0598. Versus #1131 ≈−0.1073 and ≈−0.1354. Versus #1132 ≈−0.1572 and ≈−0.1739.
-- Versus sealed size dispersion ≈0.2208 and ≈−0.0305. Versus sealed size gini ≈0.1918 and ≈−0.0474.
-- Not a monotonic rescale, not a near-perfect inverse, and not a near complement of those series. Screen proceeds.
+- Level is the rolling mean of that lag-3 memory. Floor 0.49. Local EURUSD H1 median ≈0.4912. Local XAUUSD H1 median ≈0.5046.
+- `compute_tvacl3_z_level` correlates `|Δtv|` with the value three steps earlier, then maps the Pearson correlation to (corr+1)/2. The strategy calls that series at line 579.
+- Local rolling level is not nearly constant. EURUSD n=8297, median ≈0.4912, std ≈0.0742, IQR ≈0.1039, near-median share ≈0.109. XAUUSD n=8294, median ≈0.5046, std ≈0.0664, IQR ≈0.0904, near-median share ≈0.117. Neither book meets the nearly-constant hold.
+- Local H1 Spearman versus sealed #1136 ≈−0.0066 on EURUSD and ≈−0.0407 on XAUUSD. Pair inversion ≈50.2% and ≈51.3%. Versus 1 minus the #1136 level ≈0.0066 and ≈0.0407.
+- Held lag-1 rename reconstructed on the same bars is identical to sealed lag-1 change-size memory. Spearman versus that sealed series is 1.0, pair inversion 0.0, maxdiff 0, on both books. Versus sealed lag-1 change-size memory and the held lag-1 rename: ≈0.0143 and ≈−0.2816. Pair inversion ≈49.6% and ≈58.4%. Versus 1 minus that series ≈−0.0143 and ≈0.2816.
+- Versus sealed #1135 ≈−0.1478 and ≈−0.1779. Versus #1133 ≈0.0833 and ≈0.0996. Versus #1134 ≈−0.1389 and ≈−0.1347.
+- Versus #1130 ≈0.0586 and ≈0.0540. Versus #1131 ≈−0.1097 and ≈−0.1349. Versus #1132 ≈−0.1582 and ≈−0.1772.
+- Not a monotonic rescale, not a near-perfect inverse, and not a near complement of those series. Local seal proceeds.
 - Modes：Tvacl3Fail／Tvacl3Clear／Tvacl3Both
 
 ## 成績
-Cloud screen. Not a seal.
+Local rerun. Cloud ZERO_FAMILY_EXHAUSTED is not this seal.
 
 | 項 | 值 |
 |---|---|
 | 預篩 | hits **2／6** → 開滿 24 |
+| 預篩 | EURUSD H1 Fail n_is=123 e_is=−0.2165；Clear n_is=31 e_is=−0.0509；Both n_is=131 e_is=−0.0672。XAUUSD H1 Fail n_is=128 e_is=+0.2016 e_oos=−0.0684；Clear n_is=29 e_is=−0.2741；Both n_is=134 e_is=+0.1325 e_oos=−0.0824。 |
 | 過閘 | **0／24** |
 | 狀態 | `THICK_EDGE_TVACL3HTF_ZERO_FAMILY_EXHAUSTED` |
 | 最佳非過閘 | ≈**0.0652%/日** `GBPUSD-TVACL3HTF-H1-Tvacl3Fail-L24-M2-R48-TS48` n_is=97 e_is=−0.2622 e_oos=+0.2009 未過 admission |
@@ -55,4 +56,6 @@ Cloud screen. Not a seal.
 
 ## Evidence
 `research/evidence/thick_edge_tick_volume_abs_change_lag3_memory_htf_2026_12_12/`  
-cloud run log：`research/evidence/_tvacl3_prescreen_run.log`
+local run log：`research/evidence/_tvacl3_seal_run.log`  
+Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false.  
+Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This seal does not reopen them. #1128 stays held. Size-skew was not opened.
