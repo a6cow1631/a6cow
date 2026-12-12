@@ -35,7 +35,18 @@ This cloud screen is not the seal. Local desk seal follows.
 
 Command: `python lib/a6research/scripts/run_broker_quoted_spread_quarter_to_max_htf_v1.py`
 
-Prescreen is EURUSD+XAUUSD H1, 6 declared cells. Gate is `n_is>=50` and `e_is>0`.
+Prescreen is EURUSD+XAUUSD H1, 6 declared cells. Gate is `n_is>=50` and `e_is>0`. Hits 0/6. Escalate full 24: false.
+
+| Cell | n_is | e_is | e_oos | proxy_oos |
+| --- | ---: | ---: | ---: | ---: |
+| EURUSD H1 Fail | 83 | -0.1102 | -0.5631 | -0.001828 |
+| EURUSD H1 Clear | 28 | 0.4483 | -0.3380 | -0.000331 |
+| EURUSD H1 Both | 87 | -0.0395 | -0.7022 | -0.002409 |
+| XAUUSD H1 Fail | 16 | -0.0668 | -0.2168 | -0.000697 |
+| XAUUSD H1 Clear | 7 | -0.1924 | 0.2487 | 0.000116 |
+| XAUUSD H1 Both | 17 | 0.0093 | -0.1781 | -0.000583 |
+
+Status `THICK_EDGE_BQSQTMXHTF_PRESCREEN_FAIL`. Best positive OOS proxy `0.00011633366586837262` on `XAUUSD-BQSQTMXHTF-H1-BqsqtmxClear-L24-M2-R48-TS48`, not admitted. Near 0.61%/day: false.
 
 Cloud screen SHA: pending
 
