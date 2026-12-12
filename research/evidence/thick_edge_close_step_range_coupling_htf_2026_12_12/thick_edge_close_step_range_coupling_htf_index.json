@@ -1,0 +1,47 @@
+{
+  "family": "close-step-range-coupling-htf",
+  "status": "THICK_EDGE_CSRCPHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-CSRCPHTF-H1-CsrcpFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_close_step_range_coupling_htf_2026_12_12\\lines\\EURUSD-CSRCPHTF-H1-CsrcpFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-CSRCPHTF-H1-CsrcpClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_close_step_range_coupling_htf_2026_12_12\\lines\\EURUSD-CSRCPHTF-H1-CsrcpClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-CSRCPHTF-H1-CsrcpBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_close_step_range_coupling_htf_2026_12_12\\lines\\EURUSD-CSRCPHTF-H1-CsrcpBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CSRCPHTF-H1-CsrcpFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_close_step_range_coupling_htf_2026_12_12\\lines\\XAUUSD-CSRCPHTF-H1-CsrcpFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CSRCPHTF-H1-CsrcpClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_close_step_range_coupling_htf_2026_12_12\\lines\\XAUUSD-CSRCPHTF-H1-CsrcpClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CSRCPHTF-H1-CsrcpBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_close_step_range_coupling_htf_2026_12_12\\lines\\XAUUSD-CSRCPHTF-H1-CsrcpBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_close_step_range_coupling_htf_2026_12_12\\thick_edge_close_step_range_coupling_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_close_step_range_coupling_htf_2026_12_12\\thick_edge_close_step_range_coupling_htf_scope.json"
+}
