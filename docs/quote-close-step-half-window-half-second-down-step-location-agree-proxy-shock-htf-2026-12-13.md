@@ -47,7 +47,7 @@ Best scanned nonpass proxy is 0.0007677758305692907, about 0.0768%/day, on `XAUU
 
 The local screen printed EURUSD H1 bars=8344 and EURUSD H4 bars=2160.
 
-Local seal commit is recorded by the following commit. The seal commit is not moved.
+Local seal commit `e27c6e754cf88e8ee0653fad630a786097fd6e6f`. The following commit records this SHA. The seal commit is not moved.
 
 Runner next family, not opened：`next-class-chosen-at-seal`. This tip does not name the next class. No second class.
 
