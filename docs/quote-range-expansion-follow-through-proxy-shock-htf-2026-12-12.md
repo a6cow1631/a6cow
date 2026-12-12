@@ -1,15 +1,14 @@
 # quote-range-expansion-follow-through-proxy-shock-htf — Track2 Q2GS
 
-整理時間：2026-12-12 10:47（香港時間 UTC+8）  
+整理時間：2026-12-12 10:49（香港時間 UTC+8）  
 Worker：DESKTOP-PKSLKH3 · Exness M5  
-Branch：`cursor/q2gs-quote-range-expansion-follow-through-proxy-shock-htf-a730`  
-Upstream seal：`9b9ee7de8d41322a1bed81302ed8cb2e5aa9b4f2`（#1063 Q2GR）  
+Branch：`cursor/q2gs-quote-range-expansion-follow-through-proxy-shock-htf-a730` · PR #1064  
+Tip SHA：`9bb54c78`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
 - #1063 QVRRED：ZERO 0／24（best nonpass ≈0.0114%/d 未准入）；sealed `9b9ee7de8d41322a1bed81302ed8cb2e5aa9b4f2`
 - #1033 維持未封。本 tip 冇取 #1033 檔案。
-- 唔取代已封嘅 #1063。
 
 ## 機制
 - Range-expansion bar：high − low 高過上一棒 range（SIG_FLOOR）
@@ -17,18 +16,24 @@ Upstream seal：`9b9ee7de8d41322a1bed81302ed8cb2e5aa9b4f2`（#1063 Q2GR）
 - 只用兩根後續棒仍在窗內的 expansion
 - Live series = 這些 follow-through 的平均，至少 3 個完成事件，WIN=24
 - Modes：QreftFail／QreftClear／QreftBoth
-- 唔係 bar-count delay，唔係 peak volume share，唔係 direction-gap，亦唔係 #920–#1063 改名
-- Geometry assert：GEOM_OK（opening synthetic 有 numpy corr warning；assert 本身通過）
-- Synthetic early ≈0.750，late ≈0.100
-- vs QVRRED #1063：mean abs ≈3.313，corr ≈−0.0005
-- vs QRRE #942 range reentry：mean abs ≈0.348，corr ≈0.213
-- vs QPRPVS #1062：mean abs ≈84.877，corr ≈0.004
-- vs QRSR #1005：mean abs ≈0.686；synthetic range-step ratio 冇變，corr 無定義
-
-最近且唔同嘅 sealed series：QRRE #942 range reentry。QRRE 係 close 離開 prior range 之後再返回嘅比率。QREFT 係 expansion 之後兩棒 close 位移相對該棒 range 的幅度。
+- Wave32 bar caches present under `research/evidence/wave32_nonoil_2026_12_09/bars/` for EURUSD, GBPUSD, XAUUSD, XAGUSD
+- Geometry assert：GEOM_OK（numpy corr warning on the opening synthetic；assert itself passed）
 
 ## 成績
-未密封。交本機密封。
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **1／6** → 升满 24 |
+| 預篩命中 | XAUUSD H1 QreftFail n_is=228 e_is=+0.0100 |
+| 過閘 | **0／24** |
+| 近失 | XAUUSD H1 QreftFail n_is=228 e_is=+0.0100 e_oos=+0.0454；e_is_knife, IS≪OOS |
+| 狀態 | `THICK_EDGE_QREFTHTF_ZERO_FAMILY_EXHAUSTED` |
+| 最佳非過閘日率代理 | ≈**0.0711%/日**（XAGUSD H1 QreftClear，n_is=47，e_is=−0.2620，e_oos=+0.4061；n_is<100, e_is≤0, IS≪OOS）≪0.61% |
+| claimable | **≈0.2782%/日**（唔升級） |
 
 ## 結論
-ENABLE=false。claimable 維持 ≈0.2782%/日。唔升級。
+IS-stable 0／24，range-expansion follow-through ≠QRRE/#942 ≠QVRRED/#1063；唔假槓桿；唔放寬閘。  
+下一：`next-class-chosen-at-seal`。
+
+## Evidence
+`research/evidence/thick_edge_quote_range_expansion_follow_through_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_qreft_seal_run.log`
