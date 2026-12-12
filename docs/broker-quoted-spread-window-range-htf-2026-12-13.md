@@ -4,7 +4,8 @@
 Worker：local cache · Exness M5
 Branch：`cursor/broker-quoted-spread-window-range-htf-3a4a`
 Cloud screen：`THICK_EDGE_BQSWRHTF_ZERO_FAMILY_EXHAUSTED` 0／24. Prescreen hits 2／6, full 24 opened.
-Cloud screen is not the seal.
+Cloud screen SHA `49dcdc107efa63859e85643228bed69242ee5ae4`. Cloud screen is not the seal.
+The following commit records this SHA. The screen commit is not moved.
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## Upstream
