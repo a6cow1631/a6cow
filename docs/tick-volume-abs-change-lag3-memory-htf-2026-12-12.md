@@ -4,7 +4,7 @@
 Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-lag3-memory-htf-3a4a`  
 Open tip：recorded by the following commit  
-Screen commit：pending  
+Screen commit：`cfa0afd38d6a78fea69b13f25495c5ec039a01c2`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud ZERO_FAMILY_EXHAUSTED is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
