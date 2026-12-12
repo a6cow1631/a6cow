@@ -4,7 +4,7 @@
 Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-stay-run-htf-3a4a`  
 Open tip：recorded by the following commit  
-Screen commit：pending  
+Screen commit：`844181898a5e445d6db98c4ccac0efc0bdf6fdba`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PASS_BELOW is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate. PASS_BELOW does not upgrade claimable.
 
