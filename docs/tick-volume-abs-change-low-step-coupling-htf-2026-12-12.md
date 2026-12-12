@@ -80,7 +80,7 @@ Cloud prescreen hits 0/6. EURUSD H1 Fail n_is=114 e_is=−0.0740；Clear n_is=35
 Best scanned nonpass proxy is about 0.0259%/day on `XAUUSD-TVACLSCHTF-H1-TvaclscBoth-L24-M2-R48-TS48`, n_is=164, e_is=−0.2386, e_oos=+0.0576, not admitted, below 0.611%/day.
 Claimable stays 0.2782. ENABLE=false. ALLOW_SEND=false. near_0p61_claim=false. success_claim_3y_100x=false.
 Cloud log `research/evidence/_tvaclsc_screen_run.log` left uncommitted. Probe `lib/a6research/scripts/_probe_tvaclsc.py` left uncommitted. Recheck `lib/a6research/scripts/_tmp_recheck_tvaclsc.py` left uncommitted. Precheck `lib/a6research/scripts/_tmp_precheck_after_high_step.py` left uncommitted. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_low_step_coupling_htf_2026_12_12/`.
-The cloud screen is not the seal. The local desk seal is the seal.
+Cloud screen SHA `d18d6167370453c8d8c9090e8c3c2f157488d8bd`. The following commit records this SHA. The cloud screen is not the seal. The local desk seal is the seal.
 
 Evidence source `local_npz_cache_force_fetch_false`. EURUSD bars sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12`. XAUUSD bars sha256 `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. Public bars were not downloaded. GBPUSD and XAGUSD were not scanned because the prescreen stayed closed.
 
