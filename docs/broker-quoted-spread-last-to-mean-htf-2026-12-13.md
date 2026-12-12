@@ -4,7 +4,8 @@
 Worker：local cache · Exness M5
 Branch：`cursor/broker-quoted-spread-last-to-mean-htf-3a4a`
 Cloud screen：`THICK_EDGE_BQSLTMHTF_PRESCREEN_FAIL` 0／6. Prescreen hits 0／6, full 24 not opened.
-Cloud screen is not the seal.
+Cloud screen SHA `11a4f023a5dce7d46fb5753193fba3138f53ba78`. Cloud screen is not the seal.
+The following commit records this SHA. The screen commit is not moved.
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## Upstream
@@ -40,6 +41,7 @@ Cloud screen is not the seal. Do not treat the cloud PRESCREEN_FAIL 0／6 as the
 Do not merge #1228 or #1229. Do not reseal. Do not seal held #1223 or held #1219.
 
 Runner next family, not opened：`none-broker-quoted-spread-last-to-mean-opened-this-tip`. LOOK_H4 stayed 12.
+Cloud screen commit 11a4f023a5dce7d46fb5753193fba3138f53ba78. The following commit records this SHA. The screen commit is not moved.
 Do not merge. Cloud screen is not the seal.
 Do not merge #1228 or #1229.
 Held #1223 and held #1219 were not sealed.
