@@ -1,13 +1,27 @@
-# quote-ohlc-average-touch-entropy-proxy-shock-htf (Q2FE)
+# quote-ohlc-average-touch-entropy-proxy-shock-htf — Track2 Q2FE
 
-Track-2 non-indicator tip: Shannon entropy of 5 OHLC-average vs prior-range touch bins.
+整理時間：2026-12-12 08:05（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2fe-quote-ohlc-average-touch-entropy-proxy-shock-htf-a730` · PR #934  
+Tip SHA：`40a6ce17`  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- OHLC average `(open+high+low+close)/4` vs prior high/low/mid: tag high / tag low / tag mid / inside-lower / inside-upper
-- `band=0.18·prior_range`; `H=−Σ p_b log(p_b) / log(5)` over WIN=24
-- Modes: `QoateFail` / `QoateClear` / `QoateBoth`
-- ≠ QWOTE #931 weighted-open vs prior-range touch H; ≠ QWCTE #929 weighted-close vs prior-range touch H; ≠ QME #879 U/D/W/N H
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream tip: #931 QWOTE (sealed ZERO 0/24, best proxy ~0.0963%/d not admitted)
-- Next: `quote-oc-mid-touch-entropy-proxy-shock-htf` only if the touch event is the open-close midpoint, then leave OHLC-average touch-entropy renames
+## 上游
+- #931 QWOTE：ZERO_FAMILY_EXHAUSTED 0／24（best proxy ~0.0963%/d 未准入）
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **0／6** → **唔開滿 24** |
+| 過閘 | **0／6**（預篩） |
+| 狀態 | `THICK_EDGE_QOATEHTF_PRQOATEREEN_FAIL` |
+| 近失代理 | ≈**0.0484%/日**（XAUUSD H1 QoateFail，IS≪OOS 未過閘）≪0.61% |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+預篩 FAIL；≠QWOTE/#931 ≠QWCTE/#929 ≠QME/#879；唔假槓桿；唔放寬閘。  
+下一：`quote-oc-mid-touch-entropy-proxy-shock-htf`。
+
+## Evidence
+`research/evidence/thick_edge_quote_ohlc_average_touch_entropy_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_qoate_seal_run.log`
