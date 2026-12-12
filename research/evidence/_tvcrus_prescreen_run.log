@@ -1,0 +1,55 @@
+EURUSD H1 bars=8344 atr_med=0.00109571
+EURUSD H4 bars=2160 atr_med=0.00223571
+THICK_EDGE_TVCRUSHTF prescreen n=6 syms=['EURUSD', 'XAUUSD'] tf=H1 gate n_is>=50 e_is>0.0; full_books=24 valid=['EURUSD', 'GBPUSD', 'XAUUSD', 'XAGUSD'] modes=['TvcrusFail', 'TvcrusClear', 'TvcrusBoth']
+  [pre 1/6] EURUSD-TVCRUSHTF-H1-TvcrusFail-L24-M2-R48-TS48
+    FAIL n_is=114 e_is=-0.15029681732547465 e_oos=-0.05091797906582736 net_cap=-0.15029681732547465 proxy_oos=-0.00018088769083700128 reasons=['e_is<=0 (-0.1503)', 'e_oos<=0 (-0.0509)']
+  [pre 2/6] EURUSD-TVCRUSHTF-H1-TvcrusClear-L24-M2-R48-TS48
+    FAIL n_is=25 e_is=-0.4400000000000086 e_oos=0.2222526232514228 net_cap=-0.4400000000000086 proxy_oos=0.00021780946149352535 reasons=['n_is<100 (25)', 'e_is<=0 (-0.4400)', 'IS≪OOS is_ratio=-1.980<0.6']
+  [pre 3/6] EURUSD-TVCRUSHTF-H1-TvcrusBoth-L24-M2-R48-TS48
+    FAIL n_is=119 e_is=-0.2479241968751163 e_oos=-0.10451581709771324 net_cap=-0.2479241968751163 proxy_oos=-0.00039050061139358274 reasons=['e_is<=0 (-0.2479)', 'e_oos<=0 (-0.1045)']
+  [pre 4/6] XAUUSD-TVCRUSHTF-H1-TvcrusFail-L24-M2-R48-TS48
+    FAIL n_is=104 e_is=-0.4151930101155277 e_oos=0.13671265031978555 net_cap=-0.4151930101155277 proxy_oos=0.0005355707529175292 reasons=['e_is<=0 (-0.4152)', 'IS≪OOS is_ratio=-3.037<0.6']
+  [pre 5/6] XAUUSD-TVCRUSHTF-H1-TvcrusClear-L24-M2-R48-TS48
+    FAIL n_is=24 e_is=-0.1828496217776713 e_oos=-0.1605368838059224 net_cap=-0.1828496217776713 proxy_oos=-0.00020650513557623928 reasons=['n_is<100 (24)', 'e_is<=0 (-0.1828)', 'e_oos<=0 (-0.1605)']
+  [pre 6/6] XAUUSD-TVCRUSHTF-H1-TvcrusBoth-L24-M2-R48-TS48
+    FAIL n_is=111 e_is=-0.46309732808827764 e_oos=0.0728978522399697 net_cap=-0.46309732808827764 proxy_oos=0.000323937832919534 reasons=['e_is<=0 (-0.4631)', 'IS≪OOS is_ratio=-6.353<0.6']
+PRESCREEN hits=0/6 escalate_full24=False
+PRESCREEN fail — skip remaining cells (first-principles efficiency).
+DONE status=THICK_EDGE_TVCRUSHTF_PRESCREEN_FAIL pass=0/6 declared=24 near_0p61=False proxy=0.0005355707529175292
+{
+  "ok": true,
+  "status": "THICK_EDGE_TVCRUSHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "near_0p61_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 0.0005355707529175292,
+    "best_cell_id": "XAUUSD-TVCRUSHTF-H1-TvcrusFail-L24-M2-R48-TS48",
+    "proxy_source": "best_positive_oos_proxy_nonpass_not_admitted",
+    "gap_daily_to_100x": 0.0055744292470824705,
+    "gap_multiple_to_100x_vs_proxy": 11.408389959152343,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "distance_zh": "厚邊族 tick-volume-change-rise-share-htf：小樣預篩 FAIL (0／6；門檻 n_is≥50 ∧ e_is>0.0)；唔開滿 24。唔升級（維持 ≈0.2782%/日）。※ 下一真邊＝`tick-volume-change-sign-run-htf`。 ENABLE=false。",
+  "next_shortest_step": "小樣預篩 FAIL → 下一最短非同構訊號生成＝`tick-volume-change-sign-run-htf`（tick-volume-change-rise-share；≠ tick-volume-change-rise-share／idio／dispersion／corr／vol／β／risk-on-off／lead-lag／pair-z／SMT／calendar／PCTP×ops sleeves）；唔放寬閘；唔開暫停系；唔疊閘。",
+  "next_family": "tick-volume-change-sign-run-htf",
+  "calendar_open_liq_pause": true,
+  "leadlag_paused": true,
+  "smt_pass_below": true,
+  "xasset_basis_exhausted": true,
+  "risk_on_off_exhausted": true,
+  "cross_beta_pass_below": true,
+  "cross_vol_exhausted": true,
+  "cross_corr_exhausted": true,
+  "cross_dispersion_exhausted": true
+}
+
