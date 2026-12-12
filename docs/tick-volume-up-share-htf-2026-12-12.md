@@ -4,6 +4,7 @@
 Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-up-share-htf-3a4a`  
 Open tip：`36c405ff970f2ee92c8dc34f9735cd366ddf4468`  
+Seal SHA：`af50a7debefe8ff6cf10d38ce94bc55cf7007f35`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud ZERO_FAMILY_EXHAUSTED is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
