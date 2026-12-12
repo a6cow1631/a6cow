@@ -1,0 +1,47 @@
+{
+  "family": "tick-close-median-cross-htf",
+  "status": "THICK_EDGE_TCMXHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-TCMXHTF-H1-TcmxFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_close_median_cross_htf_2026_12_12\\lines\\EURUSD-TCMXHTF-H1-TcmxFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TCMXHTF-H1-TcmxClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_close_median_cross_htf_2026_12_12\\lines\\EURUSD-TCMXHTF-H1-TcmxClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TCMXHTF-H1-TcmxBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_close_median_cross_htf_2026_12_12\\lines\\EURUSD-TCMXHTF-H1-TcmxBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TCMXHTF-H1-TcmxFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_close_median_cross_htf_2026_12_12\\lines\\XAUUSD-TCMXHTF-H1-TcmxFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TCMXHTF-H1-TcmxClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_close_median_cross_htf_2026_12_12\\lines\\XAUUSD-TCMXHTF-H1-TcmxClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TCMXHTF-H1-TcmxBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_close_median_cross_htf_2026_12_12\\lines\\XAUUSD-TCMXHTF-H1-TcmxBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_close_median_cross_htf_2026_12_12\\thick_edge_tick_close_median_cross_htf_summary.json",
+  "scope_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_close_median_cross_htf_2026_12_12\\thick_edge_tick_close_median_cross_htf_scope.json"
+}
