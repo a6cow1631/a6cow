@@ -1,9 +1,9 @@
 # quote-close-step-half-window-half-first-up-step-location-agree-proxy-shock-htf — Track 2 Q2IV
 
-整理時間：2026-12-13 01:42（香港時間 UTC+8）  
+整理時間：2026-12-13 01:45（香港時間 UTC+8）  
 Branch：`cursor/q2iv-quote-close-step-half-window-half-first-up-step-location-agree-proxy-shock-htf-a730`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
-Cloud screen did not run and is not the seal. Geometry is not a daily rate.  
+Cloud screen did not run and is not the seal. Geometry is not a daily rate. Local desk seal PRESCREEN_FAIL 0/6.  
 Do not merge.
 
 ## 上游
@@ -57,6 +57,8 @@ Local prescreen EURUSD+XAUUSD H1, n_is≥50 and e_is>0, admitted 0/6. Full 24 st
 - XAUUSD Both n_is=126 e_is=−0.2371456537041478 e_oos=+0.19058459208334133. Failed e_is≤0 and IS≪OOS is_ratio=−1.244<0.6.
 
 Best scanned nonpass proxy is 0.0009082720634629882, about 0.0908%/day, on `XAUUSD-QCSHWHFUSLAHTF-H1-QcshwhfuslaFail-L24-M2-R48-TS48`, not admitted. Any admit below 0.611%/day is rejected. No cell cleared 0.611%/day. Status `THICK_EDGE_QCSHWHFUSLAHTF_PRQCSHWHFUSLASEEN_FAIL` 0/6.
+
+Local seal commit `a41e8a50d16ea5e3f10e1af264a489f0147fcfe9`. The following commit records this SHA. The seal commit is not moved.
 
 Desk recheck before the screen: identity scores `(1, 1, 0, 1, 1, 1, 0, 1, 1, 1)`. Geometry reprint early 0.75, late 0.16666666666666666. Late below 0.35. Recheck nearest geometry mean abs 0.24111675126903553 versus held largest size-change location. Neighbor stayed at or above 0.20. Live H1 maxdiff not 0. Smallest finite maxdiff 0.3506944444444444, XAUUSD rolling level versus held last sign-change location. SCREEN_OK. HOLD false.
 
