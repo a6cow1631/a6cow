@@ -1,0 +1,47 @@
+{
+  "family": "tick-volume-change-size-dispersion-htf",
+  "status": "THICK_EDGE_TVCSDHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-TVCSDHTF-H1-TvcsdFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_size_dispersion_htf_2026_12_12\\lines\\EURUSD-TVCSDHTF-H1-TvcsdFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TVCSDHTF-H1-TvcsdClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_size_dispersion_htf_2026_12_12\\lines\\EURUSD-TVCSDHTF-H1-TvcsdClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TVCSDHTF-H1-TvcsdBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_size_dispersion_htf_2026_12_12\\lines\\EURUSD-TVCSDHTF-H1-TvcsdBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVCSDHTF-H1-TvcsdFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_size_dispersion_htf_2026_12_12\\lines\\XAUUSD-TVCSDHTF-H1-TvcsdFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVCSDHTF-H1-TvcsdClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_size_dispersion_htf_2026_12_12\\lines\\XAUUSD-TVCSDHTF-H1-TvcsdClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVCSDHTF-H1-TvcsdBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_size_dispersion_htf_2026_12_12\\lines\\XAUUSD-TVCSDHTF-H1-TvcsdBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_size_dispersion_htf_2026_12_12\\thick_edge_tick_volume_change_size_dispersion_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_change_size_dispersion_htf_2026_12_12\\thick_edge_tick_volume_change_size_dispersion_htf_scope.json"
+}
