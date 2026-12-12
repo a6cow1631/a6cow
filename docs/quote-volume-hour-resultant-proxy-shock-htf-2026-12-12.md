@@ -1,17 +1,28 @@
-# quote-volume-hour-resultant-proxy-shock-htf (Q2FR)
+# quote-volume-hour-resultant-proxy-shock-htf — Track2 Q2FR
 
-Track-2 non-indicator tip: how tightly tick volume clusters on the UTC clock.
+整理時間：2026-12-12 08:32（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2fr-quote-volume-hour-resultant-proxy-shock-htf-a730` · PR #975  
+Tip SHA：`7674f12d`  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- `hour` = UTC hour of the bar timestamp
-- `theta = 2*pi*hour/24`
-- `C = sum(V*cos(theta))/sum(V)`; `S = sum(V*sin(theta))/sum(V)`
-- `R = sqrt(C*C + S*S)` over WIN=24, in `[0, 1]`, then demean
-- Modes: `QvhrFail` / `QvhrClear` / `QvhrBoth`
-- Opened after #972 QVSK PASS_BELOW_0P61 2/24
-- Skipped volume skew, kurtosis, and volume-dispersion renames
-- ≠ QVSK #972; ≠ Fano; ≠ calendar month/weekday/holiday; ≠ volume HHI; ≠ session fragmentation of |return| by hour
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream tip: #972 QVSK sealed PASS_BELOW_0P61 2/24 @ `ff003591` (best passer ≈0.0291%/day, not admitted)
-- After this seal, do not chain another clock-hour volume rename
+## 上游
+- #972 QVSK：PASS_BELOW_0P61 2／24（best passer ~0.0291%/d 未准入）
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 預篩命中 | XAUUSD H1 QvhrFail n_is=233 e_is=+0.0039；XAUUSD H1 QvhrBoth n_is=248 e_is=+0.0114 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_QVHRHTF_ZERO_FAMILY_EXHAUSTED` |
+| 最佳日率代理 | ≈**0.0249%/日**（XAUUSD H4 QvhrBoth，best_positive_oos_proxy_nonpass_not_admitted；OOS_decay）≪0.61% |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+IS-stable 0／24；≠QVSK/#972 ≠Fano ≠calendar month/weekday/holiday；唔假槓桿；唔放寬閘。  
+下一：`next-class-chosen-at-seal`（唔再串 clock-hour volume rename）。
+
+## Evidence
+`research/evidence/thick_edge_quote_volume_hour_resultant_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_qvhr_seal_run.log`
