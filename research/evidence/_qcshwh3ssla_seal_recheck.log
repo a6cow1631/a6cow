@@ -1,0 +1,753 @@
+python : C:\Users\USER\AppData\Local\Temp\qcshwh3ssla_seal_recheck.py:459: ConstantInputWarning: An input array is cons
+tant; the correlation coefficient is not defined.
+位於 線路:1 字元:1
++ python C:\Users\USER\AppData\Local\Temp\qcshwh3ssla_seal_recheck.py * ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\USER\A...is not defined.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  rho = float(spearmanr(a, b).correlation)
+HEAD 2ecefa49499b46479db6fcbc88ee9bb269727c00
+WIN 24 LOOK 24 SEED 1221
+ENABLE False ALLOW_SEND False CLAIMABLE 0.002782
+NEXT_FAMILY next-class-chosen-at-seal PRESCREEN 50 0.0
+strategy_calls_series True
+identity period4 locations (5, 5) live 1.0 desk 1.0 held_last_step 1.0 sealed_1207 0.0 sealed_1205 0.0 sealed_1203 0.0 sealed_1201 0.0 sealed_1199 0.0 sealed_1197 0.0 sealed_1195 0.0 sealed_1193 0.0 sealed_1191 0.0 sealed_1189 1.0 sealed_1187 0.0 sealed_1185 0.0 sealed_1183 1.0 sealed_1180 1.0 sealed_1176 0.0 sealed_bin 1.0 sealed_tortuosity 0.9565217391304348
+identity period6 locations (10, 7) live 0.0 desk 0.0 held_last_step 0.0 sealed_1207 1.0 sealed_1205 1.0 sealed_1203 1.0 sealed_1201 0.0 sealed_1199 0.0 sealed_1197 1.0 sealed_1195 1.0 sealed_1193 1.0 sealed_1191 1.0 sealed_1189 1.0 sealed_1187 0.0 sealed_1185 0.0 sealed_1183 1.0 sealed_1180 0.0 sealed_1176 1.0 sealed_bin 1.0 sealed_tortuosity 0.8749999999999999
+identity period8 locations (1, 2) live 0.0 desk 0.0 held_last_step 0.0 sealed_1207 0.0 sealed_1205 1.0 sealed_1203 0.0 sealed_1201 0.0 sealed_1199 1.0 sealed_1197 0.0 sealed_1195 1.0 sealed_1193 1.0 sealed_1191 1.0 sealed_1189 1.0 sealed_1187 1.0 sealed_1185 0.0 sealed_1183 0.0 sealed_1180 1.0 sealed_1176 0.0 sealed_bin 1.0 sealed_tortuosity 0.861130593848002
+identity period12 locations (9, 8) live 0.0 desk 0.0 held_last_step 1.0 sealed_1207 1.0 sealed_1205 1.0 sealed_1203 1.0 sealed_1201 0.0 sealed_1199 0.0 sealed_1197 1.0 sealed_1195 1.0 sealed_1193 1.0 sealed_1191 1.0 sealed_1189 1.0 sealed_1187 0.0 sealed_1185 0.0 sealed_1183 1.0 sealed_1180 1.0 sealed_1176 1.0 sealed_bin 1.0 sealed_tortuosity 0.8367175166398003
+identity period2 locations (2, 2) live 1.0 desk 1.0 held_last_step 1.0 sealed_1207 0.0 sealed_1205 0.0 sealed_1203 0.0 sealed_1201 0.0 sealed_1199 0.0 sealed_1197 0.0 sealed_1195 0.0 sealed_1193 0.0 sealed_1191 0.0 sealed_1189 1.0 sealed_1187 0.0 sealed_1185 0.0 sealed_1183 1.0 sealed_1180 1.0 sealed_1176 0.0 sealed_bin 1.0 sealed_tortuosity 0.9565217391304348
+identity line locations (2, 2) live 1.0 desk 1.0 held_last_step 1.0 sealed_1207 0.0 sealed_1205 0.0 sealed_1203 0.0 sealed_1201 0.0 sealed_1199 0.0 sealed_1197 0.0 sealed_1195 0.0 sealed_1193 0.0 sealed_1191 0.0 sealed_1189 1.0 sealed_1187 0.0 sealed_1185 0.0 sealed_1183 0.0 sealed_1180 1.0 sealed_1176 0.0 sealed_bin 1.0 sealed_tortuosity 0.16
+identity parabola locations (8, 2) live 0.0 desk 0.0 held_last_step 0.0 sealed_1207 1.0 sealed_1205 1.0 sealed_1203 1.0 sealed_1201 1.0 sealed_1199 1.0 sealed_1197 1.0 sealed_1195 1.0 sealed_1193 0.0 sealed_1191 0.0 sealed_1189 0.0 sealed_1187 0.0 sealed_1185 0.0 sealed_1183 0.0 sealed_1180 0.0 sealed_1176 0.0 sealed_bin 1.0 sealed_tortuosity 0.8627450980392157
+identity two_tone locations (5, 7) live 0.0 desk 0.0 held_last_step 1.0 sealed_1207 1.0 sealed_1205 0.0 sealed_1203 0.0 sealed_1201 0.0 sealed_1199 1.0 sealed_1197 1.0 sealed_1195 1.0 sealed_1193 0.0 sealed_1191 1.0 sealed_1189 1.0 sealed_1187 1.0 sealed_1185 0.0 sealed_1183 1.0 sealed_1180 1.0 sealed_1176 1.0 sealed_bin 1.0 sealed_tortuosity 0.8193608461574236
+identity zero_var locations (-1, -1) live 1.0 desk 1.0 held_last_step 0.0 sealed_1207 0.0 sealed_1205 0.0 sealed_1203 0.0 sealed_1201 0.0 sealed_1199 0.0 sealed_1197 0.0 sealed_1195 0.0 sealed_1193 0.0 sealed_1191 0.0 sealed_1189 0.0 sealed_1187 0.0 sealed_1185 0.0 sealed_1183 0.0 sealed_1180 0.0 sealed_1176 0.0 sealed_bin 0.0 sealed_tortuosity 0.0
+identity mixed locations (4, 4) live 1.0 desk 1.0 held_last_step 1.0 sealed_1207 1.0 sealed_1205 1.0 sealed_1203 1.0 sealed_1201 1.0 sealed_1199 1.0 sealed_1197 1.0 sealed_1195 1.0 sealed_1193 1.0 sealed_1191 1.0 sealed_1189 1.0 sealed_1187 1.0 sealed_1185 1.0 sealed_1183 1.0 sealed_1180 1.0 sealed_1176 1.0 sealed_bin 1.0 sealed_tortuosity 0.8865794022752764
+IDENTITY_MISMATCH []
+STANDING_IDENTITY period4 handed_score 1.0 handed_locations (5, 5) standing_score 1.0 standing_locations (2, 2)
+EARLIER_DESK_REMESURE period4 earlier_score 1.0 earlier_locations (5, 5)
+HANDOFF_IDENTITY_REMEASURE period4 desk_score 1.0 desk_locations (5, 5) handoff_score 1.0 handoff_locations (2, 2)
+STANDING_IDENTITY period6 handed_score 0.0 handed_locations (10, 7) standing_score 1.0 standing_locations (7, 7)
+EARLIER_DESK_REMESURE period6 earlier_score 0.0 earlier_locations (10, 7)
+HANDOFF_IDENTITY_REMEASURE period6 desk_score 0.0 desk_locations (10, 7) handoff_score 1.0 handoff_locations (7, 7)
+STANDING_IDENTITY period8 handed_score 0.0 handed_locations (1, 2) standing_score 1.0 standing_locations (5, 5)
+EARLIER_DESK_REMESURE period8 earlier_score 0.0 earlier_locations (1, 2)
+HANDOFF_IDENTITY_REMEASURE period8 desk_score 0.0 desk_locations (1, 2) handoff_score 1.0 handoff_locations (5, 5)
+STANDING_IDENTITY period12 handed_score 0.0 handed_locations (9, 8) standing_score 1.0 standing_locations (8, 8)
+EARLIER_DESK_REMESURE period12 earlier_score 0.0 earlier_locations (9, 8)
+HANDOFF_IDENTITY_REMEASURE period12 desk_score 0.0 desk_locations (9, 8) handoff_score 1.0 handoff_locations (8, 8)
+STANDING_IDENTITY period2 handed_score 1.0 handed_locations (2, 2) standing_score 1.0 standing_locations (2, 2)
+EARLIER_DESK_REMESURE period2 earlier_score 1.0 earlier_locations (2, 2)
+STANDING_IDENTITY line handed_score 1.0 handed_locations (2, 2) standing_score 1.0 standing_locations (2, 2)
+EARLIER_DESK_REMESURE line earlier_score 1.0 earlier_locations (2, 2)
+STANDING_IDENTITY parabola handed_score 0.0 handed_locations (8, 2) standing_score 0.0 standing_locations (8, 2)
+EARLIER_DESK_REMESURE parabola earlier_score 0.0 earlier_locations (8, 2)
+STANDING_IDENTITY two_tone handed_score 0.0 handed_locations (5, 7) standing_score 1.0 standing_locations (4, 4)
+EARLIER_DESK_REMESURE two_tone earlier_score 0.0 earlier_locations (5, 7)
+HANDOFF_IDENTITY_REMEASURE two_tone desk_score 0.0 desk_locations (5, 7) handoff_score 1.0 handoff_locations (4, 4)
+STANDING_IDENTITY zero_var handed_score 1.0 handed_locations (-1, -1) standing_score 1.0 standing_locations (-1, -1)
+EARLIER_DESK_REMESURE zero_var earlier_score 1.0 earlier_locations (-1, -1)
+STANDING_IDENTITY mixed handed_score 1.0 handed_locations (4, 4) standing_score 1.0 standing_locations (4, 4)
+EARLIER_DESK_REMESURE mixed earlier_score 1.0 earlier_locations (4, 4)
+IDENTITY_LIVE_VECTOR (1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0)
+IDENTITY_1212_VECTOR (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+IDENTITY_VECTOR_MATCHES_1212 False
+IDENTITY_VECTOR_MATCH_NOT_A_HOLD True
+SEPARATE_1166_period4 live 1.0 other 1.0 other_bin 1.0
+SEPARATE_1166_period6 live 0.0 other 1.0 other_bin 1.0
+SEPARATE_1166_period8 live 0.0 other 1.0 other_bin 1.0
+SEPARATE_1166_period12 live 0.0 other 1.0 other_bin 1.0
+SEPARATE_1166_period2 live 1.0 other 0.0 other_bin 0.0
+SEPARATE_1166_line live 1.0 other 1.0 other_bin 1.0
+SEPARATE_1166_parabola live 0.0 other 1.0 other_bin 1.0
+SEPARATE_1166_two_tone live 0.0 other 1.0 other_bin 1.0
+SEPARATE_1166_zero_var live 1.0 other 1.0 other_bin 1.0
+SEPARATE_1166_mixed live 1.0 other 1.0 other_bin 1.0
+SEPARATE_1166_DISTANCE 0.6
+SEPARATE_1166_SAME ['period4', 'line', 'zero_var', 'mixed']
+SEPARATE_1166_DIFF ['period6', 'period8', 'period12', 'period2', 'parabola', 'two_tone']
+SEPARATE_1158_period4 live 1.0 other 1.0 other_bin 1.0
+SEPARATE_1158_period6 live 0.0 other 1.0 other_bin 1.0
+SEPARATE_1158_period8 live 0.0 other 1.0 other_bin 1.0
+SEPARATE_1158_period12 live 0.0 other 1.0 other_bin 1.0
+SEPARATE_1158_period2 live 1.0 other 1.0 other_bin 1.0
+SEPARATE_1158_line live 1.0 other 1.0 other_bin 1.0
+SEPARATE_1158_parabola live 0.0 other 1.0 other_bin 1.0
+SEPARATE_1158_two_tone live 0.0 other 1.0 other_bin 1.0
+SEPARATE_1158_zero_var live 1.0 other 0.0 other_bin 0.0
+SEPARATE_1158_mixed live 1.0 other 1.0 other_bin 1.0
+SEPARATE_1158_DISTANCE 0.6
+SEPARATE_1158_SAME ['period4', 'period2', 'line', 'mixed']
+SEPARATE_1158_DIFF ['period6', 'period8', 'period12', 'parabola', 'two_tone', 'zero_var']
+SEPARATE_qcpt_period4 live 1.0 other 0.9565217391304348 other_bin 1.0
+SEPARATE_qcpt_period6 live 0.0 other 0.8749999999999999 other_bin 1.0
+SEPARATE_qcpt_period8 live 0.0 other 0.861130593848002 other_bin 1.0
+SEPARATE_qcpt_period12 live 0.0 other 0.8367175166398003 other_bin 1.0
+SEPARATE_qcpt_period2 live 1.0 other 0.9565217391304348 other_bin 1.0
+SEPARATE_qcpt_line live 1.0 other 0.16 other_bin 0.0
+SEPARATE_qcpt_parabola live 0.0 other 0.8627450980392157 other_bin 1.0
+SEPARATE_qcpt_two_tone live 0.0 other 0.8193608461574236 other_bin 1.0
+SEPARATE_qcpt_zero_var live 1.0 other 0.0 other_bin 0.0
+SEPARATE_qcpt_mixed live 1.0 other 0.8865794022752764 other_bin 1.0
+SEPARATE_qcpt_DISTANCE 0.7
+SEPARATE_qcpt_SAME ['period4', 'period2', 'mixed']
+SEPARATE_qcpt_DIFF ['period6', 'period8', 'period12', 'line', 'parabola', 'two_tone', 'zero_var']
+IDENTITY_1216_VECTOR (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0)
+IDENTITY_1218_VECTOR (1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0)
+IDENTITY_VECTOR_MATCHES_1216 False
+IDENTITY_VECTOR_MATCHES_1218 False
+IDENTITY_VECTOR_MATCH_NOT_A_HOLD True
+IDENTITY_DISTANCE 1218 0.2
+IDENTITY_RAW 1218 (1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0)
+IDENTITY_DISTANCE 1216 0.4
+IDENTITY_RAW 1216 (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0)
+IDENTITY_DISTANCE held-1219 0.2
+IDENTITY_RAW held-1219 (1.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0)
+IDENTITY_DISTANCE held-median 0.4
+IDENTITY_RAW held-median (1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+IDENTITY_DISTANCE 1214 0.5
+IDENTITY_RAW 1214 (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+IDENTITY_DISTANCE 1212 0.5
+IDENTITY_RAW 1212 (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+IDENTITY_DISTANCE held-last-location 0.5
+IDENTITY_RAW held-last-location (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+IDENTITY_DISTANCE held-span 0.5
+IDENTITY_RAW held-span (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+IDENTITY_DISTANCE held-half-persistence 0.4
+IDENTITY_RAW held-half-persistence (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0)
+IDENTITY_DISTANCE 1210 0.4
+IDENTITY_RAW 1210 (1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 0.0, 1.0)
+IDENTITY_DISTANCE held-size-rise 0.2
+IDENTITY_RAW held-size-rise (1.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0)
+IDENTITY_DISTANCE 1207 0.8
+IDENTITY_RAW 1207 (0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1205 0.8
+IDENTITY_RAW 1205 (0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1203 0.7
+IDENTITY_RAW 1203 (0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1201 0.5
+IDENTITY_RAW 1201 (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1199 0.7
+IDENTITY_RAW 1199 (0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1197 0.8
+IDENTITY_RAW 1197 (0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1195 0.9
+IDENTITY_RAW 1195 (0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1193 0.7
+IDENTITY_RAW 1193 (0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1191 0.8
+IDENTITY_RAW 1191 (0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1189 0.5
+IDENTITY_RAW 1189 (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1187 0.6
+IDENTITY_RAW 1187 (0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1185 0.4
+IDENTITY_RAW 1185 (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1183 0.5
+IDENTITY_RAW 1183 (1.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1180 0.4
+IDENTITY_RAW 1180 (1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1176 0.7
+IDENTITY_RAW 1176 (0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0)
+IDENTITY_DISTANCE 1158 0.6
+IDENTITY_RAW 1158 (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0)
+IDENTITY_DISTANCE qcpt 0.7
+IDENTITY_RAW qcpt (0.9565217391304348, 0.8749999999999999, 0.861130593848002, 0.8367175166398003, 0.9565217391304348, 0.16, 0.8627450980392157, 0.8193608461574236, 0.0, 0.8865794022752764)
+IDENTITY_DISTANCE 1166 0.6
+IDENTITY_RAW 1166 (1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+IDENTITY_DISTANCE held-last-step 0.3
+IDENTITY_RAW held-last-step (1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 0.0, 1.0)
+IDENTITY_REPRINTS []
+IDENTITY_VECTOR_MATCH_NOT_A_HOLD True
+IDENTITY_WALK_LIVE_VS_1218 1.0 finite 474 disagree 87
+IDENTITY_WALK_LIVE_VS_1216 1.0 finite 474 disagree 80
+IDENTITY_WALK_LIVE_VS_held-1219 1.0 finite 474 disagree 80
+IDENTITY_WALK_LIVE_VS_held-median 1.0 finite 474 disagree 85
+IDENTITY_WALK_LIVE_VS_1214 1.0 finite 474 disagree 250
+IDENTITY_WALK_LIVE_VS_1212 1.0 finite 474 disagree 132
+IDENTITY_WALK_LIVE_VS_1210 1.0 finite 474 disagree 112
+IDENTITY_WALK_LIVE_VS_1166 1.0 finite 474 disagree 109
+IDENTITY_WALK_LIVE_VS_qcpt 0.9992875619502548 finite 474 disagree 474
+IDENTITY_WALK_LIVE_VS_size-rise 1.0 finite 474 disagree 156
+IDENTITY_WALK_KEPT_1212 0.0 finite 474
+IDENTITY_WALK_KEPT_1210 0.0 finite 474
+KEPT_SEALED_IDENTITY_OK
+GEOM_OK
+GEOM_REPRINT early 0.675 late 0.14166666666666666 std 0.468327415012012 n 394
+GEOM_DESK_MAXDIFF 0.0
+GEOM_KEPT 1218 maxdiff 0.0 n 394
+GEOM_KEPT 1216 maxdiff 0.0 n 394
+GEOM_KEPT 1214 maxdiff 0.0 n 394
+GEOM_KEPT 1212 maxdiff 0.0 n 394
+GEOM_KEPT 1210 maxdiff 0.0 n 394
+GEOM_KEPT 1207 maxdiff 0.0 n 394
+GEOM_KEPT 1205 maxdiff 0.0 n 394
+GEOM_KEPT 1203 maxdiff 0.0 n 394
+GEOM_KEPT 1201 maxdiff 0.0 n 394
+GEOM_KEPT 1199 maxdiff 0.0 n 394
+GEOM_KEPT 1197 maxdiff 0.0 n 394
+GEOM_KEPT 1195 maxdiff 0.0 n 394
+GEOM_KEPT 1193 maxdiff 0.0 n 394
+GEOM_KEPT 1191 maxdiff 0.0 n 394
+GEOM_KEPT 1189 maxdiff 0.0 n 394
+GEOM_KEPT 1187 maxdiff 0.0 n 394
+GEOM_KEPT 1185 maxdiff 0.0 n 394
+GEOM_KEPT 1183 maxdiff 0.0 n 394
+GEOM_KEPT 1180 maxdiff 0.0 n 394
+GEOM_KEPT 1176 maxdiff 0.0 n 394
+GEOM_KEPT 1171 maxdiff 0.0 n 394
+GEOM_KEPT 1158 maxdiff 0.0 n 394
+GEOM_KEPT qcpt maxdiff 0.0 n 394
+GEOM_LIVE_MAXDIFF 1218 1.0 finite 394 disagree 97
+GEOM_LIVE_MAXDIFF 1216 1.0 finite 394 disagree 114
+GEOM_LIVE_MAXDIFF held-1219 1.0 finite 394 disagree 122
+GEOM_LIVE_MAXDIFF held-median 1.0 finite 394 disagree 101
+GEOM_LIVE_MAXDIFF 1214 1.0 finite 394 disagree 184
+GEOM_LIVE_MAXDIFF 1212 1.0 finite 394 disagree 155
+GEOM_LIVE_MAXDIFF 1210 1.0 finite 394 disagree 157
+GEOM_LIVE_MAXDIFF held-last-location 1.0 finite 394 disagree 167
+GEOM_LIVE_MAXDIFF held-span 1.0 finite 394 disagree 152
+GEOM_LIVE_MAXDIFF held-half-persistence 1.0 finite 394 disagree 137
+GEOM_LIVE_MAXDIFF held-size-rise 1.0 finite 394 disagree 127
+GEOM_LIVE_MAXDIFF 1166 1.0 finite 394 disagree 131
+GEOM_LIVE_MAXDIFF 1180 1.0 finite 394 disagree 131
+GEOM_LIVE_MAXDIFF 1189 1.0 finite 394 disagree 148
+GEOM_LIVE_MAXDIFF 1207 1.0 finite 394 disagree 157
+GEOM_LIVE_MAXDIFF 1158 1.0 finite 394 disagree 148
+GEOM_LIVE_MAXDIFF qcpt 1.0 finite 394 disagree 311
+GEOM_LIVE_MAXDIFF held-last-step 1.0 finite 394 disagree 191
+  vs geom age-dispersion: n=394 spearman=nan inversion=nan mean_abs=0.324873 maxdiff=1.000000 hold=False
+  vs geom #1218: n=394 spearman=0.426872 inversion=0.114838 mean_abs=0.246193 maxdiff=1.000000 hold=False
+  vs geom 1-#1218: n=394 spearman=-0.426872 inversion=0.885162 mean_abs=0.753807 maxdiff=1.000000 hold=False
+  vs geom #1216: n=394 spearman=0.337740 inversion=0.184726 mean_abs=0.289340 maxdiff=1.000000 hold=False
+  vs geom 1-#1216: n=394 spearman=-0.337740 inversion=0.815274 mean_abs=0.710660 maxdiff=1.000000 hold=False
+  vs geom held-1219: n=394 spearman=0.323618 inversion=0.191538 mean_abs=0.309645 maxdiff=1.000000 hold=False
+  vs geom 1-held-1219: n=394 spearman=-0.323618 inversion=0.808462 mean_abs=0.690355 maxdiff=1.000000 hold=False
+  vs geom 1-#1216: n=394 spearman=-0.337740 inversion=0.815274 mean_abs=0.710660 maxdiff=1.000000 hold=False
+  vs geom held-median: n=394 spearman=0.426645 inversion=0.129146 mean_abs=0.256345 maxdiff=1.000000 hold=False
+  vs geom 1-held-median: n=394 spearman=-0.426645 inversion=0.870854 mean_abs=0.743655 maxdiff=1.000000 hold=False
+  vs geom #1214: n=394 spearman=0.225041 inversion=0.241452 mean_abs=0.467005 maxdiff=1.000000 hold=False
+  vs geom 1-#1214: n=394 spearman=-0.225041 inversion=0.758548 mean_abs=0.532995 maxdiff=1.000000 hold=False
+  vs geom held-last-location: n=394 spearman=0.295275 inversion=0.171134 mean_abs=0.423858 maxdiff=1.000000 hold=False
+  vs geom 1-held-last-location: n=394 spearman=-0.295275 inversion=0.828866 mean_abs=0.576142 maxdiff=1.000000 hold=False
+  vs geom held-span: n=394 spearman=0.306537 inversion=0.185507 mean_abs=0.385787 maxdiff=1.000000 hold=False
+  vs geom 1-held-span: n=394 spearman=-0.306537 inversion=0.814493 mean_abs=0.614213 maxdiff=1.000000 hold=False
+  vs geom held-half-persistence: n=394 spearman=0.386621 inversion=0.124433 mean_abs=0.347716 maxdiff=1.000000 hold=False
+  vs geom 1-held-half-persistence: n=394 spearman=-0.386621 inversion=0.875567 mean_abs=0.652284 maxdiff=1.000000 hold=False
+  vs geom #1212: n=394 spearman=0.292239 inversion=0.196624 mean_abs=0.393401 maxdiff=1.000000 hold=False
+  vs geom 1-#1212: n=394 spearman=-0.292239 inversion=0.803376 mean_abs=0.606599 maxdiff=1.000000 hold=False
+  vs geom #1210: n=394 spearman=0.276953 inversion=0.217343 mean_abs=0.398477 maxdiff=1.000000 hold=False
+  vs geom 1-#1210: n=394 spearman=-0.276953 inversion=0.782657 mean_abs=0.601523 maxdiff=1.000000 hold=False
+  vs geom held-size-rise: n=394 spearman=0.326220 inversion=0.188254 mean_abs=0.322335 maxdiff=1.000000 hold=False
+  vs geom 1-held-size-rise: n=394 spearman=-0.326220 inversion=0.811746 mean_abs=0.677665 maxdiff=1.000000 hold=False
+  vs geom #1207: n=394 spearman=0.147415 inversion=0.336591 mean_abs=0.398477 maxdiff=1.000000 hold=False
+  vs geom 1-#1207: n=394 spearman=-0.147415 inversion=0.663409 mean_abs=0.601523 maxdiff=1.000000 hold=False
+  vs geom #1205: n=394 spearman=0.220929 inversion=0.270129 mean_abs=0.365482 maxdiff=1.000000 hold=False
+  vs geom 1-#1205: n=394 spearman=-0.220929 inversion=0.729871 mean_abs=0.634518 maxdiff=1.000000 hold=False
+  vs geom #1203: n=394 spearman=0.170420 inversion=0.320857 mean_abs=0.380711 maxdiff=1.000000 hold=False
+  vs geom 1-#1203: n=394 spearman=-0.170420 inversion=0.679143 mean_abs=0.619289 maxdiff=1.000000 hold=False
+  vs geom #1201: n=394 spearman=0.235786 inversion=0.259577 mean_abs=0.357868 maxdiff=1.000000 hold=False
+  vs geom 1-#1201: n=394 spearman=-0.235786 inversion=0.740423 mean_abs=0.642132 maxdiff=1.000000 hold=False
+  vs geom #1199: n=394 spearman=0.162217 inversion=0.327404 mean_abs=0.390863 maxdiff=1.000000 hold=False
+  vs geom 1-#1199: n=394 spearman=-0.162217 inversion=0.672596 mean_abs=0.609137 maxdiff=1.000000 hold=False
+  vs geom follow-through: n=394 spearman=-0.097751 inversion=0.556284 mean_abs=1.231569 maxdiff=2.207915 hold=False
+  vs geom #1197: n=394 spearman=0.184333 inversion=0.313852 mean_abs=0.380711 maxdiff=1.000000 hold=False
+  vs geom 1-#1197: n=394 spearman=-0.184333 inversion=0.686148 mean_abs=0.619289 maxdiff=1.000000 hold=False
+  vs geom #1166: n=394 spearman=0.328397 inversion=0.179752 mean_abs=0.332487 maxdiff=1.000000 hold=False
+  vs geom #1195: n=394 spearman=0.366901 inversion=0.151156 mean_abs=0.340102 maxdiff=1.000000 hold=False
+  vs geom 1-#1195: n=394 spearman=-0.366901 inversion=0.848844 mean_abs=0.659898 maxdiff=1.000000 hold=False
+  vs geom #1193: n=394 spearman=0.100979 inversion=0.396588 mean_abs=0.477157 maxdiff=1.000000 hold=False
+  vs geom #1158: n=394 spearman=0.315558 inversion=0.173792 mean_abs=0.375635 maxdiff=1.000000 hold=False
+  vs geom #1191: n=394 spearman=0.195152 inversion=0.241180 mean_abs=0.510152 maxdiff=1.000000 hold=False
+  vs geom #1189: n=394 spearman=0.319821 inversion=0.181109 mean_abs=0.375635 maxdiff=1.000000 hold=False
+  vs geom #1176: n=394 spearman=0.133805 inversion=0.362471 mean_abs=0.461929 maxdiff=1.000000 hold=False
+  vs geom #1173: n=394 spearman=0.223628 inversion=0.221136 mean_abs=0.497462 maxdiff=1.000000 hold=False
+  vs geom #1183: n=394 spearman=0.278885 inversion=0.194736 mean_abs=0.428934 maxdiff=1.000000 hold=False
+  vs geom #1180: n=394 spearman=0.401957 inversion=0.120830 mean_abs=0.332487 maxdiff=1.000000 hold=False
+  vs geom #1171: n=394 spearman=0.209749 inversion=0.231884 mean_abs=0.494924 maxdiff=1.000000 hold=False
+  vs geom #1185: n=394 spearman=0.057210 inversion=0.440204 mean_abs=0.497462 maxdiff=1.000000 hold=False
+  vs geom #1187: n=394 spearman=0.090037 inversion=0.393644 mean_abs=0.482234 maxdiff=1.000000 hold=False
+  vs geom close-path-tortuosity: n=394 spearman=0.375438 inversion=0.233590 mean_abs=0.659517 maxdiff=1.000000 hold=False
+  vs geom held-last-step-sign: n=394 spearman=0.251921 inversion=0.178426 mean_abs=0.484772 maxdiff=1.000000 hold=False
+  vs geom change-size-reversal: n=394 spearman=-0.393425 inversion=0.803132 mean_abs=0.563867 maxdiff=1.000000 hold=False
+  vs geom rise-share: n=394 spearman=0.155555 inversion=0.359637 mean_abs=0.483668 maxdiff=0.652174 hold=False
+  vs geom persistence: n=394 spearman=0.317326 inversion=0.303414 mean_abs=0.516282 maxdiff=0.776953 hold=False
+  vs geom harmonic: n=394 spearman=0.344742 inversion=0.240473 mean_abs=0.405255 maxdiff=1.000000 hold=False
+  vs geom step-bin: n=394 spearman=0.363939 inversion=0.134030 mean_abs=0.365482 maxdiff=1.000000 hold=False
+  vs geom centroid-bin: n=394 spearman=0.335158 inversion=0.140567 mean_abs=0.395939 maxdiff=1.000000 hold=False
+  vs geom wick-asymmetry-entropy: n=394 spearman=0.352214 inversion=0.260956 mean_abs=0.488802 maxdiff=0.764184 hold=False
+  vs geom cross-symbol-range-dominance: n=0 unscored
+  vs geom 1-#1193: n=394 spearman=-0.100979 inversion=0.603412 mean_abs=0.522843 maxdiff=1.000000 hold=False
+  vs geom 1-#1191: n=394 spearman=-0.195152 inversion=0.758820 mean_abs=0.489848 maxdiff=1.000000 hold=False
+  vs geom 1-#1176: n=394 spearman=-0.133805 inversion=0.637529 mean_abs=0.538071 maxdiff=1.000000 hold=False
+  vs geom 1-#1189: n=394 spearman=-0.319821 inversion=0.818891 mean_abs=0.624365 maxdiff=1.000000 hold=False
+  vs geom 1-#1187: n=394 spearman=-0.090037 inversion=0.606356 mean_abs=0.517766 maxdiff=1.000000 hold=False
+  vs geom 1-#1185: n=394 spearman=-0.057210 inversion=0.559796 mean_abs=0.502538 maxdiff=1.000000 hold=False
+  vs geom 1-#1183: n=394 spearman=-0.278885 inversion=0.805264 mean_abs=0.571066 maxdiff=1.000000 hold=False
+  vs geom 1-#1180: n=394 spearman=-0.401957 inversion=0.879170 mean_abs=0.667513 maxdiff=1.000000 hold=False
+  vs geom 1-#1171: n=394 spearman=-0.209749 inversion=0.768116 mean_abs=0.505076 maxdiff=1.000000 hold=False
+  vs geom 1-#1158: n=394 spearman=-0.315558 inversion=0.826208 mean_abs=0.624365 maxdiff=1.000000 hold=False
+  vs geom 1-close-path-tortuosity: n=394 spearman=-0.375438 inversion=0.766410 mean_abs=0.340483 maxdiff=1.000000 hold=False
+  vs geom 1-held-last-step-sign: n=394 spearman=-0.251921 inversion=0.821574 mean_abs=0.515228 maxdiff=1.000000 hold=False
+GEOM_MAX_ABS_SPEARMAN #1218 0.4268719443969968
+GEOM_CLOSEST_INVERSION #1218 0.11483844412430541
+GEOM_HOLDS []
+LOCAL_NEAREST_MEAN_ABS #1218 0.24619289340101522
+LOCAL_NEAREST_BELOW_0_20 False
+LOCAL_BIN_AGREE_MEAN_ABS 0.3756345177664975
+EURUSD sha256 d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12 match True
+XAUUSD sha256 81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea match True
+GBPUSD sha256 331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a match True
+XAGUSD sha256 6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27 match True
+EURUSD h1 8344 series_maxdiff 0.0 n 8318
+EURUSD level_maxdiff 0.0
+EURUSD h1 8344 level {'n': 8272, 'median': 0.125, 'std': 0.10778349540269001, 'iqr': 0.1545138888888889, 'near_median_0p01': 0.06673114119922631, 'min': 0.0, 'max': 0.5225694444444444} nearly_constant False
+EURUSD h4 2160 look 12 finite_level 2112
+EURUSD live_vs_sealed_1218_maxdiff 1.0 finite 8318 disagree 1342
+EURUSD live_vs_sealed_1216_maxdiff 1.0 finite 8318 disagree 1260
+EURUSD live_vs_sealed_held-1219_maxdiff 1.0 finite 8318 disagree 1294
+EURUSD live_vs_sealed_held-median_maxdiff 1.0 finite 8318 disagree 1359
+EURUSD live_vs_sealed_1214_maxdiff 1.0 finite 8318 disagree 4233
+EURUSD live_vs_sealed_1212_maxdiff 1.0 finite 8318 disagree 2210
+EURUSD live_vs_sealed_1210_maxdiff 1.0 finite 8318 disagree 1707
+EURUSD live_vs_sealed_held-last-location_maxdiff 1.0 finite 8318 disagree 3853
+EURUSD live_vs_sealed_held-span_maxdiff 1.0 finite 8318 disagree 2883
+EURUSD live_vs_sealed_held-half-persistence_maxdiff 1.0 finite 8318 disagree 2609
+EURUSD live_vs_sealed_held-size-rise_maxdiff 1.0 finite 8318 disagree 2582
+EURUSD live_vs_sealed_1166_maxdiff 1.0 finite 8318 disagree 1873
+EURUSD live_vs_sealed_1207_maxdiff 1.0 finite 8318 disagree 1682
+EURUSD live_vs_sealed_1205_maxdiff 1.0 finite 8318 disagree 1685
+EURUSD live_vs_sealed_1203_maxdiff 1.0 finite 8318 disagree 1664
+EURUSD live_vs_sealed_1201_maxdiff 1.0 finite 8318 disagree 1687
+EURUSD live_vs_sealed_1199_maxdiff 1.0 finite 8318 disagree 1666
+EURUSD live_vs_sealed_1197_maxdiff 1.0 finite 8318 disagree 1662
+EURUSD live_vs_sealed_1195_maxdiff 1.0 finite 8318 disagree 1742
+EURUSD live_vs_sealed_1193_maxdiff 1.0 finite 8318 disagree 4005
+EURUSD live_vs_sealed_1191_maxdiff 1.0 finite 8318 disagree 3664
+EURUSD live_vs_sealed_1189_maxdiff 1.0 finite 8318 disagree 1957
+EURUSD live_vs_sealed_1187_maxdiff 1.0 finite 8318 disagree 4020
+EURUSD live_vs_sealed_1185_maxdiff 1.0 finite 8318 disagree 4023
+EURUSD live_vs_sealed_1183_maxdiff 1.0 finite 8318 disagree 2535
+EURUSD live_vs_sealed_1180_maxdiff 1.0 finite 8318 disagree 1665
+EURUSD live_vs_sealed_1176_maxdiff 1.0 finite 8318 disagree 4072
+EURUSD live_vs_sealed_1171_maxdiff 1.0 finite 8318 disagree 3638
+EURUSD live_vs_sealed_1158_maxdiff 1.0 finite 8318 disagree 4996
+EURUSD live_vs_sealed_qcpt_maxdiff 1.0 finite 8318 disagree 8318
+EURUSD live_vs_sealed_held-last-step_maxdiff 1.0 finite 8318 disagree 4053
+EURUSD kept_1218_maxdiff 0.0
+EURUSD kept_1216_maxdiff 0.0
+EURUSD kept_1214_maxdiff 0.0
+EURUSD kept_1212_maxdiff 0.0
+EURUSD kept_1210_maxdiff 0.0
+EURUSD kept_1207_maxdiff 0.0
+EURUSD kept_1205_maxdiff 0.0
+EURUSD kept_1203_maxdiff 0.0
+EURUSD kept_1201_maxdiff 0.0
+EURUSD kept_1199_maxdiff 0.0
+EURUSD kept_1197_maxdiff 0.0
+EURUSD kept_1195_maxdiff 0.0
+EURUSD kept_1193_maxdiff 0.0
+EURUSD kept_1191_maxdiff 0.0
+EURUSD kept_1189_maxdiff 0.0
+EURUSD kept_1187_maxdiff 0.0
+EURUSD kept_1185_maxdiff 0.0
+EURUSD kept_1183_maxdiff 0.0
+EURUSD kept_1180_maxdiff 0.0
+EURUSD kept_1176_maxdiff 0.0
+EURUSD kept_1171_maxdiff 0.0
+EURUSD kept_1158_maxdiff 0.0
+EURUSD kept_qcpt_maxdiff 0.0
+  vs raw EURUSD age-dispersion: n=8318 spearman=0.007998 inversion=0.501089 mean_abs=0.096089 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1218: n=8318 spearman=0.014919 inversion=0.456559 mean_abs=0.161337 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1218: n=8318 spearman=-0.014919 inversion=0.543441 mean_abs=0.838663 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1216: n=8318 spearman=0.024932 inversion=0.451613 mean_abs=0.151479 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1216: n=8318 spearman=-0.024932 inversion=0.548387 mean_abs=0.848521 maxdiff=1.000000 hold=False
+  vs raw EURUSD held-1219: n=8318 spearman=0.023844 inversion=0.464348 mean_abs=0.155566 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-held-1219: n=8318 spearman=-0.023844 inversion=0.535652 mean_abs=0.844434 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1216: n=8318 spearman=-0.024932 inversion=0.548387 mean_abs=0.848521 maxdiff=1.000000 hold=False
+  vs raw EURUSD held-median: n=8318 spearman=0.011515 inversion=0.442681 mean_abs=0.163381 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-held-median: n=8318 spearman=-0.011515 inversion=0.557319 mean_abs=0.836619 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1214: n=8318 spearman=-0.023154 inversion=0.560176 mean_abs=0.508896 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1214: n=8318 spearman=0.023154 inversion=0.439824 mean_abs=0.491104 maxdiff=1.000000 hold=False
+  vs raw EURUSD held-last-location: n=8318 spearman=-0.006577 inversion=0.511568 mean_abs=0.463212 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-held-last-location: n=8318 spearman=0.006577 inversion=0.488432 mean_abs=0.536788 maxdiff=1.000000 hold=False
+  vs raw EURUSD held-span: n=8318 spearman=-0.022303 inversion=0.538048 mean_abs=0.346598 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-held-span: n=8318 spearman=0.022303 inversion=0.461952 mean_abs=0.653402 maxdiff=1.000000 hold=False
+  vs raw EURUSD held-half-persistence: n=8318 spearman=-0.009843 inversion=0.523810 mean_abs=0.313657 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-held-half-persistence: n=8318 spearman=0.009843 inversion=0.476190 mean_abs=0.686343 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1212: n=8318 spearman=0.009331 inversion=0.469466 mean_abs=0.265689 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1212: n=8318 spearman=-0.009331 inversion=0.530534 mean_abs=0.734311 maxdiff=1.000000 hold=False
+  vs raw EURUSD held-last-step-sign: n=8318 spearman=0.009490 inversion=0.466752 mean_abs=0.487257 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-held-last-step-sign: n=8318 spearman=-0.009490 inversion=0.533248 mean_abs=0.512743 maxdiff=1.000000 hold=False
+  vs raw EURUSD held-size-rise: n=8318 spearman=-0.003586 inversion=0.511438 mean_abs=0.310411 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-held-size-rise: n=8318 spearman=0.003586 inversion=0.488562 mean_abs=0.689589 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1210: n=8318 spearman=0.003874 inversion=0.498708 mean_abs=0.205218 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1210: n=8318 spearman=-0.003874 inversion=0.501292 mean_abs=0.794782 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1207: n=8318 spearman=-0.001796 inversion=0.533967 mean_abs=0.202212 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1207: n=8318 spearman=0.001796 inversion=0.466033 mean_abs=0.797788 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1205: n=8318 spearman=-0.004187 inversion=0.515313 mean_abs=0.202573 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1205: n=8318 spearman=0.004187 inversion=0.484687 mean_abs=0.797427 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1203: n=8318 spearman=-0.008347 inversion=0.519651 mean_abs=0.200048 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1203: n=8318 spearman=0.008347 inversion=0.480349 mean_abs=0.799952 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1201: n=8318 spearman=-0.005433 inversion=0.508301 mean_abs=0.202813 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1201: n=8318 spearman=0.005433 inversion=0.491699 mean_abs=0.797187 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1199: n=8318 spearman=0.008174 inversion=0.472848 mean_abs=0.200289 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1199: n=8318 spearman=-0.008174 inversion=0.527152 mean_abs=0.799711 maxdiff=1.000000 hold=False
+  vs raw EURUSD follow-through: n=8318 spearman=0.012297 inversion=0.494378 mean_abs=0.697041 maxdiff=2.183948 hold=False
+  vs raw EURUSD #1197: n=8318 spearman=0.010666 inversion=0.437337 mean_abs=0.199808 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1197: n=8318 spearman=-0.010666 inversion=0.562663 mean_abs=0.800192 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1195: n=8318 spearman=-0.002746 inversion=0.505777 mean_abs=0.209425 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1195: n=8318 spearman=0.002746 inversion=0.494223 mean_abs=0.790575 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1193: n=8318 spearman=0.034037 inversion=0.439894 mean_abs=0.481486 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1193: n=8318 spearman=-0.034037 inversion=0.560106 mean_abs=0.518514 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1191: n=8318 spearman=0.042279 inversion=0.417043 mean_abs=0.440491 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1191: n=8318 spearman=-0.042279 inversion=0.582957 mean_abs=0.559509 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1189: n=8318 spearman=0.015733 inversion=0.460283 mean_abs=0.235273 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1189: n=8318 spearman=-0.015733 inversion=0.539717 mean_abs=0.764727 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1187: n=8318 spearman=0.027864 inversion=0.452427 mean_abs=0.483289 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1187: n=8318 spearman=-0.027864 inversion=0.547573 mean_abs=0.516711 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1185: n=8318 spearman=0.026194 inversion=0.446914 mean_abs=0.483650 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1185: n=8318 spearman=-0.026194 inversion=0.553086 mean_abs=0.516350 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1183: n=8318 spearman=0.008436 inversion=0.484102 mean_abs=0.304761 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1183: n=8318 spearman=-0.008436 inversion=0.515898 mean_abs=0.695239 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1180: n=8318 spearman=0.028673 inversion=0.454971 mean_abs=0.200168 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1180: n=8318 spearman=-0.028673 inversion=0.545029 mean_abs=0.799832 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1176: n=8318 spearman=0.005208 inversion=0.493859 mean_abs=0.489541 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1176: n=8318 spearman=-0.005208 inversion=0.506141 mean_abs=0.510459 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1173: n=8318 spearman=0.000771 inversion=0.493282 mean_abs=0.487257 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1171: n=8318 spearman=0.006906 inversion=0.495401 mean_abs=0.437365 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1171: n=8318 spearman=-0.006906 inversion=0.504599 mean_abs=0.562635 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1169: n=8318 spearman=0.014769 inversion=0.469194 mean_abs=0.213513 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1166: n=8318 spearman=-0.004608 inversion=0.481121 mean_abs=0.225174 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1162: n=8318 spearman=0.008432 inversion=0.491077 mean_abs=0.401298 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1160: n=8318 spearman=-0.001855 inversion=0.521327 mean_abs=0.218081 maxdiff=1.000000 hold=False
+  vs raw EURUSD #1158: n=8318 spearman=-0.014106 inversion=0.528366 mean_abs=0.600625 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-#1158: n=8318 spearman=0.014106 inversion=0.471634 mean_abs=0.399375 maxdiff=1.000000 hold=False
+  vs raw EURUSD close-path-tortuosity: n=8318 spearman=-0.006094 inversion=0.516533 mean_abs=0.734086 maxdiff=1.000000 hold=False
+  vs raw EURUSD 1-close-path-tortuosity: n=8318 spearman=0.006094 inversion=0.483467 mean_abs=0.265914 maxdiff=0.998748 hold=False
+  vs raw EURUSD #1152: n=8318 spearman=0.015191 inversion=0.496308 mean_abs=0.545152 maxdiff=0.945742 hold=False
+  vs raw EURUSD #1156: n=8318 spearman=-0.004497 inversion=0.504257 mean_abs=0.827332 maxdiff=0.916667 hold=False
+  vs raw EURUSD late-range: n=8318 spearman=0.008666 inversion=0.491493 mean_abs=0.499347 maxdiff=0.805506 hold=False
+  vs raw EURUSD rise-share: n=8318 spearman=-0.008162 inversion=0.498219 mean_abs=0.497444 maxdiff=0.695652 hold=False
+  vs raw EURUSD shrink-share: n=8318 spearman=-0.003617 inversion=0.509391 mean_abs=0.498411 maxdiff=0.708333 hold=False
+  vs raw EURUSD change-size-dispersion: n=8318 spearman=0.001052 inversion=0.512681 mean_abs=0.881796 maxdiff=2.604133 hold=False
+  vs raw EURUSD change-size-persistence: n=8318 spearman=0.032567 inversion=0.437881 mean_abs=0.392888 maxdiff=0.877744 hold=False
+  vs raw EURUSD change-size-reversal: n=8318 spearman=-0.010798 inversion=0.520811 mean_abs=0.636121 maxdiff=0.958333 hold=False
+  vs level EURUSD age-dispersion: n=8272 spearman=0.029806 inversion=0.484100 mean_abs=0.131890 maxdiff=0.522569 hold=False
+  vs level EURUSD #1218: n=8272 spearman=0.072017 inversion=0.475177 mean_abs=0.130253 maxdiff=0.522569 hold=False
+  vs level EURUSD 1-#1218: n=8272 spearman=-0.072040 inversion=0.524885 mean_abs=0.699875 maxdiff=1.000000 hold=False
+  vs level EURUSD #1216: n=8272 spearman=0.141732 inversion=0.449828 mean_abs=0.134201 maxdiff=0.576389 hold=False
+  vs level EURUSD 1-#1216: n=8272 spearman=-0.141703 inversion=0.550224 mean_abs=0.723103 maxdiff=1.000000 hold=False
+  vs level EURUSD held-1219: n=8272 spearman=0.158895 inversion=0.439985 mean_abs=0.133424 maxdiff=0.593750 hold=False
+  vs level EURUSD 1-held-1219: n=8272 spearman=-0.158878 inversion=0.560102 mean_abs=0.719782 maxdiff=1.000000 hold=False
+  vs level EURUSD 1-#1216: n=8272 spearman=-0.141703 inversion=0.550224 mean_abs=0.723103 maxdiff=1.000000 hold=False
+  vs level EURUSD held-median: n=8272 spearman=0.091881 inversion=0.465867 mean_abs=0.111395 maxdiff=0.404514 hold=False
+  vs level EURUSD 1-held-median: n=8272 spearman=-0.091897 inversion=0.534168 mean_abs=0.689362 maxdiff=1.000000 hold=False
+  vs level EURUSD #1214: n=8272 spearman=-0.069319 inversion=0.520680 mean_abs=0.331673 maxdiff=0.548611 hold=False
+  vs level EURUSD 1-#1214: n=8272 spearman=0.069178 inversion=0.479133 mean_abs=0.385095 maxdiff=0.663194 hold=False
+  vs level EURUSD held-last-location: n=8272 spearman=-0.046138 inversion=0.515277 mean_abs=0.321110 maxdiff=0.548611 hold=False
+  vs level EURUSD 1-held-last-location: n=8272 spearman=0.046338 inversion=0.484794 mean_abs=0.395955 maxdiff=0.758681 hold=False
+  vs level EURUSD held-span: n=8272 spearman=0.027962 inversion=0.494632 mean_abs=0.262461 maxdiff=0.531250 hold=False
+  vs level EURUSD 1-held-span: n=8272 spearman=-0.027936 inversion=0.505400 mean_abs=0.457396 maxdiff=0.855903 hold=False
+  vs level EURUSD held-half-persistence: n=8272 spearman=0.030165 inversion=0.487293 mean_abs=0.238329 maxdiff=0.524306 hold=False
+  vs level EURUSD 1-held-half-persistence: n=8272 spearman=-0.030165 inversion=0.512747 mean_abs=0.490987 maxdiff=0.920139 hold=False
+  vs level EURUSD #1212: n=8272 spearman=0.071074 inversion=0.475441 mean_abs=0.196515 maxdiff=0.524306 hold=False
+  vs level EURUSD 1-#1212: n=8272 spearman=-0.071071 inversion=0.524629 mean_abs=0.540586 maxdiff=0.921875 hold=False
+  vs level EURUSD held-last-step-sign: n=8272 spearman=-0.009840 inversion=0.505615 mean_abs=0.335851 maxdiff=0.520833 hold=False
+  vs level EURUSD 1-held-last-step-sign: n=8272 spearman=0.009240 inversion=0.494656 mean_abs=0.380857 maxdiff=0.628472 hold=False
+  vs level EURUSD held-size-rise: n=8272 spearman=0.035535 inversion=0.481199 mean_abs=0.236485 maxdiff=0.524306 hold=False
+  vs level EURUSD 1-held-size-rise: n=8272 spearman=-0.035617 inversion=0.518669 mean_abs=0.491360 maxdiff=0.928819 hold=False
+  vs level EURUSD #1210: n=8272 spearman=0.072618 inversion=0.476118 mean_abs=0.133696 maxdiff=0.442708 hold=False
+  vs level EURUSD 1-#1210: n=8272 spearman=-0.072610 inversion=0.523923 mean_abs=0.618110 maxdiff=0.975694 hold=False
+  vs level EURUSD #1207: n=8272 spearman=-0.027330 inversion=0.510217 mean_abs=0.135441 maxdiff=0.461806 hold=False
+  vs level EURUSD 1-#1207: n=8272 spearman=0.027442 inversion=0.489773 mean_abs=0.626134 maxdiff=0.982639 hold=False
+  vs level EURUSD #1205: n=8272 spearman=-0.027497 inversion=0.510667 mean_abs=0.135446 maxdiff=0.461806 hold=False
+  vs level EURUSD 1-#1205: n=8272 spearman=0.027614 inversion=0.489551 mean_abs=0.626140 maxdiff=0.984375 hold=False
+  vs level EURUSD #1203: n=8272 spearman=-0.048809 inversion=0.521266 mean_abs=0.134681 maxdiff=0.427083 hold=False
+  vs level EURUSD 1-#1203: n=8272 spearman=0.048858 inversion=0.478814 mean_abs=0.630762 maxdiff=0.979167 hold=False
+  vs level EURUSD #1201: n=8272 spearman=-0.027606 inversion=0.510314 mean_abs=0.135467 maxdiff=0.461806 hold=False
+  vs level EURUSD 1-#1201: n=8272 spearman=0.027730 inversion=0.489421 mean_abs=0.626143 maxdiff=0.986111 hold=False
+  vs level EURUSD #1199: n=8272 spearman=-0.026843 inversion=0.510236 mean_abs=0.135430 maxdiff=0.461806 hold=False
+  vs level EURUSD 1-#1199: n=8272 spearman=0.026956 inversion=0.489955 mean_abs=0.626128 maxdiff=0.980903 hold=False
+  vs level EURUSD follow-through: n=8272 spearman=0.012407 inversion=0.500785 mean_abs=0.110028 maxdiff=0.503056 hold=False
+  vs level EURUSD 1-follow-through: n=8272 spearman=-0.012407 inversion=0.499215 mean_abs=0.709445 maxdiff=0.963493 hold=False
+  vs level EURUSD #1197: n=8272 spearman=-0.026158 inversion=0.511791 mean_abs=0.135384 maxdiff=0.461806 hold=False
+  vs level EURUSD 1-#1197: n=8272 spearman=0.026263 inversion=0.488277 mean_abs=0.626122 maxdiff=0.979167 hold=False
+  vs level EURUSD #1195: n=8272 spearman=-0.045628 inversion=0.511490 mean_abs=0.144754 maxdiff=0.442708 hold=False
+  vs level EURUSD 1-#1195: n=8272 spearman=0.045639 inversion=0.488672 mean_abs=0.614023 maxdiff=0.977431 hold=False
+  vs level EURUSD #1193: n=8272 spearman=-0.031546 inversion=0.508274 mean_abs=0.334888 maxdiff=0.529514 hold=False
+  vs level EURUSD 1-#1193: n=8272 spearman=0.031373 inversion=0.491743 mean_abs=0.382190 maxdiff=0.605903 hold=False
+  vs level EURUSD #1191: n=8272 spearman=0.125183 inversion=0.456686 mean_abs=0.322576 maxdiff=0.532986 hold=False
+  vs level EURUSD 1-#1191: n=8272 spearman=-0.125181 inversion=0.543275 mean_abs=0.394153 maxdiff=0.743056 hold=False
+  vs level EURUSD #1189: n=8272 spearman=0.041644 inversion=0.488692 mean_abs=0.168977 maxdiff=0.550347 hold=False
+  vs level EURUSD 1-#1189: n=8272 spearman=-0.041701 inversion=0.511267 mean_abs=0.571431 maxdiff=1.000000 hold=False
+  vs level EURUSD #1187: n=8272 spearman=-0.035201 inversion=0.510357 mean_abs=0.334906 maxdiff=0.529514 hold=False
+  vs level EURUSD 1-#1187: n=8272 spearman=0.035021 inversion=0.489676 mean_abs=0.382194 maxdiff=0.602431 hold=False
+  vs level EURUSD #1185: n=8272 spearman=-0.030624 inversion=0.504592 mean_abs=0.334870 maxdiff=0.529514 hold=False
+  vs level EURUSD 1-#1185: n=8272 spearman=0.030422 inversion=0.495350 mean_abs=0.382191 maxdiff=0.607639 hold=False
+  vs level EURUSD #1183: n=8272 spearman=0.109517 inversion=0.463141 mean_abs=0.238529 maxdiff=0.637153 hold=False
+  vs level EURUSD 1-#1183: n=8272 spearman=-0.109544 inversion=0.536853 mean_abs=0.488468 maxdiff=1.000000 hold=False
+  vs level EURUSD #1180: n=8272 spearman=0.125991 inversion=0.459285 mean_abs=0.132106 maxdiff=0.414931 hold=False
+  vs level EURUSD 1-#1180: n=8272 spearman=-0.126024 inversion=0.540691 mean_abs=0.618075 maxdiff=0.973958 hold=False
+  vs level EURUSD #1176: n=8272 spearman=-0.037635 inversion=0.510232 mean_abs=0.334908 maxdiff=0.527778 hold=False
+  vs level EURUSD 1-#1176: n=8272 spearman=0.037459 inversion=0.489457 mean_abs=0.382197 maxdiff=0.600694 hold=False
+  vs level EURUSD #1173: n=8272 spearman=-0.062939 inversion=0.520061 mean_abs=0.309342 maxdiff=0.621528 hold=False
+  vs level EURUSD 1-#1173: n=8272 spearman=0.062879 inversion=0.480208 mean_abs=0.410255 maxdiff=0.914931 hold=False
+  vs level EURUSD #1171: n=8272 spearman=0.035112 inversion=0.490594 mean_abs=0.303088 maxdiff=0.598958 hold=False
+  vs level EURUSD 1-#1171: n=8272 spearman=-0.035215 inversion=0.509295 mean_abs=0.415199 maxdiff=0.895833 hold=False
+  vs level EURUSD #1169: n=8272 spearman=0.052702 inversion=0.481058 mean_abs=0.149349 maxdiff=0.500000 hold=False
+  vs level EURUSD 1-#1169: n=8272 spearman=-0.052683 inversion=0.519018 mean_abs=0.603022 maxdiff=1.000000 hold=False
+  vs level EURUSD #1166: n=8272 spearman=-0.014461 inversion=0.508123 mean_abs=0.162963 maxdiff=0.541667 hold=False
+  vs level EURUSD 1-#1166: n=8272 spearman=0.014371 inversion=0.491893 mean_abs=0.595627 maxdiff=0.975694 hold=False
+  vs level EURUSD #1162: n=8272 spearman=0.019750 inversion=0.491249 mean_abs=0.298045 maxdiff=0.583333 hold=False
+  vs level EURUSD 1-#1162: n=8272 spearman=-0.019562 inversion=0.508873 mean_abs=0.422440 maxdiff=0.845486 hold=False
+  vs level EURUSD #1160: n=8272 spearman=-0.014548 inversion=0.511192 mean_abs=0.162444 maxdiff=0.546875 hold=False
+  vs level EURUSD 1-#1160: n=8272 spearman=0.014509 inversion=0.488751 mean_abs=0.610581 maxdiff=1.000000 hold=False
+  vs level EURUSD #1158: n=8272 spearman=0.022019 inversion=0.496262 mean_abs=0.271061 maxdiff=0.567708 hold=False
+  vs level EURUSD 1-#1158: n=8272 spearman=-0.021841 inversion=0.503387 mean_abs=0.454284 maxdiff=0.984375 hold=False
+  vs level EURUSD close-path-tortuosity: n=8272 spearman=0.004235 inversion=0.503518 mean_abs=0.093657 maxdiff=0.444687 hold=False
+  vs level EURUSD 1-close-path-tortuosity: n=8272 spearman=-0.004235 inversion=0.496482 mean_abs=0.747908 maxdiff=0.962805 hold=False
+  vs level EURUSD #1152: n=8272 spearman=0.022738 inversion=0.493090 mean_abs=0.093652 maxdiff=0.363807 hold=False
+  vs level EURUSD 1-#1152: n=8272 spearman=-0.022738 inversion=0.506910 mean_abs=0.718004 maxdiff=0.951776 hold=False
+  vs level EURUSD #1156: n=8272 spearman=0.024455 inversion=0.489887 mean_abs=0.120176 maxdiff=0.506655 hold=False
+  vs level EURUSD 1-#1156: n=8272 spearman=-0.024423 inversion=0.510123 mean_abs=0.826400 maxdiff=1.000000 hold=False
+  vs level EURUSD late-range: n=8272 spearman=-0.065800 inversion=0.521083 mean_abs=0.094840 maxdiff=0.417268 hold=False
+  vs level EURUSD 1-late-range: n=8272 spearman=0.065800 inversion=0.478917 mean_abs=0.761687 maxdiff=0.969002 hold=False
+  vs level EURUSD rise-share: n=8272 spearman=-0.093846 inversion=0.530052 mean_abs=0.113109 maxdiff=0.501208 hold=False
+  vs level EURUSD 1-rise-share: n=8272 spearman=0.093753 inversion=0.469834 mean_abs=0.814520 maxdiff=0.983696 hold=False
+  vs level EURUSD shrink-share: n=8272 spearman=-0.010782 inversion=0.501392 mean_abs=0.113739 maxdiff=0.486907 hold=False
+  vs level EURUSD 1-shrink-share: n=8272 spearman=0.010779 inversion=0.498683 mean_abs=0.817990 maxdiff=0.983838 hold=False
+  vs level EURUSD change-size-dispersion: n=8272 spearman=0.009255 inversion=0.491521 mean_abs=0.110121 maxdiff=0.588749 hold=False
+  vs level EURUSD 1-change-size-dispersion: n=8272 spearman=-0.009255 inversion=0.508479 mean_abs=0.723423 maxdiff=0.976990 hold=False
+  vs level EURUSD change-size-persistence: n=8272 spearman=0.054796 inversion=0.482663 mean_abs=0.101780 maxdiff=0.474102 hold=False
+  vs level EURUSD 1-change-size-persistence: n=8272 spearman=-0.054796 inversion=0.517337 mean_abs=0.792184 maxdiff=0.981662 hold=False
+  vs level EURUSD change-size-reversal: n=8272 spearman=-0.050082 inversion=0.515061 mean_abs=0.107340 maxdiff=0.463217 hold=False
+  vs level EURUSD 1-change-size-reversal: n=8272 spearman=0.050081 inversion=0.484987 mean_abs=0.802266 maxdiff=0.985171 hold=False
+XAUUSD h1 8341 series_maxdiff 0.0 n 8315
+XAUUSD level_maxdiff 0.0
+XAUUSD h1 8341 level {'n': 8269, 'median': 0.13194444444444445, 'std': 0.11265668688102567, 'iqr': 0.16319444444444445, 'near_median_0p01': 0.06578788245253356, 'min': 0.0, 'max': 0.5416666666666666} nearly_constant False
+XAUUSD h4 2255 look 12 finite_level 2207
+XAUUSD live_vs_sealed_1218_maxdiff 1.0 finite 8315 disagree 1308
+XAUUSD live_vs_sealed_1216_maxdiff 1.0 finite 8315 disagree 1376
+XAUUSD live_vs_sealed_held-1219_maxdiff 1.0 finite 8315 disagree 1376
+XAUUSD live_vs_sealed_held-median_maxdiff 1.0 finite 8315 disagree 1369
+XAUUSD live_vs_sealed_1214_maxdiff 1.0 finite 8315 disagree 4179
+XAUUSD live_vs_sealed_1212_maxdiff 1.0 finite 8315 disagree 2227
+XAUUSD live_vs_sealed_1210_maxdiff 1.0 finite 8315 disagree 1832
+XAUUSD live_vs_sealed_held-last-location_maxdiff 1.0 finite 8315 disagree 4100
+XAUUSD live_vs_sealed_held-span_maxdiff 1.0 finite 8315 disagree 2998
+XAUUSD live_vs_sealed_held-half-persistence_maxdiff 1.0 finite 8315 disagree 2583
+XAUUSD live_vs_sealed_held-size-rise_maxdiff 1.0 finite 8315 disagree 2583
+XAUUSD live_vs_sealed_1166_maxdiff 1.0 finite 8315 disagree 1850
+XAUUSD live_vs_sealed_1207_maxdiff 1.0 finite 8315 disagree 1739
+XAUUSD live_vs_sealed_1205_maxdiff 1.0 finite 8315 disagree 1735
+XAUUSD live_vs_sealed_1203_maxdiff 1.0 finite 8315 disagree 1720
+XAUUSD live_vs_sealed_1201_maxdiff 1.0 finite 8315 disagree 1753
+XAUUSD live_vs_sealed_1199_maxdiff 1.0 finite 8315 disagree 1753
+XAUUSD live_vs_sealed_1197_maxdiff 1.0 finite 8315 disagree 1742
+XAUUSD live_vs_sealed_1195_maxdiff 1.0 finite 8315 disagree 1707
+XAUUSD live_vs_sealed_1193_maxdiff 1.0 finite 8315 disagree 4061
+XAUUSD live_vs_sealed_1191_maxdiff 1.0 finite 8315 disagree 4081
+XAUUSD live_vs_sealed_1189_maxdiff 1.0 finite 8315 disagree 2288
+XAUUSD live_vs_sealed_1187_maxdiff 1.0 finite 8315 disagree 4088
+XAUUSD live_vs_sealed_1185_maxdiff 1.0 finite 8315 disagree 4115
+XAUUSD live_vs_sealed_1183_maxdiff 1.0 finite 8315 disagree 2473
+XAUUSD live_vs_sealed_1180_maxdiff 1.0 finite 8315 disagree 1813
+XAUUSD live_vs_sealed_1176_maxdiff 1.0 finite 8315 disagree 4062
+XAUUSD live_vs_sealed_1171_maxdiff 1.0 finite 8315 disagree 4190
+XAUUSD live_vs_sealed_1158_maxdiff 1.0 finite 8315 disagree 4906
+XAUUSD live_vs_sealed_qcpt_maxdiff 0.9999782058155597 finite 8315 disagree 8315
+XAUUSD live_vs_sealed_held-last-step_maxdiff 1.0 finite 8315 disagree 4201
+XAUUSD kept_1218_maxdiff 0.0
+XAUUSD kept_1216_maxdiff 0.0
+XAUUSD kept_1214_maxdiff 0.0
+XAUUSD kept_1212_maxdiff 0.0
+XAUUSD kept_1210_maxdiff 0.0
+XAUUSD kept_1207_maxdiff 0.0
+XAUUSD kept_1205_maxdiff 0.0
+XAUUSD kept_1203_maxdiff 0.0
+XAUUSD kept_1201_maxdiff 0.0
+XAUUSD kept_1199_maxdiff 0.0
+XAUUSD kept_1197_maxdiff 0.0
+XAUUSD kept_1195_maxdiff 0.0
+XAUUSD kept_1193_maxdiff 0.0
+XAUUSD kept_1191_maxdiff 0.0
+XAUUSD kept_1189_maxdiff 0.0
+XAUUSD kept_1187_maxdiff 0.0
+XAUUSD kept_1185_maxdiff 0.0
+XAUUSD kept_1183_maxdiff 0.0
+XAUUSD kept_1180_maxdiff 0.0
+XAUUSD kept_1176_maxdiff 0.0
+XAUUSD kept_1171_maxdiff 0.0
+XAUUSD kept_1158_maxdiff 0.0
+XAUUSD kept_qcpt_maxdiff 0.0
+  vs raw XAUUSD age-dispersion: n=8315 spearman=nan inversion=nan mean_abs=0.089357 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1218: n=8315 spearman=0.049575 inversion=0.382540 mean_abs=0.157306 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1218: n=8315 spearman=-0.049575 inversion=0.617460 mean_abs=0.842694 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1216: n=8315 spearman=0.002536 inversion=0.469352 mean_abs=0.165484 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1216: n=8315 spearman=-0.002536 inversion=0.530648 mean_abs=0.834516 maxdiff=1.000000 hold=False
+  vs raw XAUUSD held-1219: n=8315 spearman=0.002536 inversion=0.469352 mean_abs=0.165484 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-held-1219: n=8315 spearman=-0.002536 inversion=0.530648 mean_abs=0.834516 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1216: n=8315 spearman=-0.002536 inversion=0.530648 mean_abs=0.834516 maxdiff=1.000000 hold=False
+  vs raw XAUUSD held-median: n=8315 spearman=-0.006168 inversion=0.499002 mean_abs=0.164642 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-held-median: n=8315 spearman=0.006168 inversion=0.500998 mean_abs=0.835358 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1214: n=8315 spearman=-0.020665 inversion=0.532581 mean_abs=0.502586 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1214: n=8315 spearman=0.020665 inversion=0.467419 mean_abs=0.497414 maxdiff=1.000000 hold=False
+  vs raw XAUUSD held-last-location: n=8315 spearman=0.008142 inversion=0.500000 mean_abs=0.493085 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-held-last-location: n=8315 spearman=-0.008142 inversion=0.500000 mean_abs=0.506915 maxdiff=1.000000 hold=False
+  vs raw XAUUSD held-span: n=8315 spearman=-0.017264 inversion=0.549712 mean_abs=0.360553 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-held-span: n=8315 spearman=0.017264 inversion=0.450288 mean_abs=0.639447 maxdiff=1.000000 hold=False
+  vs raw XAUUSD held-half-persistence: n=8315 spearman=0.004524 inversion=0.486672 mean_abs=0.310643 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-held-half-persistence: n=8315 spearman=-0.004524 inversion=0.513328 mean_abs=0.689357 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1212: n=8315 spearman=-0.010514 inversion=0.522556 mean_abs=0.267829 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1212: n=8315 spearman=0.010514 inversion=0.477444 mean_abs=0.732171 maxdiff=1.000000 hold=False
+  vs raw XAUUSD held-last-step-sign: n=8315 spearman=0.004687 inversion=0.520784 mean_abs=0.505232 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-held-last-step-sign: n=8315 spearman=-0.004687 inversion=0.479216 mean_abs=0.494768 maxdiff=1.000000 hold=False
+  vs raw XAUUSD held-size-rise: n=8315 spearman=0.004524 inversion=0.486672 mean_abs=0.310643 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-held-size-rise: n=8315 spearman=-0.004524 inversion=0.513328 mean_abs=0.689357 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1210: n=8315 spearman=0.007076 inversion=0.473982 mean_abs=0.220325 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1210: n=8315 spearman=-0.007076 inversion=0.526018 mean_abs=0.779675 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1207: n=8315 spearman=0.001602 inversion=0.467153 mean_abs=0.209140 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1207: n=8315 spearman=-0.001602 inversion=0.532847 mean_abs=0.790860 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1205: n=8315 spearman=0.003988 inversion=0.519065 mean_abs=0.208659 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1205: n=8315 spearman=-0.003988 inversion=0.480935 mean_abs=0.791341 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1203: n=8315 spearman=0.013422 inversion=0.503401 mean_abs=0.206855 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1203: n=8315 spearman=-0.013422 inversion=0.496599 mean_abs=0.793145 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1201: n=8315 spearman=-0.006750 inversion=0.514175 mean_abs=0.210824 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1201: n=8315 spearman=0.006750 inversion=0.485825 mean_abs=0.789176 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1199: n=8315 spearman=-0.006750 inversion=0.546154 mean_abs=0.210824 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1199: n=8315 spearman=0.006750 inversion=0.453846 mean_abs=0.789176 maxdiff=1.000000 hold=False
+  vs raw XAUUSD follow-through: n=8315 spearman=-0.002751 inversion=0.502001 mean_abs=0.699965 maxdiff=2.107109 hold=False
+  vs raw XAUUSD #1197: n=8315 spearman=-0.000678 inversion=0.508642 mean_abs=0.209501 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1197: n=8315 spearman=0.000678 inversion=0.491358 mean_abs=0.790499 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1195: n=8315 spearman=0.018758 inversion=0.468415 mean_abs=0.205292 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1195: n=8315 spearman=-0.018758 inversion=0.531585 mean_abs=0.794708 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1193: n=8315 spearman=0.030471 inversion=0.460723 mean_abs=0.488394 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1193: n=8315 spearman=-0.030471 inversion=0.539277 mean_abs=0.511606 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1191: n=8315 spearman=0.017191 inversion=0.481957 mean_abs=0.490800 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1191: n=8315 spearman=-0.017191 inversion=0.518043 mean_abs=0.509200 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1189: n=8315 spearman=0.005698 inversion=0.487784 mean_abs=0.275165 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1189: n=8315 spearman=-0.005698 inversion=0.512216 mean_abs=0.724835 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1187: n=8315 spearman=0.018741 inversion=0.468909 mean_abs=0.491642 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1187: n=8315 spearman=-0.018741 inversion=0.531091 mean_abs=0.508358 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1185: n=8315 spearman=0.007704 inversion=0.471455 mean_abs=0.494889 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1185: n=8315 spearman=-0.007704 inversion=0.528545 mean_abs=0.505111 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1183: n=8315 spearman=-0.003368 inversion=0.518488 mean_abs=0.297414 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1183: n=8315 spearman=0.003368 inversion=0.481512 mean_abs=0.702586 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1180: n=8315 spearman=0.017501 inversion=0.494067 mean_abs=0.218040 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1180: n=8315 spearman=-0.017501 inversion=0.505933 mean_abs=0.781960 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1176: n=8315 spearman=0.029703 inversion=0.454941 mean_abs=0.488515 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1176: n=8315 spearman=-0.029703 inversion=0.545059 mean_abs=0.511485 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1173: n=8315 spearman=-0.000011 inversion=0.501820 mean_abs=0.504991 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1171: n=8315 spearman=0.036007 inversion=0.460368 mean_abs=0.503909 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1171: n=8315 spearman=-0.036007 inversion=0.539632 mean_abs=0.496091 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1169: n=8315 spearman=0.005215 inversion=0.506878 mean_abs=0.226819 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1166: n=8315 spearman=-0.000416 inversion=0.501657 mean_abs=0.222489 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1162: n=8315 spearman=-0.003129 inversion=0.474768 mean_abs=0.389296 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1160: n=8315 spearman=0.019083 inversion=0.437895 mean_abs=0.222489 maxdiff=1.000000 hold=False
+  vs raw XAUUSD #1158: n=8315 spearman=-0.012707 inversion=0.522483 mean_abs=0.590018 maxdiff=1.000000 hold=False
+  vs raw XAUUSD 1-#1158: n=8315 spearman=0.012707 inversion=0.477517 mean_abs=0.409982 maxdiff=1.000000 hold=False
+  vs raw XAUUSD close-path-tortuosity: n=8315 spearman=0.005492 inversion=0.495385 mean_abs=0.722825 maxdiff=0.999978 hold=False
+  vs raw XAUUSD 1-close-path-tortuosity: n=8315 spearman=-0.005492 inversion=0.504615 mean_abs=0.277175 maxdiff=0.999761 hold=False
+  vs raw XAUUSD #1152: n=8315 spearman=-0.007733 inversion=0.507692 mean_abs=0.545865 maxdiff=0.960616 hold=False
+  vs raw XAUUSD #1156: n=8315 spearman=0.014773 inversion=0.464356 mean_abs=0.823271 maxdiff=1.000000 hold=False
+  vs raw XAUUSD late-range: n=8315 spearman=-0.017513 inversion=0.533231 mean_abs=0.500986 maxdiff=0.752407 hold=False
+  vs raw XAUUSD rise-share: n=8315 spearman=0.012724 inversion=0.481495 mean_abs=0.494732 maxdiff=0.739130 hold=False
+  vs raw XAUUSD shrink-share: n=8315 spearman=-0.008165 inversion=0.525029 mean_abs=0.506164 maxdiff=0.750000 hold=False
+  vs raw XAUUSD change-size-dispersion: n=8315 spearman=0.016312 inversion=0.480615 mean_abs=0.867598 maxdiff=2.051319 hold=False
+  vs raw XAUUSD change-size-persistence: n=8315 spearman=0.021295 inversion=0.484923 mean_abs=0.397561 maxdiff=0.913219 hold=False
+  vs raw XAUUSD change-size-reversal: n=8315 spearman=-0.012921 inversion=0.507236 mean_abs=0.626749 maxdiff=0.958333 hold=False
+  vs level XAUUSD age-dispersion: n=8269 spearman=nan inversion=nan mean_abs=0.150156 maxdiff=0.541667 hold=False
+  vs level XAUUSD #1218: n=8269 spearman=0.064618 inversion=0.477252 mean_abs=0.129619 maxdiff=0.519097 hold=False
+  vs level XAUUSD 1-#1218: n=8269 spearman=-0.064627 inversion=0.522657 mean_abs=0.697551 maxdiff=1.000000 hold=False
+  vs level XAUUSD #1216: n=8269 spearman=-0.086003 inversion=0.527910 mean_abs=0.162343 maxdiff=0.593750 hold=False
+  vs level XAUUSD 1-#1216: n=8269 spearman=0.085993 inversion=0.472134 mean_abs=0.711866 maxdiff=1.000000 hold=False
+  vs level XAUUSD held-1219: n=8269 spearman=-0.086003 inversion=0.527910 mean_abs=0.162343 maxdiff=0.593750 hold=False
+  vs level XAUUSD 1-held-1219: n=8269 spearman=0.085993 inversion=0.472134 mean_abs=0.711866 maxdiff=1.000000 hold=False
+  vs level XAUUSD 1-#1216: n=8269 spearman=0.085993 inversion=0.472134 mean_abs=0.711866 maxdiff=1.000000 hold=False
+  vs level XAUUSD held-median: n=8269 spearman=-0.052930 inversion=0.520175 mean_abs=0.117532 maxdiff=0.532986 hold=False
+  vs level XAUUSD 1-held-median: n=8269 spearman=0.052932 inversion=0.479860 mean_abs=0.694198 maxdiff=0.998264 hold=False
+  vs level XAUUSD #1214: n=8269 spearman=-0.016063 inversion=0.509792 mean_abs=0.322641 maxdiff=0.536458 hold=False
+  vs level XAUUSD 1-#1214: n=8269 spearman=0.015676 inversion=0.490354 mean_abs=0.377291 maxdiff=0.687500 hold=False
+  vs level XAUUSD held-last-location: n=8269 spearman=-0.042808 inversion=0.518255 mean_abs=0.325053 maxdiff=0.526042 hold=False
+  vs level XAUUSD 1-held-last-location: n=8269 spearman=0.042933 inversion=0.481692 mean_abs=0.374943 maxdiff=0.649306 hold=False
+  vs level XAUUSD held-span: n=8269 spearman=0.013251 inversion=0.490556 mean_abs=0.267162 maxdiff=0.545139 hold=False
+  vs level XAUUSD 1-held-span: n=8269 spearman=-0.013241 inversion=0.509409 mean_abs=0.435795 maxdiff=0.777778 hold=False
+  vs level XAUUSD held-half-persistence: n=8269 spearman=-0.029903 inversion=0.510442 mean_abs=0.228143 maxdiff=0.548611 hold=False
+  vs level XAUUSD 1-held-half-persistence: n=8269 spearman=0.029878 inversion=0.489545 mean_abs=0.483860 maxdiff=0.899306 hold=False
+  vs level XAUUSD #1212: n=8269 spearman=0.013471 inversion=0.503267 mean_abs=0.191117 maxdiff=0.548611 hold=False
+  vs level XAUUSD 1-#1212: n=8269 spearman=-0.013515 inversion=0.496603 mean_abs=0.535860 maxdiff=0.970486 hold=False
+  vs level XAUUSD held-last-step-sign: n=8269 spearman=-0.070175 inversion=0.518163 mean_abs=0.329117 maxdiff=0.539931 hold=False
+  vs level XAUUSD 1-held-last-step-sign: n=8269 spearman=0.070352 inversion=0.481623 mean_abs=0.370827 maxdiff=0.583333 hold=False
+  vs level XAUUSD held-size-rise: n=8269 spearman=-0.029903 inversion=0.510442 mean_abs=0.228143 maxdiff=0.548611 hold=False
+  vs level XAUUSD 1-held-size-rise: n=8269 spearman=0.029878 inversion=0.489545 mean_abs=0.483860 maxdiff=0.899306 hold=False
+  vs level XAUUSD #1210: n=8269 spearman=0.167511 inversion=0.443700 mean_abs=0.139943 maxdiff=0.406250 hold=False
+  vs level XAUUSD 1-#1210: n=8269 spearman=-0.167416 inversion=0.556380 mean_abs=0.589558 maxdiff=0.987847 hold=False
+  vs level XAUUSD #1207: n=8269 spearman=-0.044704 inversion=0.517912 mean_abs=0.138687 maxdiff=0.458333 hold=False
+  vs level XAUUSD 1-#1207: n=8269 spearman=0.044676 inversion=0.482275 mean_abs=0.610367 maxdiff=0.916667 hold=False
+  vs level XAUUSD #1205: n=8269 spearman=-0.043532 inversion=0.515849 mean_abs=0.138765 maxdiff=0.458333 hold=False
+  vs level XAUUSD 1-#1205: n=8269 spearman=0.043499 inversion=0.484107 mean_abs=0.610379 maxdiff=0.916667 hold=False
+  vs level XAUUSD #1203: n=8269 spearman=0.002398 inversion=0.496778 mean_abs=0.138351 maxdiff=0.418403 hold=False
+  vs level XAUUSD 1-#1203: n=8269 spearman=-0.002339 inversion=0.503176 mean_abs=0.610237 maxdiff=0.970486 hold=False
+  vs level XAUUSD #1201: n=8269 spearman=-0.042286 inversion=0.515854 mean_abs=0.138821 maxdiff=0.458333 hold=False
+  vs level XAUUSD 1-#1201: n=8269 spearman=0.042261 inversion=0.484185 mean_abs=0.610394 maxdiff=0.916667 hold=False
+  vs level XAUUSD #1199: n=8269 spearman=-0.046010 inversion=0.518689 mean_abs=0.138612 maxdiff=0.458333 hold=False
+  vs level XAUUSD 1-#1199: n=8269 spearman=0.045984 inversion=0.481293 mean_abs=0.610356 maxdiff=0.916667 hold=False
+  vs level XAUUSD follow-through: n=8269 spearman=-0.036411 inversion=0.514117 mean_abs=0.112579 maxdiff=0.482672 hold=False
+  vs level XAUUSD 1-follow-through: n=8269 spearman=0.036411 inversion=0.485883 mean_abs=0.704053 maxdiff=0.978163 hold=False
+  vs level XAUUSD #1197: n=8269 spearman=-0.047185 inversion=0.519037 mean_abs=0.138542 maxdiff=0.458333 hold=False
+  vs level XAUUSD 1-#1197: n=8269 spearman=0.047163 inversion=0.480761 mean_abs=0.610346 maxdiff=0.916667 hold=False
+  vs level XAUUSD #1195: n=8269 spearman=0.046129 inversion=0.486048 mean_abs=0.133444 maxdiff=0.427083 hold=False
+  vs level XAUUSD 1-#1195: n=8269 spearman=-0.046055 inversion=0.514042 mean_abs=0.611670 maxdiff=0.994792 hold=False
+  vs level XAUUSD #1193: n=8269 spearman=-0.097464 inversion=0.532158 mean_abs=0.328212 maxdiff=0.538194 hold=False
+  vs level XAUUSD 1-#1193: n=8269 spearman=0.097142 inversion=0.467833 mean_abs=0.371812 maxdiff=0.631944 hold=False
+  vs level XAUUSD #1191: n=8269 spearman=-0.030865 inversion=0.503129 mean_abs=0.327195 maxdiff=0.526042 hold=False
+  vs level XAUUSD 1-#1191: n=8269 spearman=0.030949 inversion=0.496820 mean_abs=0.372683 maxdiff=0.604167 hold=False
+  vs level XAUUSD #1189: n=8269 spearman=0.133530 inversion=0.451633 mean_abs=0.197467 maxdiff=0.522569 hold=False
+  vs level XAUUSD 1-#1189: n=8269 spearman=-0.133483 inversion=0.548236 mean_abs=0.515596 maxdiff=0.892361 hold=False
+  vs level XAUUSD #1187: n=8269 spearman=-0.096792 inversion=0.529960 mean_abs=0.328173 maxdiff=0.538194 hold=False
+  vs level XAUUSD 1-#1187: n=8269 spearman=0.096398 inversion=0.469829 mean_abs=0.371819 maxdiff=0.628472 hold=False
+  vs level XAUUSD #1185: n=8269 spearman=-0.097020 inversion=0.532873 mean_abs=0.328210 maxdiff=0.538194 hold=False
+  vs level XAUUSD 1-#1185: n=8269 spearman=0.096712 inversion=0.467037 mean_abs=0.371812 maxdiff=0.633681 hold=False
+  vs level XAUUSD #1183: n=8269 spearman=0.003636 inversion=0.501876 mean_abs=0.221923 maxdiff=0.572917 hold=False
+  vs level XAUUSD 1-#1183: n=8269 spearman=-0.003578 inversion=0.498173 mean_abs=0.493010 maxdiff=0.993056 hold=False
+  vs level XAUUSD #1180: n=8269 spearman=0.185098 inversion=0.438841 mean_abs=0.139844 maxdiff=0.397569 hold=False
+  vs level XAUUSD 1-#1180: n=8269 spearman=-0.185020 inversion=0.561227 mean_abs=0.589599 maxdiff=0.967014 hold=False
+  vs level XAUUSD #1176: n=8269 spearman=-0.095466 inversion=0.526549 mean_abs=0.328142 maxdiff=0.538194 hold=False
+  vs level XAUUSD 1-#1176: n=8269 spearman=0.095084 inversion=0.473472 mean_abs=0.371824 maxdiff=0.626736 hold=False
+  vs level XAUUSD #1173: n=8269 spearman=-0.026648 inversion=0.504902 mean_abs=0.299505 maxdiff=0.593750 hold=False
+  vs level XAUUSD 1-#1173: n=8269 spearman=0.026705 inversion=0.495142 mean_abs=0.404236 maxdiff=0.946181 hold=False
+  vs level XAUUSD #1171: n=8269 spearman=-0.053039 inversion=0.516722 mean_abs=0.304190 maxdiff=0.576389 hold=False
+  vs level XAUUSD 1-#1171: n=8269 spearman=0.053037 inversion=0.483310 mean_abs=0.397903 maxdiff=0.824653 hold=False
+  vs level XAUUSD #1169: n=8269 spearman=-0.005756 inversion=0.501140 mean_abs=0.155420 maxdiff=0.500000 hold=False
+  vs level XAUUSD 1-#1169: n=8269 spearman=0.005858 inversion=0.498884 mean_abs=0.585773 maxdiff=1.000000 hold=False
+  vs level XAUUSD #1166: n=8269 spearman=0.011776 inversion=0.493919 mean_abs=0.154335 maxdiff=0.541667 hold=False
+  vs level XAUUSD 1-#1166: n=8269 spearman=-0.011730 inversion=0.506139 mean_abs=0.593541 maxdiff=0.968750 hold=False
+  vs level XAUUSD #1162: n=8269 spearman=0.079575 inversion=0.478535 mean_abs=0.282443 maxdiff=0.581597 hold=False
+  vs level XAUUSD 1-#1162: n=8269 spearman=-0.079590 inversion=0.521474 mean_abs=0.423167 maxdiff=0.875000 hold=False
+  vs level XAUUSD #1160: n=8269 spearman=0.045545 inversion=0.480881 mean_abs=0.160797 maxdiff=0.598958 hold=False
+  vs level XAUUSD 1-#1160: n=8269 spearman=-0.045533 inversion=0.519108 mean_abs=0.593490 maxdiff=1.000000 hold=False
+  vs level XAUUSD #1158: n=8269 spearman=0.120698 inversion=0.455672 mean_abs=0.266320 maxdiff=0.572917 hold=False
+  vs level XAUUSD 1-#1158: n=8269 spearman=-0.120552 inversion=0.544479 mean_abs=0.440155 maxdiff=0.960069 hold=False
+  vs level XAUUSD close-path-tortuosity: n=8269 spearman=-0.127888 inversion=0.540532 mean_abs=0.103098 maxdiff=0.479206 hold=False
+  vs level XAUUSD 1-close-path-tortuosity: n=8269 spearman=0.127888 inversion=0.459468 mean_abs=0.729281 maxdiff=0.948998 hold=False
+  vs level XAUUSD #1152: n=8269 spearman=-0.015656 inversion=0.505379 mean_abs=0.098040 maxdiff=0.437957 hold=False
+  vs level XAUUSD 1-#1152: n=8269 spearman=0.015656 inversion=0.494621 mean_abs=0.713811 maxdiff=0.967001 hold=False
+  vs level XAUUSD #1156: n=8269 spearman=-0.010210 inversion=0.502877 mean_abs=0.126433 maxdiff=0.476852 hold=False
+  vs level XAUUSD 1-#1156: n=8269 spearman=0.010258 inversion=0.497146 mean_abs=0.817790 maxdiff=1.000000 hold=False
+  vs level XAUUSD late-range: n=8269 spearman=-0.016276 inversion=0.504722 mean_abs=0.111092 maxdiff=0.493744 hold=False
+  vs level XAUUSD 1-late-range: n=8269 spearman=0.016276 inversion=0.495278 mean_abs=0.787039 maxdiff=0.980649 hold=False
+  vs level XAUUSD rise-share: n=8269 spearman=0.067602 inversion=0.478957 mean_abs=0.117772 maxdiff=0.509209 hold=False
+  vs level XAUUSD 1-rise-share: n=8269 spearman=-0.067548 inversion=0.520987 mean_abs=0.804984 maxdiff=0.980299 hold=False
+  vs level XAUUSD shrink-share: n=8269 spearman=-0.042120 inversion=0.511694 mean_abs=0.120803 maxdiff=0.519387 hold=False
+  vs level XAUUSD 1-shrink-share: n=8269 spearman=0.042098 inversion=0.488569 mean_abs=0.809640 maxdiff=0.981916 hold=False
+  vs level XAUUSD change-size-dispersion: n=8269 spearman=-0.022495 inversion=0.506894 mean_abs=0.110554 maxdiff=0.505619 hold=False
+  vs level XAUUSD 1-change-size-dispersion: n=8269 spearman=0.022495 inversion=0.493106 mean_abs=0.717254 maxdiff=0.968851 hold=False
+  vs level XAUUSD change-size-persistence: n=8269 spearman=-0.026887 inversion=0.507904 mean_abs=0.108037 maxdiff=0.472976 hold=False
+  vs level XAUUSD 1-change-size-persistence: n=8269 spearman=0.026887 inversion=0.492096 mean_abs=0.779419 maxdiff=0.981768 hold=False
+  vs level XAUUSD change-size-reversal: n=8269 spearman=0.009303 inversion=0.493686 mean_abs=0.112425 maxdiff=0.505064 hold=False
+  vs level XAUUSD 1-change-size-reversal: n=8269 spearman=-0.009266 inversion=0.506342 mean_abs=0.794920 maxdiff=0.986039 hold=False
+LIVE_MAXDIFF_MEASURED True
+LEVEL_HOLD_FIRES False
+RAW_HOLDS []
+NEIGHBOR_HOLDS []
+SCREEN_OK

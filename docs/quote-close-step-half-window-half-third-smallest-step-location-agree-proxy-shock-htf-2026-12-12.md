@@ -3,7 +3,7 @@
 整理時間：2026-12-12 23:54（香港時間 UTC+8）  
 Branch：`cursor/q2iq-quote-close-step-half-window-half-third-smallest-step-location-agree-proxy-shock-htf-a730`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
-Cloud screen did not run and is not the seal. Geometry is not a daily rate. Desk seal waits for this handoff.  
+Cloud screen did not run and is not the seal. Geometry is not a daily rate. Local desk seal ZERO_FAMILY_EXHAUSTED 0/24 after a 2/6 prescreen.  
 Do not merge.
 
 ## 上游
@@ -40,11 +40,20 @@ Do not merge.
 - Widest survivor versus sealed #1216 mean abs `0.2893401015228426`, complement `0.7106598984771574`. Versus held last minimum-step location mean abs `0.3096446700507614`, complement `0.6903553299492385`. Held last-step sign mean abs `0.4847715736040609`, complement `0.5152284263959391`. Held half size-rise count `0.3553299492385787`. Held half-window absolute-step size persistence `0.3730964467005076`. Held last size-turn location `0.42385786802030456`. Held size-turn span `0.38578680203045684`. Held median-step location `0.29949238578680204`, complement `0.700507614213198`. Complements stayed at or above 0.20. Lowest sealed-peer complement ≈0.3248730964467005 versus refresh intensity.
 - Geometry reprint early = 0.675, late ≈0.141667, std ≈0.468327, n=394. Late stayed below 0.35. Geometry assert passed. Handed sealed peers #1218, #1216, #1214, and #1212 match their sealed modules on the geometry path, maxdiff 0. Geometry-path maxdiff versus sealed #1218 is 1, 97 of 394. Versus sealed #1216 is 1, 114 of 394.
 - Desk live H1 maxdiff, measured 2026-12-12 23:47 HKT, not a seal：EURUSD finite 8318, XAUUSD finite 8315. Versus sealed #1216 raw maxdiff 1, EURUSD disagree 1260, XAUUSD disagree 1376. Versus sealed #1218 raw maxdiff 1, EURUSD disagree 1342, XAUUSD disagree 1308. Level maxdiff versus those sealed series is not 0. Largest absolute Spearman in that table 0.158895. Inversion closest to a cut 0.382540. EURUSD rolling level n=8272, median 0.125, std ≈0.107783, IQR ≈0.154514, near-median share ≈0.066731. XAUUSD rolling level n=8269, median 0.131944, std ≈0.112657, IQR ≈0.163194, near-median share ≈0.065788. LIVE_MAXDIFF_MEASURED True. REPRINT_HOLDS []. RESCALE_OR_CONSTANT_HOLDS []. HOLD False.
-- Wave32 M5 caches on the desk matched the standing hashes. Public bars were not downloaded. Those caches are absent on this machine. Local desk seal was not run.
+- Standing-window recompute from the handed module on the desk identity paths：period-4=1 locations 5/5, period-6=0 locations 10/7, period-8=0 locations 1/2, period-12=0 locations 9/8, period-2=1 locations 2/2, line=1 locations 2/2, parabola=0 locations 8/2, two=0 locations 5/7, flat=1 locations -1/-1, mixed=1 locations 4/4. Scores `(1, 0, 0, 0, 1, 1, 0, 0, 1, 1)`. That recompute matches the earlier desk remesure and does not match the standing vector `(1, 1, 1, 1, 1, 1, 0, 1, 1, 1)`. Identity-vector match alone is not a hold. The handed series matches the written third-smallest definition, maxdiff 0.
+- Local desk recheck, before the screen：geometry reprint early 0.675, late 0.141667, std 0.468327, n=394. Nearest mean abs `0.24619289340101522` versus sealed #1218. Geometry neighbor stayed at or above 0.20. Locked H4 look=12 formed 2112 finite EURUSD levels and 2207 finite XAUUSD levels. Live H1 maxdiff versus sealed #1216 is 1, EURUSD disagree 1260, XAUUSD disagree 1376. Versus sealed #1218 is 1, EURUSD disagree 1342, XAUUSD disagree 1308. Live maxdiff is not 0 versus a sealed series. Standing rescale did not fire. Levels are not nearly constant. RAW_HOLDS []. NEIGHBOR_HOLDS []. SCREEN_OK.
+- Wave32 M5 caches matched the standing hashes. Public bars were not downloaded. H1 EURUSD n=8344 and XAUUSD n=8341.
 
 ## Screen
-Cloud screen did not run and is not the seal. The local desk screen is the screen of record. Desk seal waits for this handoff.
+Cloud screen did not run and is not the seal. The local desk screen is the screen of record.
+
+Local prescreen hits **2／6**. EURUSD H1 Fail n_is=138 e_is=+0.0818 e_oos=−0.2390；Clear n_is=67 e_is=−0.0616 e_oos=−0.2801；Both n_is=146 e_is=+0.0825 e_oos=−0.2194. XAUUSD H1 Fail n_is=154 e_is=−0.0977 e_oos=+0.3667；Clear n_is=80 e_is=−0.0771 e_oos=−0.2995；Both n_is=163 e_is=−0.0433 e_oos=+0.1555. EURUSD Fail and EURUSD Both have n_is≥50 and e_is>0, so the full 24 opened. GBPUSD and XAGUSD were screened.
+
+Status：`THICK_EDGE_QCSHWH3SSLAHTF_ZERO_FAMILY_EXHAUSTED` **0／24**. Best nonpass proxy ≈**0.1565%/day** on `XAUUSD-QCSHWH3SSLAHTF-H1-Qcshwh3sslaFail-L24-M2-R48-TS48`, n_is=154, e_is=−0.097668, e_oos=+0.366725, proxy 0.0015652968090338496, not admitted. Failed e_is<=0 and IS≪OOS. The two prescreen hits also failed the hard screen. EURUSD H1 Fail failed e_oos<=0 and OOS decay. EURUSD H1 Both failed e_oos<=0 and OOS decay. No cell cleared the hard screen. Any admit below 0.611%/day is rejected. No sealed passer cleared 0.611%/day. No cell cleared 0.611%/day. Claimable stays 0.2782. ENABLE=false. ALLOW_SEND=false. near_0p61_claim=false. success_claim_3y_100x=false.
+
+Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad6319af.npz` sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12`. XAUUSD `XAUUSD_M5_d9213a8896ae.npz` sha256 `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. GBPUSD `GBPUSD_M5_60a1e904aba4.npz` sha256 `331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a`. XAGUSD `XAGUSD_M5_ca2670432792.npz` sha256 `6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27`. Local log `research/evidence/_qcshwh3ssla_seal_run.log`. Local recheck log `research/evidence/_qcshwh3ssla_seal_recheck.log`. Evidence directory `research/evidence/thick_edge_quote_close_step_half_window_half_third_smallest_step_location_agree_proxy_shock_htf_2026_12_12/`. Public bars were not downloaded.
 
 Runner next family, not opened：`next-class-chosen-at-seal`. This tip does not name the next class. No second class. #1218 stays accepted. #1219 stays held. #1220 stays accepted and was not resealed. Held classes stay held.
 
-Do not merge. ENABLE=false. ALLOW_SEND=false. Claimable stays 0.2782.
+Local seal commit is recorded by the following commit. The seal commit is not moved.
+Do not merge. Cloud screen did not run. The next class stays unopened. ENABLE=false. ALLOW_SEND=false. Claimable stays 0.2782.
