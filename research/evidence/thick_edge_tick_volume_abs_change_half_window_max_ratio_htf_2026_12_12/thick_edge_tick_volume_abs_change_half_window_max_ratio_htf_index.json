@@ -1,0 +1,47 @@
+{
+  "family": "tick-volume-abs-change-half-window-max-ratio-htf",
+  "status": "THICK_EDGE_TVACHWMRHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-TVACHWMRHTF-H1-TvacHwmrFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow-tvachwmr-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_half_window_max_ratio_htf_2026_12_12\\lines\\EURUSD-TVACHWMRHTF-H1-TvacHwmrFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TVACHWMRHTF-H1-TvacHwmrClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow-tvachwmr-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_half_window_max_ratio_htf_2026_12_12\\lines\\EURUSD-TVACHWMRHTF-H1-TvacHwmrClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TVACHWMRHTF-H1-TvacHwmrBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow-tvachwmr-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_half_window_max_ratio_htf_2026_12_12\\lines\\EURUSD-TVACHWMRHTF-H1-TvacHwmrBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVACHWMRHTF-H1-TvacHwmrFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow-tvachwmr-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_half_window_max_ratio_htf_2026_12_12\\lines\\XAUUSD-TVACHWMRHTF-H1-TvacHwmrFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVACHWMRHTF-H1-TvacHwmrClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow-tvachwmr-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_half_window_max_ratio_htf_2026_12_12\\lines\\XAUUSD-TVACHWMRHTF-H1-TvacHwmrClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVACHWMRHTF-H1-TvacHwmrBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow-tvachwmr-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_half_window_max_ratio_htf_2026_12_12\\lines\\XAUUSD-TVACHWMRHTF-H1-TvacHwmrBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow-tvachwmr-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_half_window_max_ratio_htf_2026_12_12\\thick_edge_tick_volume_abs_change_half_window_max_ratio_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow-tvachwmr-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_half_window_max_ratio_htf_2026_12_12\\thick_edge_tick_volume_abs_change_half_window_max_ratio_htf_scope.json"
+}
