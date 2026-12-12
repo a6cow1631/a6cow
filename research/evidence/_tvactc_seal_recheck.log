@@ -1,0 +1,73 @@
+GEOM_OK
+FLOOR=0.5 LOOK_H1=24 LOOK_H4=12 EPS=1e-12 SEED=1175
+ENABLE False ALLOW_SEND False CLAIMABLE 0.002782 NEXT_FAMILY tick-volume-abs-change-early-share-htf
+strategy_calls_series True
+EURUSD H1 min_children 4 bars 8344 finite 8297
+EURUSD H4 min_children 4 bars 2160 finite 2137
+EURUSD H1 min_children=8 stats {'n': 8295, 'median': 0.49915723029094555, 'std': 0.03679274856423172, 'iqr': 0.04400872963274388, 'near_median_0p01': 0.25316455696202533, 'min': 0.3800167710282764, 'max': 0.6261202242005701}
+EURUSD probe_centroid_maxdiff 0.0 n 8297
+EURUSD book EURUSD_M5_6c37ad6319af.npz sealed C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars\EURUSD_M5_6c37ad6319af.npz H1 8344 {'n': 8297, 'median': 0.4991788897515024, 'std': 0.03680125002670328, 'iqr': 0.04406583809861858, 'near_median_0p01': 0.2538266843437387, 'min': 0.3800167710282764, 'max': 0.6261202242005701}
+EURUSD nearly_constant False
+  vs EURUSD #1146: n=8297 spearman=0.972843 inversion=0.065480 maxdiff=0.086326 hold=False
+  vs EURUSD 1-#1146: n=8297 spearman=-0.972808 inversion=0.934760 maxdiff=0.322765 hold=False
+  vs EURUSD #1144: n=8297 spearman=0.989831 inversion=0.041600 maxdiff=0.109639 hold=False
+  vs EURUSD 1-#1144: n=8297 spearman=-0.989831 inversion=0.958400 maxdiff=0.346112 hold=False
+  vs EURUSD #1143: n=8297 spearman=-0.221302 inversion=0.574054 maxdiff=0.438413 hold=False
+  vs EURUSD 1-#1143: n=8297 spearman=0.221302 inversion=0.425895 maxdiff=0.396472 hold=False
+  vs EURUSD #1142: n=8297 spearman=0.670896 inversion=0.262001 maxdiff=0.352445 hold=False
+  vs EURUSD 1-#1142: n=8297 spearman=-0.670859 inversion=0.737931 maxdiff=0.502057 hold=False
+  vs EURUSD #1141: n=8297 spearman=0.854294 inversion=0.161700 maxdiff=1.463459 hold=False
+  vs EURUSD 1-#1141: n=8297 spearman=-0.854294 inversion=0.838300 maxdiff=1.587541 hold=False
+  vs EURUSD #1174: n=8297 spearman=0.049785 inversion=0.479971 maxdiff=0.198104 hold=False
+  vs EURUSD 1-#1174: n=8297 spearman=-0.049785 inversion=0.520029 maxdiff=0.195363 hold=False
+  vs EURUSD held-pop-share: n=8297 spearman=-0.032600 inversion=0.510586 maxdiff=0.173916 hold=False
+  vs EURUSD 1-held-pop-share: n=8297 spearman=0.032536 inversion=0.489555 maxdiff=0.192912 hold=False
+  vs EURUSD held-#1082-volume-late-share: n=8297 spearman=0.827915 inversion=0.181750 maxdiff=0.087146 hold=False
+  vs EURUSD 1-held-#1082-volume-late-share: n=8297 spearman=-0.827915 inversion=0.818250 maxdiff=0.277278 hold=False
+  vs EURUSD volume-time-centroid: n=8297 spearman=0.836027 inversion=0.178300 maxdiff=0.070143 hold=False
+  vs EURUSD 1-volume-time-centroid: n=8297 spearman=-0.836027 inversion=0.821700 maxdiff=0.227477 hold=False
+  vs EURUSD #1150-crackle: n=8297 spearman=0.071356 inversion=0.478580 maxdiff=0.193578 hold=False
+  vs EURUSD #1149-snap: n=8297 spearman=0.046705 inversion=0.487077 maxdiff=0.187524 hold=False
+  vs EURUSD #1148-jerk: n=8297 spearman=0.029312 inversion=0.488477 maxdiff=0.193695 hold=False
+  vs EURUSD #1147-accel: n=8297 spearman=-0.017200 inversion=0.500454 maxdiff=0.269792 hold=False
+  vs EURUSD sealed-size accel-size: n=8297 spearman=0.069876 inversion=0.484800 maxdiff=1.983393 hold=False
+  vs EURUSD sealed-size jerk-size: n=8297 spearman=0.084537 inversion=0.477250 maxdiff=4.379607 hold=False
+  vs EURUSD sealed-size snap-size: n=8297 spearman=0.082699 inversion=0.476900 maxdiff=9.206407 hold=False
+  vs EURUSD sealed-size crackle-size: n=8297 spearman=0.082458 inversion=0.477700 maxdiff=18.912629 hold=False
+XAUUSD H1 min_children 4 bars 8341 finite 8294
+XAUUSD H4 min_children 4 bars 2255 finite 2232
+XAUUSD H1 min_children=8 stats {'n': 8285, 'median': 0.499962584160359, 'std': 0.03737373152106311, 'iqr': 0.04633868026257909, 'near_median_0p01': 0.23343391671695835, 'min': 0.37721804597609127, 'max': 0.6384281277653869}
+XAUUSD probe_centroid_maxdiff 0.0 n 8294
+XAUUSD book XAUUSD_M5_d9213a8896ae.npz sealed C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars\XAUUSD_M5_d9213a8896ae.npz H1 8341 {'n': 8294, 'median': 0.49996262687453896, 'std': 0.03744205726114852, 'iqr': 0.04633268784689687, 'near_median_0p01': 0.2335423197492163, 'min': 0.37721804597609127, 'max': 0.6382904623688613}
+XAUUSD nearly_constant False
+  vs XAUUSD #1146: n=8294 spearman=0.966605 inversion=0.072575 maxdiff=0.120026 hold=False
+  vs XAUUSD 1-#1146: n=8294 spearman=-0.966592 inversion=0.927711 maxdiff=0.352929 hold=False
+  vs XAUUSD #1144: n=8294 spearman=0.989918 inversion=0.043450 maxdiff=0.098744 hold=False
+  vs XAUUSD 1-#1144: n=8294 spearman=-0.989918 inversion=0.956550 maxdiff=0.351331 hold=False
+  vs XAUUSD #1143: n=8294 spearman=-0.215089 inversion=0.570976 maxdiff=0.514283 hold=False
+  vs XAUUSD 1-#1143: n=8294 spearman=0.215115 inversion=0.429010 maxdiff=0.410760 hold=False
+  vs XAUUSD #1142: n=8294 spearman=0.693558 inversion=0.252186 maxdiff=0.342856 hold=False
+  vs XAUUSD 1-#1142: n=8294 spearman=-0.693523 inversion=0.747876 maxdiff=0.503821 hold=False
+  vs XAUUSD #1141: n=8294 spearman=0.850444 inversion=0.163500 maxdiff=1.484246 hold=False
+  vs XAUUSD 1-#1141: n=8294 spearman=-0.850444 inversion=0.836500 maxdiff=1.626619 hold=False
+  vs XAUUSD #1174: n=8294 spearman=0.021089 inversion=0.492609 maxdiff=0.172820 hold=False
+  vs XAUUSD 1-#1174: n=8294 spearman=-0.021148 inversion=0.507391 maxdiff=0.193846 hold=False
+  vs XAUUSD held-pop-share: n=8294 spearman=-0.041058 inversion=0.511724 maxdiff=0.188087 hold=False
+  vs XAUUSD 1-held-pop-share: n=8294 spearman=0.041218 inversion=0.488107 maxdiff=0.175524 hold=False
+  vs XAUUSD held-#1082-volume-late-share: n=8294 spearman=0.857573 inversion=0.161700 maxdiff=0.108291 hold=False
+  vs XAUUSD 1-held-#1082-volume-late-share: n=8294 spearman=-0.857573 inversion=0.838300 maxdiff=0.303923 hold=False
+  vs XAUUSD volume-time-centroid: n=8294 spearman=0.863192 inversion=0.157500 maxdiff=0.096182 hold=False
+  vs XAUUSD 1-volume-time-centroid: n=8294 spearman=-0.863192 inversion=0.842500 maxdiff=0.243764 hold=False
+  vs XAUUSD #1150-crackle: n=8294 spearman=-0.000563 inversion=0.500127 maxdiff=0.215642 hold=False
+  vs XAUUSD #1149-snap: n=8294 spearman=0.041613 inversion=0.491348 maxdiff=0.168209 hold=False
+  vs XAUUSD #1148-jerk: n=8294 spearman=0.084146 inversion=0.472740 maxdiff=0.182743 hold=False
+  vs XAUUSD #1147-accel: n=8294 spearman=-0.039914 inversion=0.513236 maxdiff=0.245508 hold=False
+  vs XAUUSD sealed-size accel-size: n=8294 spearman=0.027421 inversion=0.487500 maxdiff=1.877176 hold=False
+  vs XAUUSD sealed-size jerk-size: n=8294 spearman=0.025262 inversion=0.487450 maxdiff=4.092998 hold=False
+  vs XAUUSD sealed-size snap-size: n=8294 spearman=0.018522 inversion=0.489950 maxdiff=8.388309 hold=False
+  vs XAUUSD sealed-size crackle-size: n=8294 spearman=0.022235 inversion=0.487650 maxdiff=17.190194 hold=False
+HOLD_BOOKS []
+NEIGHBOR_HOLDS []
+SIZE_FORM_SEALED_HITS []
+SCREEN_OK True
+
