@@ -1,0 +1,215 @@
+HEAD 683f38722ec9bb15f01e46776c2492b9d3460ce0
+MERGE_BASE a50d427dd57aed68fda919b0cda203bb610e9382
+cloud_screen_ancestor True
+held-1223 ancestor False
+held-1219 ancestor False
+#1229 ancestor False
+#1227 ancestor False
+#1226 ancestor False
+LOOK_H1 24 LOOK_H4 12 SEED 1223 FLOOR -1.75
+ENABLE False ALLOW_SEND False CLAIMABLE 0.002782 NEXT_FAMILY none-broker-quoted-spread-last-to-mean-opened-this-tip PRESCREEN 50 0.0
+strategy_calls_series True
+GEOM_OK
+peer_heads 702203fd745b059ffcf278a29d115fe1f532c69f a50d427dd57aed68fda919b0cda203bb610e9382 517b5f4470859ad97276cf861d00cb71dabe1318 d331f47af842df7de1e23767c894f699a466cf94
+EURUSD bar_sha256 d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12 match True sealed_match True
+XAUUSD bar_sha256 81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea match True sealed_match True
+GBPUSD bar_sha256 331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a match True sealed_match True
+XAGUSD bar_sha256 6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27 match True sealed_match True
+EURUSD H1 min_children 8 bars 8342 stats {'n': 8318, 'median': -1.75, 'std': 13.19578264053287, 'iqr': 0.875, 'near_median_0p01': 0.02224092329886992, 'min': -86.66666666666667, 'max': 176.33333333333334}
+EURUSD min_children 8 nearly_constant False
+EURUSD min_children 8 rebuild_maxdiff 0.0
+EURUSD WAIT_IDENTITY_MATCH True
+EURUSD min_children 8 neighbors
+  vs sealed-#1228-window-range: n=8318 spearman=-0.878486 inversion=0.935739 usable=17071 mean_abs=54.141240 mask_maxdiff=278.6666666666667 overlap_maxdiff=278.6666666666667 standing=False neighbor=False reprint=False
+  level vs sealed-#1228-window-range: overlap_maxdiff=65.59027777777777
+  vs sealed-#1225-change-time: n=8296 spearman=0.012198 inversion=0.487282 usable=16748 mean_abs=5.198983 mask_maxdiff=inf overlap_maxdiff=175.83333333333334 standing=False neighbor=False reprint=False
+  level vs sealed-#1225-change-time: overlap_maxdiff=82.3688903626064
+  vs held-quoted-spread-level: n=8318 spearman=-0.822365 inversion=0.899378 usable=17193 mean_abs=5.203199 mask_maxdiff=inf overlap_maxdiff=175.81416666666667 standing=False neighbor=False reprint=False
+  level vs held-quoted-spread-level: overlap_maxdiff=82.39208492867877
+  vs held-high-time: n=8318 spearman=0.142529 inversion=0.441666 usable=16714 mean_abs=5.146866 mask_maxdiff=175.33333333333334 overlap_maxdiff=175.33333333333334 standing=False neighbor=False reprint=False
+  level vs held-high-time: overlap_maxdiff=82.20443966384862
+  vs held-low-time: n=8318 spearman=-0.370914 inversion=0.983580 usable=1827 mean_abs=5.644394 mask_maxdiff=175.3768115942029 overlap_maxdiff=175.3768115942029 standing=False neighbor=False reprint=False
+  level vs held-low-time: overlap_maxdiff=82.24142637882447
+  vs held-stay-run: n=8318 spearman=0.140886 inversion=0.452507 usable=16013 mean_abs=5.356456 mask_maxdiff=175.41666666666669 overlap_maxdiff=175.41666666666669 standing=False neighbor=False reprint=False
+  level vs held-stay-run: overlap_maxdiff=82.2857349537037
+  vs held-last-change-lag: n=8296 spearman=0.122596 inversion=0.446145 usable=16665 mean_abs=5.200592 mask_maxdiff=inf overlap_maxdiff=175.33333333333334 standing=False neighbor=False reprint=False
+  level vs held-last-change-lag: overlap_maxdiff=82.29690645128824
+  vs held-change-size-centroid: n=8296 spearman=0.010005 inversion=0.488893 usable=16836 mean_abs=5.199302 mask_maxdiff=inf overlap_maxdiff=175.74734607218684 standing=False neighbor=False reprint=False
+  level vs held-change-size-centroid: overlap_maxdiff=82.36363326733981
+  vs held-half-window-std-ratio: n=8295 spearman=0.082646 inversion=0.435757 usable=8927 mean_abs=5.158345 mask_maxdiff=inf overlap_maxdiff=175.33333333333334 standing=False neighbor=False reprint=False
+  level vs held-half-window-std-ratio: overlap_maxdiff=82.26467373902777
+  vs held-half-window-change-mean-ratio: n=8296 spearman=0.010842 inversion=0.479903 usable=10275 mean_abs=5.198805 mask_maxdiff=inf overlap_maxdiff=175.74734607218684 standing=False neighbor=False reprint=False
+  level vs held-half-window-change-mean-ratio: overlap_maxdiff=82.24255396943943
+  vs sealed-change-time-rebuild: n=8296 spearman=0.012198 inversion=0.487282 usable=16748 mean_abs=5.198983 mask_maxdiff=inf overlap_maxdiff=175.83333333333334 standing=False neighbor=False reprint=False
+  level vs sealed-change-time-rebuild: overlap_maxdiff=82.3688903626064
+  vs sealed-iqr-ratio: n=8295 spearman=-0.024110 inversion=0.507944 usable=17372 mean_abs=6.004424 mask_maxdiff=inf overlap_maxdiff=174.92423156247534 standing=False neighbor=False reprint=False
+  level vs sealed-iqr-ratio: overlap_maxdiff=82.15233785629725
+  vs sealed-min-ratio: n=8295 spearman=-0.033270 inversion=0.510880 usable=17372 mean_abs=7.428568 mask_maxdiff=inf overlap_maxdiff=175.4275167142787 standing=False neighbor=False reprint=False
+  level vs sealed-min-ratio: overlap_maxdiff=81.66541377872123
+  vs sealed-#1222-mid-step: n=8295 spearman=0.074400 inversion=0.470124 usable=17372 mean_abs=5.314409 mask_maxdiff=inf overlap_maxdiff=175.80698731222535 standing=False neighbor=False reprint=False
+  level vs sealed-#1222-mid-step: overlap_maxdiff=82.42730238488063
+  vs sealed-tv-stay-run: n=8295 spearman=0.037881 inversion=0.479568 usable=16494 mean_abs=4.821431 mask_maxdiff=inf overlap_maxdiff=176.25520833333334 standing=False neighbor=False reprint=False
+  level vs sealed-tv-stay-run: overlap_maxdiff=82.48781708140432
+  vs sealed-close-path-extreme-timing: n=8296 spearman=-0.072721 inversion=0.532453 usable=17333 mean_abs=5.409292 mask_maxdiff=inf overlap_maxdiff=175.42391304347828 standing=False neighbor=False reprint=False
+  level vs sealed-close-path-extreme-timing: overlap_maxdiff=82.35529891304347
+  vs sealed-#1229: n=8270 spearman=0.037013 inversion=0.487996 usable=17328 mean_abs=4.976674 mask_maxdiff=inf overlap_maxdiff=176.25347222222223 standing=False neighbor=False reprint=False
+  level vs sealed-#1229: overlap_maxdiff=82.41769446855709
+  vs sealed-#1227: n=8270 spearman=0.006855 inversion=0.495990 usable=17331 mean_abs=4.989923 mask_maxdiff=inf overlap_maxdiff=176.13194444444446 standing=False neighbor=False reprint=False
+  level vs sealed-#1227: overlap_maxdiff=82.48725043402777
+  vs sealed-#1226: n=8270 spearman=-0.034347 inversion=0.509924 usable=17281 mean_abs=4.875331 mask_maxdiff=inf overlap_maxdiff=176.20659722222223 standing=False neighbor=False reprint=False
+  level vs sealed-#1226: overlap_maxdiff=82.39402789834104
+  vs held-#1223: n=8270 spearman=0.016421 inversion=0.487301 usable=17285 mean_abs=4.883317 mask_maxdiff=inf overlap_maxdiff=176.2777777777778 standing=False neighbor=False reprint=False
+  level vs held-#1223: overlap_maxdiff=82.38972981770833
+  vs held-#1219: n=8270 spearman=0.018842 inversion=0.492472 usable=16139 mean_abs=4.864513 mask_maxdiff=inf overlap_maxdiff=176.32118055555557 standing=False neighbor=False reprint=False
+  level vs held-#1219: overlap_maxdiff=82.4683822820216
+EURUSD min_children 8 nearest_mean_abs sealed-tv-stay-run 4.82143129227781
+EURUSD H1 min_children 4 bars 8344 stats {'n': 8320, 'median': -1.75, 'std': 13.201196732024744, 'iqr': 0.875, 'near_median_0p01': 0.022235576923076924, 'min': -86.66666666666667, 'max': 176.33333333333334}
+EURUSD min_children 4 nearly_constant False
+EURUSD min_children 4 rebuild_maxdiff 0.0
+EURUSD min_children 4 neighbors
+  vs sealed-#1228-window-range: n=8320 spearman=-0.878314 inversion=0.935529 usable=17000 mean_abs=54.249619 mask_maxdiff=278.6666666666667 overlap_maxdiff=278.6666666666667 standing=False neighbor=False reprint=False
+  level vs sealed-#1228-window-range: overlap_maxdiff=65.59027777777777
+  vs sealed-#1225-change-time: n=8320 spearman=0.012121 inversion=0.492348 usable=16663 mean_abs=5.194904 mask_maxdiff=175.83333333333334 overlap_maxdiff=175.83333333333334 standing=False neighbor=False reprint=False
+  level vs sealed-#1225-change-time: overlap_maxdiff=82.3688903626064
+  vs held-quoted-spread-level: n=8320 spearman=-0.821803 inversion=0.898225 usable=17126 mean_abs=5.211445 mask_maxdiff=inf overlap_maxdiff=175.81416666666667 standing=False neighbor=False reprint=False
+  level vs held-quoted-spread-level: overlap_maxdiff=82.39208492867877
+  vs held-high-time: n=8320 spearman=0.135268 inversion=0.444144 usable=16632 mean_abs=5.153600 mask_maxdiff=175.33333333333334 overlap_maxdiff=175.33333333333334 standing=False neighbor=False reprint=False
+  level vs held-high-time: overlap_maxdiff=82.20443966384862
+  vs held-low-time: n=8320 spearman=-0.371514 inversion=0.984533 usable=1875 mean_abs=5.652497 mask_maxdiff=175.3768115942029 overlap_maxdiff=175.3768115942029 standing=False neighbor=False reprint=False
+  level vs held-low-time: overlap_maxdiff=82.24142637882447
+  vs held-stay-run: n=8320 spearman=0.133731 inversion=0.451698 usable=15900 mean_abs=5.363762 mask_maxdiff=175.41666666666669 overlap_maxdiff=175.41666666666669 standing=False neighbor=False reprint=False
+  level vs held-stay-run: overlap_maxdiff=82.2857349537037
+  vs held-last-change-lag: n=8320 spearman=0.122926 inversion=0.449601 usable=16548 mean_abs=5.196451 mask_maxdiff=175.33333333333334 overlap_maxdiff=175.33333333333334 standing=False neighbor=False reprint=False
+  level vs held-last-change-lag: overlap_maxdiff=82.29690645128824
+  vs held-change-size-centroid: n=8320 spearman=0.009934 inversion=0.493496 usable=16758 mean_abs=5.195223 mask_maxdiff=175.74734607218684 overlap_maxdiff=175.74734607218684 standing=False neighbor=False reprint=False
+  level vs held-change-size-centroid: overlap_maxdiff=82.36363326733981
+  vs held-half-window-std-ratio: n=8320 spearman=0.082591 inversion=0.444760 usable=8798 mean_abs=5.153623 mask_maxdiff=175.33333333333334 overlap_maxdiff=175.33333333333334 standing=False neighbor=False reprint=False
+  level vs held-half-window-std-ratio: overlap_maxdiff=82.26467373902777
+  vs held-half-window-change-mean-ratio: n=8320 spearman=0.010756 inversion=0.490096 usable=10147 mean_abs=5.194766 mask_maxdiff=175.74734607218684 overlap_maxdiff=175.74734607218684 standing=False neighbor=False reprint=False
+  level vs held-half-window-change-mean-ratio: overlap_maxdiff=82.24255396943943
+  vs sealed-change-time-rebuild: n=8320 spearman=0.012121 inversion=0.492348 usable=16663 mean_abs=5.194904 mask_maxdiff=175.83333333333334 overlap_maxdiff=175.83333333333334 standing=False neighbor=False reprint=False
+  level vs sealed-change-time-rebuild: overlap_maxdiff=82.3688903626064
+  vs sealed-iqr-ratio: n=8297 spearman=-0.027248 inversion=0.510205 usable=17344 mean_abs=6.012548 mask_maxdiff=inf overlap_maxdiff=174.92423156247534 standing=False neighbor=False reprint=False
+  level vs sealed-iqr-ratio: overlap_maxdiff=82.15233785629725
+  vs sealed-min-ratio: n=8297 spearman=-0.031491 inversion=0.509398 usable=17344 mean_abs=7.439987 mask_maxdiff=inf overlap_maxdiff=175.4275167142787 standing=False neighbor=False reprint=False
+  level vs sealed-min-ratio: overlap_maxdiff=81.66541377872123
+  vs sealed-#1222-mid-step: n=8297 spearman=0.070133 inversion=0.473708 usable=17344 mean_abs=5.322232 mask_maxdiff=inf overlap_maxdiff=175.80698731222535 standing=False neighbor=False reprint=False
+  level vs sealed-#1222-mid-step: overlap_maxdiff=82.42730238488063
+  vs sealed-tv-stay-run: n=8297 spearman=0.035888 inversion=0.482204 usable=16464 mean_abs=4.829741 mask_maxdiff=inf overlap_maxdiff=176.25520833333334 standing=False neighbor=False reprint=False
+  level vs sealed-tv-stay-run: overlap_maxdiff=82.48781708140432
+  vs sealed-close-path-extreme-timing: n=8298 spearman=-0.070987 inversion=0.529449 usable=17284 mean_abs=5.417551 mask_maxdiff=inf overlap_maxdiff=175.42391304347828 standing=False neighbor=False reprint=False
+  level vs sealed-close-path-extreme-timing: overlap_maxdiff=82.35529891304347
+  vs sealed-#1229: n=8272 spearman=0.034673 inversion=0.487640 usable=17314 mean_abs=4.984614 mask_maxdiff=inf overlap_maxdiff=176.25347222222223 standing=False neighbor=False reprint=False
+  level vs sealed-#1229: overlap_maxdiff=82.41769446855709
+  vs sealed-#1227: n=8272 spearman=0.005910 inversion=0.495465 usable=17309 mean_abs=4.997909 mask_maxdiff=inf overlap_maxdiff=176.13194444444446 standing=False neighbor=False reprint=False
+  level vs sealed-#1227: overlap_maxdiff=82.48725043402777
+  vs sealed-#1226: n=8272 spearman=-0.023698 inversion=0.504281 usable=17284 mean_abs=4.884487 mask_maxdiff=inf overlap_maxdiff=176.20659722222223 standing=False neighbor=False reprint=False
+  level vs sealed-#1226: overlap_maxdiff=82.39402789834104
+  vs held-#1223: n=8272 spearman=0.014475 inversion=0.487782 usable=17270 mean_abs=4.891634 mask_maxdiff=inf overlap_maxdiff=176.2777777777778 standing=False neighbor=False reprint=False
+  level vs held-#1223: overlap_maxdiff=82.38972981770833
+  vs held-#1219: n=8272 spearman=0.026898 inversion=0.490060 usable=16147 mean_abs=4.873638 mask_maxdiff=inf overlap_maxdiff=176.32118055555557 standing=False neighbor=False reprint=False
+  level vs held-#1219: overlap_maxdiff=82.4683822820216
+EURUSD min_children 4 nearest_mean_abs sealed-tv-stay-run 4.829741422602547
+EURUSD H4 look 12 bars 2160 finite 2148 finite_z 2137 rebuild_maxdiff 0.0
+XAUUSD H1 min_children 8 bars 8332 stats {'n': 8308, 'median': 0.0, 'std': 29.378707767437227, 'iqr': 1.6666666666666572, 'near_median_0p01': 0.5453779489648531, 'min': -129.33333333333331, 'max': 1385.75}
+XAUUSD min_children 8 nearly_constant False
+XAUUSD min_children 8 rebuild_maxdiff 0.0
+XAUUSD WAIT_IDENTITY_MATCH True
+XAUUSD min_children 8 neighbors
+  vs sealed-#1228-window-range: n=8308 spearman=-0.564212 inversion=0.771043 usable=13199 mean_abs=51.953057 mask_maxdiff=1506.25 overlap_maxdiff=1506.25 standing=False neighbor=False reprint=False
+  level vs sealed-#1228-window-range: overlap_maxdiff=664.0052083333334
+  vs sealed-#1225-change-time: n=3813 spearman=-0.045620 inversion=0.519232 usable=18381 mean_abs=15.525649 mask_maxdiff=inf overlap_maxdiff=1384.75 standing=False neighbor=False reprint=False
+  level vs sealed-#1225-change-time: overlap_maxdiff=90.2647492147379
+  vs held-quoted-spread-level: n=8308 spearman=-0.602500 inversion=0.821301 usable=13699 mean_abs=7.399252 mask_maxdiff=inf overlap_maxdiff=1385.2329416761042 standing=False neighbor=False reprint=False
+  level vs held-quoted-spread-level: overlap_maxdiff=209.0619746628401
+  vs held-high-time: n=8308 spearman=0.722529 inversion=0.187221 usable=12333 mean_abs=7.650299 mask_maxdiff=1384.75 overlap_maxdiff=1384.75 standing=False neighbor=False reprint=False
+  level vs held-high-time: overlap_maxdiff=208.76186342592592
+  vs held-low-time: n=8308 spearman=-0.380773 inversion=0.795413 usable=4360 mean_abs=7.821707 mask_maxdiff=1384.7934782608695 overlap_maxdiff=1384.7934782608695 standing=False neighbor=False reprint=False
+  level vs held-low-time: overlap_maxdiff=209.0565494162641
+  vs held-stay-run: n=8308 spearman=0.503654 inversion=0.274751 usable=13474 mean_abs=7.714221 mask_maxdiff=1384.7916666666667 overlap_maxdiff=1384.7916666666667 standing=False neighbor=False reprint=False
+  level vs held-stay-run: overlap_maxdiff=208.8792679398148
+  vs held-last-change-lag: n=3813 spearman=0.054386 inversion=0.488778 usable=17599 mean_abs=15.540976 mask_maxdiff=inf overlap_maxdiff=1384.75 standing=False neighbor=False reprint=False
+  level vs held-last-change-lag: overlap_maxdiff=90.25821507648953
+  vs held-change-size-centroid: n=3813 spearman=-0.035379 inversion=0.517464 usable=18438 mean_abs=15.524879 mask_maxdiff=inf overlap_maxdiff=1384.75 standing=False neighbor=False reprint=False
+  level vs held-change-size-centroid: overlap_maxdiff=90.25789525806567
+  vs held-half-window-std-ratio: n=3776 spearman=-0.002885 inversion=0.505324 usable=13712 mean_abs=15.665294 mask_maxdiff=inf overlap_maxdiff=1384.75 standing=False neighbor=False reprint=False
+  level vs held-half-window-std-ratio: overlap_maxdiff=90.21875221752742
+  vs held-half-window-change-mean-ratio: n=3813 spearman=-0.025421 inversion=0.520246 usable=14472 mean_abs=15.529638 mask_maxdiff=inf overlap_maxdiff=1384.75 standing=False neighbor=False reprint=False
+  level vs held-half-window-change-mean-ratio: overlap_maxdiff=90.17962106283879
+  vs sealed-change-time-rebuild: n=3813 spearman=-0.045620 inversion=0.519232 usable=18381 mean_abs=15.525649 mask_maxdiff=inf overlap_maxdiff=1384.75 standing=False neighbor=False reprint=False
+  level vs sealed-change-time-rebuild: overlap_maxdiff=90.2647492147379
+  vs sealed-iqr-ratio: n=8285 spearman=0.007295 inversion=0.497266 usable=13715 mean_abs=8.137465 mask_maxdiff=inf overlap_maxdiff=1384.6835638104508 standing=False neighbor=False reprint=False
+  level vs sealed-iqr-ratio: overlap_maxdiff=208.55372318806727
+  vs sealed-min-ratio: n=8285 spearman=-0.055672 inversion=0.521692 usable=13715 mean_abs=10.224052 mask_maxdiff=inf overlap_maxdiff=1384.375039242579 standing=False neighbor=False reprint=False
+  level vs sealed-min-ratio: overlap_maxdiff=208.92168133155118
+  vs sealed-#1222-mid-step: n=8285 spearman=0.011368 inversion=0.488516 usable=13715 mean_abs=7.543451 mask_maxdiff=inf overlap_maxdiff=1385.0050281660365 standing=False neighbor=False reprint=False
+  level vs sealed-#1222-mid-step: overlap_maxdiff=208.98140639490651
+  vs sealed-tv-stay-run: n=8285 spearman=0.012890 inversion=0.500379 usable=13210 mean_abs=7.087430 mask_maxdiff=inf overlap_maxdiff=1385.6666666666667 standing=False neighbor=False reprint=False
+  level vs sealed-tv-stay-run: overlap_maxdiff=209.08689296392745
+  vs sealed-close-path-extreme-timing: n=8286 spearman=0.029195 inversion=0.476782 usable=13675 mean_abs=7.605178 mask_maxdiff=inf overlap_maxdiff=1385.016304347826 standing=False neighbor=False reprint=False
+  level vs sealed-close-path-extreme-timing: overlap_maxdiff=209.05724763486313
+  vs sealed-#1229: n=8260 spearman=-0.044766 inversion=0.517065 usable=13683 mean_abs=7.244763 mask_maxdiff=inf overlap_maxdiff=1385.3559027777778 standing=False neighbor=False reprint=False
+  level vs sealed-#1229: overlap_maxdiff=208.98121021412035
+  vs sealed-#1227: n=8260 spearman=-0.078351 inversion=0.535889 usable=13695 mean_abs=7.243822 mask_maxdiff=inf overlap_maxdiff=1385.4010416666667 standing=False neighbor=False reprint=False
+  level vs sealed-#1227: overlap_maxdiff=209.04845437885803
+  vs sealed-#1226: n=8260 spearman=-0.030416 inversion=0.515398 usable=13671 mean_abs=7.158148 mask_maxdiff=inf overlap_maxdiff=1385.6319444444443 standing=False neighbor=False reprint=False
+  level vs sealed-#1226: overlap_maxdiff=209.04856891396605
+  vs held-#1223: n=8260 spearman=-0.056140 inversion=0.527587 usable=13666 mean_abs=7.173254 mask_maxdiff=inf overlap_maxdiff=1385.642361111111 standing=False neighbor=False reprint=False
+  level vs held-#1223: overlap_maxdiff=209.01136007426697
+  vs held-#1219: n=8260 spearman=-0.018367 inversion=0.511379 usable=12259 mean_abs=7.149230 mask_maxdiff=inf overlap_maxdiff=1385.6840277777778 standing=False neighbor=False reprint=False
+  level vs held-#1219: overlap_maxdiff=209.0777633101852
+XAUUSD min_children 8 nearest_mean_abs sealed-tv-stay-run 7.08743022027761
+XAUUSD H1 min_children 4 bars 8341 stats {'n': 8317, 'median': 0.0, 'std': 45.112770193857735, 'iqr': 1.6666666666666572, 'near_median_0p01': 0.5455091980281351, 'min': -153.0, 'max': 3059.0}
+XAUUSD min_children 4 nearly_constant False
+XAUUSD min_children 4 rebuild_maxdiff 0.0
+XAUUSD min_children 4 neighbors
+  vs sealed-#1228-window-range: n=8317 spearman=-0.563884 inversion=0.764858 usable=13175 mean_abs=60.269568 mask_maxdiff=3345.0 overlap_maxdiff=3345.0 standing=False neighbor=False reprint=False
+  level vs sealed-#1228-window-range: overlap_maxdiff=1457.0671296296298
+  vs sealed-#1225-change-time: n=3816 spearman=-0.043930 inversion=0.514169 usable=18350 mean_abs=16.977234 mask_maxdiff=inf overlap_maxdiff=3058.0 standing=False neighbor=False reprint=False
+  level vs sealed-#1225-change-time: overlap_maxdiff=90.2647492147379
+  vs held-quoted-spread-level: n=8317 spearman=-0.602554 inversion=0.818122 usable=13674 mean_abs=8.063344 mask_maxdiff=inf overlap_maxdiff=3058.481064920273 standing=False neighbor=False reprint=False
+  level vs held-quoted-spread-level: overlap_maxdiff=318.8229039374921
+  vs held-high-time: n=8317 spearman=0.722380 inversion=0.191667 usable=12313 mean_abs=8.314284 mask_maxdiff=3058.0 overlap_maxdiff=3058.0 standing=False neighbor=False reprint=False
+  level vs held-high-time: overlap_maxdiff=318.51388888888886
+  vs held-low-time: n=8317 spearman=-0.380530 inversion=0.800363 usable=4408 mean_abs=8.485674 mask_maxdiff=3058.0434782608695 overlap_maxdiff=3058.0434782608695 standing=False neighbor=False reprint=False
+  level vs held-low-time: overlap_maxdiff=318.82065217391306
+  vs held-stay-run: n=8317 spearman=0.503814 inversion=0.279315 usable=13483 mean_abs=8.378226 mask_maxdiff=3058.0416666666665 overlap_maxdiff=3058.0416666666665 standing=False neighbor=False reprint=False
+  level vs held-stay-run: overlap_maxdiff=318.63715277777777
+  vs held-last-change-lag: n=3816 spearman=0.056909 inversion=0.484409 usable=17574 mean_abs=16.992595 mask_maxdiff=inf overlap_maxdiff=3058.0 standing=False neighbor=False reprint=False
+  level vs held-last-change-lag: overlap_maxdiff=90.25821507648953
+  vs held-change-size-centroid: n=3816 spearman=-0.032676 inversion=0.512195 usable=18409 mean_abs=16.976246 mask_maxdiff=inf overlap_maxdiff=3058.0 standing=False neighbor=False reprint=False
+  level vs held-change-size-centroid: overlap_maxdiff=90.25789525806567
+  vs held-half-window-std-ratio: n=3779 spearman=-0.001187 inversion=0.502188 usable=13714 mean_abs=17.130707 mask_maxdiff=inf overlap_maxdiff=3058.0 standing=False neighbor=False reprint=False
+  level vs held-half-window-std-ratio: overlap_maxdiff=90.21875221752742
+  vs held-half-window-change-mean-ratio: n=3816 spearman=-0.023619 inversion=0.511892 usable=14421 mean_abs=16.980913 mask_maxdiff=inf overlap_maxdiff=3058.0 standing=False neighbor=False reprint=False
+  level vs held-half-window-change-mean-ratio: overlap_maxdiff=90.17962106283879
+  vs sealed-change-time-rebuild: n=3816 spearman=-0.043930 inversion=0.514169 usable=18350 mean_abs=16.977234 mask_maxdiff=inf overlap_maxdiff=3058.0 standing=False neighbor=False reprint=False
+  level vs sealed-change-time-rebuild: overlap_maxdiff=90.2647492147379
+  vs sealed-iqr-ratio: n=8294 spearman=0.006435 inversion=0.498650 usable=13701 mean_abs=8.805526 mask_maxdiff=inf overlap_maxdiff=3058.234167570397 standing=False neighbor=False reprint=False
+  level vs sealed-iqr-ratio: overlap_maxdiff=318.5171342197352
+  vs sealed-min-ratio: n=8294 spearman=-0.054837 inversion=0.525801 usable=13701 mean_abs=10.888410 mask_maxdiff=inf overlap_maxdiff=3056.133934139984 standing=False neighbor=False reprint=False
+  level vs sealed-min-ratio: overlap_maxdiff=317.7432950587037
+  vs sealed-#1222-mid-step: n=8294 spearman=0.018150 inversion=0.483833 usable=13701 mean_abs=8.208406 mask_maxdiff=inf overlap_maxdiff=3058.296726348582 standing=False neighbor=False reprint=False
+  level vs sealed-#1222-mid-step: overlap_maxdiff=318.7361515517374
+  vs sealed-tv-stay-run: n=8294 spearman=0.014960 inversion=0.504047 usable=13219 mean_abs=7.753268 mask_maxdiff=inf overlap_maxdiff=3058.8854166666665 standing=False neighbor=False reprint=False
+  level vs sealed-tv-stay-run: overlap_maxdiff=318.82728407118054
+  vs sealed-close-path-extreme-timing: n=8295 spearman=0.029345 inversion=0.477055 usable=13663 mean_abs=8.270774 mask_maxdiff=inf overlap_maxdiff=3058.534420289855 standing=False neighbor=False reprint=False
+  level vs sealed-close-path-extreme-timing: overlap_maxdiff=318.66991872987114
+  vs sealed-#1229: n=8269 spearman=-0.047032 inversion=0.520934 usable=13710 mean_abs=7.913823 mask_maxdiff=inf overlap_maxdiff=3058.6388888888887 standing=False neighbor=False reprint=False
+  level vs sealed-#1229: overlap_maxdiff=318.80723439911264
+  vs sealed-#1227: n=8269 spearman=-0.074053 inversion=0.530442 usable=13698 mean_abs=7.911749 mask_maxdiff=inf overlap_maxdiff=3058.5295138888887 standing=False neighbor=False reprint=False
+  level vs sealed-#1227: overlap_maxdiff=318.74462287808643
+  vs sealed-#1226: n=8269 spearman=-0.037571 inversion=0.514795 usable=13687 mean_abs=7.826810 mask_maxdiff=inf overlap_maxdiff=3058.7986111111113 standing=False neighbor=False reprint=False
+  level vs sealed-#1226: overlap_maxdiff=318.7584424430941
+  vs held-#1223: n=8269 spearman=-0.035519 inversion=0.520064 usable=13681 mean_abs=7.841867 mask_maxdiff=inf overlap_maxdiff=3058.8958333333335 standing=False neighbor=False reprint=False
+  level vs held-#1223: overlap_maxdiff=318.7653175636574
+  vs held-#1219: n=8269 spearman=-0.013418 inversion=0.505625 usable=12266 mean_abs=7.816936 mask_maxdiff=inf overlap_maxdiff=3058.8663194444443 standing=False neighbor=False reprint=False
+  level vs held-#1219: overlap_maxdiff=318.7411295572917
+XAUUSD min_children 4 nearest_mean_abs sealed-tv-stay-run 7.753268133925462
+XAUUSD H4 look 12 bars 2255 finite 2243 finite_z 1319 rebuild_maxdiff 0.0
+NAMED_HOLDS []
+NEIGHBOR_HOLDS []
+REPRINT_HOLDS []
+GEOMETRY_HOLDS []
+LIVE_MAXDIFF_MEASURED True
+SCREEN_OK

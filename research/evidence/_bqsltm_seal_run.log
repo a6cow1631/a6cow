@@ -1,0 +1,54 @@
+EURUSD H1 bars=8344 atr_med=0.00109571
+EURUSD H4 bars=2160 atr_med=0.00223571
+THICK_EDGE_BQSLTMHTF prescreen n=6 syms=['EURUSD', 'XAUUSD'] tf=H1 gate n_is>=50 e_is>0.0; full_books=24 valid=['EURUSD', 'GBPUSD', 'XAUUSD', 'XAGUSD'] modes=['BqsltmFail', 'BqsltmClear', 'BqsltmBoth']
+  [pre 1/6] EURUSD-BQSLTMHTF-H1-BqsltmFail-L24-M2-R48-TS48
+    FAIL n_is=7 e_is=-0.7314285714285865 e_oos=-1.1599999999999862 net_cap=-1.1599999999999862 proxy_oos=-7.105061675882518e-05 reasons=['n_is<100 (7)', 'e_is<=0 (-0.7314)', 'e_oos<=0 (-1.1600)']
+  [pre 2/6] EURUSD-BQSLTMHTF-H1-BqsltmClear-L24-M2-R48-TS48
+    FAIL n_is=4 e_is=0.3399999999999882 e_oos=1.8399999999999745 net_cap=0.3399999999999882 proxy_oos=0.0001127009783071018 reasons=['n_is<100 (4)', 'IS≪OOS is_ratio=0.185<0.6']
+  [pre 3/6] EURUSD-BQSLTMHTF-H1-BqsltmBoth-L24-M2-R48-TS48
+    FAIL n_is=7 e_is=-0.3028571428571555 e_oos=-1.1599999999999862 net_cap=-1.1599999999999862 proxy_oos=-7.105061675882518e-05 reasons=['n_is<100 (7)', 'e_is<=0 (-0.3029)', 'e_oos<=0 (-1.1600)']
+  [pre 4/6] XAUUSD-BQSLTMHTF-H1-BqsltmFail-L24-M2-R48-TS48
+    FAIL n_is=23 e_is=0.1915524991064725 e_oos=0.42063215312006447 net_cap=0.1915524991064725 proxy_oos=0.0003197268924154461 reasons=['n_is<100 (23)', 'IS≪OOS is_ratio=0.455<0.6']
+  [pre 5/6] XAUUSD-BQSLTMHTF-H1-BqsltmClear-L24-M2-R48-TS48
+    FAIL n_is=3 e_is=0.9504537351627707 e_oos=-0.5714338459826138 net_cap=-0.5714338459826138 proxy_oos=-0.0001336470258591788 reasons=['n_is<100 (3)', 'e_oos<=0 (-0.5714)', 'OOS_decay oos_keep=-0.601<0.5']
+  [pre 6/6] XAUUSD-BQSLTMHTF-H1-BqsltmBoth-L24-M2-R48-TS48
+    FAIL n_is=23 e_is=0.1915524991064725 e_oos=0.42063215312006447 net_cap=0.1915524991064725 proxy_oos=0.0003197268924154461 reasons=['n_is<100 (23)', 'IS≪OOS is_ratio=0.455<0.6']
+PRESCREEN hits=0/6 escalate_full24=False
+PRESCREEN fail — skip remaining cells (first-principles efficiency).
+DONE status=THICK_EDGE_BQSLTMHTF_PRESCREEN_FAIL pass=0/6 declared=24 near_0p61=False proxy=0.0003197268924154461
+{
+  "ok": true,
+  "status": "THICK_EDGE_BQSLTMHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "near_0p61_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 0.0003197268924154461,
+    "best_cell_id": "XAUUSD-BQSLTMHTF-H1-BqsltmFail-L24-M2-R48-TS48",
+    "proxy_source": "best_positive_oos_proxy_nonpass_not_admitted",
+    "gap_daily_to_100x": 0.0057902731075845535,
+    "gap_multiple_to_100x_vs_proxy": 19.110059694512028,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "distance_zh": "厚邊族 broker-quoted-spread-last-to-mean-htf：小樣預篩 FAIL (0／6；門檻 n_is≥50 ∧ e_is>0.0)；唔開滿 24。唔升級（維持 ≈0.2782%/日）。※ 下一真邊＝`none-broker-quoted-spread-last-to-mean-opened-this-tip`。 ENABLE=false。",
+  "next_shortest_step": "小樣預篩 FAIL → 下一最短非同構訊號生成＝`none-broker-quoted-spread-last-to-mean-opened-this-tip`（lag-memory chain closed at sealed lag-7；≠ broker-quoted-spread-last-to-mean／idio／dispersion／corr／vol／β／risk-on-off／lead-lag／pair-z／SMT／calendar／PCTP×ops sleeves）；唔放寬閘；唔開暫停系；唔疊閘。",
+  "next_family": "none-broker-quoted-spread-last-to-mean-opened-this-tip",
+  "calendar_open_liq_pause": true,
+  "leadlag_paused": true,
+  "smt_pass_below": true,
+  "xasset_basis_exhausted": true,
+  "risk_on_off_exhausted": true,
+  "cross_beta_pass_below": true,
+  "cross_vol_exhausted": true,
+  "cross_corr_exhausted": true,
+  "cross_dispersion_exhausted": true
+}
