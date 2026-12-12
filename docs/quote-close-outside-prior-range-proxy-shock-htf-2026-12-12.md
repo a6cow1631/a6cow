@@ -2,7 +2,7 @@
 
 整理時間：2026-12-12 11:41（香港時間 UTC+8）  
 Worker：DESKTOP-PKSLKH3 · Exness M5  
-Branch：`cursor/q2gv-quote-close-outside-prior-range-proxy-shock-htf-a730`  
+Branch：`cursor/q2gv-quote-close-outside-prior-range-proxy-shock-htf-a730` · PR #1067  
 Upstream seal：`05a8bf03228b2a9e5a5634a2cd8f38b61089a9b2`（#1066 Q2GU）  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。交本機密封。
 
