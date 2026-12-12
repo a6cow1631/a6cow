@@ -71,4 +71,4 @@ Evidence：`research/evidence/thick_edge_quote_close_step_half_window_bin_agree_
 #1158 stays sealed. #1156 stays sealed. #1152 stays sealed. #1128 stays held. Pop stays held. Twelfth-diff was not opened. Runner next_family `next-class-chosen-at-seal` was not opened.  
 PRESCREEN_FAIL does not upgrade claimable.  
 Local seal finished 2026-12-12 17:34 HKT.  
-Seal commit is recorded by the following commit. The seal commit is not moved.
+Seal commit：`8c059839db31457364ec8b7328d0ec0b673c8420`. The following commit records this SHA. The seal commit is not moved.
