@@ -98,5 +98,5 @@ Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad631
 
 Runner next family, not opened：`next-class-chosen-at-seal`. Fifth-last size-change agreement identity reprints sealed #1185 and stays closed. Open-end magnitude agreement, first-size, and early-size stay unopened. No second class. #1191 stays sealed. #1189 stays sealed. #1187 stays sealed. #1185 stays sealed. #1183 stays sealed. #1180 stays sealed. #1176 stays sealed. #1128 stays held. Pop stays held. Last-step sign, run-length, and sign-run stay held.
 
-Local seal commit is recorded by the following commit. The seal commit is not moved.
+Local seal commit f53dec52e8bfb04f842effa89e7ae6df3892cbfe. The following commit records this SHA. The seal commit is not moved.
 Do not merge. Cloud screen did not run. Fifth-last, open-end magnitude, first-size, and early-size stay unopened.
