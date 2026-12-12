@@ -7,7 +7,7 @@ Local seal finished 2026-12-12 19:36 HKT.
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud screen did not run and is not the seal. Geometry is not a daily rate. Local rerun on DESKTOP-PKSLKH3 is the seal.  
 Status：`THICK_EDGE_QCSHWALSAHTF_PASS_BELOW_0P61` 1／24. Local prescreen 3／6 opened the full 24.  
-The local seal commit is recorded by the following commit. The seal commit is not moved. Do not merge.
+Seal commit：`a5b064ceade15db06f714b565dbdedfc2280b3c1`. The following commit records this SHA. The seal commit is not moved. Do not merge.
 
 ## 上游
 - #1176 QCSHWLSCA：local seal `THICK_EDGE_QCSHWLSCAHTF_PASS_BELOW_0P61` 2/24 after local prescreen 4/6；seal `8388f87c90a9afe62e984ca07de81254e8413c5d`
