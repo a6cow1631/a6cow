@@ -3,8 +3,8 @@
 整理時間：2026-12-12 14:16（香港時間 UTC+8）  
 Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-change-sign-flip-run-htf-3a4a`  
-Open tip：pending second commit  
-Screen commit：pending  
+Open tip：recorded by the following commit  
+Screen commit：`402c84a65cd27f419cf6bccc53b37119e1f551c8`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PASS_BELOW is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
