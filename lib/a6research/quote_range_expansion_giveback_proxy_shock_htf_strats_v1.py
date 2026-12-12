@@ -1,0 +1,7500 @@
+"""
+RESEARCH_ONLY — Thick-edge candidate: quote-range-expansion-giveback-proxy-shock HTF.
+
+Post-catalog NON-INDICATOR tip (uncovered share of a range-expansion bar on the next bar).
+Opened after #1064 QREFT ZERO 0/24. Banned: ≠ close displacement after a range expansion, ≠ bar-count delay, ≠ peak volume share, ≠ direction-gap, ≠ rename of #920–#1064.
+Skipped range-expansion follow-through, bar-count delays, peak volume shares, the direction-gap template, and recovery-bar renames.
+
+Distinct:
+  - != QREFT #1064 range-expansion follow-through, which is close displacement two bars after the expansion, scaled by that range
+  - != OVD #646 overlap density, which averages consecutive-bar overlap across all bars
+  - != QRRE #942 range reentry, which counts a close returning inside the range it left
+  - != QVRRED #1063 volume-rise range-expansion delay
+  - != QPRPVS #1062 post-range-peak volume share
+  - != QVOL Parkinson; != HistVol; ≠ BAR_PATTERN; ≠ MEANREV_STAT
+
+Mechanism — quote range-expansion giveback:
+  - range-expansion bar: high − low exceeds the prior bar range
+  - giveback = 1 − overlap of the expansion range with the next bar range, divided by the expansion range
+  - an expansion is used only when the next bar is still inside the window
+  - series = mean giveback, requiring at least 3 completed expansion events, over WIN
+  - demean → QregbFail/Clear/Both
+  - oil_mass=0; ENABLE=false; _safe_sim retained.
+"""
+from __future__ import annotations
+
+from typing import Any, Callable, Dict, List, Optional, Tuple
+
+import numpy as np
+
+_Trade = None
+_simulate_exits: Optional[Callable] = None
+_sma: Optional[Callable] = None
+_true_range: Optional[Callable] = None
+_ymd_utc: Optional[Callable] = None
+
+MODE_NAMES = ("QregbFail", "QregbClear", "QregbBoth")
+
+# Frozen geometry — structural probe on EURUSD↔GBPUSD H1 (see _probe_press_freq.py).
+# NOT OOS-tuned. Mid/low frequency London–NY handoff range-change-per-volume-change shock.
+Z_HI = 1.50
+QREGB_WIN = 24
+QREGB_SMOOTH = 1  # use raw Δes (WIN smooth applied in series)
+QREGB_SHORT = 6  # short burst window; long = QREGB_WIN
+VOL_FLOOR = 1.0
+EPS = 1e-12
+QREGB_FLOOR = 1e-5  # mean |demeaned ρ| activity floor
+SIG_FLOOR = 1e-6  # ignore tiny price / Δclose floors
+Z_FAIL = 0.40
+EXT_Z = 0.35
+LOOK_H1 = 24
+LOOK_H4 = 12
+QREGB_MIN_H1 = 2
+QREGB_MIN_H4 = 1
+FADE_MAX_H1 = 6
+FADE_MAX_H4 = 3
+RETEST_MAX_H1 = 48
+RETEST_MAX_H4 = 18
+
+# Peer refs = same-sleeve EW partner (signal-only). ≠ index US30/USTEC; ≠ basis log-z.
+
+_REF_BARS: Dict[str, np.ndarray] = {}
+_REF_TIME_INDEX: Dict[str, Dict[int, int]] = {}
+_LEAD_KEY: Optional[str] = None
+LEAD_PEER = {
+    "EURUSD": "GBPUSD",
+    "GBPUSD": "EURUSD",
+    "XAUUSD": "XAGUSD",
+    "XAGUSD": "XAUUSD",
+}
+
+_PANEL_BARS: Dict[str, Dict[str, np.ndarray]] = {}  # tf -> symbol -> bars
+
+
+def clear_panel_cache() -> None:
+    _PANEL_BARS.clear()
+    clear_ref_cache()
+
+
+def set_panel_bars(tf: str, symbol_bars: Dict[str, np.ndarray]) -> None:
+    """Register full cross-section panel for a timeframe (causal align later)."""
+    _PANEL_BARS[str(tf).upper()] = dict(symbol_bars)
+    for sym, bars in symbol_bars.items():
+        set_ref_bars(sym, tf, bars)
+
+
+def align_panel_closes(traded_times: np.ndarray, tf: str) -> Dict[str, np.ndarray]:
+    tf = str(tf).upper()
+    if tf not in _PANEL_BARS:
+        raise RuntimeError(f"panel bars not set for {tf}")
+    out: Dict[str, np.ndarray] = {}
+    for sym in _PANEL_BARS[tf]:
+        out[sym] = align_ref_closes(traded_times, f"{sym}|{tf}")
+    return out
+
+
+
+def bind_wave2_helpers(w2: Any) -> None:
+    global _Trade, _simulate_exits, _sma, _true_range, _ymd_utc
+    _Trade = w2.Trade
+    _simulate_exits = w2._simulate_exits
+    _sma = w2._sma
+    _true_range = w2._true_range
+    _ymd_utc = w2._ymd_utc
+
+
+def _require_helpers() -> None:
+    if _simulate_exits is None or _ymd_utc is None or _sma is None or _true_range is None:
+        raise RuntimeError(
+            "quote_range_expansion_giveback_proxy_shock_htf: call bind_wave2_helpers() after bootstrap()"
+        )
+
+
+def clear_ref_cache() -> None:
+    global _LEAD_KEY
+    _REF_BARS.clear()
+    _REF_TIME_INDEX.clear()
+    _LEAD_KEY = None
+
+
+def set_lead_peer(ref_symbol: str, tf: str, bars: np.ndarray) -> None:
+    """Register the one peer whose prior return is the lead series."""
+    global _LEAD_KEY
+    set_ref_bars(ref_symbol, tf, bars)
+    _LEAD_KEY = f"{ref_symbol}|{tf}"
+
+
+def set_ref_bars(ref_symbol: str, tf: str, bars: np.ndarray) -> None:
+    key = f"{ref_symbol}|{tf}"
+    _REF_BARS[key] = bars
+    _REF_TIME_INDEX[key] = {int(bars["time"][i]): i for i in range(len(bars))}
+
+
+def _atr(bars: np.ndarray, atr_len: int) -> np.ndarray:
+    _require_helpers()
+    assert _true_range is not None and _sma is not None
+    tr = _true_range(bars["high"], bars["low"], bars["close"])
+    return _sma(tr, atr_len)
+
+
+def _dedup(trades: List[Any]) -> List[Any]:
+    seen = set()
+    out: List[Any] = []
+    for t in trades:
+        if t.entry_i in seen:
+            continue
+        seen.add(t.entry_i)
+        out.append(t)
+    return out
+
+
+def look_for(tf: str) -> int:
+    return LOOK_H1 if str(tf).upper() == "H1" else LOOK_H4
+
+
+def qregb_min_for(tf: str) -> int:
+    return QREGB_MIN_H1 if str(tf).upper() == "H1" else QREGB_MIN_H4
+
+
+def fade_max_for(tf: str) -> int:
+    return FADE_MAX_H1 if str(tf).upper() == "H1" else FADE_MAX_H4
+
+
+def retest_max_for(tf: str) -> int:
+    return RETEST_MAX_H1 if str(tf).upper() == "H1" else RETEST_MAX_H4
+
+
+def _ref_index_at_or_before(key: str, t: int) -> Optional[int]:
+    idx_map = _REF_TIME_INDEX.get(key) or {}
+    if t in idx_map:
+        return int(idx_map[t])
+    times = [tt for tt in idx_map if tt <= t]
+    if not times:
+        return None
+    return int(idx_map[max(times)])
+
+
+def align_ref_closes(traded_times: np.ndarray, key: str) -> np.ndarray:
+    """Causal peer close aligned onto traded clock (NaN if no prior peer bar)."""
+    ref = _REF_BARS.get(key)
+    n = len(traded_times)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if ref is None:
+        return out
+    ref_c = ref["close"]
+    for i in range(n):
+        ri = _ref_index_at_or_before(key, int(traded_times[i]))
+        if ri is None:
+            continue
+        c = float(ref_c[ri])
+        if np.isfinite(c) and c > 0:
+            out[i] = c
+    return out
+
+
+def align_ref_volumes(traded_times: np.ndarray, key: str) -> np.ndarray:
+    """Causal peer tick volume aligned onto traded clock."""
+    ref = _REF_BARS.get(key)
+    n = len(traded_times)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if ref is None:
+        return out
+    ref_v = ref["tick_volume"]
+    for i in range(n):
+        ri = _ref_index_at_or_before(key, int(traded_times[i]))
+        if ri is None:
+            continue
+        v = float(ref_v[ri])
+        if np.isfinite(v) and v >= 0.0:
+            out[i] = v
+    return out
+
+
+def align_ref_high(traded_times: np.ndarray, key: str) -> np.ndarray:
+    """Causal peer high aligned onto traded clock."""
+    ref = _REF_BARS.get(key)
+    n = len(traded_times)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if ref is None:
+        return out
+    ref_h = ref["high"]
+    for i in range(n):
+        ri = _ref_index_at_or_before(key, int(traded_times[i]))
+        if ri is None:
+            continue
+        h = float(ref_h[ri])
+        if np.isfinite(h) and h > 0.0:
+            out[i] = h
+    return out
+
+
+def align_ref_low(traded_times: np.ndarray, key: str) -> np.ndarray:
+    """Causal peer low aligned onto traded clock."""
+    ref = _REF_BARS.get(key)
+    n = len(traded_times)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if ref is None:
+        return out
+    ref_l = ref["low"]
+    for i in range(n):
+        ri = _ref_index_at_or_before(key, int(traded_times[i]))
+        if ri is None:
+            continue
+        low = float(ref_l[ri])
+        if np.isfinite(low) and low > 0.0:
+            out[i] = low
+    return out
+
+
+
+def rolling_mean(x: np.ndarray, look: int) -> np.ndarray:
+    n = len(x)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if look < 1:
+        return out
+    for i in range(look - 1, n):
+        window = x[i - look + 1 : i + 1]
+        if not np.all(np.isfinite(window)):
+            continue
+        out[i] = float(np.mean(window))
+    return out
+
+def rolling_sum(x: np.ndarray, look: int) -> np.ndarray:
+    n = len(x)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if look < 1:
+        return out
+    for i in range(look - 1, n):
+        window = x[i - look + 1 : i + 1]
+        if not np.all(np.isfinite(window)):
+            continue
+        out[i] = float(np.sum(window))
+    return out
+
+def rolling_zscore(x: np.ndarray, look: int) -> np.ndarray:
+    """Causal rolling z-score; uses only past `look` bars ending at i (inclusive)."""
+    n = len(x)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if look < 2:
+        return out
+    for i in range(look - 1, n):
+        window = x[i - look + 1 : i + 1]
+        if not np.all(np.isfinite(window)):
+            continue
+        mu = float(np.mean(window))
+        sd = float(np.std(window, ddof=0))
+        if sd <= 1e-12:
+            continue
+        out[i] = (float(x[i]) - mu) / sd
+    return out
+
+def rolling_median(x: np.ndarray, look: int) -> np.ndarray:
+    n = len(x)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if look < 1:
+        return out
+    for i in range(look - 1, n):
+        window = x[i - look + 1 : i + 1]
+        vals = window[np.isfinite(window)]
+        if len(vals) < max(2, look // 2):
+            continue
+        out[i] = float(np.median(vals))
+    return out
+
+def rolling_std(x: np.ndarray, look: int) -> np.ndarray:
+    n = len(x)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if look < 2:
+        return out
+    for i in range(look - 1, n):
+        window = x[i - look + 1 : i + 1]
+        vals = window[np.isfinite(window)]
+        if len(vals) < max(2, look // 2):
+            continue
+        out[i] = float(np.std(vals))
+    return out
+
+
+
+
+
+
+
+
+
+
+
+
+
+def _bar_signed_volume(high: float, low: float, close: float, vol: float) -> float:
+    if not (np.isfinite(high) and np.isfinite(low) and np.isfinite(close) and np.isfinite(vol)):
+        return 0.0
+    rng = high - low
+    if abs(rng) <= EPS:
+        return 0.0
+    clv = (close - low) / rng
+    return float(vol) * (2.0 * clv - 1.0)
+
+
+def signed_volume_series(bars: np.ndarray):
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(bars)
+    signed = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        signed[i] = _bar_signed_volume(
+            float(bars["high"][i]),
+            float(bars["low"][i]),
+            float(bars["close"][i]),
+            float(vol[i]) if np.isfinite(vol[i]) else 0.0,
+        )
+    return signed, vol
+
+
+def _mid_series(bars: np.ndarray) -> np.ndarray:
+    return 0.5 * (
+        np.asarray(bars["high"], dtype=np.float64)
+        + np.asarray(bars["low"], dtype=np.float64)
+    )
+
+
+
+
+
+
+
+
+
+
+def _loc_tercile(x: float) -> int:
+    if x < 0.33:
+        return 0
+    if x > 0.67:
+        return 2
+    return 1
+
+
+def _signed_flow_share(high: float, low: float, close: float) -> float:
+    span = float(high) - float(low)
+    if not (np.isfinite(high) and np.isfinite(low) and np.isfinite(close)):
+        return float("nan")
+    if span <= SIG_FLOOR:
+        return 0.0
+    loc = (float(close) - float(low)) / span
+    if loc < 0.0:
+        loc = 0.0
+    elif loc > 1.0:
+        loc = 1.0
+    return 2.0 * loc - 1.0
+
+
+def _relative_range(high: float, low: float) -> float:
+    if not (np.isfinite(high) and np.isfinite(low)):
+        return float("nan")
+    span = float(high) - float(low)
+    mid = 0.5 * (float(high) + float(low))
+    if span < 0.0 or mid <= EPS:
+        return float("nan")
+    return span / mid
+
+
+def quote_range_expansion_giveback_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Mean uncovered share of a range-expansion bar on the following bar.
+
+    Not close displacement after the expansion, not overlap density across all bars,
+    not a bar-count delay, not a peak volume share, and not a direction gap.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    out = np.full(n, np.nan, dtype=np.float64)
+    rng = np.full(n, np.nan, dtype=np.float64)
+    expand = np.zeros(n, dtype=bool)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i])
+        if np.isfinite(h) and np.isfinite(l) and h >= l:
+            rng[i] = h - l
+    for i in range(1, n):
+        r0 = float(rng[i - 1]); r1 = float(rng[i])
+        if np.isfinite(r0) and np.isfinite(r1) and r1 > r0 + SIG_FLOOR:
+            expand[i] = True
+    warm = win + 2
+    for i in range(warm, n):
+        start = i - win + 1
+        vals = []
+        for j in range(max(start, 1), i):
+            if not expand[j]:
+                continue
+            r = float(rng[j])
+            h0 = float(high[j]); l0 = float(low[j])
+            h1 = float(high[j + 1]); l1 = float(low[j + 1])
+            if not (np.isfinite(r) and np.isfinite(h0) and np.isfinite(l0) and np.isfinite(h1) and np.isfinite(l1)):
+                continue
+            if r <= SIG_FLOOR or h1 < l1:
+                continue
+            overlap = min(h0, h1) - max(l0, l1)
+            if overlap < 0.0:
+                overlap = 0.0
+            covered = overlap / r
+            if covered > 1.0:
+                covered = 1.0
+            vals.append(1.0 - covered)
+        if len(vals) < 3:
+            continue
+        out[i] = float(np.mean(vals))
+    return out
+
+
+def quote_range_expansion_follow_through_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QREFT range-expansion follow-through. Not the live series."""
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(high)
+    out = np.full(n, np.nan, dtype=np.float64)
+    rng = np.full(n, np.nan, dtype=np.float64)
+    expand = np.zeros(n, dtype=bool)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i])
+        if np.isfinite(h) and np.isfinite(l) and h >= l:
+            rng[i] = h - l
+    for i in range(1, n):
+        r0 = float(rng[i - 1]); r1 = float(rng[i])
+        if np.isfinite(r0) and np.isfinite(r1) and r1 > r0 + SIG_FLOOR:
+            expand[i] = True
+    warm = win + 2
+    for i in range(warm, n):
+        start = i - win + 1
+        vals = []
+        for j in range(max(start, 1), i - 1):
+            if not expand[j]:
+                continue
+            r = float(rng[j])
+            c0 = float(close[j]); c2 = float(close[j + 2])
+            if not (np.isfinite(r) and np.isfinite(c0) and np.isfinite(c2)):
+                continue
+            if r <= SIG_FLOOR:
+                continue
+            vals.append(abs(c2 - c0) / r)
+        if len(vals) < 3:
+            continue
+        out[i] = float(np.mean(vals))
+    return out
+
+
+def quote_volume_rise_range_expansion_delay_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QVRRED volume-rise range-expansion delay. Not the live series."""
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    floor = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(high)
+    out = np.full(n, np.nan, dtype=np.float64)
+    rng = np.full(n, np.nan, dtype=np.float64)
+    rise = np.zeros(n, dtype=bool)
+    expand = np.zeros(n, dtype=bool)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i])
+        if np.isfinite(h) and np.isfinite(l) and h >= l:
+            rng[i] = h - l
+    for i in range(1, n):
+        v0 = float(vol[i - 1]); v1 = float(vol[i])
+        if np.isfinite(v0) and np.isfinite(v1) and v0 >= floor and v1 >= floor and v1 > v0:
+            rise[i] = True
+        r0 = float(rng[i - 1]); r1 = float(rng[i])
+        if np.isfinite(r0) and np.isfinite(r1) and r1 > r0 + SIG_FLOOR:
+            expand[i] = True
+    warm = win + 2
+    for i in range(warm, n):
+        start = i - win + 1
+        delays = []
+        for j in range(start, i):
+            if not rise[j]:
+                continue
+            delay = None
+            for k in range(j + 1, i + 1):
+                if expand[k]:
+                    delay = float(k - j)
+                    break
+            if delay is None:
+                delay = float(i - j)
+            delays.append(delay)
+        if len(delays) < 4:
+            continue
+        out[i] = float(np.mean(delays))
+    return out
+
+
+def quote_post_range_peak_volume_share_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Tick-volume share printed after the widest bar in the window.
+
+    Not a volume-time centroid, not late-range share, not volume-peak spacing,
+    and not a direction-split mean volume or mean range gap.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    floor = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(high)
+    out = np.full(n, np.nan, dtype=np.float64)
+    rng = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i])
+        if np.isfinite(h) and np.isfinite(l) and h >= l:
+            rng[i] = h - l
+    warm = win + 2
+    for i in range(warm, n):
+        start = i - win + 1
+        peak = -1
+        peak_rng = -1.0
+        total = 0.0
+        ok = True
+        for k in range(start, i + 1):
+            r = float(rng[k]); v = float(vol[k])
+            if (not np.isfinite(r)) or (not np.isfinite(v)) or v < 0.0:
+                ok = False
+                break
+            total += v
+            if r > peak_rng:
+                peak_rng = r
+                peak = k
+        if (not ok) or peak < 0 or total <= floor:
+            continue
+        after = 0.0
+        for k in range(peak + 1, i + 1):
+            after += float(vol[k])
+        out[i] = 100.0 * after / total
+    return out
+
+
+def quote_close_direction_volume_gap_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QCDVG close-direction volume gap. Not the live series.
+
+    Not a range-direction volume gap, not a volume-direction range gap,
+    not a range-change volume share, and not a signed volume share.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    floor = float(vol_floor)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(close)
+    out = np.full(n, np.nan, dtype=np.float64)
+    direction = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        c0 = float(close[i - 1]); c1 = float(close[i])
+        v1 = float(vol[i])
+        if not (np.isfinite(c0) and np.isfinite(c1) and np.isfinite(v1)):
+            continue
+        if v1 < floor:
+            continue
+        if c1 > c0 + SIG_FLOOR:
+            direction[i] = 1.0
+        elif c1 < c0 - SIG_FLOOR:
+            direction[i] = -1.0
+    warm = win + 2
+    for i in range(warm, n):
+        up = []
+        down = []
+        for j in range(i - win + 1, i + 1):
+            v = float(vol[j])
+            if not np.isfinite(v) or v < floor:
+                continue
+            if direction[j] > 0.0:
+                up.append(v)
+            elif direction[j] < 0.0:
+                down.append(v)
+        if len(up) < 4 or len(down) < 4:
+            continue
+        mean_up = float(np.mean(up))
+        mean_down = float(np.mean(down))
+        den = 0.5 * (mean_up + mean_down)
+        if den <= floor:
+            continue
+        out[i] = 100.0 * (mean_up - mean_down) / den
+    return out
+
+
+def quote_range_direction_volume_gap_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QRDRVG range-direction volume gap. Not the live series."""
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    floor = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(high)
+    out = np.full(n, np.nan, dtype=np.float64)
+    rng = np.full(n, np.nan, dtype=np.float64)
+    direction = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i])
+        if np.isfinite(h) and np.isfinite(l) and h >= l:
+            rng[i] = h - l
+    for i in range(1, n):
+        r0 = float(rng[i - 1]); r1 = float(rng[i])
+        v1 = float(vol[i])
+        if not (np.isfinite(r0) and np.isfinite(r1) and np.isfinite(v1)):
+            continue
+        if v1 < floor:
+            continue
+        if r1 > r0 + SIG_FLOOR:
+            direction[i] = 1.0
+        elif r1 < r0 - SIG_FLOOR:
+            direction[i] = -1.0
+    warm = win + 2
+    for i in range(warm, n):
+        up = []
+        down = []
+        for j in range(i - win + 1, i + 1):
+            v = float(vol[j])
+            if not np.isfinite(v) or v < floor:
+                continue
+            if direction[j] > 0.0:
+                up.append(v)
+            elif direction[j] < 0.0:
+                down.append(v)
+        if len(up) < 4 or len(down) < 4:
+            continue
+        mean_up = float(np.mean(up))
+        mean_down = float(np.mean(down))
+        den = 0.5 * (mean_up + mean_down)
+        if den <= floor:
+            continue
+        out[i] = 100.0 * (mean_up - mean_down) / den
+    return out
+
+
+def quote_volume_direction_range_gap_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QVDRG volume-direction range gap. Not the live series."""
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    floor = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(high)
+    out = np.full(n, np.nan, dtype=np.float64)
+    rel = np.full(n, np.nan, dtype=np.float64)
+    direction = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        rel[i] = _relative_range(float(high[i]), float(low[i]))
+    for i in range(1, n):
+        v0 = float(vol[i - 1]); v1 = float(vol[i])
+        if not (np.isfinite(v0) and np.isfinite(v1)):
+            continue
+        if v0 < floor or v1 < floor:
+            continue
+        if v1 > v0:
+            direction[i] = 1.0
+        elif v1 < v0:
+            direction[i] = -1.0
+    warm = win + 2
+    for i in range(warm, n):
+        up = []
+        down = []
+        for j in range(i - win + 1, i + 1):
+            if not np.isfinite(rel[j]):
+                continue
+            if direction[j] > 0.0:
+                up.append(float(rel[j]))
+            elif direction[j] < 0.0:
+                down.append(float(rel[j]))
+        if len(up) < 4 or len(down) < 4:
+            continue
+        out[i] = 10000.0 * (float(np.mean(up)) - float(np.mean(down)))
+    return out
+
+
+def quote_range_change_per_volume_change_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QRCPVC range change per volume change. Not the live series."""
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    floor = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(high)
+    out = np.full(n, np.nan, dtype=np.float64)
+    ratio = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); l0 = float(low[i - 1])
+        h1 = float(high[i]); l1 = float(low[i])
+        v0 = float(vol[i - 1]); v1 = float(vol[i])
+        if not (np.isfinite(h0) and np.isfinite(l0) and np.isfinite(h1) and np.isfinite(l1)):
+            continue
+        if not (np.isfinite(v0) and np.isfinite(v1)):
+            continue
+        if v0 < floor or v1 < floor:
+            continue
+        prev_range = h0 - l0
+        prev_vol = v0 if v0 > floor else floor
+        if prev_range <= SIG_FLOOR:
+            continue
+        range_step = ((h1 - l1) - prev_range) / prev_range
+        vol_step = (v1 - v0) / prev_vol
+        if abs(vol_step) < 0.05:
+            continue
+        value = range_step / vol_step
+        if value > 8.0:
+            value = 8.0
+        elif value < -8.0:
+            value = -8.0
+        ratio[i] = float(value)
+    warm = win + 2
+    for i in range(warm, n):
+        window = ratio[i - win + 1 : i + 1]
+        finite = window[np.isfinite(window)]
+        if finite.size < 8:
+            continue
+        out[i] = float(np.mean(finite))
+    return out
+
+
+def quote_volume_rise_range_contraction_share_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QVRRC volume-rise range-contraction share. Not the live series."""
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    floor = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(high)
+    out = np.full(n, np.nan, dtype=np.float64)
+    joint = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); l0 = float(low[i - 1])
+        h1 = float(high[i]); l1 = float(low[i])
+        v0 = float(vol[i - 1]); v1 = float(vol[i])
+        if not (np.isfinite(h0) and np.isfinite(l0) and np.isfinite(h1) and np.isfinite(l1)):
+            continue
+        if not (np.isfinite(v0) and np.isfinite(v1)):
+            continue
+        if v0 < floor or v1 < floor:
+            joint[i] = 0.0
+            continue
+        rose = v1 > v0
+        contracted = (h1 - l1) < (h0 - l0) - SIG_FLOOR
+        joint[i] = 1.0 if rose and contracted else 0.0
+    warm = win + 2
+    for i in range(warm, n):
+        window = joint[i - win + 1 : i + 1]
+        finite = window[np.isfinite(window)]
+        if finite.size < 8:
+            continue
+        out[i] = float(np.mean(finite))
+    return out
+
+
+def quote_cross_symbol_range_step_agreement_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QCSRA peer range-step agreement. Not the live series."""
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    times = np.asarray(bars["time"], dtype=np.int64)
+    n = len(high)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if not _LEAD_KEY:
+        return out
+    peer_h = align_ref_high(times, _LEAD_KEY)
+    peer_l = align_ref_low(times, _LEAD_KEY)
+    traded_rr = np.full(n, np.nan, dtype=np.float64)
+    peer_rr = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        traded_rr[i] = _relative_range(float(high[i]), float(low[i]))
+        peer_rr[i] = _relative_range(float(peer_h[i]), float(peer_l[i]))
+    agree = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        if not (
+            np.isfinite(traded_rr[i])
+            and np.isfinite(traded_rr[i - 1])
+            and np.isfinite(peer_rr[i])
+            and np.isfinite(peer_rr[i - 1])
+        ):
+            continue
+        traded_step = float(traded_rr[i]) - float(traded_rr[i - 1])
+        peer_step = float(peer_rr[i]) - float(peer_rr[i - 1])
+        if traded_step > 0.0 and peer_step > 0.0:
+            agree[i] = 1.0
+        elif traded_step < 0.0 and peer_step < 0.0:
+            agree[i] = 1.0
+        elif traded_step == 0.0 and peer_step == 0.0:
+            agree[i] = 1.0
+        else:
+            agree[i] = 0.0
+    warm = win + 2
+    for i in range(warm, n):
+        window = agree[i - win + 1 : i + 1]
+        finite = window[np.isfinite(window)]
+        if finite.size < 8:
+            continue
+        out[i] = float(np.mean(finite))
+    return out
+
+
+def quote_cross_symbol_range_dominance_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QCSRD peer range dominance. Not the live series."""
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    times = np.asarray(bars["time"], dtype=np.int64)
+    n = len(high)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if not _LEAD_KEY:
+        return out
+    peer_h = align_ref_high(times, _LEAD_KEY)
+    peer_l = align_ref_low(times, _LEAD_KEY)
+    dom = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        traded = _relative_range(float(high[i]), float(low[i]))
+        peer = _relative_range(float(peer_h[i]), float(peer_l[i]))
+        if np.isfinite(traded) and np.isfinite(peer):
+            dom[i] = 1.0 if peer > traded else 0.0
+    warm = win + 2
+    for i in range(warm, n):
+        window = dom[i - win + 1 : i + 1]
+        finite = window[np.isfinite(window)]
+        if finite.size < 8:
+            continue
+        out[i] = float(np.mean(finite))
+    return out
+
+
+def quote_cross_symbol_signed_flow_gap_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QCSFG signed-flow gap. Not the live series."""
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    times = np.asarray(bars["time"], dtype=np.int64)
+    n = len(close)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if not _LEAD_KEY:
+        return out
+    peer_h = align_ref_high(times, _LEAD_KEY)
+    peer_l = align_ref_low(times, _LEAD_KEY)
+    peer_c = align_ref_closes(times, _LEAD_KEY)
+    gap = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        traded = _signed_flow_share(float(high[i]), float(low[i]), float(close[i]))
+        peer = _signed_flow_share(float(peer_h[i]), float(peer_l[i]), float(peer_c[i]))
+        if np.isfinite(traded) and np.isfinite(peer):
+            gap[i] = traded - peer
+    warm = win + 2
+    for i in range(warm, n):
+        window = gap[i - win + 1 : i + 1]
+        finite = window[np.isfinite(window)]
+        if finite.size < 8:
+            continue
+        out[i] = float(np.mean(finite))
+    return out
+
+
+def quote_peer_volume_conditioned_return_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QPVCR peer-volume median split of traded return. Not the live series."""
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    floor = float(vol_floor)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    times = np.asarray(bars["time"], dtype=np.int64)
+    n = len(close)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if not _LEAD_KEY:
+        return out
+    peer = align_ref_volumes(times, _LEAD_KEY)
+    ret = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        c0 = float(close[i - 1])
+        c1 = float(close[i])
+        if np.isfinite(c0) and np.isfinite(c1) and c0 > 0.0 and c1 > 0.0:
+            ret[i] = c1 / c0 - 1.0
+    warm = win + 2
+    for i in range(warm, n):
+        peer_w = peer[i - win + 1 : i + 1]
+        ret_w = ret[i - win + 1 : i + 1]
+        ok = np.isfinite(peer_w) & np.isfinite(ret_w) & (peer_w >= floor)
+        if int(np.count_nonzero(ok)) < 8:
+            continue
+        med = float(np.median(peer_w[ok]))
+        hi = ok & (peer_w > med)
+        lo = ok & (peer_w <= med)
+        if int(np.count_nonzero(hi)) < 4 or int(np.count_nonzero(lo)) < 4:
+            continue
+        out[i] = (float(np.mean(ret_w[hi])) - float(np.mean(ret_w[lo]))) * 10000.0
+    return out
+
+
+def quote_cross_symbol_participation_share_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QCSP same-bar peer volume share. Not the live series."""
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    floor = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    times = np.asarray(bars["time"], dtype=np.int64)
+    n = len(vol)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if not _LEAD_KEY:
+        return out
+    peer = align_ref_volumes(times, _LEAD_KEY)
+    share = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        tv = float(vol[i])
+        pv = float(peer[i])
+        if not (np.isfinite(tv) and np.isfinite(pv)):
+            continue
+        if tv < 0.0 or pv < 0.0:
+            continue
+        total = tv + pv
+        if total < floor:
+            continue
+        share[i] = tv / total
+    warm = win + 2
+    for i in range(warm, n):
+        window = share[i - win + 1 : i + 1]
+        finite = window[np.isfinite(window)]
+        if finite.size < 8:
+            continue
+        out[i] = float(np.mean(finite))
+    return out
+
+
+def quote_cross_symbol_lead_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QCSL one-bar peer return lead. Not the live series."""
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    times = np.asarray(bars["time"], dtype=np.int64)
+    n = len(close)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if not _LEAD_KEY:
+        return out
+    peer = align_ref_closes(times, _LEAD_KEY)
+    traded_ret = np.full(n, np.nan, dtype=np.float64)
+    peer_ret = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        c0 = float(close[i - 1]); c1 = float(close[i])
+        if np.isfinite(c0) and np.isfinite(c1) and c0 > 0.0 and c1 > 0.0:
+            traded_ret[i] = c1 / c0 - 1.0
+        p0 = float(peer[i - 1]); p1 = float(peer[i])
+        if np.isfinite(p0) and np.isfinite(p1) and p0 > 0.0 and p1 > 0.0:
+            peer_ret[i] = p1 / p0 - 1.0
+    warm = win + 2
+    for i in range(warm, n):
+        xs = []
+        ys = []
+        for k in range(i - win + 1, i + 1):
+            if k < 2:
+                continue
+            a = float(peer_ret[k - 1])
+            b = float(traded_ret[k])
+            if np.isfinite(a) and np.isfinite(b):
+                xs.append(a)
+                ys.append(b)
+        if len(xs) < 8:
+            continue
+        x = np.asarray(xs, dtype=np.float64)
+        y = np.asarray(ys, dtype=np.float64)
+        if float(np.std(x)) < 1e-12 or float(np.std(y)) < 1e-12:
+            out[i] = 0.0
+            continue
+        corr = float(np.corrcoef(x, y)[0, 1])
+        if np.isfinite(corr):
+            out[i] = corr
+    return out
+
+
+def quote_volume_time_centroid_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QVTC volume-time centroid. Not the live series."""
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    scale = float(win - 1)
+    for i in range(warm, n):
+        total = 0.0
+        acc = 0.0
+        ok = True
+        for j in range(win):
+            k = i - win + 1 + j
+            v = float(vol[k])
+            if (not np.isfinite(v)) or v < 0.0:
+                ok = False
+                break
+            total += v
+            acc += float(j) * v
+        if (not ok) or total <= EPS:
+            continue
+        out[i] = acc / total / scale
+    return out
+
+
+def quote_extreme_step_imbalance_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QESI extreme step imbalance. Not the live series.
+
+    Not a volume-time centroid, not a rise share, and not peak spacing.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    step = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); h1 = float(high[i])
+        l0 = float(low[i - 1]); l1 = float(low[i])
+        if not (np.isfinite(h0) and np.isfinite(h1) and np.isfinite(l0) and np.isfinite(l1)):
+            continue
+        step[i] = abs(h1 - h0) - abs(l1 - l0)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        vals = []
+        ok = True
+        for j in range(win):
+            k = i - win + 1 + j
+            if k < 1 or not np.isfinite(step[k]):
+                ok = False
+                break
+            vals.append(float(step[k]))
+        if not ok:
+            continue
+        out[i] = float(np.median(np.asarray(vals, dtype=np.float64)))
+    return out
+
+
+def quote_open_close_step_disagreement_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QOCSD open-close step disagreement. Not the live series.
+
+    Not a prior-body containment, not a range ratio, and not a volume share.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    hit = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        o0 = float(open_[i - 1]); o1 = float(open_[i])
+        c0 = float(close[i - 1]); c1 = float(close[i])
+        if not (np.isfinite(o0) and np.isfinite(o1) and np.isfinite(c0) and np.isfinite(c1)):
+            continue
+        do = o1 - o0
+        dc = c1 - c0
+        if do * dc < 0.0:
+            hit[i] = 1.0
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        acc = 0.0
+        ok = True
+        for j in range(win):
+            k = i - win + 1 + j
+            if k < 1:
+                ok = False
+                break
+            acc += float(hit[k])
+        if not ok:
+            continue
+        out[i] = acc / float(win)
+    return out
+
+
+def quote_close_in_prior_body_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QCIPB close-in-prior-body share. Not the live series.
+
+    Not a range ratio, not a volume share, and not prior-close containment.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    hit = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        o0 = float(open_[i - 1]); c0 = float(close[i - 1]); c1 = float(close[i])
+        if not (np.isfinite(o0) and np.isfinite(c0) and np.isfinite(c1)):
+            continue
+        lo = min(o0, c0); hi = max(o0, c0)
+        if hi - lo > 1e-12 and lo < c1 < hi:
+            hit[i] = 1.0
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        acc = 0.0
+        ok = True
+        for j in range(win):
+            k = i - win + 1 + j
+            if k < 1:
+                ok = False
+                break
+            acc += float(hit[k])
+        if not ok:
+            continue
+        out[i] = acc / float(win)
+    return out
+
+
+def quote_range_step_ratio_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QRSR median capped range step ratio. Not the live series.
+
+    Not a volume share and not a late-range share.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        steps = []
+        start = i - win + 1
+        ok = True
+        for k in range(start, i + 1):
+            if k < 1:
+                continue
+            hi = float(high[k]); lo = float(low[k])
+            phi = float(high[k - 1]); plo = float(low[k - 1])
+            if not (np.isfinite(hi) and np.isfinite(lo) and np.isfinite(phi) and np.isfinite(plo)):
+                ok = False
+                break
+            prev = max(0.0, phi - plo)
+            cur = max(0.0, hi - lo)
+            steps.append(min(cur / max(prev, 1e-12), 4.0))
+        if not ok:
+            continue
+        out[i] = 1.0 if not steps else float(np.median(np.asarray(steps, dtype=np.float64)))
+    return out
+
+
+def quote_late_range_share_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QLRS newer-half range share. Not the live series.
+
+    Not a tick-volume share, spacing, stretch, peak, or rise series.
+    """
+    if win < 4 or win % 2 != 0:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    half = win // 2
+    for i in range(warm, n):
+        start = i - win + 1
+        older = 0.0
+        newer = 0.0
+        ok = True
+        for k in range(start, i + 1):
+            hi = float(high[k]); lo = float(low[k])
+            if not (np.isfinite(hi) and np.isfinite(lo)):
+                ok = False
+                break
+            rng = max(0.0, hi - lo)
+            if k < start + half:
+                older += rng
+            else:
+                newer += rng
+        if not ok:
+            continue
+        tot = older + newer
+        out[i] = 0.5 if tot <= 1e-12 else newer / tot
+    return out
+
+
+def quote_volume_rise_share_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QVRS share of window bars whose tick volume rose. Not the live series.
+
+    Not volume-peak spacing, not a peak count, not an overlap-volume share.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        ups = 0
+        changed = 0
+        start = i - win + 1
+        for k in range(start, i + 1):
+            if k < 1:
+                continue
+            prev = float(vol[k - 1]); cur = float(vol[k])
+            if not (np.isfinite(prev) and np.isfinite(cur)):
+                continue
+            if cur > prev:
+                ups += 1
+                changed += 1
+            elif cur < prev:
+                changed += 1
+        out[i] = 0.5 if changed == 0 else float(ups) / float(changed)
+    return out
+
+
+def quote_volume_peak_spacing_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QVPS bars since the last confirmed tick-volume peak. Not the live series.
+
+    Not an overlap-bar volume share, not overlap density, not a recovery-bar count.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        last = -1
+        start = i - win + 1
+        for k in range(i - 1, start - 1, -1):
+            if k < 1:
+                break
+            left = float(vol[k - 1]); mid = float(vol[k]); right = float(vol[k + 1])
+            if not (np.isfinite(left) and np.isfinite(mid) and np.isfinite(right)):
+                continue
+            if mid > left and mid >= right:
+                last = k
+                break
+        out[i] = 1.0 if last < 0 else float(i - last) / float(win)
+    return out
+
+
+def quote_overlap_bar_volume_share_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QOBVS overlap-bar volume share. Not the live series.
+
+    Not an above-median volume stretch, not a recovery-bar count, not a relative-volume ratio.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(high)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        start = i - win + 1
+        total = 0.0
+        overlap_vol = 0.0
+        ok = True
+        for k in range(start, i + 1):
+            h = float(high[k]); l = float(low[k]); v = float(vol[k])
+            ph = float(high[k - 1]); pl = float(low[k - 1])
+            if not (
+                np.isfinite(h) and np.isfinite(l) and h >= l
+                and np.isfinite(ph) and np.isfinite(pl) and ph >= pl
+                and np.isfinite(v) and v >= 0.0
+            ):
+                ok = False
+                break
+            total += v
+            if h >= pl and l <= ph:
+                overlap_vol += v
+        if not ok:
+            continue
+        out[i] = 0.0 if total <= SIG_FLOOR else overlap_vol / total
+    return out
+
+
+def quote_volume_recovery_bars_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QVRB volume recovery bars. Not the live series.
+
+    Not an extreme-bar volume share, not a body/range statistic, not a clock-hour volume statistic.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        window = vol[i - win + 1 : i + 1]
+        if not np.all(np.isfinite(window)):
+            continue
+        med = float(np.median(window))
+        age = 0
+        j = i
+        while j >= i - win + 1 and np.isfinite(vol[j]) and float(vol[j]) > med:
+            age += 1
+            j -= 1
+        out[i] = float(age) / float(win)
+    return out
+
+
+def quote_extreme_bar_volume_share_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QEBVS extreme-bar volume share. Not the live series.
+
+    Not a body/range lag, not a body/range ratio, not a clock-hour volume statistic.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(high)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        start = i - win + 1
+        hh = -np.inf
+        ll = np.inf
+        total = 0.0
+        ok = True
+        for k in range(start, i + 1):
+            h = float(high[k]); l = float(low[k]); v = float(vol[k])
+            if not (np.isfinite(h) and np.isfinite(l) and h >= l and np.isfinite(v) and v >= 0.0):
+                ok = False
+                break
+            if h > hh:
+                hh = h
+            if l < ll:
+                ll = l
+            total += v
+        if not ok:
+            continue
+        if total <= SIG_FLOOR:
+            out[i] = 0.0
+            continue
+        extreme = 0.0
+        for k in range(start, i + 1):
+            if float(high[k]) >= hh - 1e-12 or float(low[k]) <= ll + 1e-12:
+                extreme += float(vol[k])
+        out[i] = extreme / total
+    return out
+
+
+def quote_body_range_lag_corr_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QBRL body-range lag correlation. Not the live series.
+
+    rho = corr(high−low, prior |close−open|).
+    Not a clock-hour volume statistic, not a disagreement rate, not a body-range ratio.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(high)
+    rng = np.full(n, np.nan, dtype=np.float64)
+    body = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i]); o = float(open_[i]); c = float(close[i])
+        if np.isfinite(h) and np.isfinite(l) and h >= l:
+            rng[i] = h - l
+        if np.isfinite(o) and np.isfinite(c):
+            body[i] = abs(c - o)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        xs = []
+        ys = []
+        ok = True
+        for j in range(win):
+            k = i - win + 1 + j
+            if k < 1 or not (np.isfinite(rng[k]) and np.isfinite(body[k - 1])):
+                ok = False
+                break
+            xs.append(float(rng[k]))
+            ys.append(float(body[k - 1]))
+        if not ok:
+            continue
+        x = np.asarray(xs, dtype=np.float64)
+        y = np.asarray(ys, dtype=np.float64)
+        if float(np.std(x)) <= SIG_FLOOR or float(np.std(y)) <= SIG_FLOOR:
+            out[i] = 0.0
+            continue
+        rho = float(np.corrcoef(x, y)[0, 1])
+        if not np.isfinite(rho):
+            continue
+        out[i] = -1.0 if rho < -1.0 else (1.0 if rho > 1.0 else rho)
+    return out
+
+
+def quote_volume_hour_resultant_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QVHR volume-hour resultant. Not the live series.
+
+    R = sqrt(C^2 + S^2) of volume-weighted clock angles.
+    Not a tick-volume moment, not volume skew, not Fano, not hour |return| fragmentation.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    ts = np.asarray(bars["time"], dtype=np.int64)
+    n = len(vol)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    two_pi = 2.0 * np.pi
+    for i in range(warm, n):
+        c_acc = 0.0
+        s_acc = 0.0
+        v_acc = 0.0
+        ok = True
+        for j in range(win):
+            k = i - win + 1 + j
+            v = float(vol[k])
+            if not np.isfinite(v):
+                ok = False
+                break
+            if v < 0.0:
+                v = 0.0
+            hour = int((int(ts[k]) // 3600) % 24)
+            theta = two_pi * float(hour) / 24.0
+            c_acc += v * float(np.cos(theta))
+            s_acc += v * float(np.sin(theta))
+            v_acc += v
+        if not ok or v_acc <= SIG_FLOOR:
+            continue
+        r = float(np.sqrt(c_acc * c_acc + s_acc * s_acc) / v_acc)
+        if not np.isfinite(r):
+            continue
+        out[i] = 0.0 if r < 0.0 else (1.0 if r > 1.0 else r)
+    return out
+
+
+def quote_volume_skew_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QVSK volume skew. Not the live series.
+
+    skew = m3 / m2^(3/2). Zero when window variance is ~0.
+    Not volume per range, not Fano, not HHI, not return quarticity.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        window = vol[i - win + 1 : i + 1]
+        if not np.all(np.isfinite(window)):
+            continue
+        mu = float(np.mean(window))
+        centered = window - mu
+        m2 = float(np.mean(centered * centered))
+        if m2 <= SIG_FLOOR:
+            out[i] = 0.0
+            continue
+        m3 = float(np.mean(centered * centered * centered))
+        skew = m3 / (m2 ** 1.5)
+        if not np.isfinite(skew):
+            continue
+        out[i] = skew
+    return out
+
+
+def quote_volume_per_range_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QVPR volume per range. Not the live series.
+
+    intensity = tick_volume / max(high − low, SIG_FLOOR).
+    level = mean(intensity). Not a body/range ratio and not body-range disagreement.
+    ≠ QRCVS; ≠ range-vol corr; ≠ Amihud; ≠ IPP signed volume share.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(high)
+    intensity = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i]); v = float(vol[i])
+        if not (np.isfinite(h) and np.isfinite(l) and np.isfinite(v) and h >= l):
+            continue
+        if v < 0.0:
+            v = 0.0
+        span = h - l
+        if span < SIG_FLOOR:
+            span = SIG_FLOOR
+        intensity[i] = v / span
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        acc = 0.0
+        ok = True
+        for j in range(win):
+            k = i - win + 1 + j
+            if not np.isfinite(intensity[k]):
+                ok = False
+                break
+            acc += float(intensity[k])
+        if not ok:
+            continue
+        out[i] = acc / float(win)
+    return out
+
+
+def quote_body_range_disagreement_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QBRD body-range disagreement. Not the live series.
+
+    disagree = 1 if range and |close − open| change in opposite directions.
+    A zero change on either side is not a disagreement.
+    ≠ QPCC containment; ≠ QRCVS volume share; ≠ QBRE body-range entropy; ≠ close-path.
+    """
+    if win < 4:
+        raise ValueError("qregb win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(high)
+    rng = np.full(n, np.nan, dtype=np.float64)
+    body = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i]); o = float(open_[i]); c = float(close[i])
+        if np.isfinite(h) and np.isfinite(l) and h >= l:
+            rng[i] = h - l
+        if np.isfinite(o) and np.isfinite(c):
+            body[i] = abs(c - o)
+    hit = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        if not (np.isfinite(rng[i]) and np.isfinite(rng[i - 1]) and np.isfinite(body[i]) and np.isfinite(body[i - 1])):
+            continue
+        dr = float(rng[i]) - float(rng[i - 1])
+        db = float(body[i]) - float(body[i - 1])
+        if dr > SIG_FLOOR and db < -SIG_FLOOR:
+            hit[i] = 1.0
+        elif dr < -SIG_FLOOR and db > SIG_FLOOR:
+            hit[i] = 1.0
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        acc = 0.0
+        ok = True
+        for j in range(win):
+            k = i - win + 1 + j
+            if k < 1 or not np.isfinite(hit[k]):
+                ok = False
+                break
+            acc += float(hit[k])
+        if not ok:
+            continue
+        rate = acc / float(win)
+        out[i] = 0.0 if rate < 0.0 else (1.0 if rate > 1.0 else rate)
+    return out
+
+
+def quote_prior_close_containment_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QPCC prior-close containment. Not the live series."""
+    if win < 4:
+        raise ValueError("qpcc win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(high)
+    hit = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        h = float(high[i]); l = float(low[i]); c0 = float(close[i - 1])
+        if not (np.isfinite(h) and np.isfinite(l) and np.isfinite(c0)):
+            continue
+        if l <= c0 <= h:
+            hit[i] = 1.0
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        acc = 0.0
+        ok = True
+        for j in range(win):
+            k = i - win + 1 + j
+            if k < 1 or not np.isfinite(hit[k]):
+                ok = False
+                break
+            acc += float(hit[k])
+        if not ok:
+            continue
+        rate = acc / float(win)
+        out[i] = 0.0 if rate < 0.0 else (1.0 if rate > 1.0 else rate)
+    return out
+
+
+def quote_range_change_volume_share_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QRCVS range-change volume share. Not the live series."""
+    if win < 4:
+        raise ValueError("qrcvs win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(high)
+    rng = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i])
+        if np.isfinite(h) and np.isfinite(l) and h >= l:
+            rng[i] = h - l
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        ve = 0.0
+        vc = 0.0
+        ok = True
+        for j in range(win):
+            k = i - win + 1 + j
+            if k < 1 or not (np.isfinite(rng[k]) and np.isfinite(rng[k - 1])):
+                ok = False
+                break
+            v = float(vol[k]) if np.isfinite(vol[k]) else 0.0
+            if v < 0.0:
+                v = 0.0
+            dr = float(rng[k]) - float(rng[k - 1])
+            if dr > SIG_FLOOR:
+                ve += v
+            elif dr < -SIG_FLOOR:
+                vc += v
+        if not ok:
+            continue
+        den = ve + vc
+        if den <= SIG_FLOOR:
+            out[i] = 0.0
+            continue
+        share = (ve - vc) / den
+        out[i] = -1.0 if share < -1.0 else (1.0 if share > 1.0 else share)
+    return out
+
+
+def quote_prior_range_occupation_skew_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QPROS prior-range occupation skew. Not the live series."""
+    if win < 4:
+        raise ValueError("qpros win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    skew = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        start = i - win if i >= win else 0
+        eh = float("-inf")
+        el = float("inf")
+        ok = True
+        for k in range(start, i):
+            hk = float(high[k]); lk = float(low[k])
+            if not (np.isfinite(hk) and np.isfinite(lk)):
+                ok = False
+                break
+            if hk > eh:
+                eh = hk
+            if lk < el:
+                el = lk
+        h1 = float(high[i]); l1 = float(low[i])
+        if (not ok) or (not (np.isfinite(h1) and np.isfinite(l1))) or eh <= el:
+            skew[i] = 0.0
+            continue
+        mid = 0.5 * (eh + el)
+        up_occ = max(0.0, min(h1, eh) - max(l1, mid))
+        dn_occ = max(0.0, min(h1, mid) - max(l1, el))
+        den = up_occ + dn_occ
+        if den <= SIG_FLOOR:
+            skew[i] = 0.0
+            continue
+        s = (up_occ - dn_occ) / den
+        skew[i] = -1.0 if s < -1.0 else (1.0 if s > 1.0 else s)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        acc = 0.0
+        ok = True
+        for j in range(win):
+            k = i - win + 1 + j
+            if k < 1 or not np.isfinite(skew[k]):
+                ok = False
+                break
+            acc += float(skew[k])
+        if not ok:
+            continue
+        out[i] = acc / float(win)
+    return out
+
+
+def quote_range_boundary_extension_asymmetry_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QRBE boundary-extension asymmetry. Not the live series."""
+    if win < 4:
+        raise ValueError("qrbe win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    up = np.zeros(n, dtype=np.float64)
+    dn = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); h1 = float(high[i])
+        l0 = float(low[i - 1]); l1 = float(low[i])
+        if not (np.isfinite(h0) and np.isfinite(h1) and np.isfinite(l0) and np.isfinite(l1)):
+            continue
+        up[i] = max(h1 - h0, 0.0)
+        dn[i] = max(l0 - l1, 0.0)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        su = 0.0
+        sd = 0.0
+        ok = True
+        for j in range(win):
+            k = i - win + 1 + j
+            if k < 1 or not (np.isfinite(up[k]) and np.isfinite(dn[k])):
+                ok = False
+                break
+            su += float(up[k])
+            sd += float(dn[k])
+        if not ok:
+            continue
+        den = su + sd
+        if den <= SIG_FLOOR:
+            out[i] = 0.0
+            continue
+        asym = (su - sd) / den
+        out[i] = -1.0 if asym < -1.0 else (1.0 if asym > 1.0 else asym)
+    return out
+
+
+def quote_close_step_concentration_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QCSC close-step Herfindahl. Not the live series."""
+    if win < 4:
+        raise ValueError("qcsc win invalid")
+    _ = float(vol_floor)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    step = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        c0 = float(close[i - 1]); c1 = float(close[i])
+        if np.isfinite(c0) and np.isfinite(c1):
+            step[i] = abs(c1 - c0)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    flat = 1.0 / float(win)
+    for i in range(warm, n):
+        path = 0.0
+        ok = True
+        for j in range(win):
+            k = i - win + 1 + j
+            if k < 1 or not np.isfinite(step[k]):
+                ok = False
+                break
+            path += float(step[k])
+        if not ok:
+            continue
+        if path <= SIG_FLOOR:
+            out[i] = flat
+            continue
+        h = 0.0
+        for j in range(win):
+            w = float(step[i - win + 1 + j]) / path
+            h += w * w
+        out[i] = 0.0 if h < 0.0 else (1.0 if h > 1.0 else h)
+    return out
+
+
+def quote_close_path_tortuosity_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QCPT close-path waste (path−net)/path. Not the live series."""
+    if win < 4:
+        raise ValueError("qcpt win invalid")
+    _ = float(vol_floor)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    step = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        c0 = float(close[i - 1]); c1 = float(close[i])
+        if np.isfinite(c0) and np.isfinite(c1):
+            step[i] = abs(c1 - c0)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        path = 0.0
+        ok = True
+        for j in range(win):
+            k = i - win + 1 + j
+            if k < 1 or not np.isfinite(step[k]):
+                ok = False
+                break
+            path += float(step[k])
+        c_now = float(close[i]); c_then = float(close[i - win])
+        if (not ok) or (not np.isfinite(c_now)) or (not np.isfinite(c_then)):
+            continue
+        if path <= SIG_FLOOR:
+            out[i] = 0.0
+            continue
+        net = abs(c_now - c_then)
+        tort = (path - net) / path
+        out[i] = 0.0 if tort < 0.0 else (1.0 if tort > 1.0 else tort)
+    return out
+
+
+def quote_body_center_travel_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QBCT unsigned body-center travel. Not the live series."""
+    if win < 4:
+        raise ValueError("qbct win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(high)
+    step = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        o0 = float(open_[i - 1]); c0 = float(close[i - 1])
+        o1 = float(open_[i]); c1 = float(close[i])
+        h0 = float(high[i - 1]); l0 = float(low[i - 1])
+        if not (
+            np.isfinite(o0) and np.isfinite(c0) and np.isfinite(o1) and np.isfinite(c1)
+            and np.isfinite(h0) and np.isfinite(l0)
+        ):
+            continue
+        pr = h0 - l0
+        if pr <= SIG_FLOOR:
+            pr = SIG_FLOOR
+        step[i] = abs(0.5 * (o1 + c1) - 0.5 * (o0 + c0)) / pr
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        acc = 0.0
+        for j in range(win):
+            acc += float(step[i - win + 1 + j])
+        out[i] = acc / float(win)
+    return out
+
+
+def quote_range_reentry_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QRRE prior-range exit then close-reentry rate. Not the live series."""
+    if win < 4:
+        raise ValueError("qrre win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(high)
+    exited = np.zeros(n, dtype=np.int8)
+    reentry = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); l0 = float(low[i - 1]); c = float(close[i])
+        if not (np.isfinite(h0) and np.isfinite(l0) and np.isfinite(c)):
+            continue
+        if c > h0 or c < l0:
+            exited[i] = 1
+    for i in range(2, n):
+        if exited[i - 1] != 1:
+            continue
+        h_left = float(high[i - 2]); l_left = float(low[i - 2]); c = float(close[i])
+        if not (np.isfinite(h_left) and np.isfinite(l_left) and np.isfinite(c)):
+            continue
+        if l_left <= c <= h_left:
+            reentry[i] = 1.0
+    rate = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        acc = 0.0
+        for j in range(win):
+            acc += float(reentry[i - win + 1 + j])
+        r = acc / float(win)
+        rate[i] = 0.0 if r < 0.0 else (1.0 if r > 1.0 else r)
+    return rate
+
+
+def quote_oc_mid_touch_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """Peer helper: QOCMTE 5-bin OC-mid vs prior-range touch Shannon H. Not the live series."""
+    if win < 4:
+        raise ValueError("qocmte win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(high)
+    ev = np.full(n, 2, dtype=np.int8)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); l0 = float(low[i - 1])
+        o = float(open_[i]); c = float(close[i])
+        if not (np.isfinite(h0) and np.isfinite(l0) and np.isfinite(o) and np.isfinite(c)):
+            ev[i] = 2
+            continue
+        pr = h0 - l0
+        if pr <= SIG_FLOOR:
+            pr = SIG_FLOOR
+        band = 0.19 * pr
+        mid0 = 0.5 * (h0 + l0)
+        oc = 0.5 * (o + c)
+        if oc >= h0 - band:
+            ev[i] = 0
+        elif oc <= l0 + band:
+            ev[i] = 1
+        elif abs(oc - mid0) <= band:
+            ev[i] = 2
+        elif oc < mid0:
+            ev[i] = 3
+        else:
+            ev[i] = 4
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_ohlc_average_touch_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#934 QOATE path — non-iso assert only (5-bin OHLC average vs prior-range touch H)."""
+    if win < 4:
+        raise ValueError("qoate helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(high)
+    ev = np.full(n, 2, dtype=np.int8)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); l0 = float(low[i - 1])
+        h1 = float(high[i]); l1 = float(low[i])
+        o = float(open_[i]); c = float(close[i])
+        if not (
+            np.isfinite(h0) and np.isfinite(l0) and np.isfinite(h1)
+            and np.isfinite(l1) and np.isfinite(o) and np.isfinite(c)
+        ):
+            ev[i] = 2
+            continue
+        pr = h0 - l0
+        if pr <= SIG_FLOOR:
+            pr = SIG_FLOOR
+        band = 0.18 * pr
+        mid0 = 0.5 * (h0 + l0)
+        oa = (o + h1 + l1 + c) / 4.0
+        if oa >= h0 - band:
+            ev[i] = 0
+        elif oa <= l0 + band:
+            ev[i] = 1
+        elif abs(oa - mid0) <= band:
+            ev[i] = 2
+        elif oa < mid0:
+            ev[i] = 3
+        else:
+            ev[i] = 4
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_weighted_open_touch_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#931 QWOTE path — non-iso assert only (5-bin weighted open vs prior-range touch H)."""
+    if win < 4:
+        raise ValueError("qwote helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    n = len(high)
+    ev = np.full(n, 2, dtype=np.int8)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); l0 = float(low[i - 1])
+        h1 = float(high[i]); l1 = float(low[i]); o = float(open_[i])
+        if not (
+            np.isfinite(h0) and np.isfinite(l0) and np.isfinite(h1)
+            and np.isfinite(l1) and np.isfinite(o)
+        ):
+            ev[i] = 2
+            continue
+        pr = h0 - l0
+        if pr <= SIG_FLOOR:
+            pr = SIG_FLOOR
+        band = 0.17 * pr
+        mid0 = 0.5 * (h0 + l0)
+        wo = (h1 + l1 + 2.0 * o) / 4.0
+        if wo >= h0 - band:
+            ev[i] = 0
+        elif wo <= l0 + band:
+            ev[i] = 1
+        elif abs(wo - mid0) <= band:
+            ev[i] = 2
+        elif wo < mid0:
+            ev[i] = 3
+        else:
+            ev[i] = 4
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_weighted_close_touch_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#929 QWCTE path — non-iso assert only (5-bin weighted close vs prior-range touch H)."""
+    if win < 4:
+        raise ValueError("qwcte helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(high)
+    ev = np.full(n, 2, dtype=np.int8)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); l0 = float(low[i - 1])
+        h1 = float(high[i]); l1 = float(low[i]); c = float(close[i])
+        if not (
+            np.isfinite(h0) and np.isfinite(l0) and np.isfinite(h1)
+            and np.isfinite(l1) and np.isfinite(c)
+        ):
+            ev[i] = 2
+            continue
+        pr = h0 - l0
+        if pr <= SIG_FLOOR:
+            pr = SIG_FLOOR
+        band = 0.16 * pr
+        mid0 = 0.5 * (h0 + l0)
+        wc = (h1 + l1 + 2.0 * c) / 4.0
+        if wc >= h0 - band:
+            ev[i] = 0
+        elif wc <= l0 + band:
+            ev[i] = 1
+        elif abs(wc - mid0) <= band:
+            ev[i] = 2
+        elif wc < mid0:
+            ev[i] = 3
+        else:
+            ev[i] = 4
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_typical_touch_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#926 QTTE path — non-iso assert only (5-bin typical price vs prior-range touch H)."""
+    if win < 4:
+        raise ValueError("qtte helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(high)
+    ev = np.full(n, 2, dtype=np.int8)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); l0 = float(low[i - 1])
+        h1 = float(high[i]); l1 = float(low[i]); c = float(close[i])
+        if not (
+            np.isfinite(h0) and np.isfinite(l0) and np.isfinite(h1)
+            and np.isfinite(l1) and np.isfinite(c)
+        ):
+            ev[i] = 2
+            continue
+        pr = h0 - l0
+        if pr <= SIG_FLOOR:
+            pr = SIG_FLOOR
+        band = 0.15 * pr
+        mid0 = 0.5 * (h0 + l0)
+        tp = (h1 + l1 + c) / 3.0
+        if tp >= h0 - band:
+            ev[i] = 0
+        elif tp <= l0 + band:
+            ev[i] = 1
+        elif abs(tp - mid0) <= band:
+            ev[i] = 2
+        elif tp < mid0:
+            ev[i] = 3
+        else:
+            ev[i] = 4
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_wick_touch_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#923 QWTE path — non-iso assert only (5-bin wick vs prior-range touch H)."""
+    if win < 4:
+        raise ValueError("qwte helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(high)
+    ev = np.full(n, 4, dtype=np.int8)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); l0 = float(low[i - 1])
+        h1 = float(high[i]); l1 = float(low[i])
+        o = float(open_[i]); c = float(close[i])
+        if not (
+            np.isfinite(h0) and np.isfinite(l0) and np.isfinite(h1) and np.isfinite(l1)
+            and np.isfinite(o) and np.isfinite(c)
+        ):
+            ev[i] = 4
+            continue
+        pr = h0 - l0
+        if pr <= SIG_FLOOR:
+            pr = SIG_FLOOR
+        band = 0.14 * pr
+        mid0 = 0.5 * (h0 + l0)
+        body_lo = o if o < c else c
+        body_hi = c if c > o else o
+        uw_high = (h1 >= (h0 - band)) and (body_hi < (h0 - band))
+        lw_low = (l1 <= (l0 + band)) and (body_lo > (l0 + band))
+        uw_mid = (body_hi <= (mid0 + band)) and (h1 >= (mid0 - band)) and (not uw_high)
+        lw_mid = (body_lo >= (mid0 - band)) and (l1 <= (mid0 + band)) and (not lw_low)
+        if uw_high and lw_low:
+            ev[i] = 2
+        elif uw_high:
+            ev[i] = 0
+        elif lw_low:
+            ev[i] = 1
+        elif uw_mid or lw_mid:
+            ev[i] = 3
+        else:
+            ev[i] = 4
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_body_touch_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#920 QBTE path — non-iso assert only (5-bin candle-body vs prior-range touch H)."""
+    if win < 4:
+        raise ValueError("qbte helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(high)
+    ev = np.full(n, 2, dtype=np.int8)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); l0 = float(low[i - 1])
+        o = float(open_[i]); c = float(close[i])
+        if not (np.isfinite(h0) and np.isfinite(l0) and np.isfinite(o) and np.isfinite(c)):
+            ev[i] = 2
+            continue
+        pr = h0 - l0
+        if pr <= SIG_FLOOR:
+            pr = SIG_FLOOR
+        band = 0.13 * pr
+        mid0 = 0.5 * (h0 + l0)
+        body_lo = o if o < c else c
+        body_hi = c if c > o else o
+        touches_high = body_hi >= (h0 - band)
+        touches_low = body_lo <= (l0 + band)
+        straddles_mid = (body_lo <= (mid0 + band)) and (body_hi >= (mid0 - band))
+        if touches_high and not touches_low:
+            ev[i] = 0
+        elif touches_low and not touches_high:
+            ev[i] = 1
+        elif straddles_mid:
+            ev[i] = 2
+        elif body_hi < mid0:
+            ev[i] = 3
+        else:
+            ev[i] = 4
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_mid_touch_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#916 QMTE path — non-iso assert only (5-bin bar-mid vs prior-range touch H)."""
+    if win < 4:
+        raise ValueError("qmte helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    ev = np.full(n, 2, dtype=np.int8)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); l0 = float(low[i - 1])
+        h1 = float(high[i]); l1 = float(low[i])
+        if not (np.isfinite(h0) and np.isfinite(l0) and np.isfinite(h1) and np.isfinite(l1)):
+            ev[i] = 2
+            continue
+        pr = h0 - l0
+        if pr <= SIG_FLOOR:
+            pr = SIG_FLOOR
+        band = 0.11 * pr
+        mid0 = 0.5 * (h0 + l0)
+        m = 0.5 * (h1 + l1)
+        if m >= h0 - band:
+            ev[i] = 0
+        elif m <= l0 + band:
+            ev[i] = 1
+        elif abs(m - mid0) <= band:
+            ev[i] = 2
+        elif m < mid0:
+            ev[i] = 3
+        else:
+            ev[i] = 4
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_open_touch_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#913 QOTE path — non-iso assert only (5-bin open vs prior-range touch H)."""
+    if win < 4:
+        raise ValueError("qote helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    n = len(open_)
+    ev = np.full(n, 2, dtype=np.int8)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); l0 = float(low[i - 1]); o = float(open_[i])
+        if not (np.isfinite(h0) and np.isfinite(l0) and np.isfinite(o)):
+            ev[i] = 2
+            continue
+        pr = h0 - l0
+        if pr <= SIG_FLOOR:
+            pr = SIG_FLOOR
+        band = 0.10 * pr
+        mid0 = 0.5 * (h0 + l0)
+        if o >= h0 - band:
+            ev[i] = 0
+        elif o <= l0 + band:
+            ev[i] = 1
+        elif abs(o - mid0) <= band:
+            ev[i] = 2
+        elif o < mid0:
+            ev[i] = 3
+        else:
+            ev[i] = 4
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_close_touch_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#909 QCTE path — non-iso assert only (5-bin close vs prior-range touch H)."""
+    if win < 4:
+        raise ValueError("qcte helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    ev = np.full(n, 2, dtype=np.int8)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); l0 = float(low[i - 1]); c = float(close[i])
+        if not (np.isfinite(h0) and np.isfinite(l0) and np.isfinite(c)):
+            ev[i] = 2
+            continue
+        pr = h0 - l0
+        if pr <= SIG_FLOOR:
+            pr = SIG_FLOOR
+        band = 0.12 * pr
+        mid0 = 0.5 * (h0 + l0)
+        if c >= h0 - band:
+            ev[i] = 0
+        elif c <= l0 + band:
+            ev[i] = 1
+        elif abs(c - mid0) <= band:
+            ev[i] = 2
+        elif c < mid0:
+            ev[i] = 3
+        else:
+            ev[i] = 4
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_range_touch_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#906 QRTE path — non-iso assert only (5-bin prior-range retouch H)."""
+    if win < 4:
+        raise ValueError("qrte helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    ev = np.full(n, 3, dtype=np.int8)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); h1 = float(high[i])
+        l0 = float(low[i - 1]); l1 = float(low[i])
+        if not (np.isfinite(h0) and np.isfinite(h1) and np.isfinite(l0) and np.isfinite(l1)):
+            ev[i] = 3
+            continue
+        pr = h0 - l0
+        if pr <= SIG_FLOOR:
+            pr = SIG_FLOOR
+        band = 0.15 * pr
+        dh = abs(h1 - h0)
+        dl = abs(l1 - l0)
+        near_h = dh <= band
+        near_l = dl <= band
+        exact = (dh <= SIG_FLOOR) or (dl <= SIG_FLOOR)
+        if exact and not (near_h and near_l and dh <= SIG_FLOOR and dl <= SIG_FLOOR):
+            ev[i] = 4
+        elif near_h and near_l:
+            ev[i] = 2
+        elif near_h:
+            ev[i] = 0
+        elif near_l:
+            ev[i] = 1
+        else:
+            ev[i] = 3
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_oc_path_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#902 QOCP path — non-iso assert only (5-bin open→close path H)."""
+    if win < 4:
+        raise ValueError("qocp helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    ev = np.full(n, 4, dtype=np.int8)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i]); o = float(open_[i]); c = float(close[i])
+        if not (np.isfinite(h) and np.isfinite(l) and np.isfinite(o) and np.isfinite(c)):
+            ev[i] = 4
+            continue
+        rng = h - l
+        if rng <= SIG_FLOOR:
+            ev[i] = 2
+            continue
+        ol = (o - l) / (rng + EPS)
+        cl = (c - l) / (rng + EPS)
+        if ol < 0.0:
+            ol = 0.0
+        elif ol > 1.0:
+            ol = 1.0
+        if cl < 0.0:
+            cl = 0.0
+        elif cl > 1.0:
+            cl = 1.0
+        to = _loc_tercile(ol)
+        tc = _loc_tercile(cl)
+        if to == 0 and tc == 2:
+            ev[i] = 0
+        elif to == 2 and tc == 0:
+            ev[i] = 1
+        elif to == 1 and tc == 1:
+            ev[i] = 2
+        elif to == 0 and tc == 0:
+            ev[i] = 3
+        else:
+            ev[i] = 4
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_hl_sequence_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#899 QHLSE path — non-iso assert only (5-bin Δhigh/Δlow sequence H)."""
+    if win < 4:
+        raise ValueError("qhlse helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    ev = np.full(n, 4, dtype=np.int8)
+    for i in range(1, n):
+        h0 = float(high[i - 1]); h1 = float(high[i])
+        l0 = float(low[i - 1]); l1 = float(low[i])
+        if not (np.isfinite(h0) and np.isfinite(h1) and np.isfinite(l0) and np.isfinite(l1)):
+            ev[i] = 4
+            continue
+        dh = h1 - h0
+        dl = l1 - l0
+        if abs(dh) <= SIG_FLOOR and abs(dl) <= SIG_FLOOR:
+            ev[i] = 4
+        elif dh > SIG_FLOOR and dl > SIG_FLOOR:
+            ev[i] = 0
+        elif dh < -SIG_FLOOR and dl < -SIG_FLOOR:
+            ev[i] = 1
+        elif dh > SIG_FLOOR and dl < -SIG_FLOOR:
+            ev[i] = 2
+        elif dh < -SIG_FLOOR and dl > SIG_FLOOR:
+            ev[i] = 3
+        else:
+            ev[i] = 4
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_close_open_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#896 QCOE path — non-iso assert only (5-bin signed close−open/range H)."""
+    if win < 4:
+        raise ValueError("qcoe helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    ev = np.full(n, 2, dtype=np.int8)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i]); o = float(open_[i]); c = float(close[i])
+        if not (np.isfinite(h) and np.isfinite(l) and np.isfinite(o) and np.isfinite(c)):
+            ev[i] = 2
+            continue
+        rng = h - l
+        if rng <= SIG_FLOOR:
+            ev[i] = 2
+            continue
+        s = (c - o) / (rng + EPS)
+        if s <= -0.50:
+            ev[i] = 0
+        elif s < -0.15:
+            ev[i] = 1
+        elif s <= 0.15:
+            ev[i] = 2
+        elif s < 0.50:
+            ev[i] = 3
+        else:
+            ev[i] = 4
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_body_range_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#894 QBRE path — non-iso assert only (unsigned 4-bin body/range H)."""
+    if win < 4:
+        raise ValueError("qbre helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    ev = np.full(n, 0, dtype=np.int8)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i]); o = float(open_[i]); c = float(close[i])
+        if not (np.isfinite(h) and np.isfinite(l) and np.isfinite(o) and np.isfinite(c)):
+            ev[i] = 0
+            continue
+        rng = h - l
+        if rng <= SIG_FLOOR:
+            ev[i] = 3
+            continue
+        br = abs(c - o) / (rng + EPS)
+        if br < 0.25:
+            ev[i] = 0
+        elif br < 0.50:
+            ev[i] = 1
+        elif br < 0.75:
+            ev[i] = 2
+        else:
+            ev[i] = 3
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(4.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_wick_asymmetry_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#891 QWAE path — non-iso assert only (4-bin body/wick type H)."""
+    if win < 4:
+        raise ValueError("qwae helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    ev = np.full(n, 3, dtype=np.int8)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i]); o = float(open_[i]); c = float(close[i])
+        if not (np.isfinite(h) and np.isfinite(l) and np.isfinite(o) and np.isfinite(c)):
+            ev[i] = 3
+            continue
+        rng = h - l
+        if rng <= SIG_FLOOR:
+            ev[i] = 0
+            continue
+        body_hi = o if o > c else c
+        body_lo = o if o < c else c
+        body = body_hi - body_lo
+        uw = h - body_hi
+        lw = body_lo - l
+        if uw < 0.0:
+            uw = 0.0
+        if lw < 0.0:
+            lw = 0.0
+        if body > 0.60 * rng:
+            ev[i] = 0
+        elif uw > lw + SIG_FLOOR and uw > body:
+            ev[i] = 1
+        elif lw > uw + SIG_FLOOR and lw > body:
+            ev[i] = 2
+        else:
+            ev[i] = 3
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(4.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_range_position_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#888 QRPE path — non-iso assert only (open-in-range position H)."""
+    if win < 4:
+        raise ValueError("qrpe helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    n = len(open_)
+    ev = np.full(n, 1, dtype=np.int8)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i]); o = float(open_[i])
+        if not (np.isfinite(h) and np.isfinite(l) and np.isfinite(o)):
+            ev[i] = 1
+            continue
+        rng = h - l
+        if rng <= SIG_FLOOR:
+            ev[i] = 1
+            continue
+        loc = (o - l) / (rng + EPS)
+        if loc > 2.0 / 3.0:
+            ev[i] = 0
+        elif loc < 1.0 / 3.0:
+            ev[i] = 2
+        else:
+            ev[i] = 1
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(3.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_side_hit_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#885 QSHE path — non-iso assert only (close-in-range ask/mid/bid H)."""
+    if win < 4:
+        raise ValueError("qshe helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    ev = np.full(n, 1, dtype=np.int8)
+    for i in range(n):
+        h = float(high[i]); l = float(low[i]); c = float(close[i])
+        if not (np.isfinite(h) and np.isfinite(l) and np.isfinite(c)):
+            ev[i] = 1
+            continue
+        rng = h - l
+        if rng <= SIG_FLOOR:
+            ev[i] = 1
+            continue
+        loc = (c - l) / (rng + EPS)
+        if loc > 2.0 / 3.0:
+            ev[i] = 0
+        elif loc < 1.0 / 3.0:
+            ev[i] = 2
+        else:
+            ev[i] = 1
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(3.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_update_type_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#882 QUTE path — non-iso assert only (5-bin Δmid-type Shannon H)."""
+    if win < 4:
+        raise ValueError("qute helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    dm = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1]); m1 = float(mid[i])
+        if np.isfinite(m0) and np.isfinite(m1):
+            dm[i] = m1 - m0
+        else:
+            dm[i] = 0.0
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(5.0))
+    for i in range(warm, n):
+        abs_vals = []
+        for j in range(win):
+            abs_vals.append(abs(float(dm[i - win + 1 + j])))
+        abs_vals.sort()
+        mid_i = len(abs_vals) // 2
+        if len(abs_vals) % 2 == 1:
+            sigma = abs_vals[mid_i]
+        else:
+            sigma = 0.5 * (abs_vals[mid_i - 1] + abs_vals[mid_i])
+        if not np.isfinite(sigma) or sigma < SIG_FLOOR:
+            sigma = SIG_FLOOR
+        counts = [0, 0, 0, 0, 0]
+        for j in range(win):
+            d = float(dm[i - win + 1 + j])
+            ad = abs(d)
+            if ad <= SIG_FLOOR:
+                counts[2] += 1
+            elif d > 0.0:
+                if d > 2.0 * sigma:
+                    counts[0] += 1
+                else:
+                    counts[1] += 1
+            else:
+                if d < -2.0 * sigma:
+                    counts[4] += 1
+                else:
+                    counts[3] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_microstructure_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#879 QME path — non-iso assert only (4-way U/D/W/N event H)."""
+    if win < 4:
+        raise ValueError("qme helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    rng = high - low
+    ev = np.full(n, 3, dtype=np.int8)
+    for i in range(1, n):
+        m0 = float(mid[i - 1]); m1 = float(mid[i])
+        r0 = float(rng[i - 1]); r1 = float(rng[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)):
+            ev[i] = 3
+            continue
+        dlt = m1 - m0
+        if dlt > SIG_FLOOR:
+            ev[i] = 0
+        elif dlt < -SIG_FLOOR:
+            ev[i] = 1
+        else:
+            if np.isfinite(r0) and np.isfinite(r1) and (r1 - r0) > SIG_FLOOR:
+                ev[i] = 2
+            else:
+                ev[i] = 3
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    log_k = float(np.log(4.0))
+    for i in range(warm, n):
+        counts = [0, 0, 0, 0]
+        for j in range(win):
+            counts[int(ev[i - win + 1 + j])] += 1
+        ent = 0.0
+        for c in counts:
+            if c <= 0:
+                continue
+            p = float(c) / float(win)
+            ent -= p * float(np.log(p))
+        hn = ent / log_k if log_k > EPS else 0.0
+        if not np.isfinite(hn):
+            hn = 0.0
+        H[i] = 0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn)
+    return H
+
+
+def quote_gap_fill_asymmetry_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#876 QGFA path — non-iso assert only (bar open-gap fill log-asym)."""
+    if win < 4:
+        raise ValueError("qgfa helper win invalid")
+    _ = float(vol_floor)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    fu = np.full(n, np.nan, dtype=np.float64)
+    fd = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        o = float(open_[i]); c0 = float(close[i - 1]); c1 = float(close[i])
+        if not (np.isfinite(o) and np.isfinite(c0) and np.isfinite(c1)):
+            continue
+        g = o - c0
+        if g > SIG_FLOOR:
+            fu[i] = max(0.0, o - c1) / g
+            if fu[i] > 1.0:
+                fu[i] = 1.0
+        elif g < -SIG_FLOOR:
+            fd[i] = max(0.0, c1 - o) / (-g)
+            if fd[i] > 1.0:
+                fd[i] = 1.0
+    A = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        su = 0.0; cu = 0
+        sd = 0.0; cd = 0
+        for j in range(win):
+            idx = i - win + 1 + j
+            u = float(fu[idx]) if np.isfinite(fu[idx]) else float("nan")
+            d = float(fd[idx]) if np.isfinite(fd[idx]) else float("nan")
+            if np.isfinite(u):
+                su += u; cu += 1
+            if np.isfinite(d):
+                sd += d; cd += 1
+        mu = (su / float(cu)) if cu > 0 else 0.0
+        md = (sd / float(cd)) if cd > 0 else 0.0
+        A[i] = float(np.log((mu + EPS) / (md + EPS)))
+    return A
+
+
+def quote_staleness_skew_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#873 QSS path — non-iso assert only (age|up vs age|down log-skew)."""
+    if win < 4:
+        raise ValueError("qss helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    age = np.zeros(n, dtype=np.float64)
+    last_sign = np.zeros(n, dtype=np.float64)
+    cur_sign = 0.0
+    for i in range(1, n):
+        m0 = float(mid[i - 1]); m1 = float(mid[i])
+        if np.isfinite(m0) and np.isfinite(m1) and abs(m1 - m0) > SIG_FLOOR:
+            age[i] = 0.0
+            cur_sign = 1.0 if (m1 - m0) > 0.0 else -1.0
+        else:
+            age[i] = float(age[i - 1] + 1.0)
+        last_sign[i] = cur_sign
+    S = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        su = 0.0; cu = 0
+        sd = 0.0; cd = 0
+        for j in range(win):
+            idx = i - win + 1 + j
+            a = float(age[idx]); sg = float(last_sign[idx])
+            if sg > 0.5:
+                su += a; cu += 1
+            elif sg < -0.5:
+                sd += a; cd += 1
+        mu = (su / float(cu)) if cu > 0 else 0.0
+        md = (sd / float(cd)) if cd > 0 else 0.0
+        S[i] = float(np.log((mu + EPS) / (md + EPS)))
+    return S
+
+
+def opening_gap_session_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """OPENING_GAP-like session open gap size — non-iso assert only.
+
+    Uses day-change open−prior_close; mean abs gap (≠ every-bar fill asym).
+    """
+    if win < 4:
+        raise ValueError("opening_gap helper win invalid")
+    _ = float(vol_floor)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    times = np.asarray(bars["time"], dtype=np.int64)
+    n = len(close)
+    gabs = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        # session proxy: day boundary via UTC day id from unix time
+        d0 = int(times[i - 1]) // 86400
+        d1 = int(times[i]) // 86400
+        if d1 == d0:
+            gabs[i] = 0.0
+            continue
+        o = float(open_[i]); c0 = float(close[i - 1])
+        if not (np.isfinite(o) and np.isfinite(c0)):
+            gabs[i] = 0.0
+        else:
+            gabs[i] = abs(o - c0)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(gabs[i - win + 1 + j])
+        out[i] = s / float(win)
+    return out
+
+
+def quote_age_dispersion_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#870 QAD path — non-iso assert only (std of quote age)."""
+    if win < 4:
+        raise ValueError("qad helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    age = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1]); m1 = float(mid[i])
+        if np.isfinite(m0) and np.isfinite(m1) and abs(m1 - m0) > SIG_FLOOR:
+            age[i] = 0.0
+        else:
+            age[i] = float(age[i - 1] + 1.0)
+    D = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(age[i - win + 1 + j])
+        mu = s / float(win)
+        ss = 0.0
+        for j in range(win):
+            d = float(age[i - win + 1 + j]) - mu
+            ss += d * d
+        D[i] = float(np.sqrt(ss / float(win)))
+    return D
+
+
+def quote_refresh_intensity_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#868 QFI path — non-iso assert only (mean mid-update rate)."""
+    if win < 4:
+        raise ValueError("qfi helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    u = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1]); m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)):
+            u[i] = 0.0
+        else:
+            u[i] = 1.0 if abs(m1 - m0) > SIG_FLOOR else 0.0
+    R = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(u[i - win + 1 + j])
+        R[i] = s / float(win)
+    return R
+
+
+def quote_lifetime_skew_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#865 QLS path — non-iso assert only (up/down lifetime log-skew)."""
+    if win < 4:
+        raise ValueError("qls helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    life = np.full(n, np.nan, dtype=np.float64)
+    start_sign = np.zeros(n, dtype=np.float64)
+    last_u = 0
+    last_dm_sign = 0.0
+    for i in range(1, n):
+        m0 = float(mid[i - 1]); m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)):
+            continue
+        dm = m1 - m0
+        if abs(dm) <= SIG_FLOOR:
+            continue
+        L = float(i - last_u)
+        life[i] = L
+        start_sign[i] = last_dm_sign
+        last_u = i
+        last_dm_sign = 1.0 if dm > 0.0 else -1.0
+    S = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        su = 0.0; cu = 0
+        sd = 0.0; cd = 0
+        for j in range(win):
+            idx = i - win + 1 + j
+            L = float(life[idx]) if np.isfinite(life[idx]) else float("nan")
+            sg = float(start_sign[idx])
+            if not np.isfinite(L):
+                continue
+            if sg > 0.5:
+                su += L; cu += 1
+            elif sg < -0.5:
+                sd += L; cd += 1
+        mu = (su / float(cu)) if cu > 0 else 0.0
+        md = (sd / float(cd)) if cd > 0 else 0.0
+        S[i] = float(np.log((mu + EPS) / (md + EPS)))
+    return S
+
+
+def quote_update_clustering_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#862 QUC path — non-iso assert only (adjacent mid-update clustering)."""
+    if win < 4:
+        raise ValueError("quc helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    u = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1]); m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)):
+            u[i] = 0.0
+        else:
+            u[i] = 1.0 if abs(m1 - m0) > SIG_FLOOR else 0.0
+    C = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        adj = 0.0
+        tot = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            uj = float(u[idx])
+            tot += uj
+            if uj > 0.5 and float(u[idx - 1]) > 0.5:
+                adj += 1.0
+        C[i] = adj / (tot + EPS)
+    return C
+
+
+def quote_touch_asymmetry_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#860 QTA path — non-iso assert only (touch-half level log-asymmetry)."""
+    if win < 4:
+        raise ValueError("qta helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(high)
+    bh = np.full(n, np.nan, dtype=np.float64)
+    ah = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); lo = float(low[i]); c = float(close[i])
+        if not (np.isfinite(h) and np.isfinite(lo) and np.isfinite(c)):
+            bh[i] = 0.0; ah[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        bh[i] = max(0.0, c - lo)
+        ah[i] = max(0.0, h - c)
+    T = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        sa = 0.0; ca = 0
+        sb = 0.0; cb = 0
+        for j in range(win):
+            idx = i - win + 1 + j
+            a = float(ah[idx]); b = float(bh[idx])
+            if np.isfinite(a):
+                sa += a; ca += 1
+            if np.isfinite(b):
+                sb += b; cb += 1
+        ma = (sa / float(ca)) if ca > 0 else 0.0
+        mb = (sb / float(cb)) if cb > 0 else 0.0
+        T[i] = float(np.log((ma + EPS) / (mb + EPS)))
+    return T
+
+
+def bid_ask_recovery_lag_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#857 BARL path — non-iso assert only (ask/bid unrecovered lag)."""
+    if win < 4:
+        raise ValueError("barl helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(high)
+    bh = np.full(n, np.nan, dtype=np.float64)
+    ah = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); lo = float(low[i]); c = float(close[i])
+        if not (np.isfinite(h) and np.isfinite(lo) and np.isfinite(c)):
+            bh[i] = 0.0; ah[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        bh[i] = max(0.0, c - lo)
+        ah[i] = max(0.0, h - c)
+    dbh = np.full(n, np.nan, dtype=np.float64)
+    dah = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        b0 = float(bh[i - 1]); b1 = float(bh[i])
+        a0 = float(ah[i - 1]); a1 = float(ah[i])
+        dbh[i] = (b1 - b0) if (np.isfinite(b0) and np.isfinite(b1)) else 0.0
+        dah[i] = (a1 - a0) if (np.isfinite(a0) and np.isfinite(a1)) else 0.0
+    Lser = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        sa = 0.0; ca = 0
+        sb = 0.0; cb = 0
+        for j in range(win):
+            idx = i - win + 1 + j
+            db0 = float(dbh[idx - 1]); db1 = float(dbh[idx])
+            da0 = float(dah[idx - 1]); da1 = float(dah[idx])
+            if np.isfinite(db0) and np.isfinite(db1) and db0 > EPS:
+                lam_b = max(0.0, db0 + db1) / db0
+                if lam_b > 1.0:
+                    lam_b = 1.0
+                sb += lam_b; cb += 1
+            if np.isfinite(da0) and np.isfinite(da1) and da0 > EPS:
+                lam_a = max(0.0, da0 + da1) / da0
+                if lam_a > 1.0:
+                    lam_a = 1.0
+                sa += lam_a; ca += 1
+        ma = (sa / float(ca)) if ca > 0 else 0.0
+        mb = (sb / float(cb)) if cb > 0 else 0.0
+        Lser[i] = float(np.log((ma + EPS) / (mb + EPS)))
+    return Lser
+
+
+def spread_recovery_skew_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#854 SRS path — non-iso assert only (mid-dir full-range recovery skew)."""
+    if win < 4:
+        raise ValueError("srs helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    es = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); lo = float(low[i])
+        if not (np.isfinite(h) and np.isfinite(lo)):
+            es[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        es[i] = h - lo
+    des = np.full(n, np.nan, dtype=np.float64)
+    dm = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        e0 = float(es[i - 1]); e1 = float(es[i])
+        m0 = float(mid[i - 1]); m1 = float(mid[i])
+        des[i] = (e1 - e0) if (np.isfinite(e0) and np.isfinite(e1)) else 0.0
+        dm[i] = (m1 - m0) if (np.isfinite(m0) and np.isfinite(m1)) else 0.0
+    S = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        su = 0.0; cu = 0
+        sd = 0.0; cd = 0
+        for j in range(win):
+            idx = i - win + 1 + j
+            d_es0 = float(des[idx - 1]); d_es1 = float(des[idx])
+            d_m0 = float(dm[idx - 1])
+            if not (np.isfinite(d_es0) and np.isfinite(d_es1) and np.isfinite(d_m0)):
+                continue
+            if d_es0 <= EPS:
+                continue
+            r = max(0.0, -d_es1) / d_es0
+            if d_m0 > EPS:
+                su += r; cu += 1
+            elif d_m0 < -EPS:
+                sd += r; cd += 1
+        mu = (su / float(cu)) if cu > 0 else 0.0
+        md = (sd / float(cd)) if cd > 0 else 0.0
+        S[i] = float(np.log((mu + EPS) / (md + EPS)))
+    return S
+
+
+def quote_resilience_asymmetry_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#851 QRA path — non-iso assert only (mid-jump resilience log-asymmetry)."""
+    if win < 4:
+        raise ValueError("qra helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    dm = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1]); m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)):
+            dm[i] = 0.0
+        else:
+            dm[i] = m1 - m0
+    A = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        su = 0.0; cu = 0
+        sd = 0.0; cd = 0
+        for j in range(win):
+            idx = i - win + 1 + j
+            d0 = float(dm[idx - 1]); d1 = float(dm[idx])
+            if not (np.isfinite(d0) and np.isfinite(d1)):
+                continue
+            if d0 > EPS:
+                ru = max(0.0, -d1) / d0
+                su += ru; cu += 1
+            elif d0 < -EPS:
+                rd = max(0.0, d1) / (-d0)
+                sd += rd; cd += 1
+        mu = (su / float(cu)) if cu > 0 else 0.0
+        md = (sd / float(cd)) if cd > 0 else 0.0
+        A[i] = float(np.log((mu + EPS) / (md + EPS)))
+    return A
+
+
+def mid_reversion_half_life_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#848 MRH path — non-iso assert only."""
+    if win < 8:
+        raise ValueError("mrh helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    HL = np.full(n, np.nan, dtype=np.float64)
+    ln2 = float(np.log(2.0))
+    warm = win + 2
+    for i in range(warm, n):
+        # local mean of mid over win
+        mu = 0.0
+        ok = True
+        for j in range(win):
+            x = float(mid[i - win + 1 + j])
+            if not np.isfinite(x):
+                ok = False
+                break
+            mu += x
+        if not ok:
+            continue
+        mu /= float(win)
+        # AR(1) on deviations: cov(d_t, d_{t-1}) / var(d_{t-1})
+        num = 0.0
+        den = 0.0
+        for j in range(1, win):
+            d0 = float(mid[i - win + j]) - mu
+            d1 = float(mid[i - win + 1 + j]) - mu
+            num += d1 * d0
+            den += d0 * d0
+        if den <= EPS:
+            HL[i] = 0.0
+            continue
+        rho = num / den
+        if not np.isfinite(rho):
+            HL[i] = 0.0
+            continue
+        # half-life only for mean-reverting 0<ρ<1; else saturate
+        if rho <= EPS or rho >= 1.0 - 1e-9:
+            HL[i] = 0.0 if rho <= EPS else float(win)
+        else:
+            hl = -ln2 / float(np.log(rho))
+            if not np.isfinite(hl) or hl < 0.0:
+                HL[i] = 0.0
+            else:
+                # clip to window scale
+                if hl > float(win):
+                    hl = float(win)
+                HL[i] = hl
+    return HL
+
+
+def meanrev_stat_z_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """MEANREV_STAT-like (mid−SMA)/σ — non-iso assert only."""
+    if win < 4:
+        raise ValueError("meanrev helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 1
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(mid[i - win + 1 + j])
+        mu = s / float(win)
+        var = 0.0
+        for j in range(win):
+            d = float(mid[i - win + 1 + j]) - mu
+            var += d * d
+        sd = (var / float(win)) ** 0.5
+        if sd <= EPS:
+            out[i] = 0.0
+        else:
+            out[i] = (float(mid[i]) - mu) / sd
+    return out
+
+
+def quote_flicker_rate_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#845 QFR path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("qfr helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    dm = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1]); m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)):
+            dm[i] = 0.0
+        else:
+            dm[i] = m1 - m0
+    flick = np.full(n, np.nan, dtype=np.float64)
+    for i in range(2, n):
+        d0 = float(dm[i - 1]); d1 = float(dm[i])
+        m1 = float(mid[i])
+        if not (np.isfinite(d0) and np.isfinite(d1) and np.isfinite(m1)):
+            flick[i] = 0.0
+            continue
+        if d0 * d1 < 0.0 and abs(m1) > EPS:
+            flick[i] = abs(d1) / abs(m1)
+        else:
+            flick[i] = 0.0
+    F = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(flick[i - win + 1 + j])
+        F[i] = s / float(win)
+    return F
+
+
+def cancel_burst_asymmetry_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#843 CBA path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("cba helper win invalid")
+    _ = float(vol_floor)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(close)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    raw = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        o = float(open_[i]); h = float(high[i]); lo = float(low[i]); c = float(close[i])
+        v0 = float(V[i - 1]); v1 = float(V[i])
+        if not all(np.isfinite(x) for x in (o, h, lo, c, v0, v1)):
+            raw[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        rng = h - lo
+        if rng <= EPS or v0 <= EPS or v1 >= v0:
+            raw[i] = 0.0
+            continue
+        body_top = max(o, c); body_bot = min(o, c)
+        cu = max(h - body_top, 0.0) / rng
+        cd = max(body_bot - lo, 0.0) / rng
+        raw[i] = cu - cd
+    A = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(raw[i - win + 1 + j])
+        A[i] = s / float(win)
+    return A
+
+
+def quote_pull_intensity_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#841 QPI path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("qpi helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(high)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    mid = 0.5 * (high + low)
+    pull = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        v0 = float(V[i - 1]); v1 = float(V[i])
+        m0 = float(mid[i - 1]); m1 = float(mid[i])
+        if not all(np.isfinite(x) for x in (v0, v1, m0, m1)) or v0 <= EPS:
+            pull[i] = 0.0
+            continue
+        dv = (v0 - v1) / v0
+        dm = abs(m1 - m0) / max(abs(m1), EPS)
+        if dv > 0.0 and np.isfinite(dm):
+            pull[i] = dv * dm
+        else:
+            pull[i] = 0.0
+    P = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(pull[i - win + 1 + j])
+        P[i] = s / float(win)
+    return P
+
+
+def visible_depth_thinning_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#838 VDT path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("vdt helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(high)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    rng = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); lo = float(low[i])
+        if not (np.isfinite(h) and np.isfinite(lo)):
+            rng[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        rng[i] = h - lo
+    thin = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        r0 = float(rng[i - 1]); r1 = float(rng[i])
+        v0 = float(V[i - 1]); v1 = float(V[i])
+        if not all(np.isfinite(x) for x in (r0, r1, v0, v1)) or r0 <= EPS or v0 <= EPS:
+            thin[i] = 0.0
+            continue
+        dr = (r1 - r0) / r0
+        dv = (v0 - v1) / v0
+        if dr > 0.0 and dv > 0.0:
+            thin[i] = dr * dv
+        else:
+            thin[i] = 0.0
+    T = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(thin[i - win + 1 + j])
+        T[i] = s / float(win)
+    return T
+
+
+def hidden_liquidity_reveal_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#835 HLR path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("hlr helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(high)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    absorb = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); lo = float(low[i]); vv = float(V[i])
+        if not (np.isfinite(h) and np.isfinite(lo) and np.isfinite(vv)):
+            absorb[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        rng = h - lo
+        if rng <= EPS:
+            absorb[i] = 0.0 if vv <= EPS else (vv / EPS)
+        else:
+            absorb[i] = vv / rng
+    rev = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        a0 = float(absorb[i - 1]); a1 = float(absorb[i])
+        if not (np.isfinite(a0) and np.isfinite(a1)) or a0 <= EPS:
+            rev[i] = 0.0
+        else:
+            d = a1 - a0
+            rev[i] = (d / a0) if d > 0.0 else 0.0
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(rev[i - win + 1 + j])
+        H[i] = s / float(win)
+    return H
+
+
+def resting_liquidity_skew_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#832 RLS path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("rls helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(close)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    sk = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); lo = float(low[i]); c = float(close[i]); vv = float(V[i])
+        if not (np.isfinite(h) and np.isfinite(lo) and np.isfinite(c) and np.isfinite(vv)):
+            sk[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        rng = h - lo
+        if rng <= EPS or vv <= EPS:
+            sk[i] = 0.0
+            continue
+        # clamp close into [lo,h]
+        if c < lo:
+            c = lo
+        elif c > h:
+            c = h
+        bid_rest = vv * (h - c) / rng  # resting above close
+        ask_rest = vv * (c - lo) / rng  # resting below close
+        den = bid_rest + ask_rest
+        if den <= EPS:
+            sk[i] = 0.0
+        else:
+            s = (bid_rest - ask_rest) / den
+            if not np.isfinite(s):
+                sk[i] = 0.0
+            else:
+                if s > 1.0:
+                    s = 1.0
+                elif s < -1.0:
+                    s = -1.0
+                sk[i] = s
+    R = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(sk[i - win + 1 + j])
+        R[i] = s / float(win)
+    return R
+
+
+def queue_position_decay_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#830 QPD path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("qpd helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    q = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); lo = float(low[i]); c = float(close[i])
+        if not (np.isfinite(h) and np.isfinite(lo) and np.isfinite(c)):
+            q[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        rng = h - lo
+        if rng <= EPS:
+            q[i] = 0.0
+        else:
+            loc = (c - lo) / rng
+            if not np.isfinite(loc):
+                q[i] = 0.0
+            else:
+                if loc < 0.0:
+                    loc = 0.0
+                elif loc > 1.0:
+                    loc = 1.0
+                q[i] = abs(2.0 * loc - 1.0)
+    dec = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        q0 = float(q[i - 1]); q1 = float(q[i])
+        if not (np.isfinite(q0) and np.isfinite(q1)) or q0 <= EPS:
+            dec[i] = 0.0
+        else:
+            d = q0 - q1
+            dec[i] = (d / q0) if d > 0.0 else 0.0
+    Q = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(dec[i - win + 1 + j])
+        Q[i] = s / float(win)
+    return Q
+
+
+def wick_imbalance_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """WKI-like (upper−lower)/rng mean — non-iso assert only."""
+    if win < 4:
+        raise ValueError("wki helper win invalid")
+    _ = float(vol_floor)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    raw = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        o = float(open_[i]); h = float(high[i]); lo = float(low[i]); c = float(close[i])
+        if not all(np.isfinite(x) for x in (o, h, lo, c)):
+            raw[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        rng = h - lo
+        if rng <= EPS:
+            raw[i] = 0.0
+            continue
+        body_top = max(o, c); body_bot = min(o, c)
+        upper = max(h - body_top, 0.0)
+        lower = max(body_bot - lo, 0.0)
+        raw[i] = (upper - lower) / rng
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 1
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(raw[i - win + 1 + j])
+        out[i] = s / float(win)
+    return out
+
+
+def depth_replenish_speed_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#826 DRS path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("drs helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    rng = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); lo = float(low[i])
+        if not (np.isfinite(h) and np.isfinite(lo)):
+            rng[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        rng[i] = h - lo
+    spd = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        r0 = float(rng[i - 1]); r1 = float(rng[i])
+        if not (np.isfinite(r0) and np.isfinite(r1)) or r0 <= EPS:
+            spd[i] = 0.0
+        else:
+            d = r0 - r1
+            spd[i] = (d / r0) if d > 0.0 else 0.0
+    S = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(spd[i - win + 1 + j])
+        S[i] = s / float(win)
+    return S
+
+
+def cancel_replace_ratio_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#823 CRR path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("crr helper win invalid")
+    _ = float(vol_floor)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    mid = 0.5 * (high + low)
+    raw = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        h = float(high[i]); lo = float(low[i]); o = float(open_[i]); c = float(close[i])
+        m0 = float(mid[i - 1]); m1 = float(mid[i])
+        if not all(np.isfinite(x) for x in (h, lo, o, c, m0, m1)):
+            raw[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        wick = max((h - lo) - abs(c - o), 0.0)
+        repl = abs(m1 - m0)
+        floor = EPS * max(abs(m1), 1.0)
+        raw[i] = wick / max(repl, floor)
+    R = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(raw[i - win + 1 + j])
+        R[i] = s / float(win)
+    return R
+
+
+def depth_replenish_rebound_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """DRP-like TV rebound-after-drain — non-iso assert only."""
+    if win < 4:
+        raise ValueError("drp helper win invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    dlog = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        v0 = float(V[i - 1]); v1 = float(V[i])
+        if v0 <= EPS or v1 <= EPS:
+            dlog[i] = 0.0
+        else:
+            dlog[i] = float(np.log(v1 / v0))
+    reb = np.full(n, np.nan, dtype=np.float64)
+    for i in range(2, n):
+        d0 = float(dlog[i - 1]); d1 = float(dlog[i])
+        reb[i] = d1 if (d0 < 0.0 and d1 > 0.0) else 0.0
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(reb[i - win + 1 + j])
+        out[i] = s / float(win)
+    return out
+
+
+def quote_revision_asymmetry_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#820 QRA path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("qra helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    dm = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        a = float(mid[i]); b = float(mid[i - 1])
+        dm[i] = (a - b) if (np.isfinite(a) and np.isfinite(b)) else 0.0
+    A = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        su = 0.0; cu = 0; sd = 0.0; cd = 0
+        for j in range(win):
+            x = float(dm[i - win + 1 + j])
+            if not np.isfinite(x):
+                continue
+            if x > EPS:
+                su += x; cu += 1
+            elif x < -EPS:
+                sd += -x; cd += 1
+        lu = (su / float(cu)) if cu > 0 else 0.0
+        ld = (sd / float(cd)) if cd > 0 else 0.0
+        A[i] = float(np.log((lu + EPS) / (ld + EPS)))
+    return A
+
+
+def cancel_to_trade_share_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """CTT-like mean cancel_share=1−|r|/w — non-iso assert only."""
+    if win < 4:
+        raise ValueError("ctt helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    cs = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        h = float(high[i]); lo = float(low[i]); c0 = float(close[i - 1]); c1 = float(close[i])
+        if not all(np.isfinite(x) for x in (h, lo, c0, c1)) or abs(c0) <= EPS or abs(c1) <= EPS:
+            cs[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        w = (h - lo) / abs(c1)
+        r_abs = abs(c1 / c0 - 1.0)
+        if w <= EPS:
+            cs[i] = 0.0
+        else:
+            cs[i] = 1.0 - min(1.0, r_abs / w)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(cs[i - win + 1 + j])
+        out[i] = s / float(win)
+    return out
+
+
+def effective_spread_change_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#817 ESC path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("esc helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    es = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); lo = float(low[i]); c = float(close[i])
+        if not (np.isfinite(h) and np.isfinite(lo) and np.isfinite(c)):
+            es[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        m = 0.5 * (h + lo)
+        es[i] = 0.0 if abs(m) <= EPS else 2.0 * abs(c - m) / abs(m)
+    des = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        a = float(es[i]); b = float(es[i - 1])
+        des[i] = (a - b) if (np.isfinite(a) and np.isfinite(b)) else 0.0
+    E = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(des[i - win + 1 + j])
+        E[i] = s / float(win)
+    return E
+
+
+def quote_revision_intensity_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """QRI-like mean revision-gated |r| — non-iso assert only."""
+    if win < 4:
+        raise ValueError("qri helper win invalid")
+    _ = float(vol_floor)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    rev = np.full(n, np.nan, dtype=np.float64)
+    for i in range(2, n):
+        c0 = float(close[i - 2]); c1 = float(close[i - 1]); c2 = float(close[i])
+        if not (np.isfinite(c0) and np.isfinite(c1) and np.isfinite(c2) and abs(c0) > EPS and abs(c1) > EPS):
+            rev[i] = 0.0
+            continue
+        r1 = c1 / c0 - 1.0
+        r2 = c2 / c1 - 1.0
+        if (r1 > 0 and r2 < 0) or (r1 < 0 and r2 > 0):
+            rev[i] = abs(r2)
+        else:
+            rev[i] = 0.0
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(rev[i - win + 1 + j])
+        out[i] = s / float(win)
+    return out
+
+
+def effective_spread_level_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """ESP-like mean(es) level — non-iso assert only."""
+    if win < 4:
+        raise ValueError("esp helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    es = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i]); lo = float(low[i]); c = float(close[i])
+        if not (np.isfinite(h) and np.isfinite(lo) and np.isfinite(c)):
+            es[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        mid = 0.5 * (h + lo)
+        es[i] = 0.0 if abs(mid) <= EPS else 2.0 * abs(c - mid) / abs(mid)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 1
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(es[i - win + 1 + j])
+        out[i] = s / float(win)
+    return out
+
+
+def lot_size_clustering_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    band: float = 0.25,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#813 LSC path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("lsc helper win invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    C = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    b = float(band)
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(V[i - win + 1 + j])
+        mu = s / float(win)
+        if mu <= EPS:
+            C[i] = 1.0
+            continue
+        same = 0.0
+        for j in range(win):
+            v0 = float(V[i - win + 1 + j]); v1 = float(V[i - win + j])
+            if abs(v0 - v1) / mu <= b:
+                same += 1.0
+        C[i] = same / float(win)
+    return C
+
+
+def mid_quote_jump_intensity_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    jump_k: float = 2.0,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#808 MQJI path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("mqji helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    dm = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        a = float(mid[i]); bmid = float(mid[i - 1])
+        dm[i] = (a - bmid) if (np.isfinite(a) and np.isfinite(bmid)) else 0.0
+    J = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    k = float(jump_k)
+    for i in range(warm, n):
+        sabs = 0.0
+        for j in range(win):
+            x = float(dm[i - win + 1 + j])
+            sabs += abs(x) if np.isfinite(x) else 0.0
+        mu = sabs / float(win)
+        thr = k * mu if mu > EPS else 0.0
+        cnt = 0.0
+        for j in range(win):
+            x = float(dm[i - win + 1 + j])
+            if np.isfinite(x) and abs(x) >= thr and thr > EPS:
+                cnt += 1.0
+        J[i] = cnt / float(win)
+    return J
+
+
+def lot_impact_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#692 LIM |ΔP|/√V mean — non-iso assert only."""
+    if win < 4:
+        raise ValueError("lim helper win invalid")
+    _ = float(vol_floor)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(close)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    li = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        dp = abs(float(close[i]) - float(close[i - 1]))
+        vv = max(float(V[i]), 1.0)
+        li[i] = dp / (vv ** 0.5) if np.isfinite(dp) else 0.0
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(li[i - win + 1 + j])
+        out[i] = s / float(win)
+    return out
+
+
+def trade_size_cv_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """TSD-like CV of V — non-iso assert only."""
+    if win < 4:
+        raise ValueError("tsd helper win invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 1
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(V[i - win + 1 + j])
+        mu = s / float(win)
+        if mu <= EPS:
+            out[i] = 0.0
+            continue
+        var = 0.0
+        for j in range(win):
+            d = float(V[i - win + 1 + j]) - mu
+            var += d * d
+        out[i] = ((var / float(win)) ** 0.5) / mu
+    return out
+
+
+def quote_volatility_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#805 QVOL Parkinson path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("qvol helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    pk = np.full(n, np.nan, dtype=np.float64)
+    denom = 4.0 * float(np.log(2.0))
+    for i in range(n):
+        h = float(high[i]); lo = float(low[i])
+        if not (np.isfinite(h) and np.isfinite(lo) and h > 0 and lo > 0):
+            pk[i] = 0.0
+            continue
+        if h < lo:
+            h, lo = lo, h
+        if lo <= EPS:
+            pk[i] = 0.0
+            continue
+        lr = float(np.log(h / lo))
+        pk[i] = (lr * lr) / denom if np.isfinite(lr) else 0.0
+    Q = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 1
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(pk[i - win + 1 + j])
+        Q[i] = s / float(win)
+    return Q
+
+
+def midquote_drift_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """MQD-like mean Δmid — non-iso assert only."""
+    if win < 4:
+        raise ValueError("mqd helper win invalid")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    n = len(high)
+    mid = 0.5 * (high + low)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            a = float(mid[i - win + 1 + j])
+            b = float(mid[i - win + j])
+            s += (a - b) if (np.isfinite(a) and np.isfinite(b)) else 0.0
+        out[i] = s / float(win)
+    return out
+
+
+def trade_sign_autocorr_rho_simple(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+) -> np.ndarray:
+    """#709 TSA-like lag-1 sign autocorr — non-iso assert only."""
+    if win < 4:
+        raise ValueError("tsa helper win invalid")
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(close)
+    sig = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        d = float(close[i]) - float(open_[i])
+        sig[i] = 1.0 if d > 0 else (-1.0 if d < 0 else 0.0)
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        num = 0.0; den = 0.0
+        for j in range(win):
+            s0 = float(sig[i - win + 1 + j])
+            s1 = float(sig[i - win + j])
+            num += s0 * s1
+            den += s0 * s0
+        rho[i] = (num / den) if den > EPS else 0.0
+    return rho
+
+
+def tick_arrival_intensity_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#801 TICKAI path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("tickai helper win invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    times = np.asarray(bars["time"], dtype=np.float64)
+    n = len(vol)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    raw = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        dt = float(times[i] - times[i - 1])
+        if not np.isfinite(dt) or dt < 1.0:
+            dt = 1.0
+        vv = float(V[i])
+        raw[i] = vv / dt if np.isfinite(vv) else 0.0
+    lam = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 1
+    for i in range(warm, n):
+        s = 0.0; c = 0
+        for j in range(win):
+            x = float(raw[i - win + 1 + j])
+            if np.isfinite(x):
+                s += x; c += 1
+        lam[i] = (s / float(c)) if c > 0 else 0.0
+    return lam
+
+
+def volume_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#797 VENT path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("vent helper win invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 1
+    log_w = float(np.log(float(win)))
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(V[i - win + 1 + j])
+        if s <= EPS:
+            H[i] = 1.0
+            continue
+        ent = 0.0
+        for j in range(win):
+            p = float(V[i - win + 1 + j]) / s
+            if p > EPS:
+                ent -= p * float(np.log(p))
+        hn = ent / log_w if log_w > EPS else 0.0
+        H[i] = 0.0 if not np.isfinite(hn) else (0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn))
+    return H
+
+
+def trade_arrival_intensity_proxy_series(
+    bars: np.ndarray,
+    look: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#TAI proxy path tai=TV/mean(TV,look)−1 — non-iso assert only."""
+    if look < 4:
+        raise ValueError("tai helper look invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    out = np.full(n, np.nan, dtype=np.float64)
+    warm = look + 1
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(look):
+            s += float(V[i - look + 1 + j])
+        mu = s / float(look)
+        if mu <= EPS:
+            out[i] = 0.0
+        else:
+            out[i] = float(V[i]) / max(mu, 1.0) - 1.0
+    return out
+
+
+def volume_entropy_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#797 VENT path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("vent helper win invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    H = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 1
+    log_w = float(np.log(float(win)))
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(V[i - win + 1 + j])
+        if s <= EPS:
+            H[i] = 1.0
+            continue
+        ent = 0.0
+        for j in range(win):
+            p = float(V[i - win + 1 + j]) / s
+            if p > EPS:
+                ent -= p * float(np.log(p))
+        hn = ent / log_w if log_w > EPS else 0.0
+        H[i] = 0.0 if not np.isfinite(hn) else (0.0 if hn < 0.0 else (1.0 if hn > 1.0 else hn))
+    return H
+
+
+def volume_concentration_series(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#794 VCONC HHI path — non-iso assert only."""
+    if win < 4:
+        raise ValueError("vconc helper win invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    C = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 1
+    for i in range(warm, n):
+        s = 0.0
+        for j in range(win):
+            s += float(V[i - win + 1 + j])
+        if s <= EPS:
+            C[i] = 1.0 / float(win)
+            continue
+        h = 0.0
+        for j in range(win):
+            w = float(V[i - win + 1 + j]) / s
+            h += w * w
+        C[i] = h if np.isfinite(h) else 1.0 / float(win)
+        if C[i] < 0.0:
+            C[i] = 0.0
+        elif C[i] > 1.0:
+            C[i] = 1.0
+    return C
+
+
+def signed_volume_burst_series(
+    bars: np.ndarray,
+    short: int = 6,
+    long: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#791 SVBURST path — non-iso assert only."""
+    if short < 2 or long < short + 2:
+        raise ValueError("svburst helper windows invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    n = len(vol)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    s = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        o = float(open_[i]); c = float(close[i]); vv = float(V[i])
+        if not (np.isfinite(o) and np.isfinite(c) and np.isfinite(vv)):
+            s[i] = 0.0
+            continue
+        d = c - o
+        if abs(d) <= EPS:
+            if i == 0:
+                sgn = 0.0
+            else:
+                d2 = c - float(close[i - 1])
+                sgn = 1.0 if d2 > 0 else (-1.0 if d2 < 0 else 0.0)
+        else:
+            sgn = 1.0 if d > 0 else -1.0
+        s[i] = sgn * vv
+    B = np.full(n, np.nan, dtype=np.float64)
+    warm = long + 1
+    for i in range(warm, n):
+        s_sum = 0.0; a_sum = 0.0
+        for j in range(short):
+            s_sum += float(s[i - short + 1 + j])
+        for j in range(long):
+            a_sum += abs(float(s[i - long + 1 + j]))
+        mu_s = s_sum / float(short)
+        mu_a = a_sum / float(long)
+        B[i] = 0.0 if mu_a <= EPS else max(-1.0, min(1.0, mu_s / mu_a))
+    return B
+
+
+def relative_volume_burst_series(
+    bars: np.ndarray,
+    short: int = 6,
+    long: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#785 RELVB path — non-iso assert only."""
+    if short < 2 or long < short + 2:
+        raise ValueError("relvb helper windows invalid")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    B = np.full(n, np.nan, dtype=np.float64)
+    warm = long + 1
+    for i in range(warm, n):
+        s_sum = 0.0; l_sum = 0.0
+        for j in range(short):
+            s_sum += float(V[i - short + 1 + j])
+        for j in range(long):
+            l_sum += float(V[i - long + 1 + j])
+        mu_s = s_sum / float(short)
+        mu_l = l_sum / float(long)
+        B[i] = 0.0 if mu_l <= EPS else (mu_s / mu_l if np.isfinite(mu_s / mu_l) else 0.0)
+    return B
+
+
+def gap_vol_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#784 GVOLC path: lag-1 G×V_lag — non-iso assert only."""
+    if win < 4:
+        raise ValueError("gvolc helper win must be >= 4")
+    _ = float(vol_floor)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    mid = _mid_series(bars)
+    n = len(mid)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    G = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        if i == 0:
+            G[i] = 0.0
+            continue
+        m = float(mid[i])
+        o = float(open_[i])
+        cprev = float(close[i - 1])
+        if not all(np.isfinite(x) for x in (m, o, cprev)) or abs(m) <= EPS:
+            G[i] = 0.0
+            continue
+        gg = (o - cprev) / m
+        G[i] = gg if np.isfinite(gg) else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        mu_G = 0.0
+        mu_V = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            mu_G += float(G[idx])
+            mu_V += float(V[idx - 1])
+        mu_G /= float(win)
+        mu_V /= float(win)
+        num = 0.0
+        den_G = 0.0
+        den_V = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            a = float(G[idx]) - mu_G
+            b = float(V[idx - 1]) - mu_V
+            num += a * b
+            den_G += a * a
+            den_V += b * b
+        den = (den_G * den_V) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def close_loc_vol_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#780 CLVOLC path: lag-1 CL×V_lag — non-iso assert only."""
+    if win < 4:
+        raise ValueError("clvolc helper win must be >= 4")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(close)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    CL = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        h = float(high[i])
+        l = float(low[i])
+        c = float(close[i])
+        if not all(np.isfinite(x) for x in (h, l, c)):
+            CL[i] = 0.0
+            continue
+        rng = h - l
+        if rng <= EPS:
+            CL[i] = 0.0
+        else:
+            loc = (c - l) / rng
+            if not np.isfinite(loc):
+                CL[i] = 0.0
+            else:
+                if loc < 0.0:
+                    loc = 0.0
+                elif loc > 1.0:
+                    loc = 1.0
+                CL[i] = 2.0 * loc - 1.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        mu_c = 0.0
+        mu_V = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            mu_c += float(CL[idx])
+            mu_V += float(V[idx - 1])
+        mu_c /= float(win)
+        mu_V /= float(win)
+        num = 0.0
+        den_c = 0.0
+        den_V = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            a = float(CL[idx]) - mu_c
+            b = float(V[idx - 1]) - mu_V
+            num += a * b
+            den_c += a * a
+            den_V += b * b
+        den = (den_c * den_V) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def body_vol_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#777 BVOLC path: lag-1 B×V_lag — non-iso assert only."""
+    if win < 4:
+        raise ValueError("bvolc helper win must be >= 4")
+    _ = float(vol_floor)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    mid = _mid_series(bars)
+    n = len(mid)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    B = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        m = float(mid[i])
+        o = float(open_[i])
+        c = float(close[i])
+        if not all(np.isfinite(x) for x in (m, o, c)) or abs(m) <= EPS:
+            B[i] = 0.0
+            continue
+        bb = abs(c - o) / m
+        B[i] = bb if np.isfinite(bb) and bb >= 0.0 else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        mu_B = 0.0
+        mu_V = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            mu_B += float(B[idx])
+            mu_V += float(V[idx - 1])
+        mu_B /= float(win)
+        mu_V /= float(win)
+        num = 0.0
+        den_B = 0.0
+        den_V = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            a = float(B[idx]) - mu_B
+            b = float(V[idx - 1]) - mu_V
+            num += a * b
+            den_B += a * a
+            den_V += b * b
+        den = (den_B * den_V) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def wick_vol_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#774 WVOLC path: lag-1 W×V_lag — non-iso assert only."""
+    if win < 4:
+        raise ValueError("wvolc helper win must be >= 4")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    mid = _mid_series(bars)
+    n = len(mid)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    W = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        m = float(mid[i])
+        h = float(high[i])
+        l = float(low[i])
+        o = float(open_[i])
+        c = float(close[i])
+        if not all(np.isfinite(x) for x in (m, h, l, o, c)) or abs(m) <= EPS:
+            W[i] = 0.0
+            continue
+        rng = h - l
+        if not np.isfinite(rng) or rng < 0.0:
+            W[i] = 0.0
+            continue
+        body = abs(c - o)
+        wick = rng - body
+        if wick < 0.0:
+            wick = 0.0
+        ww = wick / m
+        W[i] = ww if np.isfinite(ww) and ww >= 0.0 else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        mu_W = 0.0
+        mu_V = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            mu_W += float(W[idx])
+            mu_V += float(V[idx - 1])
+        mu_W /= float(win)
+        mu_V /= float(win)
+        num = 0.0
+        den_W = 0.0
+        den_V = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            a = float(W[idx]) - mu_W
+            b = float(V[idx - 1]) - mu_V
+            num += a * b
+            den_W += a * a
+            den_V += b * b
+        den = (den_W * den_V) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def range_vol_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#771 RVOLC path: lag-1 R×V_lag — non-iso assert only."""
+    if win < 4:
+        raise ValueError("rvolc helper win must be >= 4")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    mid = _mid_series(bars)
+    n = len(mid)
+    V = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    R = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        m = float(mid[i])
+        h = float(high[i])
+        l = float(low[i])
+        if not (np.isfinite(m) and np.isfinite(h) and np.isfinite(l)) or abs(m) <= EPS:
+            R[i] = 0.0
+        else:
+            rr = (h - l) / m
+            R[i] = rr if np.isfinite(rr) and rr >= 0.0 else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        mu_R = 0.0
+        mu_V = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            mu_R += float(R[idx])
+            mu_V += float(V[idx - 1])
+        mu_R /= float(win)
+        mu_V /= float(win)
+        num = 0.0
+        den_R = 0.0
+        den_V = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            a = float(R[idx]) - mu_R
+            b = float(V[idx - 1]) - mu_V
+            num += a * b
+            den_R += a * a
+            den_V += b * b
+        den = (den_R * den_V) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def unsigned_range_abs_return_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#768 URARC path: lag-1 R×|r|_lag — non-iso assert only."""
+    if win < 4:
+        raise ValueError("urarc helper win must be >= 4")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    mid = _mid_series(bars)
+    n = len(mid)
+    rabs = np.zeros(n, dtype=np.float64)
+    R = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        m = float(mid[i])
+        h = float(high[i])
+        l = float(low[i])
+        if not (np.isfinite(m) and np.isfinite(h) and np.isfinite(l)) or abs(m) <= EPS:
+            R[i] = 0.0
+        else:
+            rr = (h - l) / m
+            R[i] = rr if np.isfinite(rr) and rr >= 0.0 else 0.0
+        if i == 0:
+            rabs[i] = 0.0
+            continue
+        m0 = float(mid[i - 1])
+        if not (np.isfinite(m0) and np.isfinite(m)) or abs(m0) <= EPS:
+            rabs[i] = 0.0
+        else:
+            rv = abs((m - m0) / m0)
+            rabs[i] = rv if np.isfinite(rv) else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        mu_R = 0.0
+        mu_a = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            mu_R += float(R[idx])
+            mu_a += float(rabs[idx - 1])
+        mu_R /= float(win)
+        mu_a /= float(win)
+        num = 0.0
+        den_R = 0.0
+        den_a = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            a = float(R[idx]) - mu_R
+            b = float(rabs[idx - 1]) - mu_a
+            num += a * b
+            den_R += a * a
+            den_a += b * b
+        den = (den_R * den_a) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def signed_range_return_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#764 SRRC path: lag-1 Sr×r_lag — non-iso assert only."""
+    if win < 4:
+        raise ValueError("srrc helper win must be >= 4")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    mid = _mid_series(bars)
+    n = len(mid)
+    r = np.zeros(n, dtype=np.float64)
+    Sr = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        m = float(mid[i])
+        h = float(high[i])
+        l = float(low[i])
+        if i == 0:
+            r[i] = 0.0
+            Sr[i] = 0.0
+            continue
+        m0 = float(mid[i - 1])
+        if not (np.isfinite(m0) and np.isfinite(m)) or abs(m0) <= EPS:
+            r[i] = 0.0
+        else:
+            rv = (m - m0) / m0
+            r[i] = rv if np.isfinite(rv) else 0.0
+        if not (np.isfinite(m) and np.isfinite(h) and np.isfinite(l)) or abs(m) <= EPS:
+            Sr[i] = 0.0
+        else:
+            RR = (h - l) / m
+            if not (np.isfinite(RR) and RR >= 0.0):
+                Sr[i] = 0.0
+            else:
+                s = 1.0 if r[i] > 0 else (-1.0 if r[i] < 0 else 0.0)
+                Sr[i] = s * RR
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        mu_s = 0.0
+        mu_r = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            mu_s += float(Sr[idx])
+            mu_r += float(r[idx - 1])
+        mu_s /= float(win)
+        mu_r /= float(win)
+        num = 0.0
+        den_s = 0.0
+        den_r = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            a = float(Sr[idx]) - mu_s
+            b = float(r[idx - 1]) - mu_r
+            num += a * b
+            den_s += a * a
+            den_r += b * b
+        den = (den_s * den_r) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def mid_range_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#761 MRC path: lag-1 mid-return × range_lag — non-iso assert only."""
+    if win < 4:
+        raise ValueError("mrc helper win must be >= 4")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    mid = _mid_series(bars)
+    n = len(mid)
+    r = np.zeros(n, dtype=np.float64)
+    R = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        m = float(mid[i])
+        h = float(high[i])
+        l = float(low[i])
+        if not (np.isfinite(m) and np.isfinite(h) and np.isfinite(l)) or abs(m) <= EPS:
+            R[i] = 0.0
+        else:
+            rr = (h - l) / m
+            R[i] = rr if np.isfinite(rr) and rr >= 0.0 else 0.0
+        if i == 0:
+            r[i] = 0.0
+            continue
+        m0 = float(mid[i - 1])
+        if not (np.isfinite(m0) and np.isfinite(m)) or abs(m0) <= EPS:
+            r[i] = 0.0
+        else:
+            rv = (m - m0) / m0
+            r[i] = rv if np.isfinite(rv) else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        mu_r = 0.0
+        mu_R = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            mu_r += float(r[idx])
+            mu_R += float(R[idx - 1])
+        mu_r /= float(win)
+        mu_R /= float(win)
+        num = 0.0
+        den_r = 0.0
+        den_R = 0.0
+        for j in range(win):
+            idx = i - win + 1 + j
+            a = float(r[idx]) - mu_r
+            b = float(R[idx - 1]) - mu_R
+            num += a * b
+            den_r += a * a
+            den_R += b * b
+        den = (den_r * den_R) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def range_autocorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#758 RNGAC path: lag-1 centered relative-range AC — non-iso assert only."""
+    if win < 4:
+        raise ValueError("rngac helper win must be >= 4")
+    _ = float(vol_floor)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    mid = _mid_series(bars)
+    n = len(mid)
+    R = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        m = float(mid[i])
+        h = float(high[i])
+        l = float(low[i])
+        if not (np.isfinite(m) and np.isfinite(h) and np.isfinite(l)) or abs(m) <= EPS:
+            R[i] = 0.0
+        else:
+            rr = (h - l) / m
+            R[i] = rr if np.isfinite(rr) and rr >= 0.0 else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        window = R[i - win + 1 : i + 1]
+        mu = 0.0
+        for j in range(win):
+            mu += float(window[j])
+        mu /= float(win)
+        num = 0.0
+        den = 0.0
+        for k in range(1, win):
+            a = float(window[k]) - mu
+            b = float(window[k - 1]) - mu
+            num += a * b
+            den += a * a
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def unsigned_volume_abs_return_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#754 UVARC path: lag-1 centered V×|r_lag| — non-iso assert only."""
+    if win < 4:
+        raise ValueError("uvarc helper win must be >= 4")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    v = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    mid = _mid_series(bars)
+    rabs = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1])
+        m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)) or abs(m0) <= EPS:
+            rabs[i] = 0.0
+        else:
+            rr = abs((m1 - m0) / m0)
+            rabs[i] = rr if np.isfinite(rr) else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        vw = v[i - win + 1 : i + 1]
+        mu_v = 0.0
+        mu_r = 0.0
+        for j in range(win):
+            mu_v += float(vw[j])
+            mu_r += float(rabs[i - win + j])
+        mu_v /= float(win)
+        mu_r /= float(win)
+        num = 0.0
+        den_v = 0.0
+        den_r = 0.0
+        for j in range(win):
+            a = float(vw[j]) - mu_v
+            b = float(rabs[i - win + j]) - mu_r
+            num += a * b
+            den_v += a * a
+            den_r += b * b
+        den = (den_v * den_r) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def signed_volume_abs_return_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#750 SVARC path: lag-1 centered s×|r_lag| — non-iso assert only."""
+    if win < 4:
+        raise ValueError("svarc helper win must be >= 4")
+    _ = float(vol_floor)
+    signed, _vol = signed_volume_series(bars)
+    n = len(signed)
+    s = np.nan_to_num(np.asarray(signed, dtype=np.float64), nan=0.0)
+    mid = _mid_series(bars)
+    rabs = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1])
+        m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)) or abs(m0) <= EPS:
+            rabs[i] = 0.0
+        else:
+            rr = abs((m1 - m0) / m0)
+            rabs[i] = rr if np.isfinite(rr) else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        sw = s[i - win + 1 : i + 1]
+        mu_s = 0.0
+        mu_r = 0.0
+        for j in range(win):
+            mu_s += float(sw[j])
+            mu_r += float(rabs[i - win + j])
+        mu_s /= float(win)
+        mu_r /= float(win)
+        num = 0.0
+        den_s = 0.0
+        den_r = 0.0
+        for j in range(win):
+            a = float(sw[j]) - mu_s
+            b = float(rabs[i - win + j]) - mu_r
+            num += a * b
+            den_s += a * a
+            den_r += b * b
+        den = (den_s * den_r) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+
+def trade_sign_abs_return_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#734 TSARC path: lag-1 centered σ×|r_lag| — non-iso assert only."""
+    if win < 4:
+        raise ValueError("tsarc helper win must be >= 4")
+    _ = float(vol_floor)
+    signed, _vol = signed_volume_series(bars)
+    n = len(signed)
+    sig = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        sv = float(signed[i]) if np.isfinite(signed[i]) else 0.0
+        if abs(sv) <= EPS:
+            sig[i] = 0.0
+        elif sv > 0:
+            sig[i] = 1.0
+        else:
+            sig[i] = -1.0
+    mid = _mid_series(bars)
+    rabs = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1])
+        m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)) or abs(m0) <= EPS:
+            rabs[i] = 0.0
+        else:
+            rr = abs((m1 - m0) / m0)
+            rabs[i] = rr if np.isfinite(rr) else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        sw = sig[i - win + 1 : i + 1]
+        mu_s = 0.0
+        mu_r = 0.0
+        for j in range(win):
+            mu_s += float(sw[j])
+            mu_r += float(rabs[i - win + j])
+        mu_s /= float(win)
+        mu_r /= float(win)
+        num = 0.0
+        den_s = 0.0
+        den_r = 0.0
+        for j in range(win):
+            a = float(sw[j]) - mu_s
+            b = float(rabs[i - win + j]) - mu_r
+            num += a * b
+            den_s += a * a
+            den_r += b * b
+        den = (den_s * den_r) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+
+def signed_volume_return_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#725 SVRC path: lag-1 centered s×r_lag — non-iso assert only."""
+    if win < 4:
+        raise ValueError("svrc helper win must be >= 4")
+    _ = float(vol_floor)
+    signed, _vol = signed_volume_series(bars)
+    n = len(signed)
+    s = np.nan_to_num(np.asarray(signed, dtype=np.float64), nan=0.0)
+    mid = _mid_series(bars)
+    r = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1])
+        m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)) or abs(m0) <= EPS:
+            r[i] = 0.0
+        else:
+            rr = (m1 - m0) / m0
+            r[i] = rr if np.isfinite(rr) else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        sw = s[i - win + 1 : i + 1]
+        mu_s = 0.0
+        mu_r = 0.0
+        for j in range(win):
+            mu_s += float(sw[j])
+            mu_r += float(r[i - win + j])
+        mu_s /= float(win)
+        mu_r /= float(win)
+        num = 0.0
+        den_s = 0.0
+        den_r = 0.0
+        for j in range(win):
+            a = float(sw[j]) - mu_s
+            b = float(r[i - win + j]) - mu_r
+            num += a * b
+            den_s += a * a
+            den_r += b * b
+        den = (den_s * den_r) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def abs_return_autocorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#744 ARAC path: lag-1 centered |r| autocorr — non-iso assert only."""
+    if win < 4:
+        raise ValueError("arac helper win must be >= 4")
+    _ = float(vol_floor)
+    mid = _mid_series(bars)
+    n = len(mid)
+    aabs = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1])
+        m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)) or abs(m0) <= EPS:
+            aabs[i] = 0.0
+        else:
+            rr = abs((m1 - m0) / m0)
+            aabs[i] = rr if np.isfinite(rr) else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        window = aabs[i - win + 1 : i + 1]
+        mu = 0.0
+        for j in range(win):
+            mu += float(window[j])
+        mu /= float(win)
+        num = 0.0
+        den = 0.0
+        for k in range(1, win):
+            a = float(window[k]) - mu
+            b = float(window[k - 1]) - mu
+            num += a * b
+            den += a * a
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def return_autocorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#741 RAC path: lag-1 centered signed-return autocorr — non-iso assert only."""
+    if win < 4:
+        raise ValueError("rac helper win must be >= 4")
+    _ = float(vol_floor)
+    mid = _mid_series(bars)
+    n = len(mid)
+    r = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1])
+        m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)) or abs(m0) <= EPS:
+            r[i] = 0.0
+        else:
+            rr = (m1 - m0) / m0
+            r[i] = rr if np.isfinite(rr) else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        window = r[i - win + 1 : i + 1]
+        mu = 0.0
+        for j in range(win):
+            mu += float(window[j])
+        mu /= float(win)
+        num = 0.0
+        den = 0.0
+        for k in range(1, win):
+            a = float(window[k]) - mu
+            b = float(window[k - 1]) - mu
+            num += a * b
+            den += a * a
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def unsigned_volume_return_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#737 UVRC path: lag-1 centered V×r_lag — non-iso assert only."""
+    if win < 4:
+        raise ValueError("uvrc helper win must be >= 4")
+    _ = float(vol_floor)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    v = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    mid = _mid_series(bars)
+    r = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1])
+        m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)) or abs(m0) <= EPS:
+            r[i] = 0.0
+        else:
+            rr = (m1 - m0) / m0
+            r[i] = rr if np.isfinite(rr) else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        vw = v[i - win + 1 : i + 1]
+        mu_v = 0.0
+        mu_r = 0.0
+        for j in range(win):
+            mu_v += float(vw[j])
+            mu_r += float(r[i - win + j])
+        mu_v /= float(win)
+        mu_r /= float(win)
+        num = 0.0
+        den_v = 0.0
+        den_r = 0.0
+        for j in range(win):
+            a = float(vw[j]) - mu_v
+            b = float(r[i - win + j]) - mu_r
+            num += a * b
+            den_v += a * a
+            den_r += b * b
+        den = (den_v * den_r) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def trade_sign_abs_return_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#734 TSARC path: lag-1 centered σ×|r_lag| — non-iso assert only."""
+    if win < 4:
+        raise ValueError("tsarc helper win must be >= 4")
+    _ = float(vol_floor)
+    signed, _vol = signed_volume_series(bars)
+    n = len(signed)
+    sig = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        sv = float(signed[i]) if np.isfinite(signed[i]) else 0.0
+        if abs(sv) <= EPS:
+            sig[i] = 0.0
+        elif sv > 0:
+            sig[i] = 1.0
+        else:
+            sig[i] = -1.0
+    mid = _mid_series(bars)
+    rabs = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1])
+        m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)) or abs(m0) <= EPS:
+            rabs[i] = 0.0
+        else:
+            rr = abs((m1 - m0) / m0)
+            rabs[i] = rr if np.isfinite(rr) else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        sw = sig[i - win + 1 : i + 1]
+        mu_s = 0.0
+        mu_r = 0.0
+        for j in range(win):
+            mu_s += float(sw[j])
+            mu_r += float(rabs[i - win + j])
+        mu_s /= float(win)
+        mu_r /= float(win)
+        num = 0.0
+        den_s = 0.0
+        den_r = 0.0
+        for j in range(win):
+            a = float(sw[j]) - mu_s
+            b = float(rabs[i - win + j]) - mu_r
+            num += a * b
+            den_s += a * a
+            den_r += b * b
+        den = (den_s * den_r) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def trade_sign_return_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#730 TSRC path: lag-1 centered σ×r_lag — non-iso assert only."""
+    if win < 4:
+        raise ValueError("tsrc helper win must be >= 4")
+    _ = float(vol_floor)
+    signed, _vol = signed_volume_series(bars)
+    n = len(signed)
+    sig = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        sv = float(signed[i]) if np.isfinite(signed[i]) else 0.0
+        if abs(sv) <= EPS:
+            sig[i] = 0.0
+        elif sv > 0:
+            sig[i] = 1.0
+        else:
+            sig[i] = -1.0
+    mid = _mid_series(bars)
+    r = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1])
+        m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)) or abs(m0) <= EPS:
+            r[i] = 0.0
+        else:
+            rr = (m1 - m0) / m0
+            r[i] = rr if np.isfinite(rr) else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        sw = sig[i - win + 1 : i + 1]
+        mu_s = 0.0
+        mu_r = 0.0
+        for j in range(win):
+            mu_s += float(sw[j])
+            mu_r += float(r[i - win + j])
+        mu_s /= float(win)
+        mu_r /= float(win)
+        num = 0.0
+        den_s = 0.0
+        den_r = 0.0
+        for j in range(win):
+            a = float(sw[j]) - mu_s
+            b = float(r[i - win + j]) - mu_r
+            num += a * b
+            den_s += a * a
+            den_r += b * b
+        den = (den_s * den_r) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def signed_volume_return_crosscorr_rho(
+    bars: np.ndarray,
+    win: int = QREGB_WIN,
+    vol_floor: float = VOL_FLOOR,
+) -> np.ndarray:
+    """#725 SVRC path: lag-1 centered s×r_lag cross-corr — non-iso assert only."""
+    if win < 4:
+        raise ValueError("svrc helper win must be >= 4")
+    _ = float(vol_floor)
+    signed, _vol = signed_volume_series(bars)
+    n = len(signed)
+    s = np.nan_to_num(np.asarray(signed, dtype=np.float64), nan=0.0)
+    mid = _mid_series(bars)
+    r = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        m0 = float(mid[i - 1])
+        m1 = float(mid[i])
+        if not (np.isfinite(m0) and np.isfinite(m1)) or abs(m0) <= EPS:
+            r[i] = 0.0
+        else:
+            rr = (m1 - m0) / m0
+            r[i] = rr if np.isfinite(rr) else 0.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        sw = s[i - win + 1 : i + 1]
+        mu_s = 0.0
+        mu_r = 0.0
+        for j in range(win):
+            mu_s += float(sw[j])
+            mu_r += float(r[i - win + j])
+        mu_s /= float(win)
+        mu_r /= float(win)
+        num = 0.0
+        den_s = 0.0
+        den_r = 0.0
+        for j in range(win):
+            a = float(sw[j]) - mu_s
+            b = float(r[i - win + j]) - mu_r
+            num += a * b
+            den_s += a * a
+            den_r += b * b
+        den = (den_s * den_r) ** 0.5
+        if den <= EPS:
+            rr = 0.0
+        else:
+            rr = float(num / den)
+            if not np.isfinite(rr):
+                rr = 0.0
+            if rr > 1.0:
+                rr = 1.0
+            elif rr < -1.0:
+                rr = -1.0
+        rho[i] = rr
+    return rho
+
+
+def unsigned_volume_autocorr_rho(bars: np.ndarray, win: int = QREGB_WIN) -> np.ndarray:
+    """#718 UVAC path: centered lag-1 autocorr of V — non-iso assert only."""
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    n = len(vol)
+    v = np.maximum(np.nan_to_num(vol, nan=0.0), 0.0)
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        window = v[i - win + 1 : i + 1]
+        mu = float(np.mean(window))
+        num = 0.0
+        den = 0.0
+        for k in range(1, len(window)):
+            a = float(window[k]) - mu
+            b = float(window[k - 1]) - mu
+            num += a * b
+            den += a * a
+        if den <= EPS:
+            r = 0.0
+        else:
+            r = float(num / den)
+            if not np.isfinite(r):
+                r = 0.0
+            if r > 1.0:
+                r = 1.0
+            elif r < -1.0:
+                r = -1.0
+        rho[i] = r
+    return rho
+
+
+def signed_volume_autocorr_rho(bars: np.ndarray, win: int = QREGB_WIN) -> np.ndarray:
+    """#713 SVAC path: uncentered lag-1 autocorr of s — non-iso assert only."""
+    signed, _vol = signed_volume_series(bars)
+    n = len(signed)
+    s = np.nan_to_num(np.asarray(signed, dtype=np.float64), nan=0.0)
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        window = s[i - win + 1 : i + 1]
+        num = 0.0
+        den = 0.0
+        for k in range(1, len(window)):
+            a = float(window[k])
+            b = float(window[k - 1])
+            num += a * b
+            den += a * a
+        if den <= EPS:
+            r = 0.0
+        else:
+            r = float(num / den)
+            if not np.isfinite(r):
+                r = 0.0
+            if r > 1.0:
+                r = 1.0
+            elif r < -1.0:
+                r = -1.0
+        rho[i] = r
+    return rho
+
+
+def trade_sign_autocorr_rho(bars: np.ndarray, win: int = QREGB_WIN) -> np.ndarray:
+    """#709 TSA path: lag-1 autocorr of σ=sign(s) — non-iso assert only."""
+    signed, _vol = signed_volume_series(bars)
+    n = len(signed)
+    sig = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        sv = float(signed[i]) if np.isfinite(signed[i]) else 0.0
+        if abs(sv) <= EPS:
+            sig[i] = 0.0
+        elif sv > 0:
+            sig[i] = 1.0
+        else:
+            sig[i] = -1.0
+    rho = np.full(n, np.nan, dtype=np.float64)
+    warm = win + 2
+    for i in range(warm, n):
+        window = sig[i - win + 1 : i + 1]
+        num = 0.0
+        den = 0.0
+        for k in range(1, len(window)):
+            a = float(window[k])
+            b = float(window[k - 1])
+            num += a * b
+            den += a * a
+        if den <= EPS:
+            r = 0.0
+        else:
+            r = float(num / den)
+            if not np.isfinite(r):
+                r = 0.0
+            if r > 1.0:
+                r = 1.0
+            elif r < -1.0:
+                r = -1.0
+        rho[i] = r
+    return rho
+
+
+def compute_qregb_z_level(
+    bars: np.ndarray,
+    look: int,
+    sig_floor: float = SIG_FLOOR,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """QREGB shock — range-expansion giveback, demeaned.
+
+    Mean uncovered share of a range-expansion bar on the following bar.
+    != QREFT; != OVD; != QRRE; != QVRRED; != QPRPVS.
+    """
+    _ = sig_floor
+    Lw = max(int(look), 4)
+    rho = quote_range_expansion_giveback_series(bars, win=QREGB_WIN)
+    n = len(rho)
+    dem = np.full(n, np.nan, dtype=np.float64)
+    mu = rolling_mean(rho, Lw)
+    for i in range(n):
+        if np.isfinite(rho[i]) and np.isfinite(mu[i]):
+            dem[i] = float(rho[i]) - float(mu[i])
+    qregb_z = rolling_zscore(dem, Lw)
+    qregb_level = rolling_mean(np.abs(dem), Lw)
+    return qregb_z, qregb_level
+
+def is_qregb_arm(
+    qregb_z: float, qregb_level: float, z_hi: float, qregb_floor: float
+) -> bool:
+    return (
+        np.isfinite(qregb_z)
+        and np.isfinite(qregb_level)
+        and abs(float(qregb_z)) >= float(z_hi)
+        and float(qregb_level) >= float(qregb_floor)
+    )
+
+
+def residual_direction(qregb_z: float) -> int:
+    if not np.isfinite(qregb_z) or abs(float(qregb_z)) < 1e-12:
+        return 0
+    return 1 if float(qregb_z) > 0 else -1
+
+
+def clear_confirm_side(z: float, z_ref: float, direction: int, ext_z: float) -> int:
+    """Confirm WITH trade when |qregb_z| expands further in locked direction."""
+    if direction == 0 or not (np.isfinite(z) and np.isfinite(z_ref)):
+        return 0
+    if direction > 0 and float(z) >= float(z_ref) + float(ext_z):
+        return 1
+    if direction < 0 and float(z) <= float(z_ref) - float(ext_z):
+        return -1
+    return 0
+
+
+def is_collapsed(z: float, z_ref: float, z_fail: float) -> bool:
+    """DRS shock fades → intensity collapses or sign flips."""
+    if not (np.isfinite(z) and np.isfinite(z_ref)):
+        return False
+    if abs(float(z)) <= float(z_fail):
+        return True
+    if float(z_ref) > 0 and float(z) < 0:
+        return True
+    if float(z_ref) < 0 and float(z) > 0:
+        return True
+    return False
+
+
+def fade_confirm_side(direction: int) -> int:
+    if direction > 0:
+        return -1
+    if direction < 0:
+        return 1
+    return 0
+
+
+def assert_quote_range_expansion_giveback_proxy_shock_htf_geometry() -> None:
+    """Qregb Clear/Fail; != QPRPVS; != QVRRC; != QVRS; != QVRB; != QRSR; != RVOLC."""
+    n = 420
+    bars = np.zeros(
+        n,
+        dtype=[
+            ("open", "f8"),
+            ("high", "f8"),
+            ("low", "f8"),
+            ("close", "f8"),
+            ("tick_volume", "f8"),
+            ("time", "i8"),
+        ],
+    )
+    peer = np.zeros(n, dtype=bars.dtype)
+    # Range expands on a fixed period-6 clock in both regimes.
+    # Early, the bar after each expansion sits farther from the expansion range.
+    # Late, that next bar overlaps the expansion range more, so giveback falls.
+    # A non-expansion close step changes on a three-cycle clock, so overlap density
+    # does not move only with giveback. Two-bar close displacement stays high.
+    t0 = 1_700_000_000
+    clear_ref_cache()
+    close_px = 1.10
+    for i in range(n):
+        bars["time"][i] = t0 + i * 3600
+        peer["time"][i] = t0 + i * 3600
+        phase = i % 6
+        if phase == 0:
+            bars["tick_volume"][i] = 700.0
+        elif phase == 1:
+            bars["tick_volume"][i] = 660.0
+        elif phase == 2:
+            bars["tick_volume"][i] = 700.0
+        elif phase == 3:
+            bars["tick_volume"][i] = 660.0
+        elif phase == 4:
+            bars["tick_volume"][i] = 700.0
+        else:
+            bars["tick_volume"][i] = 660.0
+        traded_span = 0.0032 if (phase == 0 and i > 0) else 0.0020
+        if i:
+            cycle = i // 6
+            arrive = -0.00140 if (cycle % 2) == 0 else -0.00030
+            mid = 0.00170 if (cycle % 3) == 0 else 0.00030
+            back = -0.00165 if (cycle % 5) >= 2 else -0.00025
+            leave = -0.00150 if (cycle % 7) >= 3 else -0.00020
+            if i < 150:
+                block = (cycle // 8) % 2
+                if block == 0:
+                    steps = (arrive, 0.00220, 0.00200, mid, back, leave)
+                else:
+                    steps = (arrive, 0.00190, 0.00230, mid, back, leave)
+            else:
+                steps = (arrive, 0.00155, 0.00265, mid, back, leave)
+            close_px = close_px + steps[phase]
+        # Cycle-constant offset moves relative range without changing expansion overlap.
+        level = close_px + 0.030 * float(np.sin(2.0 * np.pi * float(i // 6) / 8.0))
+        peer["tick_volume"][i] = float(bars["tick_volume"][i - 2]) if i >= 2 else float(bars["tick_volume"][i])
+        peer_mid = 1.30 + 0.00022 * float((i % 9) - 4)
+        bars["low"][i] = level - 0.5 * traded_span
+        bars["high"][i] = level + 0.5 * traded_span
+        bars["close"][i] = level
+        bars["open"][i] = level
+        peer_span = 0.0024 * (0.70 if (i % 5) < 2 else 1.20)
+        peer["low"][i] = peer_mid - 0.5 * peer_span
+        peer["high"][i] = peer_mid + 0.5 * peer_span
+        peer["close"][i] = peer_mid
+        peer["open"][i] = peer_mid
+    set_lead_peer("GBPUSD", "H1", peer)
+
+    Hser = quote_range_expansion_giveback_series(bars, win=QREGB_WIN)
+    warm = QREGB_WIN + 2
+    early = float(np.nanmean(Hser[40:120]))
+    late = float(np.nanmean(Hser[280:400]))
+    if not (np.isfinite(early) and np.isfinite(late)):
+        raise RuntimeError(f"QREGB H must be finite got {early} {late}")
+    if not (early > 0.74):
+        raise RuntimeError(f"QREGB early range-expansion giveback must stay high got {early}")
+    if not (late < 0.70 and early > late + 0.08):
+        raise RuntimeError(f"QREGB late range-expansion giveback must fall got late={late} early={early}")
+    if float(np.nanstd(Hser[warm:])) < 1e-4:
+        raise RuntimeError("QREGB range-expansion giveback must vary")
+    qvhr = quote_volume_hour_resultant_series(bars, win=QREGB_WIN)
+    mask_h = np.isfinite(Hser) & np.isfinite(qvhr) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_h)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QVHR samples")
+    if float(np.max(np.abs(Hser[mask_h] - qvhr[mask_h]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QVHR")
+    if float(np.mean(np.abs(Hser[mask_h] - qvhr[mask_h]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QVHR by >=1e-3 on synthetic")
+    qbrd = quote_body_range_disagreement_series(bars, win=QREGB_WIN)
+    mask_d = np.isfinite(Hser) & np.isfinite(qbrd) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_d)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QBRD samples")
+    if float(np.mean(np.abs(Hser[mask_d] - qbrd[mask_d]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QBRD by >=1e-3 on synthetic")
+    ratio = np.full(n, np.nan, dtype=np.float64)
+    hi = np.asarray(bars["high"], dtype=np.float64)
+    lo = np.asarray(bars["low"], dtype=np.float64)
+    op = np.asarray(bars["open"], dtype=np.float64)
+    cl = np.asarray(bars["close"], dtype=np.float64)
+    raw = np.full(n, np.nan, dtype=np.float64)
+    for i in range(n):
+        span = float(hi[i]) - float(lo[i])
+        if span > SIG_FLOOR:
+            raw[i] = abs(float(cl[i]) - float(op[i])) / span
+    for i in range(warm, n):
+        ratio[i] = float(np.nanmean(raw[i - QREGB_WIN + 1 : i + 1]))
+    mask_r = np.isfinite(Hser) & np.isfinite(ratio) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_r)) < 20:
+        raise RuntimeError("need overlapping QREGB vs body-range ratio samples")
+    if float(np.mean(np.abs(Hser[mask_r] - ratio[mask_r]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from body-range ratio by >=1e-3 on synthetic")
+    qvsk = quote_volume_skew_series(bars, win=QREGB_WIN)
+    mask_s = np.isfinite(Hser) & np.isfinite(qvsk) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_s)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QVSK samples")
+    if float(np.max(np.abs(Hser[mask_s] - qvsk[mask_s]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QVSK")
+    if float(np.mean(np.abs(Hser[mask_s] - qvsk[mask_s]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QVSK by >=1e-3 on synthetic")
+    qvpr = quote_volume_per_range_series(bars, win=QREGB_WIN)
+    mask_p = np.isfinite(Hser) & np.isfinite(qvpr) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_p)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QVPR samples")
+    if float(np.max(np.abs(Hser[mask_p] - qvpr[mask_p]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QVPR")
+    if float(np.mean(np.abs(Hser[mask_p] - qvpr[mask_p]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QVPR by >=1e-3 on synthetic")
+    fano = np.full(n, np.nan, dtype=np.float64)
+    hhi = np.full(n, np.nan, dtype=np.float64)
+    vol_f = np.asarray(bars["tick_volume"], dtype=np.float64)
+    for i in range(warm, n):
+        window = vol_f[i - QREGB_WIN + 1 : i + 1]
+        mu = float(np.mean(window))
+        fano[i] = 0.0 if mu <= SIG_FLOOR else float(np.var(window)) / mu
+        total = float(np.sum(window))
+        if total <= SIG_FLOOR:
+            hhi[i] = 0.0
+        else:
+            share = window / total
+            hhi[i] = float(np.sum(share * share))
+    mask_f = np.isfinite(Hser) & np.isfinite(fano) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_f)) < 20:
+        raise RuntimeError("need overlapping QREGB vs Fano samples")
+    if float(np.mean(np.abs(Hser[mask_f] - fano[mask_f]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from Fano by >=1e-3 on synthetic")
+    mask_h = np.isfinite(Hser) & np.isfinite(hhi) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_h)) < 20:
+        raise RuntimeError("need overlapping QREGB vs HHI samples")
+    if float(np.mean(np.abs(Hser[mask_h] - hhi[mask_h]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from HHI by >=1e-3 on synthetic")
+    qbrd = quote_body_range_disagreement_series(bars, win=QREGB_WIN)
+    mask_d = np.isfinite(Hser) & np.isfinite(qbrd) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_d)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QBRD samples")
+    if float(np.max(np.abs(Hser[mask_d] - qbrd[mask_d]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QBRD")
+    if float(np.mean(np.abs(Hser[mask_d] - qbrd[mask_d]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QBRD by >=1e-3 on synthetic")
+    ipp = np.full(n, np.nan, dtype=np.float64)
+    side = np.sign(np.asarray(bars["close"], dtype=np.float64) - np.asarray(bars["open"], dtype=np.float64))
+    vol_i = np.asarray(bars["tick_volume"], dtype=np.float64)
+    for i in range(warm, n):
+        sv = side[i - QREGB_WIN + 1 : i + 1] * vol_i[i - QREGB_WIN + 1 : i + 1]
+        den = float(np.sum(vol_i[i - QREGB_WIN + 1 : i + 1]))
+        ipp[i] = 0.0 if den <= SIG_FLOOR else float(np.sum(sv)) / den
+    mask_i = np.isfinite(Hser) & np.isfinite(ipp) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_i)) < 20:
+        raise RuntimeError("need overlapping QREGB vs IPP samples")
+    if float(np.mean(np.abs(Hser[mask_i] - ipp[mask_i]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from IPP by >=1e-3 on synthetic")
+    qpcc = quote_prior_close_containment_series(bars, win=QREGB_WIN)
+    mask_c = np.isfinite(Hser) & np.isfinite(qpcc) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_c)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QPCC samples")
+    if float(np.max(np.abs(Hser[mask_c] - qpcc[mask_c]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QPCC")
+    if float(np.mean(np.abs(Hser[mask_c] - qpcc[mask_c]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QPCC by >=1e-3 on synthetic")
+    qrcvs = quote_range_change_volume_share_series(bars, win=QREGB_WIN)
+    mask_v = np.isfinite(Hser) & np.isfinite(qrcvs) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_v)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QRCVS samples")
+    if float(np.max(np.abs(Hser[mask_v] - qrcvs[mask_v]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QRCVS")
+    if float(np.mean(np.abs(Hser[mask_v] - qrcvs[mask_v]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QRCVS by >=1e-3 on synthetic")
+    qpros = quote_prior_range_occupation_skew_series(bars, win=QREGB_WIN)
+    mask_p = np.isfinite(Hser) & np.isfinite(qpros) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_p)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QPROS samples")
+    if float(np.max(np.abs(Hser[mask_p] - qpros[mask_p]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QPROS")
+    if float(np.mean(np.abs(Hser[mask_p] - qpros[mask_p]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QPROS by >=1e-3 on synthetic")
+    qrbe = quote_range_boundary_extension_asymmetry_series(bars, win=QREGB_WIN)
+    mask_e = np.isfinite(Hser) & np.isfinite(qrbe) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_e)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QRBE samples")
+    if float(np.max(np.abs(Hser[mask_e] - qrbe[mask_e]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QRBE")
+    if float(np.mean(np.abs(Hser[mask_e] - qrbe[mask_e]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QRBE by >=1e-3 on synthetic")
+    ovd = np.full(n, np.nan, dtype=np.float64)
+    high_o = np.asarray(bars["high"], dtype=np.float64)
+    low_o = np.asarray(bars["low"], dtype=np.float64)
+    ov = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        avg = 0.5 * ((float(high_o[i - 1]) - float(low_o[i - 1])) + (float(high_o[i]) - float(low_o[i])))
+        if avg <= SIG_FLOOR:
+            ov[i] = 0.0
+            continue
+        overlap = min(float(high_o[i - 1]), float(high_o[i])) - max(float(low_o[i - 1]), float(low_o[i]))
+        ov[i] = max(0.0, overlap) / avg
+    for i in range(warm, n):
+        ovd[i] = float(np.mean(ov[i - QREGB_WIN + 1 : i + 1]))
+    mask_o = np.isfinite(Hser) & np.isfinite(ovd) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_o)) < 20:
+        raise RuntimeError("need overlapping QREGB vs OVD samples")
+    if float(np.max(np.abs(Hser[mask_o] - ovd[mask_o]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to OVD")
+    if float(np.mean(np.abs(Hser[mask_o] - ovd[mask_o]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from OVD by >=1e-3 on synthetic")
+    rvol = np.full(n, np.nan, dtype=np.float64)
+    rng_v = np.asarray(bars["high"], dtype=np.float64) - np.asarray(bars["low"], dtype=np.float64)
+    vol_v = np.asarray(bars["tick_volume"], dtype=np.float64)
+    for i in range(warm, n):
+        rr = rng_v[i - QREGB_WIN + 1 : i + 1]
+        vv = vol_v[i - QREGB_WIN + 1 : i + 1]
+        if float(np.std(rr)) < 1e-12 or float(np.std(vv)) < 1e-12:
+            rvol[i] = 0.0
+        else:
+            rvol[i] = float(np.corrcoef(rr, vv)[0, 1])
+    mask_r = np.isfinite(Hser) & np.isfinite(rvol) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_r)) < 20:
+        raise RuntimeError("need overlapping QREGB vs range-vol corr samples")
+    if float(np.max(np.abs(Hser[mask_r] - rvol[mask_r]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to range-vol corr")
+    if float(np.mean(np.abs(Hser[mask_r] - rvol[mask_r]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from range-vol corr by >=1e-3 on synthetic")
+    qebvs = quote_extreme_bar_volume_share_series(bars, win=QREGB_WIN)
+    mask_e = np.isfinite(Hser) & np.isfinite(qebvs) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_e)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QEBVS samples")
+    if float(np.mean(np.abs(Hser[mask_e] - qebvs[mask_e]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QEBVS by >=1e-3 on synthetic")
+    relvb = relative_volume_burst_series(bars, short=6, long=QREGB_WIN)
+    mask_b = np.isfinite(Hser) & np.isfinite(relvb) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_b)) < 20:
+        raise RuntimeError("need overlapping QREGB vs RELVB samples")
+    if float(np.mean(np.abs(Hser[mask_b] - relvb[mask_b]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from RELVB by >=1e-3 on synthetic")
+    uvac = unsigned_volume_autocorr_rho(bars, win=QREGB_WIN)
+    mask_u = np.isfinite(Hser) & np.isfinite(uvac) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_u)) < 20:
+        raise RuntimeError("need overlapping QREGB vs UVAC samples")
+    if float(np.mean(np.abs(Hser[mask_u] - uvac[mask_u]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from UVAC by >=1e-3 on synthetic")
+    qobvs = quote_overlap_bar_volume_share_series(bars, win=QREGB_WIN)
+    mask_q = np.isfinite(Hser) & np.isfinite(qobvs) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_q)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QOBVS samples")
+    if float(np.mean(np.abs(Hser[mask_q] - qobvs[mask_q]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QOBVS by >=1e-3 on synthetic")
+    qvps = quote_volume_peak_spacing_series(bars, win=QREGB_WIN)
+    mask_p = np.isfinite(Hser) & np.isfinite(qvps) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_p)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QVPS samples")
+    if float(np.mean(np.abs(Hser[mask_p] - qvps[mask_p]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QVPS by >=1e-3 on synthetic")
+    qvrs = quote_volume_rise_share_series(bars, win=QREGB_WIN)
+    mask_v = np.isfinite(Hser) & np.isfinite(qvrs) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_v)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QVRS samples")
+    if float(np.mean(np.abs(Hser[mask_v] - qvrs[mask_v]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QVRS by >=1e-3 on synthetic")
+    qrcvs = quote_range_change_volume_share_series(bars, win=QREGB_WIN)
+    mask_c = np.isfinite(Hser) & np.isfinite(qrcvs) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_c)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QRCVS samples")
+    if float(np.mean(np.abs(Hser[mask_c] - qrcvs[mask_c]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QRCVS by >=1e-3 on synthetic")
+    rngac = range_autocorr_rho(bars, win=QREGB_WIN)
+    mask_g = np.isfinite(Hser) & np.isfinite(rngac) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_g)) < 20:
+        raise RuntimeError("need overlapping QREGB vs RNGAC samples")
+    if float(np.mean(np.abs(Hser[mask_g] - rngac[mask_g]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from RNGAC by >=1e-3 on synthetic")
+    qlrs = quote_late_range_share_series(bars, win=QREGB_WIN)
+    mask_l = np.isfinite(Hser) & np.isfinite(qlrs) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_l)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QLRS samples")
+    if float(np.mean(np.abs(Hser[mask_l] - qlrs[mask_l]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QLRS by >=0.20 on synthetic")
+    qlrs_corr = float(np.corrcoef(Hser[mask_l], qlrs[mask_l])[0, 1])
+    if np.isfinite(qlrs_corr) and abs(qlrs_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QLRS on synthetic got corr={qlrs_corr}")
+    if float(np.mean(np.abs(Hser[mask_v] - qvrs[mask_v]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QVRS by >=0.20 on synthetic")
+    if float(np.mean(np.abs(Hser[mask_g] - rngac[mask_g]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from RNGAC by >=0.20 on synthetic")
+    rng_corr = float(np.corrcoef(Hser[mask_g], rngac[mask_g])[0, 1])
+    if np.isfinite(rng_corr) and abs(rng_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track RNGAC on synthetic got corr={rng_corr}")
+    qrsr = quote_range_step_ratio_series(bars, win=QREGB_WIN)
+    mask_s = np.isfinite(Hser) & np.isfinite(qrsr) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_s)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QRSR samples")
+    if float(np.mean(np.abs(Hser[mask_s] - qrsr[mask_s]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QRSR by >=0.20 on synthetic")
+    qcipb = quote_close_in_prior_body_series(bars, win=QREGB_WIN)
+    mask_cb = np.isfinite(Hser) & np.isfinite(qcipb) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_cb)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QCIPB samples")
+    if float(np.mean(np.abs(Hser[mask_cb] - qcipb[mask_cb]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QCIPB by >=0.20 on synthetic")
+    qocsd = quote_open_close_step_disagreement_series(bars, win=QREGB_WIN)
+    mask_sd = np.isfinite(Hser) & np.isfinite(qocsd) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_sd)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QOCSD samples")
+    if float(np.mean(np.abs(Hser[mask_sd] - qocsd[mask_sd]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QOCSD by >=0.20 on synthetic")
+    qvtc = quote_volume_time_centroid_series(bars, win=QREGB_WIN)
+    mask_qvtc = np.isfinite(Hser) & np.isfinite(qvtc) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qvtc)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QVTC samples")
+    if float(np.mean(np.abs(Hser[mask_qvtc] - qvtc[mask_qvtc]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QVTC by >=0.20 on synthetic")
+    qvtc_corr = float(np.corrcoef(Hser[mask_qvtc], qvtc[mask_qvtc])[0, 1])
+    if np.isfinite(qvtc_corr) and abs(qvtc_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QVTC on synthetic got corr={qvtc_corr}")
+    qcsl = quote_cross_symbol_lead_series(bars, win=QREGB_WIN)
+    mask_qcsl = np.isfinite(Hser) & np.isfinite(qcsl) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qcsl)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QCSL samples")
+    if float(np.mean(np.abs(Hser[mask_qcsl] - qcsl[mask_qcsl]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QCSL by >=0.20 on synthetic")
+    qcsl_corr = float(np.corrcoef(Hser[mask_qcsl], qcsl[mask_qcsl])[0, 1])
+    if np.isfinite(qcsl_corr) and abs(qcsl_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QCSL on synthetic got corr={qcsl_corr}")
+    qcsp = quote_cross_symbol_participation_share_series(bars, win=QREGB_WIN)
+    mask_qcsp = np.isfinite(Hser) & np.isfinite(qcsp) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qcsp)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QCSP samples")
+    if float(np.mean(np.abs(Hser[mask_qcsp] - qcsp[mask_qcsp]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QCSP by >=0.20 on synthetic")
+    qcsp_corr = float(np.corrcoef(Hser[mask_qcsp], qcsp[mask_qcsp])[0, 1])
+    if np.isfinite(qcsp_corr) and abs(qcsp_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QCSP on synthetic got corr={qcsp_corr}")
+    uvrc = unsigned_volume_return_crosscorr_rho(bars, win=QREGB_WIN)
+    mask_uvrc = np.isfinite(Hser) & np.isfinite(uvrc) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_uvrc)) < 20:
+        raise RuntimeError("need overlapping QREGB vs UVRC samples")
+    if float(np.mean(np.abs(Hser[mask_uvrc] - uvrc[mask_uvrc]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from UVRC by >=0.20 on synthetic")
+    uvrc_corr = float(np.corrcoef(Hser[mask_uvrc], uvrc[mask_uvrc])[0, 1])
+    if np.isfinite(uvrc_corr) and abs(uvrc_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track UVRC on synthetic got corr={uvrc_corr}")
+    qpvcr = quote_peer_volume_conditioned_return_series(bars, win=QREGB_WIN)
+    mask_qpvcr = np.isfinite(Hser) & np.isfinite(qpvcr) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qpvcr)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QPVCR samples")
+    if float(np.mean(np.abs(Hser[mask_qpvcr] - qpvcr[mask_qpvcr]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QPVCR by >=0.20 on synthetic")
+    qpvcr_corr = float(np.corrcoef(Hser[mask_qpvcr], qpvcr[mask_qpvcr])[0, 1])
+    if np.isfinite(qpvcr_corr) and abs(qpvcr_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QPVCR on synthetic got corr={qpvcr_corr}")
+    qcsfg = quote_cross_symbol_signed_flow_gap_series(bars, win=QREGB_WIN)
+    mask_qcsfg = np.isfinite(Hser) & np.isfinite(qcsfg) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qcsfg)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QCSFG samples")
+    if float(np.mean(np.abs(Hser[mask_qcsfg] - qcsfg[mask_qcsfg]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QCSFG by >=0.20 on synthetic")
+    qcsfg_corr = float(np.corrcoef(Hser[mask_qcsfg], qcsfg[mask_qcsfg])[0, 1])
+    if np.isfinite(qcsfg_corr) and abs(qcsfg_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QCSFG on synthetic got corr={qcsfg_corr}")
+    qcsrd = quote_cross_symbol_range_dominance_series(bars, win=QREGB_WIN)
+    mask_qcsrd = np.isfinite(Hser) & np.isfinite(qcsrd) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qcsrd)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QCSRD samples")
+    if float(np.mean(np.abs(Hser[mask_qcsrd] - qcsrd[mask_qcsrd]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QCSRD by >=0.20 on synthetic")
+    qcsrd_corr = float(np.corrcoef(Hser[mask_qcsrd], qcsrd[mask_qcsrd])[0, 1])
+    if np.isfinite(qcsrd_corr) and abs(qcsrd_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QCSRD on synthetic got corr={qcsrd_corr}")
+    qcsra = quote_cross_symbol_range_step_agreement_series(bars, win=QREGB_WIN)
+    mask_qcsra = np.isfinite(Hser) & np.isfinite(qcsra) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qcsra)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QCSRA samples")
+    if float(np.mean(np.abs(Hser[mask_qcsra] - qcsra[mask_qcsra]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QCSRA by >=0.20 on synthetic")
+    qcsra_corr = float(np.corrcoef(Hser[mask_qcsra], qcsra[mask_qcsra])[0, 1])
+    if np.isfinite(qcsra_corr) and abs(qcsra_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QCSRA on synthetic got corr={qcsra_corr}")
+    qvrrc = quote_volume_rise_range_contraction_share_series(bars, win=QREGB_WIN)
+    mask_qvrrc = np.isfinite(Hser) & np.isfinite(qvrrc) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qvrrc)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QVRRC samples")
+    if float(np.mean(np.abs(Hser[mask_qvrrc] - qvrrc[mask_qvrrc]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QVRRC by >=0.20 on synthetic")
+    qvrrc_corr = float(np.corrcoef(Hser[mask_qvrrc], qvrrc[mask_qvrrc])[0, 1])
+    if np.isfinite(qvrrc_corr) and abs(qvrrc_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QVRRC on synthetic got corr={qvrrc_corr}")
+    qrcpvc = quote_range_change_per_volume_change_series(bars, win=QREGB_WIN)
+    mask_qrcpvc = np.isfinite(Hser) & np.isfinite(qrcpvc) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qrcpvc)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QRCPVC samples")
+    if float(np.mean(np.abs(Hser[mask_qrcpvc] - qrcpvc[mask_qrcpvc]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QRCPVC by >=0.20 on synthetic")
+    qrcpvc_corr = float(np.corrcoef(Hser[mask_qrcpvc], qrcpvc[mask_qrcpvc])[0, 1])
+    if np.isfinite(qrcpvc_corr) and abs(qrcpvc_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QRCPVC on synthetic got corr={qrcpvc_corr}")
+    qvdrg = quote_volume_direction_range_gap_series(bars, win=QREGB_WIN)
+    mask_qvdrg = np.isfinite(Hser) & np.isfinite(qvdrg) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qvdrg)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QVDRG samples")
+    if float(np.mean(np.abs(Hser[mask_qvdrg] - qvdrg[mask_qvdrg]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QVDRG by >=0.20 on synthetic")
+    qvdrg_corr = float(np.corrcoef(Hser[mask_qvdrg], qvdrg[mask_qvdrg])[0, 1])
+    if np.isfinite(qvdrg_corr) and abs(qvdrg_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QVDRG on synthetic got corr={qvdrg_corr}")
+    qrdrvg = quote_range_direction_volume_gap_series(bars, win=QREGB_WIN)
+    mask_qrdrvg = np.isfinite(Hser) & np.isfinite(qrdrvg) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qrdrvg)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QRDRVG samples")
+    if float(np.mean(np.abs(Hser[mask_qrdrvg] - qrdrvg[mask_qrdrvg]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QRDRVG by >=0.20 on synthetic")
+    qrdrvg_corr = float(np.corrcoef(Hser[mask_qrdrvg], qrdrvg[mask_qrdrvg])[0, 1])
+    if np.isfinite(qrdrvg_corr) and abs(qrdrvg_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QRDRVG on synthetic got corr={qrdrvg_corr}")
+    qprpvs = quote_post_range_peak_volume_share_series(bars, win=QREGB_WIN)
+    mask_qprpvs = np.isfinite(Hser) & np.isfinite(qprpvs) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qprpvs)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QPRPVS samples")
+    if float(np.mean(np.abs(Hser[mask_qprpvs] - qprpvs[mask_qprpvs]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QPRPVS by >=0.20 on synthetic")
+    qprpvs_corr = float(np.corrcoef(Hser[mask_qprpvs], qprpvs[mask_qprpvs])[0, 1])
+    if np.isfinite(qprpvs_corr) and abs(qprpvs_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QPRPVS on synthetic got corr={qprpvs_corr}")
+    qvrs_delay = quote_volume_rise_share_series(bars, win=QREGB_WIN)
+    mask_qvrs_d = np.isfinite(Hser) & np.isfinite(qvrs_delay) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qvrs_d)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QVRS samples")
+    qvrs_corr = float(np.corrcoef(Hser[mask_qvrs_d], qvrs_delay[mask_qvrs_d])[0, 1])
+    if np.isfinite(qvrs_corr) and abs(qvrs_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QVRS on synthetic got corr={qvrs_corr}")
+    qvrrc_delay = quote_volume_rise_range_contraction_share_series(bars, win=QREGB_WIN)
+    mask_qvrrc_d = np.isfinite(Hser) & np.isfinite(qvrrc_delay) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qvrrc_d)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QVRRC samples")
+    qvrrc_corr = float(np.corrcoef(Hser[mask_qvrrc_d], qvrrc_delay[mask_qvrrc_d])[0, 1])
+    if np.isfinite(qvrrc_corr) and abs(qvrrc_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QVRRC on synthetic got corr={qvrrc_corr}")
+    qvrb = quote_volume_recovery_bars_series(bars, win=QREGB_WIN)
+    mask_qvrb = np.isfinite(Hser) & np.isfinite(qvrb) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qvrb)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QVRB samples")
+    qvrb_corr = float(np.corrcoef(Hser[mask_qvrb], qvrb[mask_qvrb])[0, 1])
+    if np.isfinite(qvrb_corr) and abs(qvrb_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QVRB on synthetic got corr={qvrb_corr}")
+    qcdvg = quote_close_direction_volume_gap_series(bars, win=QREGB_WIN)
+    mask_qcdvg = np.isfinite(Hser) & np.isfinite(qcdvg) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qcdvg)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QCDVG samples")
+    if float(np.mean(np.abs(Hser[mask_qcdvg] - qcdvg[mask_qcdvg]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QCDVG by >=0.20 on synthetic")
+    qcdvg_corr = float(np.corrcoef(Hser[mask_qcdvg], qcdvg[mask_qcdvg])[0, 1])
+    if np.isfinite(qcdvg_corr) and abs(qcdvg_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QCDVG on synthetic got corr={qcdvg_corr}")
+    qvrred = quote_volume_rise_range_expansion_delay_series(bars, win=QREGB_WIN)
+    mask_qvrred = np.isfinite(Hser) & np.isfinite(qvrred) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qvrred)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QVRRED samples")
+    qvrred_corr = float(np.corrcoef(Hser[mask_qvrred], qvrred[mask_qvrred])[0, 1])
+    if np.isfinite(qvrred_corr) and abs(qvrred_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QVRRED on synthetic got corr={qvrred_corr}")
+    qrre = quote_range_reentry_series(bars, win=QREGB_WIN)
+    mask_qrre = np.isfinite(Hser) & np.isfinite(qrre) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qrre)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QRRE samples")
+    qrre_corr = float(np.corrcoef(Hser[mask_qrre], qrre[mask_qrre])[0, 1])
+    if np.isfinite(qrre_corr) and abs(qrre_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QRRE on synthetic got corr={qrre_corr}")
+    qreft = quote_range_expansion_follow_through_series(bars, win=QREGB_WIN)
+    mask_qreft = np.isfinite(Hser) & np.isfinite(qreft) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qreft)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QREFT samples")
+    if float(np.mean(np.abs(Hser[mask_qreft] - qreft[mask_qreft]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QREFT by >=0.20 on synthetic")
+    qreft_corr = float(np.corrcoef(Hser[mask_qreft], qreft[mask_qreft])[0, 1])
+    if np.isfinite(qreft_corr) and abs(qreft_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QREFT on synthetic got corr={qreft_corr}")
+    ovd_peer = np.full(n, np.nan, dtype=np.float64)
+    high_g = np.asarray(bars["high"], dtype=np.float64)
+    low_g = np.asarray(bars["low"], dtype=np.float64)
+    ov_g = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        avg = 0.5 * ((float(high_g[i - 1]) - float(low_g[i - 1])) + (float(high_g[i]) - float(low_g[i])))
+        if avg <= SIG_FLOOR:
+            ov_g[i] = 0.0
+            continue
+        overlap_g = min(float(high_g[i - 1]), float(high_g[i])) - max(float(low_g[i - 1]), float(low_g[i]))
+        ov_g[i] = max(0.0, overlap_g) / avg
+    for i in range(warm, n):
+        ovd_peer[i] = float(np.mean(ov_g[i - QREGB_WIN + 1 : i + 1]))
+    mask_ovd = np.isfinite(Hser) & np.isfinite(ovd_peer) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_ovd)) < 20:
+        raise RuntimeError("need overlapping QREGB vs OVD samples")
+    if float(np.mean(np.abs(Hser[mask_ovd] - ovd_peer[mask_ovd]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from OVD by >=1e-3 on synthetic")
+    ovd_corr = float(np.corrcoef(Hser[mask_ovd], ovd_peer[mask_ovd])[0, 1])
+    if np.isfinite(ovd_corr) and abs(ovd_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track OVD on synthetic got corr={ovd_corr}")
+    qrcvs_gap = quote_range_change_volume_share_series(bars, win=QREGB_WIN)
+    mask_share = np.isfinite(Hser) & np.isfinite(qrcvs_gap) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_share)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QRCVS samples")
+    qrcvs_corr = float(np.corrcoef(Hser[mask_share], qrcvs_gap[mask_share])[0, 1])
+    if np.isfinite(qrcvs_corr) and abs(qrcvs_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QRCVS on synthetic got corr={qrcvs_corr}")
+    rvolc = range_vol_crosscorr_rho(bars, win=QREGB_WIN)
+    mask_rvolc = np.isfinite(Hser) & np.isfinite(rvolc) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_rvolc)) < 20:
+        raise RuntimeError("need overlapping QREGB vs RVOLC samples")
+    rvolc_corr = float(np.corrcoef(Hser[mask_rvolc], rvolc[mask_rvolc])[0, 1])
+    if np.isfinite(rvolc_corr) and abs(rvolc_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track RVOLC on synthetic got corr={rvolc_corr}")
+    relvb = relative_volume_burst_series(bars, short=6, long=QREGB_WIN)
+    mask_rel = np.isfinite(Hser) & np.isfinite(relvb) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_rel)) < 20:
+        raise RuntimeError("need overlapping QREGB vs RELVB samples")
+    if float(np.mean(np.abs(Hser[mask_rel] - relvb[mask_rel]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from RELVB by >=0.20 on synthetic")
+    rel_corr = float(np.corrcoef(Hser[mask_rel], relvb[mask_rel])[0, 1])
+    if np.isfinite(rel_corr) and abs(rel_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track RELVB on synthetic got corr={rel_corr}")
+    rac = np.full(n, np.nan, dtype=np.float64)
+    traded_ret = np.full(n, np.nan, dtype=np.float64)
+    close_a = np.asarray(bars["close"], dtype=np.float64)
+    for i in range(1, n):
+        c0 = float(close_a[i - 1]); c1 = float(close_a[i])
+        if c0 > 0.0 and c1 > 0.0:
+            traded_ret[i] = c1 / c0 - 1.0
+    for i in range(warm, n):
+        a = traded_ret[i - QREGB_WIN : i]
+        b = traded_ret[i - QREGB_WIN + 1 : i + 1]
+        if float(np.std(a)) < 1e-12 or float(np.std(b)) < 1e-12:
+            rac[i] = 0.0
+        else:
+            rac[i] = float(np.corrcoef(a, b)[0, 1])
+    mask_ac = np.isfinite(Hser) & np.isfinite(rac) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_ac)) < 20:
+        raise RuntimeError("need overlapping QREGB vs return autocorr samples")
+    if float(np.mean(np.abs(Hser[mask_ac] - rac[mask_ac]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from return autocorr by >=0.20 on synthetic")
+    rac_corr = float(np.corrcoef(Hser[mask_ac], rac[mask_ac])[0, 1])
+    if np.isfinite(rac_corr) and abs(rac_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track return autocorr on synthetic got corr={rac_corr}")
+    qesi = quote_extreme_step_imbalance_series(bars, win=QREGB_WIN)
+    mask_qesi = np.isfinite(Hser) & np.isfinite(qesi) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_qesi)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QESI samples")
+    if float(np.mean(np.abs(Hser[mask_qesi] - qesi[mask_qesi]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QESI by >=0.20 on synthetic")
+    qesi_corr = float(np.corrcoef(Hser[mask_qesi], qesi[mask_qesi])[0, 1])
+    if np.isfinite(qesi_corr) and abs(qesi_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QESI on synthetic got corr={qesi_corr}")
+    qvrs_corr = float(np.corrcoef(Hser[mask_v], qvrs[mask_v])[0, 1])
+    if np.isfinite(qvrs_corr) and abs(qvrs_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QVRS on synthetic got corr={qvrs_corr}")
+    if float(np.mean(np.abs(Hser[mask_p] - qvps[mask_p]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QVPS by >=0.20 on synthetic")
+    qvps_corr = float(np.corrcoef(Hser[mask_p], qvps[mask_p])[0, 1])
+    if np.isfinite(qvps_corr) and abs(qvps_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QVPS on synthetic got corr={qvps_corr}")
+    qcipb_corr = float(np.corrcoef(Hser[mask_cb], qcipb[mask_cb])[0, 1])
+    if np.isfinite(qcipb_corr) and abs(qcipb_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QCIPB on synthetic got corr={qcipb_corr}")
+    qpcc = quote_prior_close_containment_series(bars, win=QREGB_WIN)
+    mask_pcc = np.isfinite(Hser) & np.isfinite(qpcc) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_pcc)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QPCC samples")
+    if float(np.mean(np.abs(Hser[mask_pcc] - qpcc[mask_pcc]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from QPCC by >=0.20 on synthetic")
+    qvrb = quote_volume_recovery_bars_series(bars, win=QREGB_WIN)
+    mask_r = np.isfinite(Hser) & np.isfinite(qvrb) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_r)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QVRB samples")
+    if float(np.mean(np.abs(Hser[mask_r] - qvrb[mask_r]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QVRB by >=1e-3 on synthetic")
+    ovd = np.full(n, np.nan, dtype=np.float64)
+    high_o = np.asarray(bars["high"], dtype=np.float64)
+    low_o = np.asarray(bars["low"], dtype=np.float64)
+    ov = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        avg = 0.5 * ((float(high_o[i - 1]) - float(low_o[i - 1])) + (float(high_o[i]) - float(low_o[i])))
+        if avg <= SIG_FLOOR:
+            ov[i] = 0.0
+            continue
+        overlap_sz = min(float(high_o[i - 1]), float(high_o[i])) - max(float(low_o[i - 1]), float(low_o[i]))
+        ov[i] = max(0.0, overlap_sz) / avg
+    for i in range(warm, n):
+        ovd[i] = float(np.mean(ov[i - QREGB_WIN + 1 : i + 1]))
+    mask_o = np.isfinite(Hser) & np.isfinite(ovd) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_o)) < 20:
+        raise RuntimeError("need overlapping QREGB vs OVD samples")
+    if float(np.mean(np.abs(Hser[mask_o] - ovd[mask_o]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from OVD by >=1e-3 on synthetic")
+    qregb_z, qregb_level = compute_qregb_z_level(bars, 24)
+    if not np.any(np.isfinite(qregb_level)):
+        raise RuntimeError("qregb_level must produce finite values")
+    if not np.any(np.isfinite(qregb_z)):
+        raise RuntimeError("qregb_z must produce finite values")
+    if float(np.nanstd(qregb_z[np.isfinite(qregb_z)])) < 1e-9:
+        raise RuntimeError("qregb_z must vary")
+    qbct = quote_body_center_travel_series(bars, win=QREGB_WIN)
+    mask_b = np.isfinite(Hser) & np.isfinite(qbct) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_b)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QBCT samples")
+    if float(np.max(np.abs(Hser[mask_b] - qbct[mask_b]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QBCT")
+    if float(np.mean(np.abs(Hser[mask_b] - qbct[mask_b]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QBCT by >=1e-3 on synthetic")
+    qbct_corr = float(np.corrcoef(Hser[mask_b], qbct[mask_b])[0, 1])
+    if np.isfinite(qbct_corr) and abs(qbct_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track QBCT on synthetic got corr={qbct_corr}")
+    qcpt = quote_close_path_tortuosity_series(bars, win=QREGB_WIN)
+    mask_q = np.isfinite(Hser) & np.isfinite(qcpt) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_q)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QCPT samples")
+    if float(np.max(np.abs(Hser[mask_q] - qcpt[mask_q]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QCPT")
+    if float(np.mean(np.abs(Hser[mask_q] - qcpt[mask_q]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QCPT by >=1e-3 on synthetic")
+    qcsc = quote_close_step_concentration_series(bars, win=QREGB_WIN)
+    mask_c = np.isfinite(Hser) & np.isfinite(qcsc) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_c)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QCSC samples")
+    if float(np.max(np.abs(Hser[mask_c] - qcsc[mask_c]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QCSC")
+    if float(np.mean(np.abs(Hser[mask_c] - qcsc[mask_c]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QCSC by >=1e-3 on synthetic")
+    wki = np.full(n, np.nan, dtype=np.float64)
+    open_w = np.asarray(bars["open"], dtype=np.float64)
+    close_w = np.asarray(bars["close"], dtype=np.float64)
+    high_w = np.asarray(bars["high"], dtype=np.float64)
+    low_w = np.asarray(bars["low"], dtype=np.float64)
+    wstep = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        span = float(high_w[i] - low_w[i])
+        if span <= SIG_FLOOR:
+            span = SIG_FLOOR
+        up_w = float(high_w[i]) - max(float(open_w[i]), float(close_w[i]))
+        dn_w = min(float(open_w[i]), float(close_w[i])) - float(low_w[i])
+        wstep[i] = (up_w - dn_w) / span
+    for i in range(warm, n):
+        wki[i] = float(np.mean(wstep[i - QREGB_WIN + 1 : i + 1]))
+    mask_k = np.isfinite(Hser) & np.isfinite(wki) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_k)) < 20:
+        raise RuntimeError("need overlapping QREGB vs WKI samples")
+    if float(np.max(np.abs(Hser[mask_k] - wki[mask_k]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to WKI")
+    if float(np.mean(np.abs(Hser[mask_k] - wki[mask_k]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from WKI by >=1e-3 on synthetic")
+    wki_corr = float(np.corrcoef(Hser[mask_k], wki[mask_k])[0, 1])
+    if np.isfinite(wki_corr) and abs(wki_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track WKI on synthetic got corr={wki_corr}")
+    vconc = np.full(n, np.nan, dtype=np.float64)
+    vol = np.asarray(bars["tick_volume"], dtype=np.float64)
+    for i in range(warm, n):
+        sv = float(np.sum(np.maximum(vol[i - QREGB_WIN + 1 : i + 1], 0.0)))
+        if sv <= SIG_FLOOR:
+            vconc[i] = 1.0 / float(QREGB_WIN)
+            continue
+        h = 0.0
+        for j in range(QREGB_WIN):
+            w = max(float(vol[i - QREGB_WIN + 1 + j]), 0.0) / sv
+            h += w * w
+        vconc[i] = h
+    mask_v = np.isfinite(Hser) & np.isfinite(vconc) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_v)) < 20:
+        raise RuntimeError("need overlapping QREGB vs VCONC samples")
+    if float(np.max(np.abs(Hser[mask_v] - vconc[mask_v]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to VCONC")
+    if float(np.mean(np.abs(Hser[mask_v] - vconc[mask_v]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from VCONC by >=1e-3 on synthetic")
+    sign = np.zeros(n, dtype=np.float64)
+    flip = np.zeros(n, dtype=np.float64)
+    close_s = np.asarray(bars["close"], dtype=np.float64)
+    for i in range(1, n):
+        dlt = float(close_s[i] - close_s[i - 1])
+        sign[i] = 1.0 if dlt > 0.0 else (-1.0 if dlt < 0.0 else 0.0)
+    for i in range(2, n):
+        if sign[i] != 0.0 and sign[i - 1] != 0.0 and sign[i] != sign[i - 1]:
+            flip[i] = 1.0
+    scr = np.full(n, np.nan, dtype=np.float64)
+    for i in range(warm, n):
+        scr[i] = float(np.mean(flip[i - QREGB_WIN + 1 : i + 1]))
+    mask_s = np.isfinite(Hser) & np.isfinite(scr) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_s)) < 20:
+        raise RuntimeError("need overlapping QREGB vs sign-change samples")
+    if float(np.max(np.abs(Hser[mask_s] - scr[mask_s]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to close-sign-change rate")
+    if float(np.mean(np.abs(Hser[mask_s] - scr[mask_s]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from close-sign-change rate by >=1e-3 on synthetic")
+    rep = np.full(n, np.nan, dtype=np.float64)
+    high = np.asarray(bars["high"], dtype=np.float64)
+    low = np.asarray(bars["low"], dtype=np.float64)
+    close = np.asarray(bars["close"], dtype=np.float64)
+    for i in range(warm, n):
+        rng = 0.0
+        for j in range(QREGB_WIN):
+            rng += max(float(high[i - QREGB_WIN + 1 + j] - low[i - QREGB_WIN + 1 + j]), 0.0)
+        net = abs(float(close[i]) - float(close[i - QREGB_WIN]))
+        rep[i] = net / rng if rng > SIG_FLOOR else 0.0
+    mask_r = np.isfinite(Hser) & np.isfinite(rep) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_r)) < 20:
+        raise RuntimeError("need overlapping QREGB vs REP samples")
+    if float(np.max(np.abs(Hser[mask_r] - rep[mask_r]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to REP")
+    if float(np.mean(np.abs(Hser[mask_r] - rep[mask_r]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from REP by >=1e-3 on synthetic")
+    wick = np.full(n, np.nan, dtype=np.float64)
+    open_ = np.asarray(bars["open"], dtype=np.float64)
+    wstep = np.zeros(n, dtype=np.float64)
+    for i in range(n):
+        span = float(high[i] - low[i])
+        if span <= SIG_FLOOR:
+            span = SIG_FLOOR
+        up = float(high[i]) - max(float(open_[i]), float(close[i]))
+        dn = min(float(open_[i]), float(close[i])) - float(low[i])
+        wstep[i] = (up + dn) / span
+    for i in range(warm, n):
+        wick[i] = float(np.mean(wstep[i - QREGB_WIN + 1 : i + 1]))
+    mask_w = np.isfinite(Hser) & np.isfinite(wick) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_w)) < 20:
+        raise RuntimeError("need overlapping QREGB vs wick-share samples")
+    if float(np.max(np.abs(Hser[mask_w] - wick[mask_w]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to wick share")
+    if float(np.mean(np.abs(Hser[mask_w] - wick[mask_w]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from wick share by >=1e-3 on synthetic")
+    qrre = quote_range_reentry_series(bars, win=QREGB_WIN)
+    mask_e = np.isfinite(Hser) & np.isfinite(qrre) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_e)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QRRE samples")
+    if float(np.max(np.abs(Hser[mask_e] - qrre[mask_e]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QRRE")
+    if float(np.mean(np.abs(Hser[mask_e] - qrre[mask_e]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QRRE by >=1e-3 on synthetic")
+    from a6research.quote_oc_path_entropy_proxy_shock_htf_strats_v1 import (
+        quote_oc_path_entropy_series,
+    )
+    qocp = quote_oc_path_entropy_series(bars, win=QREGB_WIN)
+    mask_p = np.isfinite(Hser) & np.isfinite(qocp) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_p)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QOCP samples")
+    if float(np.max(np.abs(Hser[mask_p] - qocp[mask_p]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QOCP")
+    if float(np.mean(np.abs(Hser[mask_p] - qocp[mask_p]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QOCP by >=1e-3 on synthetic")
+    loc = np.full(n, np.nan, dtype=np.float64)
+    for i in range(1, n):
+        span = float(bars["high"][i] - bars["low"][i])
+        if span <= SIG_FLOOR:
+            span = SIG_FLOOR
+        loc[i] = (float(bars["close"][i]) - float(bars["low"][i])) / span
+    cld = np.full(n, np.nan, dtype=np.float64)
+    for i in range(warm, n):
+        acc = 0.0
+        for j in range(win := QREGB_WIN):
+            k = i - QREGB_WIN + 1 + j
+            if k <= 0 or not (np.isfinite(loc[k]) and np.isfinite(loc[k - 1])):
+                continue
+            acc += abs(float(loc[k]) - float(loc[k - 1]))
+        cld[i] = acc / float(QREGB_WIN)
+    mask_l = np.isfinite(Hser) & np.isfinite(cld) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_l)) < 20:
+        raise RuntimeError("need overlapping QREGB vs close-location-drift samples")
+    if float(np.max(np.abs(Hser[mask_l] - cld[mask_l]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to close-location drift")
+    if float(np.mean(np.abs(Hser[mask_l] - cld[mask_l]))) < 0.20:
+        raise RuntimeError("QREGB must diverge from close-location drift by >=0.20 on synthetic")
+    cld_corr = float(np.corrcoef(Hser[mask_l], cld[mask_l])[0, 1])
+    if np.isfinite(cld_corr) and abs(cld_corr) >= 0.80:
+        raise RuntimeError(f"QREGB must not track close-location drift on synthetic got corr={cld_corr}")
+    mqd = np.full(n, np.nan, dtype=np.float64)
+    mid = 0.5 * (np.asarray(bars["high"], dtype=np.float64) + np.asarray(bars["low"], dtype=np.float64))
+    step_m = np.zeros(n, dtype=np.float64)
+    for i in range(1, n):
+        den = abs(float(mid[i - 1]))
+        if den <= SIG_FLOOR:
+            den = SIG_FLOOR
+        step_m[i] = (float(mid[i]) - float(mid[i - 1])) / den
+    for i in range(warm, n):
+        mqd[i] = float(np.mean(step_m[i - QREGB_WIN + 1 : i + 1]))
+    mask_d = np.isfinite(Hser) & np.isfinite(mqd) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_d)) < 20:
+        raise RuntimeError("need overlapping QREGB vs MQD samples")
+    if float(np.max(np.abs(Hser[mask_d] - mqd[mask_d]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to MQD")
+    if float(np.mean(np.abs(Hser[mask_d] - mqd[mask_d]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from MQD by >=1e-3 on synthetic")
+    qocmte = quote_oc_mid_touch_entropy_series(bars, win=QREGB_WIN)
+    mask_m = np.isfinite(Hser) & np.isfinite(qocmte) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_m)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QOCMTE samples")
+    if float(np.max(np.abs(Hser[mask_m] - qocmte[mask_m]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QOCMTE")
+    if float(np.mean(np.abs(Hser[mask_m] - qocmte[mask_m]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QOCMTE by >=1e-3 on synthetic")
+    from a6research.quote_range_touch_entropy_proxy_shock_htf_strats_v1 import (
+        quote_range_touch_entropy_series,
+    )
+    qrte = quote_range_touch_entropy_series(bars, win=QREGB_WIN)
+    mask_r = np.isfinite(Hser) & np.isfinite(qrte) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_r)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QRTE samples")
+    if float(np.max(np.abs(Hser[mask_r] - qrte[mask_r]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QRTE")
+    if float(np.mean(np.abs(Hser[mask_r] - qrte[mask_r]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QRTE by >=1e-3 on synthetic")
+    qoate = quote_ohlc_average_touch_entropy_series(bars, win=QREGB_WIN)
+    mask_a = np.isfinite(Hser) & np.isfinite(qoate) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_a)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QOATE samples")
+    if float(np.max(np.abs(Hser[mask_a] - qoate[mask_a]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QOATE")
+    if float(np.mean(np.abs(Hser[mask_a] - qoate[mask_a]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QOATE by >=1e-3 on synthetic")
+    qwote = quote_weighted_open_touch_entropy_series(bars, win=QREGB_WIN)
+    mask_o = np.isfinite(Hser) & np.isfinite(qwote) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_o)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QWOTE samples")
+    if float(np.max(np.abs(Hser[mask_o] - qwote[mask_o]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QWOTE")
+    if float(np.mean(np.abs(Hser[mask_o] - qwote[mask_o]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QWOTE by >=1e-3 on synthetic")
+    qwcte = quote_weighted_close_touch_entropy_series(bars, win=QREGB_WIN)
+    mask_c = np.isfinite(Hser) & np.isfinite(qwcte) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_c)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QWCTE samples")
+    if float(np.max(np.abs(Hser[mask_c] - qwcte[mask_c]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QWCTE")
+    if float(np.mean(np.abs(Hser[mask_c] - qwcte[mask_c]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QWCTE by >=1e-3 on synthetic")
+    qtte = quote_typical_touch_entropy_series(bars, win=QREGB_WIN)
+    mask_q = np.isfinite(Hser) & np.isfinite(qtte) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_q)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QTTE samples")
+    if float(np.max(np.abs(Hser[mask_q] - qtte[mask_q]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QTTE")
+    if float(np.mean(np.abs(Hser[mask_q] - qtte[mask_q]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QTTE by >=1e-3 on synthetic")
+    qwte = quote_wick_touch_entropy_series(bars, win=QREGB_WIN)
+    mask_w = np.isfinite(Hser) & np.isfinite(qwte) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_w)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QWTE samples")
+    if float(np.max(np.abs(Hser[mask_w] - qwte[mask_w]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QWTE")
+    if float(np.mean(np.abs(Hser[mask_w] - qwte[mask_w]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QWTE by >=1e-3 on synthetic")
+    qbte = quote_body_touch_entropy_series(bars, win=QREGB_WIN)
+    mask_b = np.isfinite(Hser) & np.isfinite(qbte) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_b)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QBTE samples")
+    if float(np.max(np.abs(Hser[mask_b] - qbte[mask_b]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QBTE")
+    if float(np.mean(np.abs(Hser[mask_b] - qbte[mask_b]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QBTE by >=1e-3 on synthetic")
+    qmte = quote_mid_touch_entropy_series(bars, win=QREGB_WIN)
+    mask_t = np.isfinite(Hser) & np.isfinite(qmte) & (np.arange(n) >= warm)
+    if int(np.count_nonzero(mask_t)) < 20:
+        raise RuntimeError("need overlapping QREGB vs QMTE samples")
+    if float(np.max(np.abs(Hser[mask_t] - qmte[mask_t]))) < 1e-9:
+        raise RuntimeError("QREGB path must not be identical to QMTE")
+    if float(np.mean(np.abs(Hser[mask_t] - qmte[mask_t]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QMTE by >=1e-3 on synthetic")
+    qme = quote_microstructure_entropy_series(bars, win=QREGB_WIN)
+    mask_m = np.isfinite(Hser) & np.isfinite(qme) & (np.arange(n) >= warm)
+    if float(np.mean(np.abs(Hser[mask_m] - qme[mask_m]))) < 1e-3:
+        raise RuntimeError("QREGB must diverge from QME by >=1e-3 on synthetic")
+    if not is_qregb_arm(2.0, 2e-5, 1.5, 1e-5):
+        raise RuntimeError("arm must fire at |qregb_z|>=Z_HI and level>=QREGB_FLOOR")
+    if is_qregb_arm(2.0, 1e-8, 1.5, 1e-5):
+        raise RuntimeError("tiny qregb_level must not arm (floor gate)")
+    if is_qregb_arm(0.5, 2e-5, 1.5, 1e-5):
+        raise RuntimeError("low |qregb_z| must not arm")
+    if residual_direction(2.0) != 1 or residual_direction(-2.0) != -1:
+        raise RuntimeError("trade dir must follow sign(qregb_z)")
+    if clear_confirm_side(2.5, 2.0, 1, 0.35) != 1:
+        raise RuntimeError("bull clear must extend qregb_z")
+    if clear_confirm_side(-2.5, -2.0, -1, 0.35) != -1:
+        raise RuntimeError("bear clear must extend qregb_z down")
+    if clear_confirm_side(1.6, 2.0, 1, 0.35) != 0:
+        raise RuntimeError("insufficient extension must not clear")
+    if not is_collapsed(0.2, 2.0, 0.40):
+        raise RuntimeError("small |qregb_z| must count as collapse")
+    if not is_collapsed(-0.5, 2.0, 0.40):
+        raise RuntimeError("sign flip must count as collapse")
+    if fade_confirm_side(1) != -1 or fade_confirm_side(-1) != 1:
+        raise RuntimeError("fade side must invert locked dir")
+    if abs(Z_HI - 1.50) > 1e-12:
+        raise RuntimeError("z_hi must stay locked at 1.50")
+    if abs(QREGB_FLOOR - 1e-5) > 1e-15:
+        raise RuntimeError("qregb_floor must stay locked at 1e-5")
+    if QREGB_WIN != 24:
+        raise RuntimeError("QREGB_WIN must stay locked at 24")
+    if MODE_NAMES != ("QregbFail", "QregbClear", "QregbBoth"):
+        raise RuntimeError("modes must stay QregbFail/QregbClear/QregbBoth")
+
+
+
+def strat_quote_range_expansion_giveback_proxy_shock_htf(bars: np.ndarray, params: dict[str, Any]) -> list:
+    """Trade Qregb Clear / Fail under |qregb_z| ∧ abs-floor gate."""
+    _require_helpers()
+    assert _ymd_utc and _simulate_exits and _Trade
+    mode = str(params.get("mode_name") or params.get("mode") or "QregbBoth")
+    tf = str(params.get("timeframe") or params.get("tf") or "H1")
+    look = int(params.get("look_bars") or look_for(tf))
+    qregb_min = int(params.get("eom_min_bars") or qregb_min_for(tf))
+    fade_max = int(params.get("fade_max_bars") or fade_max_for(tf))
+    retest_max = int(params.get("retest_max") or retest_max_for(tf))
+    z_hi = float(params.get("z_hi", Z_HI))
+    qregb_floor = float(params.get("qregb_floor", QREGB_FLOOR))
+    z_fail = float(params.get("z_fail", Z_FAIL))
+    ext_z = float(params.get("ext_z", EXT_Z))
+    atr_len = int(params.get("atr_len", 14))
+    time_stop = int(params.get("time_stop_bars", 48))
+    rr = float(params.get("rr_overlay") or 2.0)
+    atr_mult = float(params.get("stop_atr_mult", 2.0))
+    injected = float(params.get("stop_distance_price") or 0.0)
+    if look < 3:
+        raise ValueError("look_bars>=3 required")
+    if qregb_min < 1:
+        raise ValueError("eom_min_bars>=1 required")
+    if fade_max < 1 or retest_max < 1:
+        raise ValueError("fade_max/retest_max>=1 required")
+    if z_hi <= 0 or ext_z <= 0:
+        raise ValueError("z_hi/ext_z must be > 0")
+    if mode not in MODE_NAMES:
+        raise ValueError(f"mode_name invalid: {mode}")
+
+    atr = _atr(bars, atr_len)
+    close = bars["close"]
+    times = bars["time"]
+    n = len(bars)
+    qregb_z, qregb_level = compute_qregb_z_level(bars, look)
+
+    def _safe_sim(entry_e: int, side: int, entry_px: float, stop_dist: float, take_dist: float):
+        # Harden vs IndexError seen on BVOLC Both cells (short/edge bars).
+        if side == 0 or entry_e < 0 or entry_e + 1 >= n:
+            return None
+        try:
+            return _simulate_exits(
+                bars,
+                entry_e,
+                side,
+                entry_px,
+                float(stop_dist),
+                float(take_dist),
+                time_stop,
+                n - 1,
+            )
+        except (IndexError, ValueError):
+            return None
+
+
+    trades: List[Any] = []
+    streak = 0
+    armed = False
+    arm_i = -1
+    locked_z = float("nan")
+    locked_dir = 0
+    collapse_pending = False
+    collapse_i = -1
+    last_day = None
+    start = max(atr_len, look * 2) + 2
+
+    for e in range(start, max(start, n - 2)):
+        day = _ymd_utc(int(times[e]))
+        a = float(atr[e])
+        c = float(close[e])
+        iz = float(qregb_z[e]) if np.isfinite(qregb_z[e]) else float("nan")
+        al = float(qregb_level[e]) if np.isfinite(qregb_level[e]) else float("nan")
+        d = residual_direction(iz)
+
+        if not (np.isfinite(a) and np.isfinite(c) and a > 0 and c > 0):
+            continue
+
+        if is_qregb_arm(iz, al, z_hi, qregb_floor) and d != 0:
+            streak += 1
+        else:
+            streak = 0
+
+        if not armed and streak >= qregb_min and d != 0 and np.isfinite(iz):
+            armed = True
+            arm_i = e
+            locked_z = iz
+            locked_dir = d
+            collapse_pending = False
+            collapse_i = -1
+
+        if not armed:
+            continue
+
+        if arm_i >= 0 and (e - arm_i) > retest_max and not collapse_pending:
+            armed = False
+            arm_i = -1
+            locked_z = float("nan")
+            locked_dir = 0
+            continue
+
+        if day == last_day:
+            continue
+
+        if mode in ("QregbClear", "QregbBoth") and not collapse_pending:
+            side = clear_confirm_side(iz, locked_z, locked_dir, ext_z)
+            if side != 0:
+                stop_dist = max(atr_mult * a, injected, 1e-12)
+                take_dist = stop_dist * rr
+                sim = _safe_sim(e, side, c, stop_dist, take_dist)
+                if sim is None:
+                    continue
+                trades.append(
+                    _Trade(
+                        entry_i=sim.entry_i,
+                        exit_i=sim.exit_i,
+                        side=sim.side,
+                        entry_px=sim.entry_px,
+                        exit_px=sim.exit_px,
+                        stop_distance=sim.stop_distance,
+                        take_distance=sim.take_distance,
+                        reason="CROSS_RANK_HTF",
+                    )
+                )
+                last_day = day
+                armed = False
+                arm_i = -1
+                locked_z = float("nan")
+                locked_dir = 0
+                collapse_pending = False
+                collapse_i = -1
+                continue
+
+        if mode in ("QregbFail", "QregbBoth"):
+            if not collapse_pending and is_collapsed(iz, locked_z, z_fail):
+                collapse_pending = True
+                collapse_i = e
+                if mode == "QregbBoth":
+                    side = fade_confirm_side(locked_dir)
+                    if side != 0:
+                        stop_dist = max(atr_mult * a, injected, 1e-12)
+                        take_dist = stop_dist * rr
+                        sim = _safe_sim(e, side, c, stop_dist, take_dist)
+                        if sim is None:
+                            continue
+                        trades.append(
+                            _Trade(
+                                entry_i=sim.entry_i,
+                                exit_i=sim.exit_i,
+                                side=sim.side,
+                                entry_px=sim.entry_px,
+                                exit_px=sim.exit_px,
+                                stop_distance=sim.stop_distance,
+                                take_distance=sim.take_distance,
+                                reason="CROSS_RANK_HTF",
+                            )
+                        )
+                        last_day = day
+                        armed = False
+                        arm_i = -1
+                        locked_z = float("nan")
+                        locked_dir = 0
+                        collapse_pending = False
+                        collapse_i = -1
+                    continue
+
+            if mode == "QregbFail" and collapse_pending:
+                if collapse_i >= 0 and (e - collapse_i) > fade_max:
+                    armed = False
+                    arm_i = -1
+                    locked_z = float("nan")
+                    locked_dir = 0
+                    collapse_pending = False
+                    collapse_i = -1
+                    continue
+                side = fade_confirm_side(locked_dir)
+                if side != 0:
+                    stop_dist = max(atr_mult * a, injected, 1e-12)
+                    take_dist = stop_dist * rr
+                    sim = _safe_sim(e, side, c, stop_dist, take_dist)
+                    if sim is None:
+                        continue
+                    trades.append(
+                        _Trade(
+                            entry_i=sim.entry_i,
+                            exit_i=sim.exit_i,
+                            side=sim.side,
+                            entry_px=sim.entry_px,
+                            exit_px=sim.exit_px,
+                            stop_distance=sim.stop_distance,
+                            take_distance=sim.take_distance,
+                            reason="CROSS_RANK_HTF",
+                        )
+                    )
+                    last_day = day
+                    armed = False
+                    arm_i = -1
+                    locked_z = float("nan")
+                    locked_dir = 0
+                    collapse_pending = False
+                    collapse_i = -1
+                    continue
+
+    return _dedup(trades)
+
+
+def register_quote_range_expansion_giveback_proxy_shock_htf_runners(w19: Any, w2: Any = None) -> dict[str, Any]:
+    if w2 is not None:
+        bind_wave2_helpers(w2)
+    elif _simulate_exits is None:
+        raise RuntimeError(
+            "register_quote_range_expansion_giveback_proxy_shock_htf_runners requires w2 module or prior bind"
+        )
+    runners = {"quote_range_expansion_giveback_proxy_shock_htf": strat_quote_range_expansion_giveback_proxy_shock_htf}
+    w19.RUNNERS.update(runners)
+    return runners
+
+
+__all__ = [
+    "MODE_NAMES",
+    "Z_HI",
+    "QREGB_FLOOR",
+    "QREGB_WIN",
+    "SIG_FLOOR",
+    "Z_FAIL",
+    "EXT_Z",
+    "LOOK_H1",
+    "LOOK_H4",
+    "QREGB_MIN_H1",
+    "QREGB_MIN_H4",
+    "FADE_MAX_H1",
+    "FADE_MAX_H4",
+    "RETEST_MAX_H1",
+    "RETEST_MAX_H4",
+    "signed_volume_burst_series",
+    "relative_volume_burst_series",
+    "gap_vol_crosscorr_rho",
+    "close_loc_vol_crosscorr_rho",
+    "body_vol_crosscorr_rho",
+    "wick_vol_crosscorr_rho",
+    "range_vol_crosscorr_rho",
+    "unsigned_range_abs_return_crosscorr_rho",
+    "signed_range_return_crosscorr_rho",
+    "mid_range_crosscorr_rho",
+    "range_autocorr_rho",
+    "return_autocorr_rho",
+    "abs_return_autocorr_rho",
+    "unsigned_volume_abs_return_crosscorr_rho",
+    "volume_concentration_series",
+    "volume_entropy_series",
+    "tick_arrival_intensity_series",
+    "trade_arrival_intensity_proxy_series",
+    "quote_volatility_series",
+    "mid_quote_jump_intensity_series",
+    "midquote_drift_series",
+    "trade_sign_autocorr_rho_simple",
+    "lot_size_clustering_series",
+    "lot_impact_series",
+    "trade_size_cv_series",
+    "effective_spread_change_series",
+    "effective_spread_level_series",
+    "quote_revision_asymmetry_series",
+    "quote_revision_intensity_series",
+    "cancel_replace_ratio_series",
+    "cancel_to_trade_share_series",
+    "quote_range_expansion_giveback_series",
+    "quote_range_expansion_follow_through_series",
+    "quote_volume_rise_range_expansion_delay_series",
+    "quote_post_range_peak_volume_share_series",
+    "quote_close_direction_volume_gap_series",
+    "quote_range_direction_volume_gap_series",
+    "quote_volume_direction_range_gap_series",
+    "quote_open_close_step_disagreement_series",
+    "quote_close_in_prior_body_series",
+    "quote_range_step_ratio_series",
+    "quote_late_range_share_series",
+    "quote_volume_rise_share_series",
+    "quote_volume_peak_spacing_series",
+    "quote_overlap_bar_volume_share_series",
+    "quote_volume_recovery_bars_series",
+    "quote_extreme_bar_volume_share_series",
+    "quote_body_range_lag_corr_series",
+    "quote_volume_hour_resultant_series",
+    "quote_volume_skew_series",
+    "quote_volume_per_range_series",
+    "quote_body_range_disagreement_series",
+    "quote_body_center_travel_series",
+    "quote_range_reentry_series",
+    "quote_oc_mid_touch_entropy_series",
+    "quote_ohlc_average_touch_entropy_series",
+    "quote_weighted_open_touch_entropy_series",
+    "quote_weighted_close_touch_entropy_series",
+    "quote_typical_touch_entropy_series",
+    "quote_wick_touch_entropy_series",
+    "quote_body_touch_entropy_series",
+    "quote_mid_touch_entropy_series",
+    "quote_open_touch_entropy_series",
+    "quote_close_touch_entropy_series",
+    "quote_range_touch_entropy_series",
+    "quote_oc_path_entropy_series",
+    "quote_hl_sequence_entropy_series",
+    "quote_close_open_entropy_series",
+    "quote_body_range_entropy_series",
+    "quote_wick_asymmetry_entropy_series",
+    "quote_range_position_entropy_series",
+    "quote_side_hit_entropy_series",
+    "quote_update_type_entropy_series",
+    "quote_microstructure_entropy_series",
+    "quote_gap_fill_asymmetry_series",
+    "quote_staleness_skew_series",
+    "opening_gap_session_series",
+    "quote_age_dispersion_series",
+    "quote_refresh_intensity_series",
+    "quote_lifetime_skew_series",
+    "quote_update_clustering_series",
+    "quote_touch_asymmetry_series",
+    "bid_ask_recovery_lag_series",
+    "spread_recovery_skew_series",
+    "quote_resilience_asymmetry_series",
+    "mid_reversion_half_life_series",
+    "meanrev_stat_z_series",
+    "quote_flicker_rate_series",
+    "cancel_burst_asymmetry_series",
+    "quote_pull_intensity_series",
+    "visible_depth_thinning_series",
+    "hidden_liquidity_reveal_series",
+    "resting_liquidity_skew_series",
+    "queue_position_decay_series",
+    "wick_imbalance_series",
+    "depth_replenish_speed_series",
+    "depth_replenish_rebound_series",
+    "assert_quote_range_expansion_giveback_proxy_shock_htf_geometry",
+    "bind_wave2_helpers",
+    "clear_ref_cache",
+    "set_lead_peer",
+    "LEAD_PEER",
+    "clear_panel_cache",
+    "set_ref_bars",
+    "set_panel_bars",
+    "align_ref_closes",
+    "align_ref_volumes",
+    "align_ref_high",
+    "align_ref_low",
+    "quote_peer_volume_conditioned_return_series",
+    "quote_cross_symbol_signed_flow_gap_series",
+    "quote_cross_symbol_range_dominance_series",
+    "quote_cross_symbol_range_step_agreement_series",
+    "quote_volume_rise_range_contraction_share_series",
+    "quote_cross_symbol_lead_series",
+    "quote_cross_symbol_participation_share_series",
+    "align_panel_closes",
+    "log_returns",
+    "rolling_mean",
+    "rolling_median",
+    "rolling_std",
+    "rolling_sum",
+    "rolling_zscore",
+    "compute_qregb_z_level",
+    "is_qregb_arm",
+    "residual_direction",
+    "clear_confirm_side",
+    "is_collapsed",
+    "fade_confirm_side",
+    "register_quote_range_expansion_giveback_proxy_shock_htf_runners",
+    "strat_quote_range_expansion_giveback_proxy_shock_htf",
+]
