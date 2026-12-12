@@ -4,7 +4,7 @@
 Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-fall-run-htf-3a4a`  
 Open tip：recorded by the following commit  
-Screen commit：pending  
+Screen commit：`d30e514064ae053815277069f0864532ea838205`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PRESCREEN_FAIL is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
