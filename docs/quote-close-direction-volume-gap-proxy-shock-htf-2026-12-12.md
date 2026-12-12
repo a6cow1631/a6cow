@@ -1,20 +1,38 @@
-# quote-close-direction-volume-gap-proxy-shock-htf (Q2GP)
+# quote-close-direction-volume-gap-proxy-shock-htf — Track2 Q2GP
 
-Track-2 non-indicator tip: volume gap between close-up bars and close-down bars.
+整理時間：2026-12-12 09:59（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2gp-quote-close-direction-volume-gap-proxy-shock-htf-a730` · PR #1061  
+Tip SHA：`c1d848ad`  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
+## 上游
+- #1060 QRDRVG：ZERO 0／24（best nonpass ≈0.1715%/d 未准入）；sealed `739fe58b`
+- #1033 維持未封。本 tip 冇取 #1033 檔案。
+
+## 機制
 - Close-up bar: close exceeds the prior close. Close-down bar: close is below the prior close
 - Series = 100 × (mean tick volume on close-up bars − mean tick volume on close-down bars) / the mean of those two averages, over WIN=24
 - Skip a bar whose close is unchanged. Require at least 4 bars on each side
-- Modes: `QcdvgFail` / `QcdvgClear` / `QcdvgBoth`
-- Opened after #1060 QRDRVG ZERO 0/24
-- Not another range-direction volume gap
-- Not a volume-direction range gap
-- #1033 stays unsealed
-- Nearest sealed series it is not: QRDRVG #1060 range-direction volume gap. That series splits bars by whether range expanded or contracted, then compares average volume. This series splits bars by whether the close rose or fell. Range direction and close direction are different bar labels.
-- Also ≠ QVDRG #1059 volume-direction range gap; ≠ IPP signed volume share, which signs volume by close location inside the bar; ≠ QRCVS #962; ≠ QRCPVC #1058; ≠ QVRRC #1055; ≠ RVOLC #771
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream tip: #1060 QRDRVG sealed ZERO 0/24 @ `739fe58b`
-- Best nonpass ≈0.1715%/day, not admitted
-- Geom: early ≈31.94, late ≈−0.16; vs QRDRVG mean abs ≈15.73 corr ≈−0.011; vs QVDRG mean abs ≈15.57 corr ≈0.056; vs QRCVS mean abs ≈15.67 corr ≈0.000; vs QRCPVC mean abs ≈15.54 corr ≈−0.048; vs RVOLC mean abs ≈15.55 corr ≈0.001
+- Modes：QcdvgFail／QcdvgClear／QcdvgBoth
+- Wave32 bar caches present under `research/evidence/wave32_nonoil_2026_12_09/bars/` for EURUSD, GBPUSD, XAUUSD, XAGUSD
+- Geometry assert：GEOM_OK（numpy corr warning on the opening synthetic；assert itself passed）
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 升满 24 |
+| 預篩命中 | XAUUSD H1 QcdvgFail n_is=222 e_is=+0.0053；QcdvgBoth n_is=241 e_is=+0.0523 |
+| 過閘 | **0／24** |
+| 近失 | GBPUSD H1 QcdvgClear n_is=49 e_is=+0.3059 e_oos=+0.0056；n_is<100, OOS_decay |
+| 狀態 | `THICK_EDGE_QCDVGHTF_ZERO_FAMILY_EXHAUSTED` |
+| 最佳非過閘日率代理 | ≈**0.0260%/日**（XAUUSD H1 QcdvgClear，n_is<100, e_is≤0, IS≪OOS）≪0.61% |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+IS-stable 0／24，close-direction volume gap ≠QRDRVG/#1060 ≠QVDRG/#1059；唔假槓桿；唔放寬閘。  
+下一：`next-class-chosen-at-seal`。
+
+## Evidence
+`research/evidence/thick_edge_quote_close_direction_volume_gap_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_qcdvg_seal_run.log`
