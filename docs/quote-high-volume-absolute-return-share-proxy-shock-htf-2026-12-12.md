@@ -1,39 +1,39 @@
 # quote-high-volume-absolute-return-share-proxy-shock-htf — Track2 Q2GY
 
-整理時間：2026-12-12 11:52（香港時間 UTC+8）  
+整理時間：2026-12-12 11:55（香港時間 UTC+8）  
 Worker：DESKTOP-PKSLKH3 · Exness M5  
-Branch：`cursor/q2gy-quote-high-volume-absolute-return-share-proxy-shock-htf-a730`  
-Base：`cursor/q2gw-quote-absolute-return-time-centroid-proxy-shock-htf-a730`  
-Seal parent：`43422c35eda87f045ff277b0a442c312fd01f335`  
+Branch：`cursor/q2gy-quote-high-volume-absolute-return-share-proxy-shock-htf-a730` · PR #1073  
+Tip SHA：`14cf4636`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## 上游
-- #1068 QARTC：PRESCREEN_FAIL 0／6；full 24 skipped；best nonpass ≈0.0772%/d 未准入；sealed `43422c35eda87f045ff277b0a442c312fd01f335`
-- #1069 Q2GX 維持開、未封。本 tip 冇取 #1069 檔案。
-- #1067 Q2GV 維持開、未封。
-- #1033 維持未封。
+- #1068 QARTC：PRESCREEN_FAIL 0／6；best nonpass ≈0.0772%/d 未准入；sealed `43422c35eda87f045ff277b0a442c312fd01f335`
+- Base 係 #1068 seal。merge-base of tip with that seal equals `43422c35`。
+- #1069 Q2GX 維持開、未封。#1069 head `4aa92361` is not an ancestor of this tip. Tip tree has no absolute-return-time-spread files.
+- #1071, #1067, and #1033 stay unsealed.
 
 ## 機制
 - Live series：absolute close-step mass on bars with tick volume strictly above the WIN=24 median tick volume, divided by total absolute close-step mass
 - 0 = absolute-return mass on bars at or below median volume；1 = absolute-return mass on bars strictly above median volume
 - require fully finite closes and volumes, at least 4 positive absolute steps, a positive step sum, and at least one bar strictly above the median volume
 - Modes：QhvarsFail／QhvarsClear／QhvarsBoth
-- Geometry assert：GEOM_OK
-  - QHVARS early ≈0.8499；late ≈0.1742；std ≈0.3427
-  - vs QPVCR #1039：corr ≈−0.199；QPVCR is a signed basis-point split, so mean abs is not on the same scale
-  - vs QEBVS #981：mean abs ≈0.3283；corr ≈−0.074
-  - vs UVRC #754：mean abs ≈0.5318；corr ≈−0.172
-  - vs QARTC #1068：mean abs ≈0.3362；corr ≈0.028
-  - numpy corr warning on a flat peer；assert itself passed
+- Geometry assert：GEOM_OK（numpy corr warning on a flat peer；assert itself passed）
+- Wave32 bar caches present for EURUSD, GBPUSD, XAUUSD, XAGUSD
 
-## 不是
-- nearest sealed series it is not：QPVCR #1039 peer-volume median split of signed traded return
-- 亦不是 QEBVS #981 extreme-bar volume share；不是 UVRC #754 unsigned-volume absolute-return cross-correlation
-- 不是 QARTC #1068 absolute-return time centroid；不是 Q2GX #1069 absolute-return time spread
-- 不是 centroid、spread、skew、或 concentration of absolute close steps or tick volume in time
-- 不是 close location inside or outside the prior range
-- 不是 volume curvature；不是 range-expansion aftermath；不是 direction-gap
-- 不是 #920–#1069 rename
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 開滿 24 |
+| 預篩命中 | XAUUSD H1 QhvarsClear n_is=54 e_is=+0.2820；XAUUSD H1 QhvarsBoth n_is=241 e_is=+0.0221 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_QHVARSHTF_ZERO_FAMILY_EXHAUSTED` |
+| 最佳非過閘日率代理 | ≈**0.0468%/日**（XAUUSD H1 QhvarsClear，n_is=54，e_is=+0.2820，e_oos=+0.4210；n_is<100）≪0.61% |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 狀態
-Opened for local seal. 本機密封前唔報成績。ENABLE=false。claimable ≈0.2782%/日。
+## 結論
+預篩 2／6 後滿掃 0／24。high-volume absolute-return share ≠QPVCR/#1039 ≠QARTC/#1068 ≠Q2GX/#1069。唔假槓桿；唔放寬閘。  
+下一：`next-class-chosen-at-seal`。
+
+## Evidence
+`research/evidence/thick_edge_quote_high_volume_absolute_return_share_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_qhvars_seal_run.log`
