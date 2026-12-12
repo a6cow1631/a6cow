@@ -44,7 +44,7 @@ Local prescreen EURUSD+XAUUSD H1, n_is≥50 and e_is>0. One cell cleared that ce
 
 Best scanned nonpass proxy is 0.0009368249962526237, about 0.0937%/day, on `XAGUSD-QCSHWHSUSLAHTF-H1-QcshwhsuslaBoth-L24-M2-R48-TS48`, n_is=160, e_is=−0.21936910603957335, e_oos=+0.1910051096030275, not admitted. Any admit below 0.611%/day is rejected. No cell cleared 0.611%/day. Status `THICK_EDGE_QCSHWHSUSLAHTF_ZERO_FAMILY_EXHAUSTED` 0/24.
 
-Local seal commit will be recorded by the following commit. The seal commit is not moved.
+Local seal commit `9799a3ff57aa41f116c766ad43b481c22d255589`. The following commit records this SHA. The seal commit is not moved.
 
 Runner next family, not opened：`next-class-chosen-at-seal`. This tip does not name the next class. No second class.
 
