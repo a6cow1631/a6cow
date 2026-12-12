@@ -25,7 +25,7 @@ Strategy level versus the wait-note rebuild is maxdiff **0** at screen resample 
 
 ## Desk live H1 maxdiff
 
-Desk accepted live H1 maxdiff. HOLD false. Smallest finite overlap maxdiff **21.492042824074073**, not 0. That overlap is EURUSD rolling level versus held abs-last-to-mean. Nearest |Spearman| 0.9912760705725899. Inversion stayed inside 0.01 and 0.99.
+Desk accepted live H1 maxdiff. HOLD false. Smallest finite overlap maxdiff **21.492042824074073**, not 0. That overlap is EURUSD rolling level versus held abs-last-to-mean. Nearest |Spearman| 0.9912760705725899. Inversion range 0.025676664228237014 to 0.9356787201044813, inside 0.01 and 0.99.
 
 Desk note: `internal/broker-quoted-spread-abs-first-to-mean-live-maxdiff-2026-12-13.md`.
 
@@ -35,7 +35,22 @@ This cloud screen is not the seal. Local desk seal follows.
 
 Command: `python lib/a6research/scripts/run_broker_quoted_spread_abs_first_to_mean_htf_v1.py`
 
+Prescreen is EURUSD+XAUUSD H1, 6 declared cells. Gate is `n_is>=50` and `e_is>0`. Hits 0/6. Escalate full 24: false.
+
+| Cell | n_is | e_is | e_oos | proxy_oos |
+| --- | ---: | ---: | ---: | ---: |
+| EURUSD H1 Fail | 11 | -0.4224 | 1.2825 | 0.000157 |
+| EURUSD H1 Clear | 2 | -0.1991 | -0.8696 | -0.000107 |
+| EURUSD H1 Both | 11 | -0.4224 | 0.6304 | 0.000077 |
+| XAUUSD H1 Fail | 56 | -0.0707 | -0.0325 | -0.000049 |
+| XAUUSD H1 Clear | 12 | 0.0548 | 0.4697 | 0.000220 |
+| XAUUSD H1 Both | 57 | -0.1712 | -0.0325 | -0.000049 |
+
+Status `THICK_EDGE_BQSAFTMHTF_PRESCREEN_FAIL`. Best positive OOS proxy `0.00021970867991894796` on `XAUUSD-BQSAFTMHTF-H1-BqsaftmClear-L24-M2-R48-TS48`, not admitted. Near 0.61%/day: false.
+
 Cloud screen SHA: pending
+
+Evidence: `research/evidence/thick_edge_broker_quoted_spread_abs_first_to_mean_htf_2026_12_12/`
 
 ## Stack
 
