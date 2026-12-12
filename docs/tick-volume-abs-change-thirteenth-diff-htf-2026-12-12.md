@@ -4,7 +4,7 @@
 Worker：cloud prescreen · Exness M5  
 Branch：`cursor/tick-volume-abs-change-thirteenth-diff-htf-3a4a`  
 Open tip：handed for the local desk seal  
-Screen commit：records the SHA below  
+Screen commit：`62d67f436c32b75e6635bbb28f6abff79d29569b`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PRESCREEN_FAIL is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
