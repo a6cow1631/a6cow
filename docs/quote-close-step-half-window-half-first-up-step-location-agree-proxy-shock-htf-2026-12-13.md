@@ -45,7 +45,20 @@ Do not merge.
 - Wave32 M5 caches were used by the desk for live maxdiff. Public bars were not downloaded on this machine.
 
 ## Screen
-Cloud screen did not run and is not the seal. The prescreen CLI failed on import：`a6research.wave23_er_push_v1` is absent. Wave32 cache path is absent on this machine. Public bars were not downloaded. No local seal was run. No hit count.
+Cloud screen did not run and is not the seal. The handoff import failure is not a hold. Local desk seal ran on the handed head. Force fetch false. Public bars were not downloaded. Wave32 hashes matched.
+
+Local prescreen EURUSD+XAUUSD H1, n_is≥50 and e_is>0, admitted 0/6. Full 24 stayed closed. Pass 0/6.
+
+- EURUSD Fail n_is=143 e_is=−0.013930661350696172 e_oos=−0.012256328363945544
+- EURUSD Clear n_is=29 e_is=−0.08380725265161064 e_oos=−0.6707036892413378
+- EURUSD Both n_is=144 e_is=−0.021889476202427663 e_oos=−0.05771087381849086
+- XAUUSD Fail n_is=126 e_is=−0.2371456537041478 e_oos=+0.20711967017561553. Failed e_is≤0 and IS≪OOS is_ratio=−1.145<0.6.
+- XAUUSD Clear n_is=20 e_is=+0.04476703702324068 e_oos=−0.4478882690638498. Failed n_is<50 for the prescreen hit rule, n_is<100, e_oos≤0, and OOS decay.
+- XAUUSD Both n_is=126 e_is=−0.2371456537041478 e_oos=+0.19058459208334133. Failed e_is≤0 and IS≪OOS is_ratio=−1.244<0.6.
+
+Best scanned nonpass proxy is 0.0009082720634629882, about 0.0908%/day, on `XAUUSD-QCSHWHFUSLAHTF-H1-QcshwhfuslaFail-L24-M2-R48-TS48`, not admitted. Any admit below 0.611%/day is rejected. No cell cleared 0.611%/day. Status `THICK_EDGE_QCSHWHFUSLAHTF_PRQCSHWHFUSLASEEN_FAIL` 0/6.
+
+Desk recheck before the screen: identity scores `(1, 1, 0, 1, 1, 1, 0, 1, 1, 1)`. Geometry reprint early 0.75, late 0.16666666666666666. Late below 0.35. Recheck nearest geometry mean abs 0.24111675126903553 versus held largest size-change location. Neighbor stayed at or above 0.20. Live H1 maxdiff not 0. Smallest finite maxdiff 0.3506944444444444, XAUUSD rolling level versus held last sign-change location. SCREEN_OK. HOLD false.
 
 Runner next family, not opened：`next-class-chosen-at-seal`. This tip does not name the next class. No second class. #1229 stays accepted. #1228 stays accepted. #1231 stays accepted. #1223 stays held. #1219 stays held. Held classes stay held.
 
