@@ -1,42 +1,40 @@
 # quote-absolute-return-volume-peak-lag-proxy-shock-htf — Track2 Q2GZ
 
-整理時間：2026-12-12 12:01（香港時間 UTC+8）  
+整理時間：2026-12-12 12:03（香港時間 UTC+8）  
 Worker：DESKTOP-PKSLKH3 · Exness M5  
-Branch：`cursor/q2gz-quote-absolute-return-volume-peak-lag-proxy-shock-htf-a730`  
+Branch：`cursor/q2gz-quote-absolute-return-volume-peak-lag-proxy-shock-htf-a730` · PR #1079  
+Tip SHA：`0a637853a30984d174d729a0755c2420c876e2ec`  
 Base：`cursor/q2gy-quote-high-volume-absolute-return-share-proxy-shock-htf-a730`  
 Seal parent：`df3b2189fc6afd4ef6f60332b6ebeae2aa12d932`  
-**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
+Geometry early ≈0.6152 is a synthetic peak-lag mean. It is not a daily rate and not the seal.
 
 ## 上游
-- #1073 QHVARS：ZERO_FAMILY_EXHAUSTED 0／24；best nonpass ≈0.0468%/d 未准入；sealed `df3b2189fc6afd4ef6f60332b6ebeae2aa12d932`
-- #1069 Q2GX 維持開、未封。
-- #1067 Q2GV 維持開、未封。
-- #1033 維持未封。
+- #1073 QHVARS：ZERO 0／24；best nonpass ≈0.0468%/d 未准入；sealed `df3b2189fc6afd4ef6f60332b6ebeae2aa12d932`
+- merge-base of tip with that seal equals `df3b2189`
+- #1074, #1071, #1069, #1067, #1033, #1076, and #1077 are not ancestors of this tip. #1074, #1071, #1069, #1067, and #1033 stay unsealed.
 
 ## 機制
 - Live series：absolute bar distance between the most recent largest absolute close step and the most recent largest tick volume inside WIN=24, divided by WIN−1
-- 0 = the two peaks fall on the same bar；1 = the peaks sit at opposite ends of the window
-- require fully finite closes and volumes, a positive largest absolute step, and a positive largest tick volume
+- 0 = peaks on the same bar；1 = peaks at opposite ends
 - Modes：QarvplFail／QarvplClear／QarvplBoth
-- Geometry assert：GEOM_OK
-  - QARVPL early ≈0.6152；late ≈0.1536；std ≈0.3177
-  - vs UVRC #754：mean abs ≈0.4389；corr ≈−0.582
-  - vs QHVARS #1073：mean abs ≈0.6767；corr ≈−0.496
-  - vs QVPS #991：mean abs ≈0.2742；corr ≈−0.008
-  - vs QARTC #1068：mean abs ≈0.3775；corr ≈0.030
-  - vs QEBVS #981：mean abs ≈0.3026；corr ≈−0.210
-  - numpy corr warning on a flat peer；assert itself passed
+- Implemented body uses last argmax of absolute close step and last argmax of tick volume. Not UVRC cross-correlation, not QHVARS high-volume absolute-return share, not QVPS volume-peak spacing, not QARTC return-time centroid.
+- Geometry assert：GEOM_OK. Numpy corr warning on a flat peer; assert itself passed.
+- Wave32 bar caches present for EURUSD, GBPUSD, XAUUSD, XAGUSD
 
-## 不是
-- nearest sealed series it is not：UVRC #754 unsigned-volume absolute-return cross-correlation
-- 亦不是 QHVARS #1073 median high-volume split of absolute-return share
-- 不是 QVPS #991 volume-peak spacing；不是 QARTC #1068 absolute-return time centroid
-- 不是 Q2GX #1069 absolute-return time spread，維持未封
-- 不是 median or high-volume split of absolute-return share
-- 不是 return-time centroid or spread
-- 不是 close location inside or outside the prior range
-- 不是 volume curvature；不是 range-expansion aftermath；不是 direction-gap
-- 不是 #920–#1073 rename
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **2／6** → 開滿 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_QARVPLHTF_ZERO_FAMILY_EXHAUSTED` |
+| 預篩 hit | XAUUSD H1 QarvplClear n_is=51 e_is=+0.2020；XAUUSD H1 QarvplBoth n_is=212 e_is=+0.0461。Both failed the IS-stable gate. |
+| 最佳非過閘日率代理 | ≈**0.0484%/日**（XAUUSD H4 QarvplFail，n_is=106，e_is=−0.0746，e_oos=+0.1478；e_is≤0）≪0.61% |
+| claimable | **≈0.2782%/日**（唔升級） |
 
-## 狀態
-Opened for local seal. 本機密封前唔報成績。ENABLE=false。claimable ≈0.2782%/日。
+## 結論
+預篩 2／6，滿 24 已跑，IS-stable 0／24。唔假槓桿；唔放寬閘。
+
+## Evidence
+`research/evidence/thick_edge_quote_absolute_return_volume_peak_lag_proxy_shock_htf_2026_12_12/`  
+local run log：`research/evidence/_qarvpl_seal_run.log`
