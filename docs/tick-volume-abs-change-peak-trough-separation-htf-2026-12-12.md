@@ -66,5 +66,5 @@ Best nonpass proxy ≈0.0881%/day on `XAUUSD-TVACPTSHTF-H1-TvacptsBoth-L24-M2-R4
 Claimable stays 0.2782. ENABLE=false. near_0p61_claim=false. success_claim_3y_100x=false.
 Local log `research/evidence/_tvacpts_seal_run.log`. Local recheck log `research/evidence/_tvacpts_seal_recheck.log`. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_peak_trough_separation_htf_2026_12_12/`.
 Runner next family, not opened: `tick-volume-abs-change-peak-trough-order-htf`.
-Cloud screen SHA `8920870213586332bc2c897c32565f150dd40eb6`. Local seal SHA is recorded by the following commit.
+Cloud screen SHA `8920870213586332bc2c897c32565f150dd40eb6`. Local seal commit `9385fc55dbe0d35a1c581e9d9f57f519fabb980d`. The following commit records this SHA. The seal commit is not moved.
 Do not merge. Early-share stays held. Peak-trough-order stays unopened until this seal is accepted. #1128 and pop stay held. Time-centroid stays sealed. No second tip.
