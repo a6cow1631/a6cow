@@ -64,4 +64,4 @@ Full 24 pass 0/24. `THICK_EDGE_TVACPTSHTF_ZERO_FAMILY_EXHAUSTED`.
 Best nonpass proxy ≈0.0881%/day on `XAUUSD-TVACPTSHTF-H1-TvacptsBoth-L24-M2-R48-TS48`, n_is=107, e_is=+0.0058, e_oos=+0.2740, proxy 0.0008812992064209464, not admitted.
 Runner next family, not opened: `tick-volume-abs-change-peak-trough-order-htf`.
 Untracked probes `_probe_tvacpts.py` and `_probe_tvaces.py`, probe logs, and the cloud prescreen log left uncommitted.
-Screen SHA is recorded by the following commit.
+Screen SHA `8920870213586332bc2c897c32565f150dd40eb6`. The following commit records that SHA.
