@@ -83,5 +83,5 @@ Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad631
 
 Runner next family, not opened：`next-class-chosen-at-seal`. This tip does not name the next class. No class after second-step magnitude agreement is opened from this tip. Sixth-last size-change magnitude, larger open-end step magnitude, half path-length magnitude, half median-step magnitude, seventh-last through tenth-last, fifth-last, last-step sign, run-length, and sign-run stay closed. No second class. #1207 stays accepted. #1128 stays held. Pop stays held. Floor-isolation and order stay held.
 
-Local seal commit pending. The following commit records this SHA. The seal commit is not moved.
+Local seal commit `2c9cab67b892276e4d88b29eec81149572494df1`. The following commit records this SHA. The seal commit is not moved.
 Do not merge. Cloud screen did not run. The next class stays unopened.
