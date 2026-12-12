@@ -64,7 +64,7 @@ Cloud prescreen hits 0/6. EURUSD H1 Fail n_is=126 e_is=−0.0782；Clear n_is=36
 Best nonpass proxy ≈0.0970%/day on `XAUUSD-TVACL5HTF-H1-Tvacl5Both-L24-M2-R48-TS48`, n_is=92, e_is=−0.0798, e_oos=+0.5351, proxy 0.0009698444668006144, not admitted. No passer cleared 0.611%/day.
 Claimable stays 0.2782. ENABLE=false. ALLOW_SEND=false. near_0p61_claim=false. success_claim_3y_100x=false.
 Cloud log `research/evidence/_tvacl5_screen_run.log` left uncommitted. Probe `lib/a6research/scripts/_probe_tvacl5.py` left uncommitted. Probe log `research/evidence/_tvacl5_probe_run.log` left uncommitted. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_lag5_memory_htf_2026_12_12/`.
-The cloud screen is not the seal. The local desk seal is the seal.
+Cloud screen SHA `4c7eabfe87b13cef8f778e58d071df77da0ebbb7`. The cloud screen is not the seal. The local desk seal is the seal.
 
 Runner next family, not opened：`tick-volume-abs-change-lag6-memory-htf`. Lag-6 memory stays unopened. Do not open a class after lag-5. Half-window range ratio stays held. Floor-isolation, order, #1128, and pop stay held.
 Do not merge #1204, #1203, #1202, or any earlier PR.
