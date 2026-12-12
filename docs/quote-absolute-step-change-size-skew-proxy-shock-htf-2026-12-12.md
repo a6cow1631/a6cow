@@ -3,6 +3,7 @@
 整理時間：2026-12-12 12:49（香港時間 UTC+8）  
 Worker：DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/q2hg-quote-absolute-step-change-size-skew-proxy-shock-htf-a730`  
+Mechanism commit：`43bfb93c0c68d0fb0178496c06509e2aac92c6c7`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud screen is not the seal. Geometry is not a daily rate and is not the seal. Handed for local seal only.
 
