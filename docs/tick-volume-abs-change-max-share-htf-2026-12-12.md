@@ -3,7 +3,7 @@
 整理時間：2026-12-12 15:36（香港時間 UTC+8）  
 Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-max-share-htf-3a4a`  
-Open tip：pending screen commit  
+Open tip：`3d02dec0fd0d11de5b66eef37528abe7e5281278`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud screen is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
@@ -57,4 +57,4 @@ Cloud screen. Not the local seal.
 run log：`research/evidence/_tvacms_prescreen_run.log`  
 Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false.  
 Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This screen does not reopen them. #1128 stays held. Size-skew was not opened. Median-gap was not opened.  
-PRESCREEN_FAIL does not upgrade claimable.
+Screen commit：`3d02dec0fd0d11de5b66eef37528abe7e5281278`. The following commit records this SHA. PRESCREEN_FAIL does not upgrade claimable.
