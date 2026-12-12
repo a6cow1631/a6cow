@@ -1,6 +1,6 @@
 # quote-absolute-step-change-size-persistence-proxy-shock-htf — Track 2 Q2HF
 
-整理時間：2026-12-12 12:41（香港時間 UTC+8）  
+整理時間：2026-12-12 12:45（香港時間 UTC+8）  
 Worker：DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/q2hf-quote-absolute-step-change-size-persistence-proxy-shock-htf-a730`  
 Mechanism commit：`911107487b14f65989b1df10725b288445658d94`  
@@ -12,8 +12,10 @@ Cloud screen is not the seal. Geometry is not a daily rate and is not the seal.
 - Merge-base equals that #1098 seal.
 - #1098 stays sealed. Do not replace #1098.
 - #1093 and #1090 stay sealed.
-- #1091 seal `b7a5e4dae80fd744555a2af0aab2e419c341cde0` and #1095 seal `f8e2df80b57f6a751b280a6e2df017c92d536c41` are not ancestors.
+- #1091 seal `b7a5e4dae80fd744555a2af0aab2e419c341cde0`, #1095 seal `f8e2df80b57f6a751b280a6e2df017c92d536c41`, and #1099 seal `7601c92fac221a9d036ed091923375b75842fd5b` are not ancestors.
+- #1096 and #1094 stay open and unsealed.
 - #1088, #1082, #1069, #1067, and #1033 stay unsealed.
+- GitHub stack object base is the #1068 seal. The required git check is the #1098 seal.
 
 ## 機制
 - Live series：inside WIN=24, `(1 - lag-1 correlation of absolute close-step change sizes) / 2`
@@ -44,4 +46,16 @@ Cloud screen is not the seal. Geometry is not a daily rate and is not the seal.
 Nearest sealed series it is not: QASCRS #1093 step-change reversal share, corr ≈−0.6999. QASCSD #1098 is the previous live series and corr ≈−0.0132.
 
 ## 成績
-Local seal has not returned. This note does not admit a daily rate.
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **0／6** → 唔開滿 24 |
+| 過閘 | **0／6** |
+| 狀態 | `THICK_EDGE_QASCSPHTF_PRQASCSPSEEN_FAIL` |
+| 最佳非過閘日率代理 | ≈**0.0805%/日**（XAUUSD H1 QascspFail，n_is=211，e_is=−0.0555，e_oos=+0.1251；未過 admission）≪0.61% |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+No cell had e_is>0. EURUSD H1 QascspClear n_is=49 also missed the sample gate. Full 24 was not run. Geometry is not a daily rate and is not the seal. This branch had no cloud screen artifacts, so the local rerun is the seal.
+
+## Evidence
+`research/evidence/thick_edge_quote_absolute_step_change_size_persistence_proxy_shock_htf_2026_12_12/`  
+local run log：`research/evidence/_qascsp_seal_run.log`
