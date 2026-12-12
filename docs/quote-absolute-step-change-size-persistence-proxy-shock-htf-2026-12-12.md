@@ -3,6 +3,7 @@
 整理時間：2026-12-12 12:41（香港時間 UTC+8）  
 Worker：DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/q2hf-quote-absolute-step-change-size-persistence-proxy-shock-htf-a730`  
+Mechanism commit：`911107487b14f65989b1df10725b288445658d94`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud screen is not the seal. Geometry is not a daily rate and is not the seal.
 
