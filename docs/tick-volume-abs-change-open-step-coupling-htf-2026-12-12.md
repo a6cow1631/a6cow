@@ -4,7 +4,7 @@
 Worker：local cache · Exness M5  
 Branch：`cursor/tick-volume-abs-change-open-step-coupling-htf-3a4a`  
 Cloud screen：`THICK_EDGE_TVACOSCHTF_PRESCREEN_FAIL` 0／6. Full 24 not opened.  
-Cloud screen is not the seal. The local desk seal is the seal.  
+Cloud screen SHA `3cb02e25612e17f939ee8b3b4b1ae8922023b368`. Cloud screen is not the seal. The local desk seal is the seal.  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Geometry is not a daily rate.
 
@@ -75,7 +75,7 @@ Cloud prescreen hits 0/6. EURUSD H1 Fail n_is=115 e_is=−0.0287；Clear n_is=33
 Best scanned nonpass proxy is 0.0. Least-negative scanned OOS proxy is about −0.0056%/day on `XAUUSD-TVACOSCHTF-H1-TvacoscClear-L24-M2-R48-TS48`, n_is=27, e_is=+0.2559, e_oos=−0.0964, not admitted, below 0.611%/day.
 Claimable stays 0.2782. ENABLE=false. ALLOW_SEND=false. near_0p61_claim=false. success_claim_3y_100x=false.
 Cloud log `research/evidence/_tvacosc_screen_run.log` left uncommitted. Probe `lib/a6research/scripts/_probe_tvacosc.py` left uncommitted. Recheck `lib/a6research/scripts/_tmp_recheck_tvacosc.py` left uncommitted. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_open_step_coupling_htf_2026_12_12/`.
-The cloud screen is not the seal. The local desk seal is the seal.
+Cloud screen SHA `3cb02e25612e17f939ee8b3b4b1ae8922023b368`. The following commit records this SHA. The cloud screen is not the seal. The local desk seal is the seal.
 
 Evidence source `local_npz_cache_force_fetch_false`. EURUSD bars sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12`. XAUUSD bars sha256 `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. Public bars were not downloaded. GBPUSD and XAGUSD were not scanned because the prescreen stayed closed.
 
