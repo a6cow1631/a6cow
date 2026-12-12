@@ -71,6 +71,7 @@ Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad631
 
 Runner next family, not opened: `none-broker-quoted-spread-change-first-to-mean-opened-this-tip`. LOOK_H4 stayed 12.
 Cloud screen commit `815ab01dbf2b6bb9bc8a6bb81a0027d72b98469d`. The following commit records the local seal SHA. The screen commit is not moved.
+Local seal commit `ad4da4afb18f076064f186aa19c30d8892895aae`. The following commit records this SHA. The seal commit is not moved.
 Do not merge. Cloud screen is not the seal.
 Do not merge #1235 or #1236.
 Do not reseal #1236, #1235, or #1234.
