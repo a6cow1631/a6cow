@@ -1,0 +1,155 @@
+{
+  "family": "broker-quoted-spread-change-first-to-mean-htf",
+  "status": "THICK_EDGE_BQSCFTMHTF_ZERO_FAMILY_EXHAUSTED",
+  "n_pass": 0,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-BQSCFTMHTF-H1-BqscftmFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\EURUSD-BQSCFTMHTF-H1-BqscftmFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-BQSCFTMHTF-H1-BqscftmClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\EURUSD-BQSCFTMHTF-H1-BqscftmClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-BQSCFTMHTF-H1-BqscftmBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\EURUSD-BQSCFTMHTF-H1-BqscftmBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BQSCFTMHTF-H1-BqscftmFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\XAUUSD-BQSCFTMHTF-H1-BqscftmFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BQSCFTMHTF-H1-BqscftmClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\XAUUSD-BQSCFTMHTF-H1-BqscftmClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BQSCFTMHTF-H1-BqscftmBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\XAUUSD-BQSCFTMHTF-H1-BqscftmBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-BQSCFTMHTF-H4-BqscftmFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\EURUSD-BQSCFTMHTF-H4-BqscftmFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-BQSCFTMHTF-H4-BqscftmClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\EURUSD-BQSCFTMHTF-H4-BqscftmClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-BQSCFTMHTF-H4-BqscftmBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\EURUSD-BQSCFTMHTF-H4-BqscftmBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-BQSCFTMHTF-H1-BqscftmFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\GBPUSD-BQSCFTMHTF-H1-BqscftmFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-BQSCFTMHTF-H1-BqscftmClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\GBPUSD-BQSCFTMHTF-H1-BqscftmClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-BQSCFTMHTF-H1-BqscftmBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\GBPUSD-BQSCFTMHTF-H1-BqscftmBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-BQSCFTMHTF-H4-BqscftmFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\GBPUSD-BQSCFTMHTF-H4-BqscftmFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-BQSCFTMHTF-H4-BqscftmClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\GBPUSD-BQSCFTMHTF-H4-BqscftmClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-BQSCFTMHTF-H4-BqscftmBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\GBPUSD-BQSCFTMHTF-H4-BqscftmBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BQSCFTMHTF-H4-BqscftmFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\XAUUSD-BQSCFTMHTF-H4-BqscftmFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BQSCFTMHTF-H4-BqscftmClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\XAUUSD-BQSCFTMHTF-H4-BqscftmClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-BQSCFTMHTF-H4-BqscftmBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\XAUUSD-BQSCFTMHTF-H4-BqscftmBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-BQSCFTMHTF-H1-BqscftmFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\XAGUSD-BQSCFTMHTF-H1-BqscftmFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-BQSCFTMHTF-H1-BqscftmClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\XAGUSD-BQSCFTMHTF-H1-BqscftmClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-BQSCFTMHTF-H1-BqscftmBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\XAGUSD-BQSCFTMHTF-H1-BqscftmBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-BQSCFTMHTF-H4-BqscftmFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\XAGUSD-BQSCFTMHTF-H4-BqscftmFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-BQSCFTMHTF-H4-BqscftmClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\XAGUSD-BQSCFTMHTF-H4-BqscftmClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-BQSCFTMHTF-H4-BqscftmBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\lines\\XAGUSD-BQSCFTMHTF-H4-BqscftmBoth-L12-M1-R18-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_summary.json",
+  "scope_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_2026_12_12\\thick_edge_broker_quoted_spread_change_first_to_mean_htf_scope.json"
+}
