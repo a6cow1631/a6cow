@@ -1,0 +1,55 @@
+EURUSD H1 bars=8344 atr_med=0.00109571
+EURUSD H4 bars=2160 atr_med=0.00223571
+THICK_EDGE_TVCSNRHTF prescreen n=6 syms=['EURUSD', 'XAUUSD'] tf=H1 gate n_is>=50 e_is>0.0; full_books=24 valid=['EURUSD', 'GBPUSD', 'XAUUSD', 'XAGUSD'] modes=['TvcsnrFail', 'TvcsnrClear', 'TvcsnrBoth']
+  [pre 1/6] EURUSD-TVCSNRHTF-H1-TvcsnrFail-L24-M2-R48-TS48
+    FAIL n_is=117 e_is=-0.2832121855807008 e_oos=-0.13716426714667504 net_cap=-0.2832121855807008 proxy_oos=-0.0005376885946506835 reasons=['e_is<=0 (-0.2832)', 'e_oos<=0 (-0.1372)']
+  [pre 2/6] EURUSD-TVCSNRHTF-H1-TvcsnrClear-L24-M2-R48-TS48
+    FAIL n_is=30 e_is=0.02207027943056868 e_oos=-0.4861709319169664 net_cap=-0.4861709319169664 proxy_oos=-0.0005955645614295462 reasons=['n_is<100 (30)', 'e_is_knife<0.03 (0.0221)', 'e_oos<=0 (-0.4862)', 'OOS_decay oos_keep=-22.028<0.5']
+  [pre 3/6] EURUSD-TVCSNRHTF-H1-TvcsnrBoth-L24-M2-R48-TS48
+    FAIL n_is=124 e_is=-0.22258236667777523 e_oos=-0.2452078938059547 net_cap=-0.2452078938059547 proxy_oos=-0.0009762424015413593 reasons=['e_is<=0 (-0.2226)', 'e_oos<=0 (-0.2452)']
+  [pre 4/6] XAUUSD-TVCSNRHTF-H1-TvcsnrFail-L24-M2-R48-TS48
+    FAIL n_is=40 e_is=-0.2124767559937703 e_oos=-0.03405734705457319 net_cap=-0.2124767559937703 proxy_oos=-6.770536429234624e-05 reasons=['n_is<100 (40)', 'e_is<=0 (-0.2125)', 'e_oos<=0 (-0.0341)']
+  [pre 5/6] XAUUSD-TVCSNRHTF-H1-TvcsnrClear-L24-M2-R48-TS48
+    FAIL n_is=13 e_is=-0.07689857510241804 e_oos=-0.5495462648372307 net_cap=-0.5495462648372307 proxy_oos=-0.00019279193309215822 reasons=['n_is<100 (13)', 'e_is<=0 (-0.0769)', 'e_oos<=0 (-0.5495)']
+  [pre 6/6] XAUUSD-TVCSNRHTF-H1-TvcsnrBoth-L24-M2-R48-TS48
+    FAIL n_is=45 e_is=-0.09116403549743109 e_oos=-0.09582858491912633 net_cap=-0.09582858491912633 proxy_oos=-0.00020171162263308057 reasons=['n_is<100 (45)', 'e_is<=0 (-0.0912)', 'e_oos<=0 (-0.0958)']
+PRESCREEN hits=0/6 escalate_full24=False
+PRESCREEN fail — skip remaining cells (first-principles efficiency).
+DONE status=THICK_EDGE_TVCSNRHTF_PRESCREEN_FAIL pass=0/6 declared=24 near_0p61=False proxy=0.0
+{
+  "ok": true,
+  "status": "THICK_EDGE_TVCSNRHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "near_0p61_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 0.0,
+    "best_cell_id": null,
+    "proxy_source": "scanned_nonpass_proxy_not_admitted",
+    "gap_daily_to_100x": 0.00611,
+    "gap_multiple_to_100x_vs_proxy": null,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "distance_zh": "厚邊族 tick-volume-change-sign-run-htf：小樣預篩 FAIL (0／6；門檻 n_is≥50 ∧ e_is>0.0)；唔開滿 24。唔升級（維持 ≈0.2782%/日）。※ 下一真邊＝`tick-volume-change-zero-run-htf`。 ENABLE=false。",
+  "next_shortest_step": "小樣預篩 FAIL → 下一最短非同構訊號生成＝`tick-volume-change-zero-run-htf`（tick-volume-change-sign-run；≠ tick-volume-change-sign-run／idio／dispersion／corr／vol／β／risk-on-off／lead-lag／pair-z／SMT／calendar／PCTP×ops sleeves）；唔放寬閘；唔開暫停系；唔疊閘。",
+  "next_family": "tick-volume-change-zero-run-htf",
+  "calendar_open_liq_pause": true,
+  "leadlag_paused": true,
+  "smt_pass_below": true,
+  "xasset_basis_exhausted": true,
+  "risk_on_off_exhausted": true,
+  "cross_beta_pass_below": true,
+  "cross_vol_exhausted": true,
+  "cross_corr_exhausted": true,
+  "cross_dispersion_exhausted": true
+}
+
