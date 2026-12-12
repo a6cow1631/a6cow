@@ -82,9 +82,11 @@ Mechanism — close-step half-window half up-step span agreement:
   - split them into the first 12 and the last 12
   - each half has 11 signed close steps
   - drop exact-zero steps on each half
-  - first up-step location is the index, among the remaining steps, of the first strictly positive step
-  - a half with no remaining positive step has location -1
-  - live series = 1 when the two halves have the same first up-step location, else 0
+  - an up-step is a remaining step greater than zero
+  - up-step span is the last up-step location minus the first up-step location among the remaining steps
+  - a half with no remaining up-step has span -1
+  - a half with one up-step has span 0
+  - live series = 1 when the two halves have the same up-step span, else 0
   - windows need fully finite closes
   - demean → QcshwhussaFail/Clear/Both
   - oil_mass=0; ENABLE=false; _safe_sim retained.
