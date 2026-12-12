@@ -70,3 +70,4 @@ Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars
 #1104, #1101, and #1128 stay out of ancestry. #1128 stays held. No second Track 2 mechanism was opened.  
 PRESCREEN_FAIL does not upgrade claimable.  
 Local seal finished 2026-12-12 16:16 HKT.
+Seal commit：`700e9c4b91f58095c5abef02882399915359c910`. The pushed head records this seal SHA. The seal commit is not moved.
