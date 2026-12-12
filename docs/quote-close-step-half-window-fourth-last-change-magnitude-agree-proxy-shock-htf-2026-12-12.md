@@ -3,7 +3,7 @@
 整理時間：2026-12-12 21:34（香港時間 UTC+8）  
 Branch：`cursor/q2ii-quote-close-step-half-window-fourth-last-change-magnitude-agree-proxy-shock-htf-a730`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
-Cloud screen did not run and is not the seal. Geometry is not a daily rate. The local desk seal has not run.  
+Cloud screen did not run and is not the seal. Geometry is not a daily rate. Local desk seal ZERO_FAMILY_EXHAUSTED 0/24 after local prescreen 1/6.  
 Do not merge.
 
 ## 上游
@@ -91,8 +91,17 @@ Do not merge.
 - Two named paths survived. Both have nearest mean abs ≈0.2005 versus sealed #1197. The handed path is hash period-6 amp 0.010 seed 3. Its next margin versus sealed #1176 is ≈0.2284. The other survivor is hash period-12 amp 0.010 seed 17. That path has the same nearest margin, next margin versus sealed #1176 ≈0.2234, and displacement-sign inversion ≈0.0107, just above the 0.01 hold.
 
 ## Screen
-Cloud screen did not run and is not the seal. The local desk seal has not run. No hit count. Public bars were not downloaded.
+Cloud screen did not run and is not the seal. The local desk screen is the screen of record.
 
-Runner next family, not opened：`next-class-chosen-at-seal`. This tip does not name the next class. No class after fourth-last size-change magnitude agreement is opened from this tip. Fifth-last through tenth-last size-change agreement, first-size, early-size, first-to-mid size-change, early size-change, last-step sign, run-length, and sign-run stay closed. No second class. #1203 stays sealed. #1201 stays sealed. #1128 stays held. Pop stays held. Floor-isolation and order stay held.
+Geometry reprint early = 0.6625, late = 0.175, std ≈0.489051, n=394. GEOM_OK. Late stayed below 0.35. Handed live series matches the handoff definition, maxdiff 0. Versus sealed #1197 last-step size-change magnitude agreement, local mean abs ≈0.200508, Spearman ≈0.580373, inversion ≈0.061656. Local mean abs stayed at or above 0.20. Versus sealed #1176 mean abs ≈0.228426. Versus sealed #1191 mean abs ≈0.230964. Versus sealed #1193 fourth-last size agreement mean abs ≈0.233503. Versus sealed #1203 mean abs ≈0.428934. GEOM_HOLDS []. H1 EURUSD n=8344 and XAUUSD n=8341. Rolling level is not nearly constant. RAW_HOLDS []. NEIGHBOR_HOLDS []. Closest book rolling-level Spearman ≈0.985372 versus sealed #1201 on EURUSD, still below 0.995, inversion ≈0.042918. Local H1 resample `min_children=4`. H4 `min_children=8`. Local inversion seed 1205. Live H1 series does not reprint sealed #1193 or sealed #1203, maxdiff 1.
 
+Local prescreen hits **1／6**. EURUSD H1 Fail n_is=88 e_is=−0.0381 e_oos=−0.0260；Clear n_is=53 e_is=−0.2695 e_oos=−0.2935；Both n_is=90 e_is=−0.0175 e_oos=−0.0146. XAUUSD H1 Fail n_is=107 e_is=−0.1774 e_oos=+0.0037；Clear n_is=58 e_is=+0.1200 e_oos=−0.2286；Both n_is=108 e_is=−0.1424 e_oos=+0.0204. XAUUSD Clear has n_is≥50 and e_is>0. Full 24 opened on the standing hit rule. That admitted cell then failed the hard screen: n_is<100, e_oos≤0, and OOS decay.
+
+Status：`THICK_EDGE_QCSHWFLSCMAHTF_ZERO_FAMILY_EXHAUSTED` **0／24**. Best nonpass proxy ≈**0.0814%/day** on `GBPUSD-QCSHWFLSCMAHTF-H4-QcshwflscmaFail-L12-M1-R18-TS18`, n_is=149, e_is=−0.1288, e_oos=+0.1796, proxy 0.0008138902646341565, not admitted. No cell cleared the hard screen. Any admit below 0.611%/day is rejected. Claimable stays 0.2782. ENABLE=false. ALLOW_SEND=false. near_0p61_claim=false. success_claim_3y_100x=false.
+
+Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad6319af.npz` sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12`. XAUUSD `XAUUSD_M5_d9213a8896ae.npz` sha256 `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. GBPUSD `GBPUSD_M5_60a1e904aba4.npz` sha256 `331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a`. XAGUSD `XAGUSD_M5_ca2670432792.npz` sha256 `6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27`. Local log `research/evidence/_qcshwflscma_seal_run.log`. Local recheck log `research/evidence/_qcshwflscma_seal_recheck.log`. Evidence directory `research/evidence/thick_edge_quote_close_step_half_window_fourth_last_change_magnitude_agree_proxy_shock_htf_2026_12_12/`. Public bars were not downloaded.
+
+Runner next family, not opened：`next-class-chosen-at-seal`. This tip does not name the next class. No class after fourth-last size-change magnitude agreement is opened from this tip. Fifth-last through tenth-last size-change agreement, first-size, early-size, first-to-mid size-change, early size-change, last-step sign, run-length, and sign-run stay closed. No second class. #1203 stays sealed. #1201 stays sealed. #1193 stays sealed. #1128 stays held. Pop stays held. Floor-isolation and order stay held.
+
+Local seal commit is recorded by the following commit. The seal commit is not moved.
 Do not merge. Cloud screen did not run. The next class stays unopened.
