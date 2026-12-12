@@ -3,7 +3,7 @@
 整理時間：2026-12-12 21:47（香港時間 UTC+8）  
 Branch：`cursor/q2ij-quote-close-step-half-window-third-last-change-magnitude-agree-proxy-shock-htf-a730`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
-Cloud screen did not run and is not the seal. Geometry is not a daily rate. Local desk seal is still pending.  
+Cloud screen did not run and is not the seal. Geometry is not a daily rate. Local desk seal PRESCREEN_FAIL 0/6.  
 Do not merge.
 
 ## 上游
@@ -87,8 +87,17 @@ Do not merge.
 - Twenty named paths cleared geometry. Three survived the neighbor holds. The handed path is hash period-12 amp 0.020 seed 3, because it has the widest nearest mean abs, ≈0.2563 versus sealed #1203. The other survivors are hash period-6 amp 0.020 seed 3, nearest mean abs ≈0.2437, and hash period-12 amp 0.010 seed 3, nearest mean abs ≈0.2462. Both narrower margins stay versus sealed #1203.
 
 ## Screen
-Cloud screen did not run and is not the seal. Cloud modules `wave23_er_push_v1` and `wave33_is_stable_v1` are absent. Standing M5 bars are absent on this checkout. Public bars were not downloaded. No hit count.
+Cloud screen did not run and is not the seal. The local desk screen is the screen of record.
+
+Geometry reprint early = 0.675, late = 0.175, std ≈0.487944, n=394. GEOM_OK. Late stayed below 0.35. Handed live series matches the handoff definition, maxdiff 0. Versus sealed #1203 mid-to-last size-change magnitude agreement, local mean abs ≈0.256345, Spearman ≈0.506397, inversion ≈0.086806. Local nearest mean abs stayed at or above 0.20. Versus sealed #1180 mean abs ≈0.284264. Versus sealed #1205 mean abs ≈0.484772. Versus sealed #1197 mean abs ≈0.487310. GEOM_HOLDS []. H1 EURUSD n=8344 and XAUUSD n=8341. Rolling level is not nearly constant. RAW_HOLDS []. NEIGHBOR_HOLDS []. Closest book rolling-level Spearman ≈0.985366 versus sealed #1199 on EURUSD, still below 0.995, inversion ≈0.043890. Local H1 resample `min_children=4`. H4 `min_children=8`. Local inversion seed 1207. Live H1 series does not reprint sealed #1197, #1199, #1201, #1203, or #1205, maxdiff 1 on both books. Identity vector matches sealed #1197. That match is not the hold.
+
+Local prescreen hits **0／6**. EURUSD H1 Fail n_is=88 e_is=−0.1770 e_oos=−0.0216；Clear n_is=53 e_is=−0.2648 e_oos=−0.1484；Both n_is=90 e_is=−0.1184 e_oos=−0.0291. XAUUSD H1 Fail n_is=108 e_is=−0.2253 e_oos=+0.0516；Clear n_is=58 e_is=−0.0085 e_oos=+0.2197；Both n_is=109 e_is=−0.1949 e_oos=+0.0603. No cell has n_is≥50 and e_is>0. Full 24 stayed closed.
+
+Status：`THICK_EDGE_QCSHWTLSCMAHTF_PRQCSHWTLSCMASEEN_FAIL` **0／6**. Best nonpass proxy ≈**0.0334%/day** on `XAUUSD-QCSHWTLSCMAHTF-H1-QcshwtlscmaClear-L24-M2-R48-TS48`, n_is=58, e_is=−0.008538, e_oos=+0.219685, proxy 0.00033396897208438003, not admitted. No cell cleared the hard screen. Any admit below 0.611%/day is rejected. Claimable stays 0.2782. ENABLE=false. ALLOW_SEND=false. near_0p61_claim=false. success_claim_3y_100x=false.
+
+Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad6319af.npz` sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12`. XAUUSD `XAUUSD_M5_d9213a8896ae.npz` sha256 `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. GBPUSD `GBPUSD_M5_60a1e904aba4.npz` sha256 `331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a`. XAGUSD `XAGUSD_M5_ca2670432792.npz` sha256 `6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27`. Local log `research/evidence/_qcshwtlscma_seal_run.log`. Local recheck log `research/evidence/_qcshwtlscma_seal_recheck.log`. Evidence directory `research/evidence/thick_edge_quote_close_step_half_window_third_last_change_magnitude_agree_proxy_shock_htf_2026_12_12/`. Public bars were not downloaded.
 
 Runner next family, not opened：`next-class-chosen-at-seal`. This tip does not name the next class. No class after third-last size-change magnitude agreement is opened from this tip. Fifth-last through tenth-last size-change agreement, first-size, early-size, first-to-mid size-change, early size-change, last-step sign, run-length, and sign-run stay closed. No second class. #1205 stays sealed. #1203 stays sealed. #1201 stays sealed. #1193 stays sealed. #1128 stays held. Pop stays held. Floor-isolation and order stay held.
 
+Local seal commit is recorded by the following commit. The seal commit is not moved.
 Do not merge. Cloud screen did not run. The next class stays unopened.
