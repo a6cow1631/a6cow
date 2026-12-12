@@ -5,6 +5,7 @@ Worker：local DESKTOP-PKSLKH3 · Exness M5
 Branch：`cursor/tick-volume-abs-change-turn-share-htf-3a4a`  
 Open tip：`0cc0c61e92a81e5cfd34829fd8c1d11323116cc1`  
 Screen commit：`66a06d90249646fa1354e834777198041cf3f617`  
+Seal SHA：`6d8130711097658f6794feefee0b96c08861e552`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud ZERO_FAMILY_EXHAUSTED is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
@@ -58,4 +59,5 @@ Local rerun. Cloud ZERO_FAMILY_EXHAUSTED is not this seal.
 `research/evidence/thick_edge_tick_volume_abs_change_turn_share_htf_2026_12_12/`  
 local run log：`research/evidence/_tvacts_seal_run.log`  
 Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false.  
-Held abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This seal does not reopen them. #1128 stays held.
+Held abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This seal does not reopen them. #1128 stays held.  
+Seal SHA：`6d8130711097658f6794feefee0b96c08861e552`. The following commit records this SHA. Local seal finished 2026-12-12 14:47 HKT. Runner next family tick-volume-abs-change-turn-run-htf was not started.
