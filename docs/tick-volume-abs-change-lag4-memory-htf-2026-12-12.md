@@ -1,11 +1,12 @@
 # tick-volume-abs-change-lag4-memory-htf — Track 1 TVACL4
 
-整理時間：2026-12-12 15:48（香港時間 UTC+8）  
+整理時間：2026-12-12 15:50（香港時間 UTC+8）  
 Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-lag4-memory-htf-3a4a`  
-Open tip：`56b2c08ce902d11ee2e84ac5a2c742b8822b4159`  
+Open tip：`0bd480fe1e693f2fcfef3e82bd256190104701c7`  
+Screen commit：`56b2c08ce902d11ee2e84ac5a2c742b8822b4159`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
-Cloud screen is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
+Cloud ZERO_FAMILY_EXHAUSTED is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
 ## 上游
 - #1139 TVACMG：local seal PRESCREEN_FAIL 0／6；accepted head `4c9a1238f157f136e1a7fc0959beb62eb7baadf2`
@@ -22,15 +23,17 @@ Cloud screen is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry
 - Live series：sign(window close displacement) × lag-4 Pearson of look-window absolute tick-volume changes, mapped to `(corr+1)/2`.
 - Change series is the first difference of tick volume: `Δtv[j] = tv[j] − tv[j−1]`. Memory is the Pearson of `|Δtv[j]|` with `|Δtv[j−4]|`.
 - Sealed #1137 is lag-3. Sealed #1136 is lag-2. Sealed change-size memory is lag-1.
-- Level is the rolling mean of that lag-4 memory. Floor 0.49. Local EURUSD H1 median ≈0.4888. Local XAUUSD H1 median ≈0.4402.
-- `compute_tvacl4_z_level` uses lag-4 Pearson. The strategy calls that series at line 579. Generated level matches the probe series, maxdiff 0 on both books.
-- Local rolling level is not nearly constant. EURUSD median ≈0.4888, std ≈0.0711, IQR ≈0.0957, near-median share ≈0.102. XAUUSD median ≈0.4402, std ≈0.0760, IQR ≈0.1033, near-median share ≈0.102. Neither book meets the nearly-constant hold.
-- Local H1 Spearman versus sealed #1139 ≈−0.0395 on EURUSD and ≈0.0114 on XAUUSD. Versus sealed #1137 ≈0.0632 and ≈0.2246. Versus sealed #1136 ≈−0.1495 and ≈−0.2267. Versus sealed #1133 ≈0.0555 and ≈−0.1164.
-- Not a monotonic rescale, not a near-perfect inverse, and not a near complement of those series. Screen proceeds.
+- Level is the rolling mean of that lag-4 memory. Floor 0.49. Local EURUSD H1 median ≈0.4888. Local XAUUSD H1 median ≈0.4398.
+- `compute_tvacl4_z_level` correlates `arr[:-4]` with `arr[4:]` and maps the correlation to (corr+1)/2. The strategy calls that series at line 579.
+- Local rolling level is not nearly constant. EURUSD n=8297, median ≈0.4888, std ≈0.0710, IQR ≈0.0954, near-median share ≈0.102. XAUUSD n=8294, median ≈0.4398, std ≈0.0761, IQR ≈0.1036, near-median share ≈0.101. Neither book meets the nearly-constant hold.
+- Local H1 Spearman versus sealed #1139 ≈−0.0390 on EURUSD and ≈0.0181 on XAUUSD. Pair inversion ≈51.0% and ≈50.1%. Versus 1 minus #1139 ≈0.0390 and ≈−0.0181.
+- Versus sealed #1138 ≈0.0005 and ≈0.0721. Versus sealed #1137 ≈0.0652 and ≈0.2239. Pair inversion versus #1137 ≈47.6% and ≈42.2%. Versus sealed #1136 ≈−0.1506 and ≈−0.2292. Versus sealed #1133 ≈0.0564 and ≈−0.1162. Versus sealed change-size memory ≈−0.1065 and ≈−0.1658.
+- Turn-density has no module on this tip. It stays closed. Held turn-density Spearman from the closed-family check is not this seal's gate.
+- Not a monotonic rescale, not a near-perfect inverse, and not a near complement of those series. Local seal proceeds.
 - Modes：Tvacl4Fail／Tvacl4Clear／Tvacl4Both
 
 ## 成績
-Cloud screen. Not the local seal.
+Local rerun. Cloud ZERO_FAMILY_EXHAUSTED is not this seal.
 
 | 項 | 值 |
 |---|---|
@@ -44,7 +47,7 @@ Cloud screen. Not the local seal.
 
 ## Evidence
 `research/evidence/thick_edge_tick_volume_abs_change_lag4_memory_htf_2026_12_12/`  
-run log：`research/evidence/_tvacl4_prescreen_run.log`  
+local run log：`research/evidence/_tvacl4_seal_run.log`  
 Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false.  
-Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This screen does not reopen them. #1128 stays held. Size-skew was not opened. Turn-density was not opened. Last-to-mean was not opened.  
-Screen commit：`56b2c08ce902d11ee2e84ac5a2c742b8822b4159`. The following commit records this SHA. ZERO_FAMILY_EXHAUSTED does not upgrade claimable.
+Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This seal does not reopen them. #1128 stays held. Size-skew was not opened. Turn-density was not opened. Last-to-mean was not opened.  
+ZERO_FAMILY_EXHAUSTED does not upgrade claimable.
