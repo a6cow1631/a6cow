@@ -4,7 +4,7 @@
 Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-turn-share-htf-3a4a`  
 Open tip：recorded by the following commit  
-Screen commit：pending  
+Screen commit：`66a06d90249646fa1354e834777198041cf3f617`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud ZERO_FAMILY_EXHAUSTED is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
