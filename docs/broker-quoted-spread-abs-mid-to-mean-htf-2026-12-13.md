@@ -35,7 +35,22 @@ This cloud screen is not the seal. Local desk seal follows.
 
 Command: `python lib/a6research/scripts/run_broker_quoted_spread_abs_mid_to_mean_htf_v1.py`
 
+Prescreen is EURUSD+XAUUSD H1, 6 declared cells. Gate is `n_is>=50` and `e_is>0`. Hits 0/6. Escalate full 24: false.
+
+| Cell | n_is | e_is | e_oos | proxy_oos |
+| --- | ---: | ---: | ---: | ---: |
+| EURUSD H1 Fail | 7 | -0.3029 | 0.0000 | 0.000000 |
+| EURUSD H1 Clear | 3 | -0.1600 | 0.0000 | 0.000000 |
+| EURUSD H1 Both | 7 | -0.7314 | 0.0000 | 0.000000 |
+| XAUUSD H1 Fail | 45 | -0.0831 | -0.0640 | -0.000060 |
+| XAUUSD H1 Clear | 15 | -0.2107 | 0.1779 | 0.000073 |
+| XAUUSD H1 Both | 48 | -0.1809 | -0.0335 | -0.000031 |
+
+Status `THICK_EDGE_BQSAMTMHTF_PRESCREEN_FAIL`. Best positive OOS proxy `7.279958623620409e-05` on `XAUUSD-BQSAMTMHTF-H1-BqsamtmClear-L24-M2-R48-TS48`, not admitted. Near 0.61%/day: false.
+
 Cloud screen SHA: pending
+
+Evidence: `research/evidence/thick_edge_broker_quoted_spread_abs_mid_to_mean_htf_2026_12_12/`
 
 ## Stack
 
