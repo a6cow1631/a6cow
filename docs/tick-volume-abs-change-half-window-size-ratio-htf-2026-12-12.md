@@ -73,7 +73,7 @@ Cloud prescreen hits 0/6. EURUSD H1 Fail n_is=119 e_is=−0.1060；Clear n_is=29
 Best nonpass proxy ≈0.0501%/day on `XAUUSD-TVACHWSRHTF-H1-TvacHwsrFail-L24-M2-R48-TS48`, n_is=108, e_is=−0.1982, e_oos=+0.1948, proxy 0.0005011377412894879, not admitted. No passer cleared 0.611%/day.
 Claimable stays 0.2782. ENABLE=false. near_0p61_claim=false. success_claim_3y_100x=false.
 Cloud log `research/evidence/_tvachwsr_prescreen_run.log` left uncommitted. Probe `lib/a6research/scripts/_probe_tvachwsr.py` left uncommitted. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_half_window_size_ratio_htf_2026_12_12/`.
-The cloud screen is not the seal. Hand this tip for the local desk seal on DESKTOP-PKSLKH3.
+Cloud screen SHA `4865285d1ce907f334d91ee20a0e3d94cd24bc09`. The following commit records this SHA. The cloud screen is not the seal. Hand this tip for the local desk seal on DESKTOP-PKSLKH3.
 
 Runner next family, not opened：`tick-volume-abs-change-half-window-max-ratio-htf`. Half-window max ratio stays unopened. Floor-isolation, order, post-peak-share, #1128, and pop stay held.
 Do not merge #1190 or any earlier PR.
