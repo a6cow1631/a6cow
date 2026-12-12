@@ -5,6 +5,7 @@ Worker：local DESKTOP-PKSLKH3 · Exness M5
 Branch：`cursor/tick-volume-abs-change-stay-run-htf-3a4a`  
 Open tip：`c13c7cf99a691f524f9c4563407343dee4b6546e`  
 Screen commit：`844181898a5e445d6db98c4ccac0efc0bdf6fdba`  
+Seal SHA：`fa1db651ffc2983d5851701837606cd939bcf4ed`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PASS_BELOW is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate. PASS_BELOW does not upgrade claimable.
 
@@ -51,4 +52,5 @@ Local rerun. Cloud PASS_BELOW is not this seal.
 `research/evidence/thick_edge_tick_volume_abs_change_stay_run_htf_2026_12_12/`  
 local run log：`research/evidence/_tvacsr_seal_run.log`  
 Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false.  
-Held abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This seal does not reopen them. #1128 stays held.
+Held abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This seal does not reopen them. #1128 stays held.  
+Seal SHA：`fa1db651ffc2983d5851701837606cd939bcf4ed`. The following commit records this SHA. Local seal finished 2026-12-12 14:59 HKT. Runner next family tick-volume-abs-change-stay-share-htf was not started. PASS_BELOW does not upgrade claimable.
