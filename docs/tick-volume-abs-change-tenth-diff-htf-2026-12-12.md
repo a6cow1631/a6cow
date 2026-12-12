@@ -4,6 +4,7 @@
 Worker：cloud prescreen · Exness M5  
 Branch：`cursor/tick-volume-abs-change-tenth-diff-htf-3a4a`  
 Open tip：handed for the local desk seal  
+Screen commit：`0dd24b15b8d6121c879ec9addd3c3abe1a951ac2`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud ZERO_FAMILY_EXHAUSTED is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
