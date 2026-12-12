@@ -1,39 +1,39 @@
 # quote-absolute-step-change-reversal-share-proxy-shock-htf — Track 2 Q2HD
 
-整理時間：2026-12-12 12:24（香港時間 UTC+8）  
+整理時間：2026-12-12 12:30（香港時間 UTC+8）  
 Worker：DESKTOP-PKSLKH3 · Exness M5  
-Branch：`cursor/q2hd-quote-absolute-step-change-reversal-share-proxy-shock-htf-a730`  
-Mechanism commit：`d19f6069cd1014935e8b8442711d940f7b10b966`
+Branch：`cursor/q2hd-quote-absolute-step-change-reversal-share-proxy-shock-htf-a730` · PR #1093  
+Mechanism commit：`d19f6069cd1014935e8b8442711d940f7b10b966`  
+Tip before seal：`655243c052861319d2efd93815dbf47bbd60c1aa`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud screen is not the seal. Geometry early ≈0.8500 is not a daily rate and is not the seal.
 
 ## 上游
 - #1090 QARVCMG：ZERO_FAMILY_EXHAUSTED 0／24；sealed `da3c89d66ece1e8568fc4b56782f1bc79582cce8`
-- Required merge-base is that #1090 seal. #1090 stays sealed.
-- #1088, #1082, #1069, #1067, and #1033 stay unsealed.
+- Merge-base equals that #1090 seal. #1090 stays sealed.
+- GitHub stack object base is the older #1068 seal. The required git check is the #1090 seal.
+- #1091, #1088, #1082, #1074, #1071, #1069, #1067, and #1033 are not ancestors.
 
 ## 機制
 - Live series：inside WIN=24, share of comparable bars whose absolute close-step change reverses sign versus the previous absolute close-step change
 - A comparable bar has two consecutive nonzero step-size changes. Need at least 8 comparable bars.
 - 0 = step-size changes never reverse；1 = every consecutive step-size change reverses
 - `compute_qascrs_z_level` calls `quote_absolute_step_change_reversal_share_series`.
-- Nearest sealed series it is not：CSHR #1076 close-step shrink share. Shrink share stays near 0.50 while reversal share switches. Also not QARVCMG #1090 change-magnitude gap, not QARVCD #1087 change-sign disagreement, not CSSR #1089 latest-step rank, not CSSD #1085 step-size dispersion, and not return autocorrelation.
+- Not CSHR #1076 close-step shrink share. Not return autocorrelation. Not turn density of close direction. Not QARVCMG #1090 change-magnitude gap. Not QARVCD #1087 change-sign disagreement.
 - Modes：QascrsFail／QascrsClear／QascrsBoth
-- Geometry assert：GEOM_OK. Early ≈0.8500, late ≈0.1250, std ≈0.3564.
-- vs CSHR mean abs ≈0.3514 corr ≈0.032
-- vs QARVCMG mean abs ≈0.3795 corr ≈0.003
-- vs QARVCD mean abs ≈0.3504 corr ≈0.021
-- vs QARVRG mean abs ≈0.3531 corr ≈0.097
-- vs Spearman mean abs ≈0.6085 corr ≈−0.112
-- vs UVRC mean abs ≈0.5887 corr ≈−0.090
-- vs unsigned volume-return corr mean abs ≈1.1650 corr ≈−0.211
-- vs QARVPL mean abs ≈0.3503 corr ≈0.141
-- vs QHVARS mean abs ≈0.3584 corr ≈−0.116
-- vs QRCPVC mean abs ≈0.5648 corr ≈−0.042
-- vs return autocorrelation mean abs ≈1.4686 corr ≈0.674
+- Geometry assert：GEOM_OK. Early ≈0.8500, late ≈0.1250, std ≈0.3564. Geometry is not a daily rate and is not the seal.
 
 ## 成績
-Local seal has not run. No daily-rate claim.
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **3／6** → 開滿 24 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_QASCRSHTF_ZERO_FAMILY_EXHAUSTED` |
+| 最佳非過閘日率代理 | ≈**0.0454%/日**（XAGUSD H1 QascrsClear，n_is=61，e_is=−0.3839，e_oos=+0.2287；n_is<100 未過 admission）≪0.61% |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+Prescreen hits were XAUUSD H1 QascrsFail, QascrsClear, and QascrsBoth. EURUSD H1 had e_is≤0 on all three modes. Those XAUUSD cells later failed the admission book. No cell passed.
 
 ## Evidence
-Awaiting local seal on DESKTOP-PKSLKH3.
+`research/evidence/thick_edge_quote_absolute_step_change_reversal_share_proxy_shock_htf_2026_12_12/`  
+local run log：`research/evidence/_qascrs_seal_run.log`
