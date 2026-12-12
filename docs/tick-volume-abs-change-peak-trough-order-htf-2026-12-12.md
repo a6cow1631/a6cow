@@ -65,5 +65,5 @@ Best nonpass proxy ≈0.0649%/day on `XAUUSD-TVACPTOHTF-H1-TvacptoClear-L24-M2-R
 Claimable stays 0.2782. ENABLE=false. near_0p61_claim=false. success_claim_3y_100x=false.
 Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_peak_trough_order_htf_2026_12_12/`.
 Runner next family, not opened: `tick-volume-abs-change-peak-trough-sign-htf`.
-Screen SHA is recorded by the following commit.
+Screen SHA `44c9a08b35454ed5a83354dbdba8f85f108969fe`. The following commit records that SHA.
 Do not merge. Early-share stays held. Peak-trough separation stays sealed. #1128 and pop stay held. No second tip.
