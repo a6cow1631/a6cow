@@ -85,4 +85,4 @@ Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars
 Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, nonzero-diff run, dir-sign-run, pop, and #1082 volume-level late share stay held with no PR. #1128 stays held. Size-skew was not opened. Turn-density was not opened. Eighteenth-diff was not opened.  
 PRESCREEN_FAIL does not upgrade claimable.  
 Local seal finished 2026-12-12 18:21 HKT.  
-Seal commit：pending. The following commit records this SHA. The seal commit is not moved.
+Seal commit：`0f1f90e2b061dca6227a639e127409c27121ad31`. The following commit records this SHA. The seal commit is not moved.
