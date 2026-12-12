@@ -1,0 +1,47 @@
+{
+  "family": "tick-volume-abs-change-late-share-htf",
+  "status": "THICK_EDGE_TVACLSHTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-TVACLSHTF-H1-TvaclsFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_late_share_htf_2026_12_12\\lines\\EURUSD-TVACLSHTF-H1-TvaclsFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TVACLSHTF-H1-TvaclsClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_late_share_htf_2026_12_12\\lines\\EURUSD-TVACLSHTF-H1-TvaclsClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TVACLSHTF-H1-TvaclsBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_late_share_htf_2026_12_12\\lines\\EURUSD-TVACLSHTF-H1-TvaclsBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVACLSHTF-H1-TvaclsFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_late_share_htf_2026_12_12\\lines\\XAUUSD-TVACLSHTF-H1-TvaclsFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVACLSHTF-H1-TvaclsClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_late_share_htf_2026_12_12\\lines\\XAUUSD-TVACLSHTF-H1-TvaclsClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVACLSHTF-H1-TvaclsBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_late_share_htf_2026_12_12\\lines\\XAUUSD-TVACLSHTF-H1-TvaclsBoth-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_late_share_htf_2026_12_12\\thick_edge_tick_volume_abs_change_late_share_htf_summary.json",
+  "scope_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_late_share_htf_2026_12_12\\thick_edge_tick_volume_abs_change_late_share_htf_scope.json"
+}
