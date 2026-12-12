@@ -5,6 +5,7 @@ Worker：local DESKTOP-PKSLKH3 · Exness M5
 Branch：`cursor/tick-volume-change-sign-flip-run-htf-3a4a`  
 Open tip：`930ea14a832210887316a657e55e204165e27876`  
 Screen commit：`402c84a65cd27f419cf6bccc53b37119e1f551c8`  
+Seal SHA：`902df033b04d4f26886764ec779dcd8cd5bff27a`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PASS_BELOW is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
