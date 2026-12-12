@@ -1,0 +1,310 @@
+GEOM_OK
+FLOOR=1.27 LOOK_H1=24 LOOK_H4=12 SEED=1202
+ENABLE False ALLOW_SEND False CLAIMABLE 0.002782 NEXT_FAMILY tick-volume-abs-change-half-window-std-ratio-htf PRESCREEN 50 0.0
+strategy_calls_series True
+held_order_module a6research.tick_volume_abs_change_peak_trough_order_htf_strats_v1
+held_order_file C:\workspace\a6cow-tvacpto-tip\lib\a6research\tick_volume_abs_change_peak_trough_order_htf_strats_v1.py
+size_ratio_module a6research.tick_volume_abs_change_half_window_size_ratio_htf_strats_v1
+post_peak_module a6research.tick_volume_abs_change_post_peak_share_htf_strats_v1
+late_share_module a6research.tick_volume_abs_change_late_share_htf_strats_v1
+centroid_module a6research.tick_volume_abs_change_time_centroid_htf_strats_v1
+median_gap_module a6research.tick_volume_abs_change_median_gap_htf_strats_v1
+EURUSD bar_sha256 d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12 match True
+EURUSD H1 min_children 8 bars 8342 stats {'n': 8295, 'median': 1.2655340025725788, 'std': 0.49230015257595044, 'iqr': 0.518921473999385, 'near_median_0p01': 0.024352019288728148, 'min': 0.49170996181958393, 'max': 4.605131586212887}
+EURUSD nearly_constant False
+EURUSD min_children 8 probe_half_window_mad_ratio_maxdiff 0.0 n 8295
+EURUSD min_children 8 sealed_#1200_iqr_ratio_rebuild_maxdiff 0.0 n 8295
+EURUSD min_children 8 sealed_#1196_median_ratio_rebuild_maxdiff 0.0 n 8295
+EURUSD min_children 8 sealed_#1194_max_ratio_rebuild_maxdiff 0.0 n 8295
+EURUSD min_children 8 sealed_#1192_size_ratio_rebuild_maxdiff 0.0 n 8295
+EURUSD min_children 8 sealed_#1198_min_ratio_rebuild_maxdiff 0.0 n 8295
+EURUSD min_children 8 sealed_late_share_rebuild_maxdiff 0.0 n 8295
+EURUSD min_children 8 sealed_peak_lag_rebuild_maxdiff 0.0 n 8295
+EURUSD min_children 8 sealed_post_peak_rebuild_maxdiff 0.0 n 8295
+EURUSD min_children 8 sealed_isolation_rebuild_maxdiff 0.0 n 8295
+EURUSD min_children 8 live_vs_sealed-#1200-iqr-ratio_maxdiff 3.5489280287073957 n 8295
+EURUSD min_children 8 live_vs_sealed-#1198-min-ratio_maxdiff 44.531307798620986 n 8295
+EURUSD min_children 8 live_vs_sealed-#1196-median-ratio_maxdiff 1.9891468538885089 n 8295
+EURUSD min_children 8 live_vs_sealed-#1194-max-ratio_maxdiff 12.270842139590318 n 8295
+EURUSD min_children 8 live_vs_sealed-#1192-size-ratio_maxdiff 3.2638321879306607 n 8295
+EURUSD min_children 8 live_vs_sealed-late-share_maxdiff 4.001182840761419 n 8295
+EURUSD min_children 8 live_vs_sealed-time-centroid_maxdiff 4.042781653671086 n 8295
+EURUSD min_children 8 live_vs_sealed-#1190-post-peak-share_maxdiff 4.236202497461545 n 8295
+EURUSD min_children 8 live_vs_sealed-median-gap_maxdiff 5.416120200062689 n 8295
+EURUSD min_children 8 live_vs_sealed-median-time_maxdiff 4.023585450273295 n 8295
+EURUSD min_children 8 live_vs_sealed-peak-lag_maxdiff 4.0196651005843815 n 8295
+EURUSD min_children 8 live_vs_sealed-#1188-isolation_maxdiff 4.142190723068443 n 8295
+EURUSD min_children 8 mean_level 1.374858517956044
+EURUSD min_children 8 std_ratio_unopened not_rebuilt
+  vs EURUSD m8 sealed-#1200-iqr-ratio: n=8295 spearman=0.842443 inversion=0.168800 mean_abs=0.230029 maxdiff=3.548928 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1200-iqr-ratio: n=8295 spearman=-0.842443 inversion=0.831200 mean_abs=1.780795 maxdiff=7.345724 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1198-min-ratio: n=8295 spearman=0.051625 inversion=0.488900 mean_abs=1.986720 maxdiff=44.531308 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1198-min-ratio: n=8295 spearman=-0.051625 inversion=0.511100 mean_abs=3.340327 maxdiff=45.930181 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1196-median-ratio: n=8295 spearman=0.713364 inversion=0.233400 mean_abs=0.243238 maxdiff=1.989147 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1196-median-ratio: n=8295 spearman=-0.713364 inversion=0.766600 mean_abs=1.631311 maxdiff=7.708863 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1194-max-ratio: n=8295 spearman=0.600791 inversion=0.284150 mean_abs=0.554466 maxdiff=12.270842 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1194-max-ratio: n=8295 spearman=-0.600791 inversion=0.715850 mean_abs=2.022102 maxdiff=14.754290 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1192-size-ratio: n=8295 spearman=0.718805 inversion=0.232800 mean_abs=0.298179 maxdiff=3.263832 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1192-size-ratio: n=8295 spearman=-0.718805 inversion=0.767200 mean_abs=1.675363 maxdiff=6.847420 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1144-late-share: n=8295 spearman=0.612170 inversion=0.278200 mean_abs=0.854417 maxdiff=4.001183 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1144-late-share: n=8295 spearman=-0.612170 inversion=0.721800 mean_abs=0.895623 maxdiff=4.234606 rescale=False inverse=False standing=False
+  vs EURUSD m8 held-early-share: n=8295 spearman=-0.612170 inversion=0.721800 mean_abs=0.895623 maxdiff=4.234606 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-held-early-share: n=8295 spearman=0.612170 inversion=0.278200 mean_abs=0.854417 maxdiff=4.001183 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1175-time-centroid: n=8295 spearman=0.596785 inversion=0.286200 mean_abs=0.875639 maxdiff=4.042782 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1175-time-centroid: n=8295 spearman=-0.596785 inversion=0.713800 mean_abs=0.874234 maxdiff=4.173259 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1146-median-time: n=8295 spearman=0.564698 inversion=0.296391 mean_abs=0.877674 maxdiff=4.023585 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1146-median-time: n=8295 spearman=-0.564643 inversion=0.703939 mean_abs=0.872652 maxdiff=4.192253 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1142-peak-lag: n=8295 spearman=0.357058 inversion=0.379777 mean_abs=0.891573 maxdiff=4.019665 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1142-peak-lag: n=8295 spearman=-0.357035 inversion=0.620284 mean_abs=0.861052 maxdiff=4.195934 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1190-post-peak-share: n=8295 spearman=-0.188741 inversion=0.558050 mean_abs=0.926988 maxdiff=4.236202 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1190-post-peak-share: n=8295 spearman=0.188741 inversion=0.441950 mean_abs=0.823101 maxdiff=3.983440 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1188-isolation: n=8295 spearman=0.186836 inversion=0.438400 mean_abs=1.123502 maxdiff=4.142191 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1188-isolation: n=8295 spearman=-0.186836 inversion=0.561600 mean_abs=0.634755 maxdiff=4.162530 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1186-contrast: n=8295 spearman=0.370893 inversion=0.377200 mean_abs=0.767950 maxdiff=3.767659 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1186-contrast: n=8295 spearman=-0.370893 inversion=0.622800 mean_abs=0.982858 maxdiff=4.462582 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1184-margin: n=8295 spearman=0.157620 inversion=0.445850 mean_abs=0.442481 maxdiff=3.618645 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1184-margin: n=8295 spearman=-0.157620 inversion=0.554150 mean_abs=1.344323 maxdiff=4.592520 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1181-switch: n=8294 spearman=-0.051307 inversion=0.526001 mean_abs=1.294768 maxdiff=4.509601 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1181-switch: n=8294 spearman=0.051307 inversion=0.473999 mean_abs=0.480149 maxdiff=3.730132 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1179-sign: n=8295 spearman=0.222911 inversion=0.425462 mean_abs=1.367748 maxdiff=4.521692 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1179-sign: n=8295 spearman=-0.222911 inversion=0.574538 mean_abs=0.648833 maxdiff=4.112816 rescale=False inverse=False standing=False
+  vs EURUSD m8 sealed-#1177-separation: n=8295 spearman=0.016587 inversion=0.496864 mean_abs=0.989282 maxdiff=4.163524 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-sealed-#1177-separation: n=8295 spearman=-0.016543 inversion=0.503013 mean_abs=0.761790 maxdiff=4.089873 rescale=False inverse=False standing=False
+  vs EURUSD m8 held-#1178-order: n=8295 spearman=0.251762 inversion=0.421535 mean_abs=1.384546 maxdiff=4.582298 rescale=False inverse=False standing=False
+  vs EURUSD m8 1-held-#1178-order: n=8295 spearman=-0.251692 inversion=0.578747 mean_abs=0.482894 maxdiff=3.733030 rescale=False inverse=False standing=False
+EURUSD H1 min_children 4 bars 8344 stats {'n': 8297, 'median': 1.2655676372686335, 'std': 0.4919496655011047, 'iqr': 0.5189873542900691, 'near_median_0p01': 0.024587200192840785, 'min': 0.49170996181958393, 'max': 4.605131586212887}
+EURUSD nearly_constant False
+EURUSD min_children 4 probe_half_window_mad_ratio_maxdiff 0.0 n 8297
+EURUSD min_children 4 sealed_#1200_iqr_ratio_rebuild_maxdiff 0.0 n 8297
+EURUSD min_children 4 sealed_#1196_median_ratio_rebuild_maxdiff 0.0 n 8297
+EURUSD min_children 4 sealed_#1194_max_ratio_rebuild_maxdiff 0.0 n 8297
+EURUSD min_children 4 sealed_#1192_size_ratio_rebuild_maxdiff 0.0 n 8297
+EURUSD min_children 4 sealed_#1198_min_ratio_rebuild_maxdiff 0.0 n 8297
+EURUSD min_children 4 sealed_late_share_rebuild_maxdiff 0.0 n 8297
+EURUSD min_children 4 sealed_peak_lag_rebuild_maxdiff 0.0 n 8297
+EURUSD min_children 4 sealed_post_peak_rebuild_maxdiff 0.0 n 8297
+EURUSD min_children 4 sealed_isolation_rebuild_maxdiff 0.0 n 8297
+EURUSD min_children 4 live_vs_sealed-#1200-iqr-ratio_maxdiff 3.5489280287073957 n 8297
+EURUSD min_children 4 live_vs_sealed-#1198-min-ratio_maxdiff 44.531307798620986 n 8297
+EURUSD min_children 4 live_vs_sealed-#1196-median-ratio_maxdiff 1.9891468538885089 n 8297
+EURUSD min_children 4 live_vs_sealed-#1194-max-ratio_maxdiff 12.837064368111028 n 8297
+EURUSD min_children 4 live_vs_sealed-#1192-size-ratio_maxdiff 3.471135398913172 n 8297
+EURUSD min_children 4 live_vs_sealed-late-share_maxdiff 4.001182840761419 n 8297
+EURUSD min_children 4 live_vs_sealed-time-centroid_maxdiff 4.042781653671086 n 8297
+EURUSD min_children 4 live_vs_sealed-#1190-post-peak-share_maxdiff 4.236202497461545 n 8297
+EURUSD min_children 4 live_vs_sealed-median-gap_maxdiff 5.416120200062689 n 8297
+EURUSD min_children 4 live_vs_sealed-median-time_maxdiff 4.023585450273295 n 8297
+EURUSD min_children 4 live_vs_sealed-peak-lag_maxdiff 4.0196651005843815 n 8297
+EURUSD min_children 4 live_vs_sealed-#1188-isolation_maxdiff 4.142190723068443 n 8297
+EURUSD min_children 4 mean_level 1.374635822632173
+EURUSD min_children 4 std_ratio_unopened not_rebuilt
+  vs EURUSD m4 sealed-#1200-iqr-ratio: n=8297 spearman=0.842405 inversion=0.167900 mean_abs=0.230139 maxdiff=3.548928 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1200-iqr-ratio: n=8297 spearman=-0.842405 inversion=0.832100 mean_abs=1.780516 maxdiff=7.345724 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1198-min-ratio: n=8297 spearman=0.052202 inversion=0.485950 mean_abs=1.989666 maxdiff=44.531308 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1198-min-ratio: n=8297 spearman=-0.052202 inversion=0.514050 mean_abs=3.343645 maxdiff=45.930181 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1196-median-ratio: n=8297 spearman=0.714062 inversion=0.235450 mean_abs=0.242919 maxdiff=1.989147 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1196-median-ratio: n=8297 spearman=-0.714062 inversion=0.764550 mean_abs=1.631155 maxdiff=7.708863 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1194-max-ratio: n=8297 spearman=0.600339 inversion=0.283700 mean_abs=0.556251 maxdiff=12.837064 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1194-max-ratio: n=8297 spearman=-0.600339 inversion=0.716300 mean_abs=2.023246 maxdiff=15.473660 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1192-size-ratio: n=8297 spearman=0.719148 inversion=0.231950 mean_abs=0.298235 maxdiff=3.471135 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1192-size-ratio: n=8297 spearman=-0.719148 inversion=0.768050 mean_abs=1.675575 maxdiff=6.847420 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1144-late-share: n=8297 spearman=0.612826 inversion=0.276400 mean_abs=0.854173 maxdiff=4.001183 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1144-late-share: n=8297 spearman=-0.612826 inversion=0.723600 mean_abs=0.895421 maxdiff=4.234606 rescale=False inverse=False standing=False
+  vs EURUSD m4 held-early-share: n=8297 spearman=-0.612826 inversion=0.723600 mean_abs=0.895421 maxdiff=4.234606 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-held-early-share: n=8297 spearman=0.612826 inversion=0.276400 mean_abs=0.854173 maxdiff=4.001183 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1175-time-centroid: n=8297 spearman=0.597419 inversion=0.285600 mean_abs=0.875403 maxdiff=4.042782 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1175-time-centroid: n=8297 spearman=-0.597419 inversion=0.714400 mean_abs=0.874024 maxdiff=4.173259 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1146-median-time: n=8297 spearman=0.565636 inversion=0.294672 mean_abs=0.877439 maxdiff=4.023585 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1146-median-time: n=8297 spearman=-0.565590 inversion=0.705586 mean_abs=0.872442 maxdiff=4.192253 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1142-peak-lag: n=8297 spearman=0.354701 inversion=0.380050 mean_abs=0.891620 maxdiff=4.019665 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1142-peak-lag: n=8297 spearman=-0.354669 inversion=0.619960 mean_abs=0.860559 maxdiff=4.195934 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1190-post-peak-share: n=8297 spearman=-0.186578 inversion=0.559000 mean_abs=0.926539 maxdiff=4.236202 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1190-post-peak-share: n=8297 spearman=0.186578 inversion=0.441000 mean_abs=0.823104 maxdiff=3.983440 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1188-isolation: n=8297 spearman=0.184620 inversion=0.440000 mean_abs=1.123463 maxdiff=4.142191 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1188-isolation: n=8297 spearman=-0.184620 inversion=0.560000 mean_abs=0.634346 maxdiff=4.162530 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1186-contrast: n=8297 spearman=0.370905 inversion=0.375900 mean_abs=0.767675 maxdiff=3.767659 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1186-contrast: n=8297 spearman=-0.370905 inversion=0.624100 mean_abs=0.982687 maxdiff=4.462582 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1184-margin: n=8297 spearman=0.157698 inversion=0.444150 mean_abs=0.442245 maxdiff=3.618645 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1184-margin: n=8297 spearman=-0.157698 inversion=0.555850 mean_abs=1.344104 maxdiff=4.592520 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1181-switch: n=8296 spearman=-0.053370 inversion=0.525667 mean_abs=1.294555 maxdiff=4.509601 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1181-switch: n=8296 spearman=0.053370 inversion=0.474333 mean_abs=0.479911 maxdiff=3.730132 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1179-sign: n=8297 spearman=0.219571 inversion=0.424355 mean_abs=1.369094 maxdiff=4.521692 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1179-sign: n=8297 spearman=-0.219571 inversion=0.575645 mean_abs=0.646978 maxdiff=4.112816 rescale=False inverse=False standing=False
+  vs EURUSD m4 sealed-#1177-separation: n=8297 spearman=0.016188 inversion=0.497041 mean_abs=0.989089 maxdiff=4.163524 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-sealed-#1177-separation: n=8297 spearman=-0.016128 inversion=0.502937 mean_abs=0.761538 maxdiff=4.089873 rescale=False inverse=False standing=False
+  vs EURUSD m4 held-#1178-order: n=8297 spearman=0.250634 inversion=0.420855 mean_abs=1.384539 maxdiff=4.582298 rescale=False inverse=False standing=False
+  vs EURUSD m4 1-held-#1178-order: n=8297 spearman=-0.250595 inversion=0.579412 mean_abs=0.482427 maxdiff=3.733030 rescale=False inverse=False standing=False
+EURUSD H4 min_children 4 finite 2137 bars 2160
+EURUSD H4 min_children 8 finite 2137 bars 2160
+  vs EURUSD #1143-trough-lag: n=8297 spearman=-0.038814 inversion=0.508489 mean_abs=0.881941 maxdiff=4.151590 rescale=False inverse=False standing=False
+  vs EURUSD 1-#1143-trough-lag: n=8297 spearman=0.038828 inversion=0.491433 mean_abs=0.868037 maxdiff=4.173207 rescale=False inverse=False standing=False
+  vs EURUSD #1141-last-to-mean: n=8297 spearman=0.471666 inversion=0.332700 mean_abs=0.394248 maxdiff=3.324179 rescale=False inverse=False standing=False
+  vs EURUSD 1-#1141-last-to-mean: n=8297 spearman=-0.471666 inversion=0.667300 mean_abs=1.394952 maxdiff=5.044096 rescale=False inverse=False standing=False
+  vs EURUSD held-pop-share: n=8297 spearman=-0.046915 inversion=0.516845 mean_abs=0.871663 maxdiff=4.060907 rescale=False inverse=False standing=False
+  vs EURUSD 1-held-pop-share: n=8297 spearman=0.046881 inversion=0.483118 mean_abs=0.877617 maxdiff=4.156363 rescale=False inverse=False standing=False
+  vs EURUSD held-#1082-volume-late-share: n=8297 spearman=0.548288 inversion=0.303850 mean_abs=0.874730 maxdiff=4.072151 rescale=False inverse=False standing=False
+  vs EURUSD 1-held-#1082-volume-late-share: n=8297 spearman=-0.548288 inversion=0.696150 mean_abs=0.874654 maxdiff=4.141074 rescale=False inverse=False standing=False
+  vs EURUSD volume-time-centroid: n=8297 spearman=0.537015 inversion=0.308250 mean_abs=0.874705 maxdiff=4.082563 rescale=False inverse=False standing=False
+  vs EURUSD sealed-max-share: n=8297 spearman=0.326131 inversion=0.391750 mean_abs=1.198610 maxdiff=4.337235 rescale=False inverse=False standing=False
+  vs EURUSD 1-sealed-max-share: n=8297 spearman=-0.326131 inversion=0.608250 mean_abs=0.562950 maxdiff=3.895955 rescale=False inverse=False standing=False
+  vs EURUSD sealed-median-gap: n=8297 spearman=0.577925 inversion=0.289850 mean_abs=0.916030 maxdiff=5.416120 rescale=False inverse=False standing=False
+  vs EURUSD 1-sealed-median-gap: n=8297 spearman=-0.577925 inversion=0.710150 mean_abs=1.027435 maxdiff=8.552436 rescale=False inverse=False standing=False
+  vs EURUSD sealed-accel: n=8297 spearman=0.029145 inversion=0.491656 mean_abs=0.821871 maxdiff=4.041533 rescale=False inverse=False standing=False
+  vs EURUSD sealed-jerk: n=8297 spearman=0.041526 inversion=0.481755 mean_abs=0.868386 maxdiff=4.098751 rescale=False inverse=False standing=False
+  vs EURUSD sealed-snap: n=8297 spearman=0.002584 inversion=0.503393 mean_abs=0.885731 maxdiff=4.153138 rescale=False inverse=False standing=False
+  vs EURUSD sealed-crackle: n=8297 spearman=0.075462 inversion=0.468915 mean_abs=0.876727 maxdiff=4.077247 rescale=False inverse=False standing=False
+  vs EURUSD sealed-change-size-dispersion: n=8297 spearman=0.350301 inversion=0.380050 mean_abs=0.433185 maxdiff=3.183357 rescale=False inverse=False standing=False
+  vs EURUSD 1-sealed-change-size-dispersion: n=8297 spearman=-0.350301 inversion=0.619950 mean_abs=1.384632 maxdiff=5.096552 rescale=False inverse=False standing=False
+  vs EURUSD probe-size-skew: n=8297 spearman=0.306834 inversion=0.398800 mean_abs=0.534308 maxdiff=2.403434 rescale=False inverse=False standing=False
+XAUUSD bar_sha256 81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea match True
+XAUUSD H1 min_children 8 bars 8332 stats {'n': 8285, 'median': 1.2546353731808886, 'std': 0.5061543462221237, 'iqr': 0.5886170097635994, 'near_median_0p01': 0.017863608931804466, 'min': 0.4636201685904111, 'max': 4.9788955552643905}
+XAUUSD nearly_constant False
+XAUUSD min_children 8 probe_half_window_mad_ratio_maxdiff 0.0 n 8285
+XAUUSD min_children 8 sealed_#1200_iqr_ratio_rebuild_maxdiff 0.0 n 8285
+XAUUSD min_children 8 sealed_#1196_median_ratio_rebuild_maxdiff 0.0 n 8285
+XAUUSD min_children 8 sealed_#1194_max_ratio_rebuild_maxdiff 0.0 n 8285
+XAUUSD min_children 8 sealed_#1192_size_ratio_rebuild_maxdiff 0.0 n 8285
+XAUUSD min_children 8 sealed_#1198_min_ratio_rebuild_maxdiff 0.0 n 8285
+XAUUSD min_children 8 sealed_late_share_rebuild_maxdiff 0.0 n 8285
+XAUUSD min_children 8 sealed_peak_lag_rebuild_maxdiff 0.0 n 8285
+XAUUSD min_children 8 sealed_post_peak_rebuild_maxdiff 0.0 n 8285
+XAUUSD min_children 8 sealed_isolation_rebuild_maxdiff 0.0 n 8285
+XAUUSD min_children 8 live_vs_sealed-#1200-iqr-ratio_maxdiff 2.516895285613418 n 8285
+XAUUSD min_children 8 live_vs_sealed-#1198-min-ratio_maxdiff 45.20104855248048 n 8285
+XAUUSD min_children 8 live_vs_sealed-#1196-median-ratio_maxdiff 2.6366950146623456 n 8285
+XAUUSD min_children 8 live_vs_sealed-#1194-max-ratio_maxdiff 8.17170011592771 n 8285
+XAUUSD min_children 8 live_vs_sealed-#1192-size-ratio_maxdiff 2.4134030349885243 n 8285
+XAUUSD min_children 8 live_vs_sealed-late-share_maxdiff 4.316404288997137 n 8285
+XAUUSD min_children 8 live_vs_sealed-time-centroid_maxdiff 4.378332146526603 n 8285
+XAUUSD min_children 8 live_vs_sealed-#1190-post-peak-share_maxdiff 4.550964064340249 n 8285
+XAUUSD min_children 8 live_vs_sealed-median-gap_maxdiff 3.251628545733729 n 8285
+XAUUSD min_children 8 live_vs_sealed-median-time_maxdiff 4.3160167673856025 n 8285
+XAUUSD min_children 8 live_vs_sealed-peak-lag_maxdiff 4.342531918900754 n 8285
+XAUUSD min_children 8 live_vs_sealed-#1188-isolation_maxdiff 4.370753433612885 n 8285
+XAUUSD min_children 8 mean_level 1.3707668818458179
+XAUUSD min_children 8 std_ratio_unopened not_rebuilt
+  vs XAUUSD m8 sealed-#1200-iqr-ratio: n=8285 spearman=0.854627 inversion=0.170050 mean_abs=0.201869 maxdiff=2.516895 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1200-iqr-ratio: n=8285 spearman=-0.854627 inversion=0.829950 mean_abs=1.746300 maxdiff=7.897603 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1198-min-ratio: n=8285 spearman=0.075621 inversion=0.483700 mean_abs=2.731530 maxdiff=45.201049 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1198-min-ratio: n=8285 spearman=-0.075621 inversion=0.516300 mean_abs=4.140332 maxdiff=47.862391 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1196-median-ratio: n=8285 spearman=0.776677 inversion=0.204450 mean_abs=0.233847 maxdiff=2.636695 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1196-median-ratio: n=8285 spearman=-0.776677 inversion=0.795550 mean_abs=1.625882 maxdiff=6.615477 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1194-max-ratio: n=8285 spearman=0.576020 inversion=0.293850 mean_abs=0.466853 maxdiff=8.171700 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1194-max-ratio: n=8285 spearman=-0.576020 inversion=0.706150 mean_abs=1.858659 maxdiff=11.572055 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1192-size-ratio: n=8285 spearman=0.750058 inversion=0.219450 mean_abs=0.276670 maxdiff=2.413403 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1192-size-ratio: n=8285 spearman=-0.750058 inversion=0.780550 mean_abs=1.615027 maxdiff=7.380554 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1144-late-share: n=8285 spearman=0.676680 inversion=0.252950 mean_abs=0.849561 maxdiff=4.316404 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1144-late-share: n=8285 spearman=-0.676680 inversion=0.747050 mean_abs=0.892634 maxdiff=4.641387 rescale=False inverse=False standing=False
+  vs XAUUSD m8 held-early-share: n=8285 spearman=-0.676680 inversion=0.747050 mean_abs=0.892634 maxdiff=4.641387 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-held-early-share: n=8285 spearman=0.676680 inversion=0.252950 mean_abs=0.849561 maxdiff=4.316404 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1175-time-centroid: n=8285 spearman=0.666829 inversion=0.255700 mean_abs=0.871040 maxdiff=4.378332 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1175-time-centroid: n=8285 spearman=-0.666829 inversion=0.744300 mean_abs=0.870966 maxdiff=4.579459 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1146-median-time: n=8285 spearman=0.620764 inversion=0.276148 mean_abs=0.871820 maxdiff=4.316017 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1146-median-time: n=8285 spearman=-0.620684 inversion=0.723914 mean_abs=0.870470 maxdiff=4.641774 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1142-peak-lag: n=8285 spearman=0.428750 inversion=0.353358 mean_abs=0.879905 maxdiff=4.342532 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1142-peak-lag: n=8285 spearman=-0.428698 inversion=0.646719 mean_abs=0.864354 maxdiff=4.615259 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1190-post-peak-share: n=8285 spearman=-0.272356 inversion=0.591300 mean_abs=0.922709 maxdiff=4.550964 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1190-post-peak-share: n=8285 spearman=0.272356 inversion=0.408700 mean_abs=0.819540 maxdiff=4.406827 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1188-isolation: n=8285 spearman=0.007295 inversion=0.494200 mean_abs=1.149008 maxdiff=4.370753 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1188-isolation: n=8285 spearman=-0.007295 inversion=0.505800 mean_abs=0.604205 maxdiff=4.587038 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1186-contrast: n=8285 spearman=0.294361 inversion=0.393200 mean_abs=0.751468 maxdiff=4.120711 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1186-contrast: n=8285 spearman=-0.294361 inversion=0.606800 mean_abs=0.993350 maxdiff=4.837080 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1184-margin: n=8285 spearman=0.118354 inversion=0.463950 mean_abs=0.450575 maxdiff=3.996370 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1184-margin: n=8285 spearman=-0.118354 inversion=0.536050 mean_abs=1.344394 maxdiff=4.961421 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1181-switch: n=8284 spearman=-0.115116 inversion=0.560637 mean_abs=1.286091 maxdiff=4.978896 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1181-switch: n=8284 spearman=0.115116 inversion=0.439363 mean_abs=0.488246 maxdiff=3.978896 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1179-sign: n=8285 spearman=0.231585 inversion=0.422236 mean_abs=1.284961 maxdiff=3.978896 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1179-sign: n=8285 spearman=-0.231585 inversion=0.577764 mean_abs=0.701860 maxdiff=4.978896 rescale=False inverse=False standing=False
+  vs XAUUSD m8 sealed-#1177-separation: n=8285 spearman=-0.044652 inversion=0.517283 mean_abs=0.995173 maxdiff=4.677759 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-sealed-#1177-separation: n=8285 spearman=0.044653 inversion=0.482850 mean_abs=0.747210 maxdiff=4.280032 rescale=False inverse=False standing=False
+  vs XAUUSD m8 held-#1178-order: n=8285 spearman=0.348371 inversion=0.390351 mean_abs=1.371941 maxdiff=4.677759 rescale=False inverse=False standing=False
+  vs XAUUSD m8 1-held-#1178-order: n=8285 spearman=-0.348297 inversion=0.610186 mean_abs=0.510639 maxdiff=4.280032 rescale=False inverse=False standing=False
+XAUUSD H1 min_children 4 bars 8341 stats {'n': 8294, 'median': 1.255335713276955, 'std': 0.5103462153425123, 'iqr': 0.5932175577791416, 'near_median_0p01': 0.017844224740776463, 'min': 0.4636201685904111, 'max': 5.68993429204247}
+XAUUSD nearly_constant False
+XAUUSD min_children 4 probe_half_window_mad_ratio_maxdiff 0.0 n 8294
+XAUUSD min_children 4 sealed_#1200_iqr_ratio_rebuild_maxdiff 0.0 n 8294
+XAUUSD min_children 4 sealed_#1196_median_ratio_rebuild_maxdiff 0.0 n 8294
+XAUUSD min_children 4 sealed_#1194_max_ratio_rebuild_maxdiff 0.0 n 8294
+XAUUSD min_children 4 sealed_#1192_size_ratio_rebuild_maxdiff 0.0 n 8294
+XAUUSD min_children 4 sealed_#1198_min_ratio_rebuild_maxdiff 0.0 n 8294
+XAUUSD min_children 4 sealed_late_share_rebuild_maxdiff 0.0 n 8294
+XAUUSD min_children 4 sealed_peak_lag_rebuild_maxdiff 0.0 n 8294
+XAUUSD min_children 4 sealed_post_peak_rebuild_maxdiff 0.0 n 8294
+XAUUSD min_children 4 sealed_isolation_rebuild_maxdiff 0.0 n 8294
+XAUUSD min_children 4 live_vs_sealed-#1200-iqr-ratio_maxdiff 2.305298192847065 n 8294
+XAUUSD min_children 4 live_vs_sealed-#1198-min-ratio_maxdiff 45.20104855248048 n 8294
+XAUUSD min_children 4 live_vs_sealed-#1196-median-ratio_maxdiff 3.071530619922368 n 8294
+XAUUSD min_children 4 live_vs_sealed-#1194-max-ratio_maxdiff 8.17170011592771 n 8294
+XAUUSD min_children 4 live_vs_sealed-#1192-size-ratio_maxdiff 2.4910208732697234 n 8294
+XAUUSD min_children 4 live_vs_sealed-late-share_maxdiff 5.016487263941103 n 8294
+XAUUSD min_children 4 live_vs_sealed-time-centroid_maxdiff 5.089553329376859 n 8294
+XAUUSD min_children 4 live_vs_sealed-#1190-post-peak-share_maxdiff 5.249799638714169 n 8294
+XAUUSD min_children 4 live_vs_sealed-median-gap_maxdiff 3.251628545733729 n 8294
+XAUUSD min_children 4 live_vs_sealed-median-time_maxdiff 5.036525201133379 n 8294
+XAUUSD min_children 4 live_vs_sealed-peak-lag_maxdiff 5.06493429204247 n 8294
+XAUUSD min_children 4 live_vs_sealed-#1188-isolation_maxdiff 5.081884228490235 n 8294
+XAUUSD min_children 4 mean_level 1.3722948194707385
+XAUUSD min_children 4 std_ratio_unopened not_rebuilt
+  vs XAUUSD m4 sealed-#1200-iqr-ratio: n=8294 spearman=0.854308 inversion=0.167300 mean_abs=0.203363 maxdiff=2.305298 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1200-iqr-ratio: n=8294 spearman=-0.854308 inversion=0.832700 mean_abs=1.749930 maxdiff=9.299750 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1198-min-ratio: n=8294 spearman=0.071703 inversion=0.483850 mean_abs=2.732044 maxdiff=45.201049 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1198-min-ratio: n=8294 spearman=-0.071703 inversion=0.516150 mean_abs=4.140505 maxdiff=47.862391 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1196-median-ratio: n=8294 spearman=0.776539 inversion=0.205800 mean_abs=0.236430 maxdiff=3.071531 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1196-median-ratio: n=8294 spearman=-0.776539 inversion=0.794200 mean_abs=1.626924 maxdiff=7.308338 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1194-max-ratio: n=8294 spearman=0.576096 inversion=0.293650 mean_abs=0.466685 maxdiff=8.171700 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1194-max-ratio: n=8294 spearman=-0.576096 inversion=0.706350 mean_abs=1.860859 maxdiff=11.572055 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1192-size-ratio: n=8294 spearman=0.748584 inversion=0.218950 mean_abs=0.278121 maxdiff=2.491021 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1192-size-ratio: n=8294 spearman=-0.748584 inversion=0.781050 mean_abs=1.616603 maxdiff=7.888848 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1144-late-share: n=8294 spearman=0.676427 inversion=0.251600 mean_abs=0.851063 maxdiff=5.016487 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1144-late-share: n=8294 spearman=-0.676427 inversion=0.748400 mean_abs=0.894191 maxdiff=5.363381 rescale=False inverse=False standing=False
+  vs XAUUSD m4 held-early-share: n=8294 spearman=-0.676427 inversion=0.748400 mean_abs=0.894191 maxdiff=5.363381 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-held-early-share: n=8294 spearman=0.676427 inversion=0.251600 mean_abs=0.851063 maxdiff=5.016487 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1175-time-centroid: n=8294 spearman=0.666373 inversion=0.255700 mean_abs=0.872549 maxdiff=5.089553 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1175-time-centroid: n=8294 spearman=-0.666373 inversion=0.744300 mean_abs=0.872510 maxdiff=5.290315 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1146-median-time: n=8294 spearman=0.620212 inversion=0.274318 mean_abs=0.873263 maxdiff=5.036525 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1146-median-time: n=8294 spearman=-0.620123 inversion=0.725727 mean_abs=0.872097 maxdiff=5.343343 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1142-peak-lag: n=8294 spearman=0.427406 inversion=0.351783 mean_abs=0.881255 maxdiff=5.064934 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1142-peak-lag: n=8294 spearman=-0.427349 inversion=0.648229 mean_abs=0.866092 maxdiff=5.314934 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1190-post-peak-share: n=8294 spearman=-0.270274 inversion=0.590650 mean_abs=0.924464 maxdiff=5.249800 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1190-post-peak-share: n=8294 spearman=0.270274 inversion=0.409370 mean_abs=0.820840 maxdiff=5.130069 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1188-isolation: n=8294 spearman=0.007125 inversion=0.492450 mean_abs=1.150363 maxdiff=5.081884 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1188-isolation: n=8294 spearman=-0.007125 inversion=0.507550 mean_abs=0.606040 maxdiff=5.297984 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1186-contrast: n=8294 spearman=0.295416 inversion=0.395300 mean_abs=0.753033 maxdiff=4.822809 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1186-contrast: n=8294 spearman=-0.295416 inversion=0.604700 mean_abs=0.994890 maxdiff=5.557060 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1184-margin: n=8294 spearman=0.116563 inversion=0.460250 mean_abs=0.452916 maxdiff=4.706863 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1184-margin: n=8294 spearman=-0.116563 inversion=0.539750 mean_abs=1.345875 maxdiff=5.673005 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1181-switch: n=8293 spearman=-0.112493 inversion=0.560287 mean_abs=1.287711 maxdiff=5.689934 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1181-switch: n=8293 spearman=0.112493 inversion=0.439713 mean_abs=0.490344 maxdiff=4.689934 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1179-sign: n=8294 spearman=0.229938 inversion=0.421938 mean_abs=1.286944 maxdiff=4.689934 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1179-sign: n=8294 spearman=-0.229938 inversion=0.578062 mean_abs=0.703221 maxdiff=5.689934 rescale=False inverse=False standing=False
+  vs XAUUSD m4 sealed-#1177-separation: n=8294 spearman=-0.042680 inversion=0.512927 mean_abs=0.996407 maxdiff=5.379328 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-sealed-#1177-separation: n=8294 spearman=0.042677 inversion=0.487058 mean_abs=0.749030 maxdiff=5.000540 rescale=False inverse=False standing=False
+  vs XAUUSD m4 held-#1178-order: n=8294 spearman=0.346175 inversion=0.394634 mean_abs=1.373305 maxdiff=5.379328 rescale=False inverse=False standing=False
+  vs XAUUSD m4 1-held-#1178-order: n=8294 spearman=-0.346113 inversion=0.605877 mean_abs=0.512876 maxdiff=5.000540 rescale=False inverse=False standing=False
+XAUUSD H4 min_children 4 finite 2232 bars 2255
+XAUUSD H4 min_children 8 finite 2232 bars 2255
+  vs XAUUSD #1143-trough-lag: n=8294 spearman=-0.081933 inversion=0.519745 mean_abs=0.880657 maxdiff=5.375540 rescale=False inverse=False standing=False
+  vs XAUUSD 1-#1143-trough-lag: n=8294 spearman=0.081967 inversion=0.480345 mean_abs=0.864433 maxdiff=5.004328 rescale=False inverse=False standing=False
+  vs XAUUSD #1141-last-to-mean: n=8294 spearman=0.535169 inversion=0.306300 mean_abs=0.398183 maxdiff=4.185323 rescale=False inverse=False standing=False
+  vs XAUUSD 1-#1141-last-to-mean: n=8294 spearman=-0.535169 inversion=0.693700 mean_abs=1.390933 maxdiff=6.194545 rescale=False inverse=False standing=False
+  vs XAUUSD held-pop-share: n=8294 spearman=-0.043566 inversion=0.508369 mean_abs=0.869823 maxdiff=5.234052 rescale=False inverse=False standing=False
+  vs XAUUSD 1-held-pop-share: n=8294 spearman=0.043447 inversion=0.491772 mean_abs=0.874921 maxdiff=5.145817 rescale=False inverse=False standing=False
+  vs XAUUSD held-#1082-volume-late-share: n=8294 spearman=0.628050 inversion=0.269800 mean_abs=0.872199 maxdiff=5.084492 rescale=False inverse=False standing=False
+  vs XAUUSD 1-held-#1082-volume-late-share: n=8294 spearman=-0.628050 inversion=0.730200 mean_abs=0.872642 maxdiff=5.295376 rescale=False inverse=False standing=False
+  vs XAUUSD volume-time-centroid: n=8294 spearman=0.618790 inversion=0.273950 mean_abs=0.872226 maxdiff=5.122884 rescale=False inverse=False standing=False
+  vs XAUUSD sealed-max-share: n=8294 spearman=0.193222 inversion=0.430650 mean_abs=1.202006 maxdiff=5.398896 rescale=False inverse=False standing=False
+  vs XAUUSD 1-sealed-max-share: n=8294 spearman=-0.193222 inversion=0.569350 mean_abs=0.558796 maxdiff=4.980972 rescale=False inverse=False standing=False
+  vs XAUUSD sealed-median-gap: n=8294 spearman=0.599874 inversion=0.281500 mean_abs=0.842115 maxdiff=3.251629 rescale=False inverse=False standing=False
+  vs XAUUSD 1-sealed-median-gap: n=8294 spearman=-0.599874 inversion=0.718500 mean_abs=1.032309 maxdiff=8.379104 rescale=False inverse=False standing=False
+  vs XAUUSD sealed-accel: n=8294 spearman=-0.024777 inversion=0.507328 mean_abs=0.826958 maxdiff=5.181998 rescale=False inverse=False standing=False
+  vs XAUUSD sealed-jerk: n=8294 spearman=0.070376 inversion=0.472734 mean_abs=0.858262 maxdiff=5.150351 rescale=False inverse=False standing=False
+  vs XAUUSD sealed-snap: n=8294 spearman=0.105627 inversion=0.465821 mean_abs=0.882409 maxdiff=5.132917 rescale=False inverse=False standing=False
+  vs XAUUSD sealed-crackle: n=8294 spearman=0.000166 inversion=0.504486 mean_abs=0.876855 maxdiff=5.182990 rescale=False inverse=False standing=False
+  vs XAUUSD sealed-change-size-dispersion: n=8294 spearman=0.257356 inversion=0.408300 mean_abs=0.439219 maxdiff=4.237797 rescale=False inverse=False standing=False
+  vs XAUUSD 1-sealed-change-size-dispersion: n=8294 spearman=-0.257356 inversion=0.591700 mean_abs=1.379022 maxdiff=6.142072 rescale=False inverse=False standing=False
+  vs XAUUSD probe-size-skew: n=8294 spearman=0.173048 inversion=0.436750 mean_abs=0.492751 maxdiff=2.918816 rescale=False inverse=False standing=False
+NAMED_HOLDS []
+NEIGHBOR_HOLDS []
+SEALED_SIZE_HOLDS []
+IDENTITY_GATE_FIRES False
+SCREEN_OK True
