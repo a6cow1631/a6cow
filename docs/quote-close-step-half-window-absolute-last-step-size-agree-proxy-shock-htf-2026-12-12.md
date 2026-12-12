@@ -1,11 +1,13 @@
 # quote-close-step-half-window-absolute-last-step-size-agree-proxy-shock-htf — Track 2 Q2HW
 
-整理時間：2026-12-12 19:35（香港時間 UTC+8）  
-Worker：cloud handoff for local DESKTOP-PKSLKH3 · Exness M5  
+整理時間：2026-12-12 19:36（香港時間 UTC+8）  
+Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/q2hw-quote-close-step-half-window-absolute-last-step-size-agree-proxy-shock-htf-a730`  
+Local seal finished 2026-12-12 19:36 HKT.  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
-Cloud screen did not run and is not the seal. Geometry is not a daily rate. The local desk runs the screen and the seal.  
-No hit count. Full 24 was not opened. Do not merge.
+Cloud screen did not run and is not the seal. Geometry is not a daily rate. Local rerun on DESKTOP-PKSLKH3 is the seal.  
+Status：`THICK_EDGE_QCSHWALSAHTF_PASS_BELOW_0P61` 1／24. Local prescreen 3／6 opened the full 24.  
+The local seal commit is recorded by the following commit. The seal commit is not moved. Do not merge.
 
 ## 上游
 - #1176 QCSHWLSCA：local seal `THICK_EDGE_QCSHWLSCAHTF_PASS_BELOW_0P61` 2/24 after local prescreen 4/6；seal `8388f87c90a9afe62e984ca07de81254e8413c5d`
@@ -68,8 +70,26 @@ Neighbor Spearman/inversion on the strategy level stayed empty, including versus
 The synthetic preview is not the desk gate.
 
 ## Screen
-Cloud prescreen did not run and is not the seal. The runner imports `a6research.wave23_er_push_v1`, and that module is not in this checkout. `wave33_is_stable_v1` is also absent. No wave32 M5 npz cache is present. Public bars were not downloaded. No prescreen hit count is reported. Full 24 was not opened. This missing module is the same cloud limit as the earlier quote tips. It is not a prescreen fail and not a prescreen clear. The local desk runs the screen.
+Cloud prescreen did not run and is not the seal. The runner imports `a6research.wave23_er_push_v1`, and that module is not in the cloud checkout. That missing module is not a prescreen fail and not a prescreen clear. The local desk ran the screen.
 
-ENABLE=false. Claimable stays 0.2782. #1176 stays sealed. #1128 and pop stay held. Run-length and sign-run stay held. Last-step sign agreement stays held. No second class.
+## Local screen
+Cloud screen did not run and is not the seal. Local Wave32 prescreen used EURUSD+XAUUSD H1, n_is≥50 and e_is>0.
 
-Do not merge.
+Identity recheck cleared before the screen. Handed live series matches the handoff definition, maxdiff 0. Strategy level matches the rebuilt rolling level, maxdiff 0. Geometry assert GEOM_OK. Identity reprint matches the handoff. Period-8 scores 1 here and 0 on held last-step sign agreement. Period-4, period-8, period-2, and a straight line score 1 here and 0 on sealed #1176.
+
+Raw live series and rolling level were rechecked against sealed #1176, held last-step sign agreement, and the other sealed quote series. Hold if |Spearman| ≥0.995 or pair inversion ≤0.01 or ≥0.99. RAW_HOLDS []. NEIGHBOR_HOLDS []. The monotonic rescale hold did not fire.
+- Raw EURUSD versus held last-step sign agreement Spearman ≈0.0162 inversion ≈0.4854. Versus #1176 ≈0.0531 / 0.4321.
+- Raw XAUUSD versus held last-step sign agreement Spearman ≈0.0159 inversion ≈0.4760. Versus #1176 ≈0.0745 / 0.4023.
+- Rolling level EURUSD versus held last-step ≈−0.0215 / 0.5072. Versus #1176 ≈0.0335 / 0.4882. Versus #1173 ≈−0.0389 / 0.5111.
+- Rolling level XAUUSD versus held last-step ≈0.0875 / 0.4708. Versus #1176 ≈−0.0416 / 0.5121. Versus #1173 ≈0.0919 / 0.4740.
+- Rolling-level mean abs is recorded and is not the local Spearman gate. XAUUSD rolling-level mean abs versus #1173 ≈0.1923, versus #1169 ≈0.1018, versus #1166 ≈0.1002. Those Spearman and inversion figures stayed inside the rescale gate.
+
+Local prescreen hits **3／6**. EURUSD H1 Fail n_is=95 e_is=+0.1577 e_oos=−0.1890；Clear n_is=57 e_is=−0.1086 e_oos=−0.2563；Both n_is=98 e_is=+0.2233 e_oos=−0.1704. XAUUSD H1 Fail n_is=112 e_is=−0.1242 e_oos=+0.4705；Clear n_is=53 e_is=+0.1173 e_oos=−0.3738；Both n_is=113 e_is=−0.1227 e_oos=+0.3974. Full 24 opened because EURUSD Fail, EURUSD Both, and XAUUSD Clear have n_is≥50 and e_is>0.
+
+Status：`THICK_EDGE_QCSHWALSAHTF_PASS_BELOW_0P61` **1／24**. Declared 24. Passer：`GBPUSD-QCSHWALSAHTF-H4-QcshwalsaBoth-L12-M1-R18-TS18` n_is=137 e_is=+0.0728 e_oos=+0.0898 proxy 0.00041776744395351955 ≈**0.0418%/day**. The passer does not clear 0.611%/day. Best nonpass proxy ≈**0.1128%/day** on `XAUUSD-QCSHWALSAHTF-H1-QcshwalsaFail-L24-M2-R48-TS48`, n_is=112, e_is=−0.1242, e_oos=+0.4705, proxy 0.001128015365891377, not admitted. Claimable stays 0.2782. ENABLE=false. near_0p61_claim=false. success_claim_3y_100x=false.
+
+Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad6319af.npz` sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12`. XAUUSD `XAUUSD_M5_d9213a8896ae.npz` sha256 `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. GBPUSD `GBPUSD_M5_60a1e904aba4.npz` sha256 `331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a`. XAGUSD `XAGUSD_M5_ca2670432792.npz` sha256 `6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27`. Local log `research/evidence/_qcshwalsa_seal_run.log`. Local recheck log `research/evidence/_qcshwalsa_seal_recheck.log`. Evidence directory `research/evidence/thick_edge_quote_close_step_half_window_absolute_last_step_size_agree_proxy_shock_htf_2026_12_12/`.
+
+Runner next family, not opened：`next-class-chosen-at-seal`. No second class. #1176 stays sealed. #1128 stays held. Pop stays held. Run-length and sign-run stay held. Last-step sign agreement stays held.
+
+Do not merge. #1176 stays sealed. #1128 and pop stay held. Run-length and sign-run stay held. Last-step sign agreement stays held. No second class.
