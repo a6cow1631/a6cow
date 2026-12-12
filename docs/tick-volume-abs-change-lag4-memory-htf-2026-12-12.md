@@ -5,6 +5,7 @@ Worker：local DESKTOP-PKSLKH3 · Exness M5
 Branch：`cursor/tick-volume-abs-change-lag4-memory-htf-3a4a`  
 Open tip：`0bd480fe1e693f2fcfef3e82bd256190104701c7`  
 Screen commit：`56b2c08ce902d11ee2e84ac5a2c742b8822b4159`  
+Seal SHA：`0a68ada2f8b5200f8b7750d7f86124a91998f823`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud ZERO_FAMILY_EXHAUSTED is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
@@ -50,4 +51,5 @@ Local rerun. Cloud ZERO_FAMILY_EXHAUSTED is not this seal.
 local run log：`research/evidence/_tvacl4_seal_run.log`  
 Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false.  
 Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This seal does not reopen them. #1128 stays held. Size-skew was not opened. Turn-density was not opened. Last-to-mean was not opened.  
-ZERO_FAMILY_EXHAUSTED does not upgrade claimable.
+ZERO_FAMILY_EXHAUSTED does not upgrade claimable.  
+Seal SHA：`0a68ada2f8b5200f8b7750d7f86124a91998f823`. The following commit records this SHA. Local seal finished 2026-12-12 15:50 HKT. Runner next family tick-volume-abs-change-last-to-mean-htf was not started.
