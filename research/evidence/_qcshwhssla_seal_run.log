@@ -1,0 +1,54 @@
+EURUSD H1 bars=8344 atr_med=0.00109571
+EURUSD H4 bars=2160 atr_med=0.00223571
+THICK_EDGE_QCSHWHSSLAHTF prescreen n=6 syms=['EURUSD', 'XAUUSD'] tf=H1 gate n_is>=50 e_is>0.0; full_books=24 valid=['EURUSD', 'GBPUSD', 'XAUUSD', 'XAGUSD'] modes=['QcshwhsslaFail', 'QcshwhsslaClear', 'QcshwhsslaBoth']
+  [pre 1/6] EURUSD-QCSHWHSSLAHTF-H1-QcshwhsslaFail-L24-M2-R48-TS48
+    FAIL n_is=135 e_is=-0.0796953771738571 e_oos=-0.09360688372528855 net_cap=-0.09360688372528855 proxy_oos=-0.00039560952645447344 reasons=['e_is<=0 (-0.0797)', 'e_oos<=0 (-0.0936)']
+  [pre 2/6] EURUSD-QCSHWHSSLAHTF-H1-QcshwhsslaClear-L24-M2-R48-TS48
+    FAIL n_is=74 e_is=-0.21434084897555686 e_oos=-0.7895845575612642 net_cap=-0.7895845575612642 proxy_oos=-0.0011123369011666981 reasons=['n_is<100 (74)', 'e_is<=0 (-0.2143)', 'e_oos<=0 (-0.7896)']
+  [pre 3/6] EURUSD-QCSHWHSSLAHTF-H1-QcshwhsslaBoth-L24-M2-R48-TS48
+    FAIL n_is=152 e_is=-0.1331285516844273 e_oos=-0.20552364019852565 net_cap=-0.20552364019852565 proxy_oos=-0.0009315439855191361 reasons=['e_is<=0 (-0.1331)', 'e_oos<=0 (-0.2055)']
+  [pre 4/6] XAUUSD-QCSHWHSSLAHTF-H1-QcshwhsslaFail-L24-M2-R48-TS48
+    FAIL n_is=127 e_is=-0.22946563883579868 e_oos=0.1643158603384828 net_cap=-0.22946563883579868 proxy_oos=0.0005764532375038538 reasons=['e_is<=0 (-0.2295)', 'IS≪OOS is_ratio=-1.396<0.6']
+  [pre 5/6] XAUUSD-QCSHWHSSLAHTF-H1-QcshwhsslaClear-L24-M2-R48-TS48
+    FAIL n_is=40 e_is=-0.17349065101341277 e_oos=0.22114597097242417 net_cap=-0.17349065101341277 proxy_oos=0.00027153866177546314 reasons=['n_is<100 (40)', 'e_is<=0 (-0.1735)', 'IS≪OOS is_ratio=-0.785<0.6']
+  [pre 6/6] XAUUSD-QCSHWHSSLAHTF-H1-QcshwhsslaBoth-L24-M2-R48-TS48
+    FAIL n_is=140 e_is=-0.22658261132677304 e_oos=0.26488935897988075 net_cap=-0.22658261132677304 proxy_oos=0.0010067258405277262 reasons=['e_is<=0 (-0.2266)', 'IS≪OOS is_ratio=-0.855<0.6']
+PRQCSHWHSSLASEEN hdrs=0/6 escalate_full24=False
+PRQCSHWHSSLASEEN fail — skip remaining cells (first-principles efficiency).
+QCSHWHSSLA status=THICK_EDGE_QCSHWHSSLAHTF_PRQCSHWHSSLASEEN_FAIL pass=0/6 declared=24 near_0p61=False proxy=0.0010067258405277262
+{
+  "ok": true,
+  "status": "THICK_EDGE_QCSHWHSSLAHTF_PRQCSHWHSSLASEEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "near_0p61_claim": false,
+  "success_claim_3y_100x": false,
+  "ENABLE": false,
+  "capability_gap": {
+    "w33_sealed_daily_rate": 0.000846,
+    "target_daily_100x": 0.00611,
+    "target_daily_200x": 0.007033,
+    "edge_lift_needed_vs_w33_100x": 7.222222222222222,
+    "best_day_rate_proxy_1pct_risk": 0.0010067258405277262,
+    "best_cell_id": "XAUUSD-QCSHWHSSLAHTF-H1-QcshwhsslaBoth-L24-M2-R48-TS48",
+    "proxy_source": "best_positive_oos_proxy_nonpass_not_admitted",
+    "gap_daily_to_100x": 0.005103274159472274,
+    "gap_multiple_to_100x_vs_proxy": 6.069179665436158,
+    "gap_multiple_to_100x_vs_w33": 7.222222222222222,
+    "near_0p61_claim": false,
+    "risk_frac_proxy": 0.01,
+    "note_zh": "日率代理＝1%風險／筆 × E[R] × 日成交；只作厚邊數量級對照，唔等於已密封組合日率；未過閘唔准入。"
+  },
+  "distance_zh": "厚邊族 quote-close-step-half-window-half-smallest-step-location-agree-proxy-shock-htf：小樣預篩 FAIL (0／6；門檻 n_is≥50 ∧ e_is>0.0)；唔開滿 24。唔升級（維持 ≈0.2782%/日）。※ 下一真邊＝`next-class-chosen-at-seal`。 ENABLE=false。",
+  "next_shortest_step": "小樣預篩 FAIL → 下一最短非同構訊號生成＝`next-class-chosen-at-seal`（quote-close-step-half-window-half-smallest-step-location-agree／非指標流動性；≠ catalog／ESP／SVRCR／LCP／QUC／MQD／SVRC／TSA／tsrc-htf／SPP／DRP／PID／RSP／ECP／BAB／CTT／MKO／LAR／ASP／PRK／QLT／QSP／QRI／IAS／TSD／LDU／FTX／IPP／TAI／SFP／HHR／breadth／TSI／CHOP／Mass／Ulcer／Keltner／Donchian／Bollinger／ATR-pct／ChaikinVol／HistVol／RSI／MACD／PPO／TRIX／CMO／DPO／Fisher／ROC／MOM／idio／dispersion／corr／vol／β／risk-on-off／lead-lag／pair-z／SMT／calendar／PTIS×ops sleeves）；唔放寬閘；唔開暫停系；唔疊閘。",
+  "next_family": "next-class-chosen-at-seal",
+  "calendar_open_liq_pause": true,
+  "leadlag_paused": true,
+  "smt_pass_below": true,
+  "xasset_basis_exhausted": true,
+  "risk_on_off_exhausted": true,
+  "cross_beta_pass_below": true,
+  "cross_vol_exhausted": true,
+  "cross_corr_exhausted": true,
+  "cross_dispersion_exhausted": true
+}
