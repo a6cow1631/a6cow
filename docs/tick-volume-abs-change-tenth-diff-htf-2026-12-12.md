@@ -80,4 +80,4 @@ Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars
 Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, nonzero-diff run, dir-sign-run, pop, and #1082 volume-level late share stay held with no PR. #1128 stays held. Size-skew was not opened. Turn-density was not opened. Eleventh-diff was not opened.  
 ZERO_FAMILY_EXHAUSTED does not upgrade claimable.  
 Local seal finished 2026-12-12 17:16 HKT.
-Seal commit：pending. The following commit records this SHA. The seal commit is not moved.
+Seal commit：`c3a1dff7d3e937d5f1840e29bdfb3c8e965f09d4`. The following commit records this SHA. The seal commit is not moved.
