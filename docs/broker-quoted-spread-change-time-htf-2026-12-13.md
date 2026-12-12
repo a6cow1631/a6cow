@@ -63,7 +63,7 @@ Status：`THICK_EDGE_BQSCTHTF_PRESCREEN_FAIL` **0／6**. Declared 24. Best scann
 Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad6319af.npz` sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12`. XAUUSD `XAUUSD_M5_d9213a8896ae.npz` sha256 `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. GBPUSD `GBPUSD_M5_60a1e904aba4.npz` sha256 `331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a`. XAGUSD `XAGUSD_M5_ca2670432792.npz` sha256 `6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27`. GBPUSD and XAGUSD were not scanned because the prescreen stayed closed. Local log `research/evidence/_bqsct_seal_run.log`. Local recheck log `research/evidence/_bqsct_seal_recheck.log`. Evidence directory `research/evidence/thick_edge_broker_quoted_spread_change_time_htf_2026_12_12/`. Local screen finished 2026-12-13 00:25 HKT.
 
 Runner next family, not opened：`none-broker-quoted-spread-change-time-opened-this-tip`. Broker quoted-spread level stays held. Tick-volume leftovers stay closed. LOOK_H4 stayed 12.
-The following commit records the local seal SHA. The seal commit is not moved.
+Local seal commit 4201312f9a6e4b6537f3a08eeb132c197df58400. The following commit records this SHA. The seal commit is not moved.
 Do not merge. Cloud screen is not the seal.
 Do not merge #1223, #1222, #1219, or any earlier PR.
 Do not reseal #1222.
