@@ -4,7 +4,7 @@
 Worker：local cache · Exness M5
 Branch：`cursor/broker-quoted-spread-change-time-htf-3a4a`
 Cloud screen：`THICK_EDGE_BQSCTHTF_PRESCREEN_FAIL` 0／6. Full 24 not opened.
-Cloud screen is not the seal.
+Cloud screen SHA `d04bb95e8af4fa01645445f6a43696a74f419494`. Cloud screen is not the seal.
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
 ## Upstream
