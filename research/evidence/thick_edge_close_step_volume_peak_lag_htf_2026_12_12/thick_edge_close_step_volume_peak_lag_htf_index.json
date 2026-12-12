@@ -1,0 +1,155 @@
+{
+  "family": "close-step-volume-peak-lag-htf",
+  "status": "THICK_EDGE_CSVPLHTF_PASS_BELOW_0P61",
+  "n_pass": 2,
+  "n_scanned": 24,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-CSVPLHTF-H1-CsvplFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\EURUSD-CSVPLHTF-H1-CsvplFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-CSVPLHTF-H1-CsvplClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\EURUSD-CSVPLHTF-H1-CsvplClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-CSVPLHTF-H1-CsvplBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\EURUSD-CSVPLHTF-H1-CsvplBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CSVPLHTF-H1-CsvplFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\XAUUSD-CSVPLHTF-H1-CsvplFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CSVPLHTF-H1-CsvplClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\XAUUSD-CSVPLHTF-H1-CsvplClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CSVPLHTF-H1-CsvplBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": true,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\XAUUSD-CSVPLHTF-H1-CsvplBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-CSVPLHTF-H4-CsvplFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\EURUSD-CSVPLHTF-H4-CsvplFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-CSVPLHTF-H4-CsvplClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\EURUSD-CSVPLHTF-H4-CsvplClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-CSVPLHTF-H4-CsvplBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\EURUSD-CSVPLHTF-H4-CsvplBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-CSVPLHTF-H1-CsvplFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\GBPUSD-CSVPLHTF-H1-CsvplFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-CSVPLHTF-H1-CsvplClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\GBPUSD-CSVPLHTF-H1-CsvplClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-CSVPLHTF-H1-CsvplBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\GBPUSD-CSVPLHTF-H1-CsvplBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-CSVPLHTF-H4-CsvplFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\GBPUSD-CSVPLHTF-H4-CsvplFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-CSVPLHTF-H4-CsvplClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\GBPUSD-CSVPLHTF-H4-CsvplClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "GBPUSD-CSVPLHTF-H4-CsvplBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\GBPUSD-CSVPLHTF-H4-CsvplBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CSVPLHTF-H4-CsvplFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\XAUUSD-CSVPLHTF-H4-CsvplFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CSVPLHTF-H4-CsvplClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\XAUUSD-CSVPLHTF-H4-CsvplClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-CSVPLHTF-H4-CsvplBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\XAUUSD-CSVPLHTF-H4-CsvplBoth-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-CSVPLHTF-H1-CsvplFail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\XAGUSD-CSVPLHTF-H1-CsvplFail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-CSVPLHTF-H1-CsvplClear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\XAGUSD-CSVPLHTF-H1-CsvplClear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-CSVPLHTF-H1-CsvplBoth-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\XAGUSD-CSVPLHTF-H1-CsvplBoth-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-CSVPLHTF-H4-CsvplFail-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\XAGUSD-CSVPLHTF-H4-CsvplFail-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-CSVPLHTF-H4-CsvplClear-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\XAGUSD-CSVPLHTF-H4-CsvplClear-L12-M1-R18-TS18_evidence.json"
+    },
+    {
+      "cell_id": "XAGUSD-CSVPLHTF-H4-CsvplBoth-L12-M1-R18-TS18",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\lines\\XAGUSD-CSVPLHTF-H4-CsvplBoth-L12-M1-R18-TS18_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\thick_edge_close_step_volume_peak_lag_htf_summary.json",
+  "scope_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_close_step_volume_peak_lag_htf_2026_12_12\\thick_edge_close_step_volume_peak_lag_htf_scope.json"
+}
