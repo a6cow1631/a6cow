@@ -1,0 +1,47 @@
+{
+  "family": "tick-volume-abs-change-lag6-memory-htf",
+  "status": "THICK_EDGE_TVACL6HTF_PRESCREEN_FAIL",
+  "n_pass": 0,
+  "n_scanned": 6,
+  "n_declared": 24,
+  "cells": [
+    {
+      "cell_id": "EURUSD-TVACL6HTF-H1-Tvacl6Fail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow-tvacl6-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_lag6_memory_htf_2026_12_12\\lines\\EURUSD-TVACL6HTF-H1-Tvacl6Fail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TVACL6HTF-H1-Tvacl6Clear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow-tvacl6-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_lag6_memory_htf_2026_12_12\\lines\\EURUSD-TVACL6HTF-H1-Tvacl6Clear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "EURUSD-TVACL6HTF-H1-Tvacl6Both-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow-tvacl6-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_lag6_memory_htf_2026_12_12\\lines\\EURUSD-TVACL6HTF-H1-Tvacl6Both-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVACL6HTF-H1-Tvacl6Fail-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow-tvacl6-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_lag6_memory_htf_2026_12_12\\lines\\XAUUSD-TVACL6HTF-H1-Tvacl6Fail-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVACL6HTF-H1-Tvacl6Clear-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow-tvacl6-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_lag6_memory_htf_2026_12_12\\lines\\XAUUSD-TVACL6HTF-H1-Tvacl6Clear-L24-M2-R48-TS48_evidence.json"
+    },
+    {
+      "cell_id": "XAUUSD-TVACL6HTF-H1-Tvacl6Both-L24-M2-R48-TS48",
+      "scanned": true,
+      "is_stable_pass": false,
+      "evidence_path": "C:\\workspace\\a6cow-tvacl6-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_lag6_memory_htf_2026_12_12\\lines\\XAUUSD-TVACL6HTF-H1-Tvacl6Both-L24-M2-R48-TS48_evidence.json"
+    }
+  ],
+  "summary_path": "C:\\workspace\\a6cow-tvacl6-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_lag6_memory_htf_2026_12_12\\thick_edge_tick_volume_abs_change_lag6_memory_htf_summary.json",
+  "scope_path": "C:\\workspace\\a6cow-tvacl6-tip\\research\\evidence\\thick_edge_tick_volume_abs_change_lag6_memory_htf_2026_12_12\\thick_edge_tick_volume_abs_change_lag6_memory_htf_scope.json"
+}
