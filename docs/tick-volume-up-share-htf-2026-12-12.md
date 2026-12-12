@@ -3,6 +3,7 @@
 整理時間：2026-12-12 13:34（香港時間 UTC+8）  
 Worker：cloud · Exness M5  
 Branch：`cursor/tick-volume-up-share-htf-3a4a`  
+Open tip：`9d78b5208c734b581cad27096e1515164bea1d76`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud ZERO_FAMILY_EXHAUSTED is not a seal. Geometry is not a daily rate and is not the seal.
 
