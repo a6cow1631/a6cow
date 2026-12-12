@@ -1,0 +1,39 @@
+GEOM_OK
+FLOOR 1.833333333333334 LOOK_H1 24 LOOK_H4 12
+resample 8
+EURUSD source local_npz_cache_force_fetch_false
+EURUSD H1 bars 8342 n 8318 median 1.833333333333334 std 11.844177895875031 iqr 1.083333333333334 near_median 0.03606636210627555 module_maxdiff 0.0 formed 8318 pairs_ok 8318 raw_finite 8318
+EURUSD H4 bars 2160 n 2148 module_maxdiff 0.0 formed 2148 pairs_ok 2148 raw_finite 2148
+EURUSD nearest mad_ratio 3.391671259456277
+XAUUSD source local_npz_cache_force_fetch_false
+XAUUSD H1 bars 8332 n 8308 median 0.0 std 27.617220245335584 iqr 3.3333333333333144 near_median 0.5456186807896004 module_maxdiff 0.0 formed 8308 pairs_ok 8308 raw_finite 8308
+XAUUSD H4 bars 2255 n 2243 module_maxdiff 0.0 formed 2243 pairs_ok 2243 raw_finite 2243
+XAUUSD nearest sealed_mean_abs_change 4.7394540271992085
+resample 4
+EURUSD source local_npz_cache_force_fetch_false
+EURUSD H1 bars 8344 n 8320 median 1.833333333333334 std 11.847092387908582 iqr 1.083333333333334 near_median 0.036057692307692304 module_maxdiff 0.0 formed 8320 pairs_ok 8320 raw_finite 8320
+EURUSD H4 bars 2160 n 2148 module_maxdiff 0.0 formed 2148 pairs_ok 2148 raw_finite 2148
+EURUSD nearest mad_ratio 3.39083256698164
+XAUUSD source local_npz_cache_force_fetch_false
+XAUUSD H1 bars 8341 n 8317 median 0.0 std 43.70752260206473 iqr 3.3333333333333144 near_median 0.5457496693519298 module_maxdiff 0.0 formed 8317 pairs_ok 8317 raw_finite 8317
+XAUUSD H4 bars 2255 n 2243 module_maxdiff 0.0 formed 2243 pairs_ok 2243 raw_finite 2243
+XAUUSD nearest sealed_mean_abs_change 5.365799575864347
+smallest 11.131944444444445 8 EURUSD level sealed_abs_mid_to_mean
+highest_abs_spearman 0.9942646200014962 4 XAUUSD level sealed_abs_mid_to_mean
+inversion_lo 0.023125564588979224 4 XAUUSD level sealed_abs_mid_to_mean usable 16605
+desk_pair_standing 0.023125564588979224 16605
+desk_inv_lo 0.023124171986029146 usable 16606
+inversion_hi 0.9349991834068268 4 XAUUSD raw sealed_change_threequarter_to_max
+raw_inversion_lo 0.029574996348765883 8 XAUUSD raw sealed_abs_mid_to_mean
+usable_1_or_2 0
+HOLD False
+desk inversion rematch on handed head
+HEAD 90eb45e90489517ecc141e80bded9d0748025b77
+module rebuild overlap 0.0 at min_children 8 and 4
+desk_pair 4 XAUUSD level sealed_abs_mid_to_mean n 8271 overlap_maxdiff 148.1296296296296 spearman 0.9942646200014962 inversion 0.023124171986029146 usable 16606
+smallest 11.131944444444445 8 EURUSD level sealed_abs_mid_to_mean
+highest_abs_spearman 0.9942646200014962 4 XAUUSD level sealed_abs_mid_to_mean
+desk_lowest 0.023124171986029146 usable 16606
+lowest_defined 0.023124171986029146 usable 16606 4 XAUUSD level sealed_abs_mid_to_mean
+usable_1_or_2 0
+HOLD False
