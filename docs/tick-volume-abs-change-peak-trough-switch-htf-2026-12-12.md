@@ -1,9 +1,9 @@
 # tick-volume-abs-change-peak-trough-switch-htf — Track 1 TVACPTSW
 
-整理時間：2026-12-12 19:36（香港時間 UTC+8）  
-Worker：cloud screen · Exness M5  
+整理時間：2026-12-12 19:40（香港時間 UTC+8）  
+Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-peak-trough-switch-htf-3a4a`  
-Cloud screen：PRESCREEN_FAIL 0／6. Full 24 not opened.  
+Local seal：PRESCREEN_FAIL 0／6. Full 24 stayed closed.  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PRESCREEN_FAIL is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
@@ -72,3 +72,16 @@ Cloud log `research/evidence/_tvacptsw_prescreen_run.log` left uncommitted. Prob
 Runner next family, not opened: `tick-volume-abs-change-peak-trough-margin-htf`.
 Cloud screen SHA `f8194b923f13c5a87b5308473291bab723bb3610`. The screen commit is not moved. This commit records that SHA.
 Do not merge. Peak-trough order stays held. Peak-trough sign stays sealed. Early-share stays held. #1128 and pop stay held. No second tip.
+
+## Local screen
+Cloud PRESCREEN_FAIL is not this seal. Local gate figures match the cloud screen. Cloud is still not the seal.
+Source `local_npz_cache_force_fetch_false`. Bar hashes `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12` and `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. GBPUSD `331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a`. XAGUSD `6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27`.
+Identity cleared before the screen. Local H1 min_children=4. Live rolling switch level matches the rebuilt switch series, maxdiff 0. EURUSD n=8296 median ≈0.0833 std ≈0.0376. XAUUSD n=8293 median ≈0.0833 std ≈0.0382. Versus sealed #1179 sign Spearman ≈0.0435 / −0.0207, inversion ≈0.4804 / 0.5051. Versus sealed #1177 separation ≈−0.1828 / −0.1972, inversion ≈0.5975 / 0.5950. Versus held #1178 order ≈0.0690 / −0.0070, inversion ≈0.4640 / 0.5000. The monotonic rescale hold did not fire. Not nearly constant.
+Local prescreen hits 0/6. EURUSD H1 Fail n_is=14 e_is=+0.3400；Clear n_is=6 e_is=−1.1600；Both n_is=14 e_is=+0.3400. XAUUSD H1 Fail n_is=16 e_is=−0.1120；Clear n_is=8 e_is=+0.0755；Both n_is=16 e_is=−0.1120. No cell cleared n_is≥50 and e_is>0, so the full 24 stayed closed.
+`THICK_EDGE_TVACPTSWHTF_PRESCREEN_FAIL`.
+Best nonpass proxy ≈0.0255%/day on `XAUUSD-TVACPTSWHTF-H1-TvacptswFail-L24-M2-R48-TS48`, n_is=16, e_is=−0.1120, e_oos=+0.8723, proxy 0.0002550250163019361, not admitted. No passer cleared 0.611%/day.
+Claimable stays 0.2782. ENABLE=false. near_0p61_claim=false. success_claim_3y_100x=false.
+Local log `research/evidence/_tvacptsw_seal_run.log`. Local recheck log `research/evidence/_tvacptsw_seal_recheck.log`. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_peak_trough_switch_htf_2026_12_12/`.
+Runner next family, not opened: `tick-volume-abs-change-peak-trough-margin-htf`.
+Cloud screen SHA `f8194b923f13c5a87b5308473291bab723bb3610`. The local seal commit is recorded by the following commit. The seal commit is not moved.
+Do not merge. Peak-trough order stays held. Peak-trough sign stays sealed. Peak-trough separation stays sealed. Early-share stays held. #1128 and pop stay held. Peak-trough-margin stays unopened. No second tip.
