@@ -3,6 +3,7 @@
 整理時間：2026-12-12 15:53（香港時間 UTC+8）  
 Worker：cloud screen · Exness M5  
 Branch：`cursor/tick-volume-abs-change-last-to-mean-htf-3a4a`  
+Screen commit：`b3c4b0463c21af644a262f9f4edb98f885d205fa`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud ZERO_FAMILY_EXHAUSTED is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
@@ -45,4 +46,5 @@ Cloud screen. Not a seal.
 `research/evidence/thick_edge_tick_volume_abs_change_last_to_mean_htf_2026_12_12/`  
 Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false.  
 Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This screen does not reopen them. #1128 stays held. Size-skew was not opened. Turn-density was not opened. Peak-lag was not opened.  
-ZERO_FAMILY_EXHAUSTED does not upgrade claimable.
+ZERO_FAMILY_EXHAUSTED does not upgrade claimable.  
+Screen SHA：`b3c4b0463c21af644a262f9f4edb98f885d205fa`. The following commit records this SHA. Cloud screen finished 2026-12-12 15:53 HKT. Runner next family tick-volume-abs-change-peak-lag-htf was not started.
