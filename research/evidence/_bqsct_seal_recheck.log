@@ -1,0 +1,345 @@
+HEAD c8a11a4486a4720278d6363172efee7fdb3089f0
+LOOK_H1 24 LOOK_H4 12 SEED 1225 FLOOR 0.5
+ENABLE False ALLOW_SEND False CLAIMABLE 0.002782 NEXT_FAMILY none-broker-quoted-spread-change-time-opened-this-tip PRESCREEN 50 0.0
+strategy_calls_series True
+GEOM_OK
+EURUSD bar_sha256 d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12 match True sealed_match True
+XAUUSD bar_sha256 81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea match True sealed_match True
+GBPUSD bar_sha256 331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a match True sealed_match True
+XAGUSD bar_sha256 6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27 match True sealed_match True
+EURUSD H1 min_children 8 bars 8342 stats {'n': 8296, 'median': 0.5, 'std': 0.2809209392798577, 'iqr': 0.43478260869565216, 'near_median_0p01': 0.07943587270973963, 'p10': 0.10869565217391304, 'p90': 0.8913043478260869, 'min': 0.0, 'max': 1.0}
+EURUSD min_children 8 nearly_constant False
+EURUSD min_children 8 rebuild_maxdiff 0.0 probe_maxdiff 0.0
+EURUSD min_children 8 neighbors
+  vs sealed-#1222-mid-step: n=8273 spearman=0.005854 inversion=0.503708 mean_abs=0.273711 maxdiff=0.884769 standing=False neighbor=False
+  vs 1-sealed-#1222-mid-step: n=8273 spearman=-0.005854 inversion=0.496292 mean_abs=0.276294 maxdiff=0.868352 standing=False neighbor=False
+  vs sealed-#1220-low-step: n=8273 spearman=0.005532 inversion=0.500836 mean_abs=0.268098 maxdiff=0.849096 standing=False neighbor=False
+  vs 1-sealed-#1220-low-step: n=8273 spearman=-0.005532 inversion=0.499164 mean_abs=0.269643 maxdiff=0.839483 standing=False neighbor=False
+  vs sealed-#1217-high-step: n=8273 spearman=0.008736 inversion=0.500940 mean_abs=0.275933 maxdiff=0.924181 standing=False neighbor=False
+  vs 1-sealed-#1217-high-step: n=8273 spearman=-0.008736 inversion=0.499060 mean_abs=0.278508 maxdiff=0.926052 standing=False neighbor=False
+  vs sealed-#1215-open-step: n=8273 spearman=-0.000182 inversion=0.498642 mean_abs=0.257313 maxdiff=0.785251 standing=False neighbor=False
+  vs 1-sealed-#1215-open-step: n=8273 spearman=0.000182 inversion=0.501358 mean_abs=0.258671 maxdiff=0.777940 standing=False neighbor=False
+  vs sealed-#1213-body: n=8273 spearman=0.006974 inversion=0.495770 mean_abs=0.276218 maxdiff=0.872485 standing=False neighbor=False
+  vs 1-sealed-#1213-body: n=8273 spearman=-0.006974 inversion=0.504230 mean_abs=0.278826 maxdiff=0.863214 standing=False neighbor=False
+  vs sealed-#1211-level: n=8273 spearman=0.007170 inversion=0.502977 mean_abs=0.308226 maxdiff=0.927696 standing=False neighbor=False
+  vs 1-sealed-#1211-level: n=8273 spearman=-0.007170 inversion=0.497023 mean_abs=0.311002 maxdiff=0.927611 standing=False neighbor=False
+  vs sealed-close-step: n=8273 spearman=0.008221 inversion=0.496710 mean_abs=0.275569 maxdiff=0.871233 standing=False neighbor=False
+  vs 1-sealed-close-step: n=8273 spearman=-0.008221 inversion=0.503290 mean_abs=0.278330 maxdiff=0.862190 standing=False neighbor=False
+  vs sealed-range: n=8273 spearman=0.006153 inversion=0.501932 mean_abs=0.301212 maxdiff=0.934177 standing=False neighbor=False
+  vs 1-sealed-range: n=8273 spearman=-0.006153 inversion=0.498068 mean_abs=0.303952 maxdiff=0.935593 standing=False neighbor=False
+  vs sealed-wick: n=8273 spearman=0.005895 inversion=0.501358 mean_abs=0.280332 maxdiff=0.902561 standing=False neighbor=False
+  vs 1-sealed-wick: n=8273 spearman=-0.005895 inversion=0.498642 mean_abs=0.282085 maxdiff=0.905275 standing=False neighbor=False
+  vs sealed-lag7: n=8273 spearman=0.001325 inversion=0.498068 mean_abs=0.247836 maxdiff=0.746579 standing=False neighbor=False
+  vs 1-sealed-lag7: n=8273 spearman=-0.001325 inversion=0.501932 mean_abs=0.247633 maxdiff=0.771634 standing=False neighbor=False
+  vs sealed-lag6: n=8273 spearman=0.003010 inversion=0.500470 mean_abs=0.246021 maxdiff=0.703931 standing=False neighbor=False
+  vs 1-sealed-lag6: n=8273 spearman=-0.003010 inversion=0.499530 mean_abs=0.246058 maxdiff=0.717781 standing=False neighbor=False
+  vs sealed-lag5: n=8273 spearman=0.001675 inversion=0.497807 mean_abs=0.247135 maxdiff=0.699353 standing=False neighbor=False
+  vs 1-sealed-lag5: n=8273 spearman=-0.001675 inversion=0.502193 mean_abs=0.246364 maxdiff=0.714115 standing=False neighbor=False
+  vs sealed-lag4: n=8273 spearman=0.004629 inversion=0.500940 mean_abs=0.245859 maxdiff=0.716486 standing=False neighbor=False
+  vs 1-sealed-lag4: n=8273 spearman=-0.004629 inversion=0.499060 mean_abs=0.245632 maxdiff=0.721860 standing=False neighbor=False
+  vs sealed-lag3: n=8273 spearman=0.004534 inversion=0.495770 mean_abs=0.246043 maxdiff=0.680563 standing=False neighbor=False
+  vs 1-sealed-lag3: n=8273 spearman=-0.004534 inversion=0.504230 mean_abs=0.246347 maxdiff=0.694398 standing=False neighbor=False
+  vs sealed-lag2: n=8273 spearman=0.007839 inversion=0.500836 mean_abs=0.245884 maxdiff=0.695137 standing=False neighbor=False
+  vs 1-sealed-lag2: n=8273 spearman=-0.007839 inversion=0.499164 mean_abs=0.246539 maxdiff=0.688930 standing=False neighbor=False
+  vs sealed-size-memory: n=8273 spearman=0.000097 inversion=0.503917 mean_abs=0.253241 maxdiff=0.736979 standing=False neighbor=False
+  vs 1-sealed-size-memory: n=8273 spearman=-0.000097 inversion=0.496083 mean_abs=0.253681 maxdiff=0.749991 standing=False neighbor=False
+  vs sealed-std-ratio: n=8273 spearman=-0.047307 inversion=0.516137 mean_abs=1.141259 maxdiff=14.525148 standing=False neighbor=False
+  vs 1-sealed-std-ratio: n=8273 spearman=0.047307 inversion=0.483863 mean_abs=1.133525 maxdiff=14.959931 standing=False neighbor=False
+  vs sealed-mad-ratio: n=8273 spearman=-0.008352 inversion=0.506998 mean_abs=0.877968 maxdiff=4.272355 standing=False neighbor=False
+  vs 1-sealed-mad-ratio: n=8273 spearman=0.008352 inversion=0.493002 mean_abs=0.876485 maxdiff=4.469031 standing=False neighbor=False
+  vs sealed-iqr-ratio: n=8273 spearman=-0.015456 inversion=0.508930 mean_abs=0.910267 maxdiff=5.688246 standing=False neighbor=False
+  vs 1-sealed-iqr-ratio: n=8273 spearman=0.015456 inversion=0.491070 mean_abs=0.908787 maxdiff=5.500566 standing=False neighbor=False
+  vs sealed-min-ratio: n=8273 spearman=-0.007682 inversion=0.506215 mean_abs=2.493416 maxdiff=45.400416 standing=False neighbor=False
+  vs 1-sealed-min-ratio: n=8273 spearman=0.007682 inversion=0.493785 mean_abs=2.490233 maxdiff=45.204851 standing=False neighbor=False
+  vs sealed-median-ratio: n=8273 spearman=-0.016199 inversion=0.508356 mean_abs=0.762098 maxdiff=3.741588 standing=False neighbor=False
+  vs 1-sealed-median-ratio: n=8273 spearman=0.016199 inversion=0.491644 mean_abs=0.760475 maxdiff=3.948922 standing=False neighbor=False
+  vs sealed-max-ratio: n=8273 spearman=-0.052618 inversion=0.516869 mean_abs=1.157478 maxdiff=13.295175 standing=False neighbor=False
+  vs 1-sealed-max-ratio: n=8273 spearman=0.052618 inversion=0.483131 mean_abs=1.149073 maxdiff=13.729958 standing=False neighbor=False
+  vs sealed-size-ratio: n=8273 spearman=-0.034701 inversion=0.512429 mean_abs=0.809467 maxdiff=5.106111 standing=False neighbor=False
+  vs 1-sealed-size-ratio: n=8273 spearman=0.034701 inversion=0.487571 mean_abs=0.804147 maxdiff=5.087569 standing=False neighbor=False
+  vs sealed-late-share: n=8273 spearman=0.010296 inversion=0.493211 mean_abs=0.243548 maxdiff=0.690631 standing=False neighbor=False
+  vs 1-sealed-late-share: n=8273 spearman=-0.010296 inversion=0.506789 mean_abs=0.243325 maxdiff=0.706136 standing=False neighbor=False
+  vs sealed-volume-time-centroid: n=8273 spearman=0.006360 inversion=0.496867 mean_abs=0.240667 maxdiff=0.603454 standing=False neighbor=False
+  vs 1-sealed-volume-time-centroid: n=8273 spearman=-0.006360 inversion=0.503133 mean_abs=0.240755 maxdiff=0.596498 standing=False neighbor=False
+  vs sealed-post-peak-share: n=8273 spearman=-0.008151 inversion=0.501567 mean_abs=0.258654 maxdiff=0.834967 standing=False neighbor=False
+  vs 1-sealed-post-peak-share: n=8273 spearman=0.008151 inversion=0.498433 mean_abs=0.259071 maxdiff=0.831027 standing=False neighbor=False
+  vs sealed-isolation: n=8273 spearman=0.015387 inversion=0.498224 mean_abs=0.326987 maxdiff=0.937040 standing=False neighbor=False
+  vs 1-sealed-isolation: n=8273 spearman=-0.015387 inversion=0.501776 mean_abs=0.324057 maxdiff=0.938140 standing=False neighbor=False
+  vs sealed-contrast: n=8273 spearman=-0.000778 inversion=0.498694 mean_abs=0.278162 maxdiff=0.921041 standing=False neighbor=False
+  vs 1-sealed-contrast: n=8273 spearman=0.000778 inversion=0.501306 mean_abs=0.280470 maxdiff=0.902849 standing=False neighbor=False
+  vs sealed-margin: n=8273 spearman=0.007665 inversion=0.500836 mean_abs=0.470499 maxdiff=0.977485 standing=False neighbor=False
+  vs 1-sealed-margin: n=8273 spearman=-0.007665 inversion=0.499164 mean_abs=0.470786 maxdiff=0.989280 standing=False neighbor=False
+  vs sealed-switch: n=8272 spearman=0.011163 inversion=0.498368 mean_abs=0.427261 maxdiff=0.978261 standing=False neighbor=False
+  vs 1-sealed-switch: n=8272 spearman=-0.011163 inversion=0.501632 mean_abs=0.427181 maxdiff=0.978261 standing=False neighbor=False
+  vs sealed-sign: n=8273 spearman=0.012300 inversion=0.498522 mean_abs=0.611332 maxdiff=1.978261 standing=False neighbor=False
+  vs 1-sealed-sign: n=8273 spearman=-0.012300 inversion=0.501478 mean_abs=0.607810 maxdiff=1.978261 standing=False neighbor=False
+  vs sealed-separation: n=8273 spearman=-0.000492 inversion=0.499817 mean_abs=0.269401 maxdiff=0.908185 standing=False neighbor=False
+  vs 1-sealed-separation: n=8273 spearman=0.000523 inversion=0.500157 mean_abs=0.267833 maxdiff=0.908185 standing=False neighbor=False
+  vs sealed-accel: n=8273 spearman=0.005584 inversion=0.493385 mean_abs=0.245250 maxdiff=0.666753 standing=False neighbor=False
+  vs 1-sealed-accel: n=8273 spearman=-0.005586 inversion=0.506615 mean_abs=0.245542 maxdiff=0.650880 standing=False neighbor=False
+  vs sealed-max-share: n=8273 spearman=0.017952 inversion=0.494099 mean_abs=0.356343 maxdiff=0.880021 standing=False neighbor=False
+  vs 1-sealed-max-share: n=8273 spearman=-0.017952 inversion=0.505901 mean_abs=0.355441 maxdiff=0.881802 standing=False neighbor=False
+  vs sealed-close-path-extreme-timing: n=8274 spearman=-0.008596 inversion=0.507488 mean_abs=0.317441 maxdiff=0.952899 standing=False neighbor=False
+  vs 1-sealed-close-path-extreme-timing: n=8274 spearman=0.008597 inversion=0.492512 mean_abs=0.319545 maxdiff=0.943841 standing=False neighbor=False
+  vs sealed-close-median-time: n=8273 spearman=0.007233 inversion=0.498454 mean_abs=0.256778 maxdiff=0.804348 standing=False neighbor=False
+  vs 1-sealed-close-median-time: n=8273 spearman=-0.007246 inversion=0.501548 mean_abs=0.257552 maxdiff=0.782609 standing=False neighbor=False
+  vs sealed-quoted-relative-spread: n=8296 spearman=0.003315 inversion=0.496697 mean_abs=0.499124 maxdiff=0.997902 standing=False neighbor=False
+  vs 1-sealed-quoted-relative-spread: n=8296 spearman=-0.003315 inversion=0.503303 mean_abs=0.498865 maxdiff=0.998514 standing=False neighbor=False
+  vs held-broker-quoted-spread-level: n=8296 spearman=-0.007672 inversion=0.501170 mean_abs=0.239568 maxdiff=0.500000 standing=False neighbor=False
+  vs 1-held-broker-quoted-spread-level: n=8296 spearman=0.007672 inversion=0.498830 mean_abs=0.239176 maxdiff=0.514881 standing=False neighbor=False
+EURUSD min_children 8 nearest_mean_abs held-broker-quoted-spread-level 0.2395680755170851
+  vs sealed-quoted-relative-spread-return-crosscorr: n=8296 spearman=-0.011812 inversion=0.512246 mean_abs=1.002239 maxdiff=2.000000 standing=False neighbor=False
+EURUSD H1 min_children 4 bars 8344 stats {'n': 8320, 'median': 0.5, 'std': 0.2808244943728602, 'iqr': 0.43478260869565216, 'near_median_0p01': 0.07956730769230769, 'p10': 0.10869565217391304, 'p90': 0.8913043478260869, 'min': 0.021739130434782608, 'max': 0.9782608695652174}
+EURUSD min_children 4 nearly_constant False
+EURUSD min_children 4 rebuild_maxdiff 0.0 probe_maxdiff 0.0
+EURUSD min_children 4 neighbors
+  vs sealed-#1222-mid-step: n=8297 spearman=0.005102 inversion=0.496227 mean_abs=0.273543 maxdiff=0.884769 standing=False neighbor=False
+  vs 1-sealed-#1222-mid-step: n=8297 spearman=-0.005102 inversion=0.503773 mean_abs=0.276034 maxdiff=0.868352 standing=False neighbor=False
+  vs sealed-#1220-low-step: n=8297 spearman=0.005117 inversion=0.501587 mean_abs=0.267925 maxdiff=0.849096 standing=False neighbor=False
+  vs 1-sealed-#1220-low-step: n=8297 spearman=-0.005117 inversion=0.498413 mean_abs=0.269443 maxdiff=0.839483 standing=False neighbor=False
+  vs sealed-#1217-high-step: n=8297 spearman=0.007807 inversion=0.497996 mean_abs=0.275797 maxdiff=0.924181 standing=False neighbor=False
+  vs 1-sealed-#1217-high-step: n=8297 spearman=-0.007807 inversion=0.502004 mean_abs=0.278196 maxdiff=0.926052 standing=False neighbor=False
+  vs sealed-#1215-open-step: n=8297 spearman=0.001261 inversion=0.494873 mean_abs=0.257090 maxdiff=0.785251 standing=False neighbor=False
+  vs 1-sealed-#1215-open-step: n=8297 spearman=-0.001261 inversion=0.505127 mean_abs=0.258622 maxdiff=0.777940 standing=False neighbor=False
+  vs sealed-#1213-body: n=8297 spearman=0.006851 inversion=0.501587 mean_abs=0.276022 maxdiff=0.872485 standing=False neighbor=False
+  vs 1-sealed-#1213-body: n=8297 spearman=-0.006851 inversion=0.498413 mean_abs=0.278634 maxdiff=0.863214 standing=False neighbor=False
+  vs sealed-#1211-level: n=8297 spearman=0.006092 inversion=0.500026 mean_abs=0.308160 maxdiff=0.927696 standing=False neighbor=False
+  vs 1-sealed-#1211-level: n=8297 spearman=-0.006092 inversion=0.499974 mean_abs=0.310849 maxdiff=0.927611 standing=False neighbor=False
+  vs sealed-close-step: n=8297 spearman=0.006902 inversion=0.502576 mean_abs=0.275371 maxdiff=0.871233 standing=False neighbor=False
+  vs 1-sealed-close-step: n=8297 spearman=-0.006902 inversion=0.497424 mean_abs=0.277983 maxdiff=0.862190 standing=False neighbor=False
+  vs sealed-range: n=8297 spearman=0.005261 inversion=0.500599 mean_abs=0.301203 maxdiff=0.934177 standing=False neighbor=False
+  vs 1-sealed-range: n=8297 spearman=-0.005261 inversion=0.499401 mean_abs=0.303880 maxdiff=0.935593 standing=False neighbor=False
+  vs sealed-wick: n=8297 spearman=0.005439 inversion=0.498673 mean_abs=0.280368 maxdiff=0.902561 standing=False neighbor=False
+  vs 1-sealed-wick: n=8297 spearman=-0.005439 inversion=0.501327 mean_abs=0.282099 maxdiff=0.905275 standing=False neighbor=False
+  vs sealed-lag7: n=8297 spearman=-0.001532 inversion=0.501171 mean_abs=0.247879 maxdiff=0.746579 standing=False neighbor=False
+  vs 1-sealed-lag7: n=8297 spearman=0.001532 inversion=0.498829 mean_abs=0.247415 maxdiff=0.771634 standing=False neighbor=False
+  vs sealed-lag6: n=8297 spearman=0.000489 inversion=0.501692 mean_abs=0.246046 maxdiff=0.703931 standing=False neighbor=False
+  vs 1-sealed-lag6: n=8297 spearman=-0.000489 inversion=0.498308 mean_abs=0.245812 maxdiff=0.717781 standing=False neighbor=False
+  vs sealed-lag5: n=8297 spearman=0.001766 inversion=0.499714 mean_abs=0.247049 maxdiff=0.699353 standing=False neighbor=False
+  vs 1-sealed-lag5: n=8297 spearman=-0.001766 inversion=0.500286 mean_abs=0.246284 maxdiff=0.714115 standing=False neighbor=False
+  vs sealed-lag4: n=8297 spearman=0.005548 inversion=0.503097 mean_abs=0.245714 maxdiff=0.716486 standing=False neighbor=False
+  vs 1-sealed-lag4: n=8297 spearman=-0.005548 inversion=0.496903 mean_abs=0.245585 maxdiff=0.721860 standing=False neighbor=False
+  vs sealed-lag3: n=8297 spearman=0.004846 inversion=0.504710 mean_abs=0.245962 maxdiff=0.680563 standing=False neighbor=False
+  vs 1-sealed-lag3: n=8297 spearman=-0.004846 inversion=0.495290 mean_abs=0.246258 maxdiff=0.694398 standing=False neighbor=False
+  vs sealed-lag2: n=8297 spearman=0.008981 inversion=0.495029 mean_abs=0.245712 maxdiff=0.695137 standing=False neighbor=False
+  vs 1-sealed-lag2: n=8297 spearman=-0.008981 inversion=0.504971 mean_abs=0.246498 maxdiff=0.688930 standing=False neighbor=False
+  vs sealed-size-memory: n=8297 spearman=0.002485 inversion=0.499558 mean_abs=0.252957 maxdiff=0.736979 standing=False neighbor=False
+  vs 1-sealed-size-memory: n=8297 spearman=-0.002485 inversion=0.500442 mean_abs=0.253744 maxdiff=0.749991 standing=False neighbor=False
+  vs sealed-std-ratio: n=8297 spearman=-0.047206 inversion=0.514547 mean_abs=1.144554 maxdiff=15.410020 standing=False neighbor=False
+  vs 1-sealed-std-ratio: n=8297 spearman=0.047206 inversion=0.485453 mean_abs=1.136885 maxdiff=15.757846 standing=False neighbor=False
+  vs sealed-mad-ratio: n=8297 spearman=-0.009830 inversion=0.506428 mean_abs=0.879351 maxdiff=4.272355 standing=False neighbor=False
+  vs 1-sealed-mad-ratio: n=8297 spearman=0.009830 inversion=0.493572 mean_abs=0.877915 maxdiff=4.469031 standing=False neighbor=False
+  vs sealed-iqr-ratio: n=8297 spearman=-0.016971 inversion=0.505751 mean_abs=0.911386 maxdiff=5.688246 standing=False neighbor=False
+  vs 1-sealed-iqr-ratio: n=8297 spearman=0.016971 inversion=0.494249 mean_abs=0.909952 maxdiff=5.500566 standing=False neighbor=False
+  vs sealed-min-ratio: n=8297 spearman=-0.007683 inversion=0.501223 mean_abs=2.492221 maxdiff=45.400416 standing=False neighbor=False
+  vs 1-sealed-min-ratio: n=8297 spearman=0.007683 inversion=0.498777 mean_abs=2.489090 maxdiff=45.204851 standing=False neighbor=False
+  vs sealed-median-ratio: n=8297 spearman=-0.018266 inversion=0.509030 mean_abs=0.761925 maxdiff=3.741588 standing=False neighbor=False
+  vs 1-sealed-median-ratio: n=8297 spearman=0.018266 inversion=0.490970 mean_abs=0.760321 maxdiff=3.948922 standing=False neighbor=False
+  vs sealed-max-ratio: n=8297 spearman=-0.052544 inversion=0.514964 mean_abs=1.160435 maxdiff=13.981449 standing=False neighbor=False
+  vs 1-sealed-max-ratio: n=8297 spearman=0.052544 inversion=0.485036 mean_abs=1.152095 maxdiff=14.329275 standing=False neighbor=False
+  vs sealed-size-ratio: n=8297 spearman=-0.035839 inversion=0.509030 mean_abs=0.809826 maxdiff=5.106111 standing=False neighbor=False
+  vs 1-sealed-size-ratio: n=8297 spearman=0.035839 inversion=0.490970 mean_abs=0.804550 maxdiff=5.087569 standing=False neighbor=False
+  vs sealed-late-share: n=8297 spearman=0.008004 inversion=0.492271 mean_abs=0.243521 maxdiff=0.690631 standing=False neighbor=False
+  vs 1-sealed-late-share: n=8297 spearman=-0.008004 inversion=0.507729 mean_abs=0.243165 maxdiff=0.706136 standing=False neighbor=False
+  vs sealed-volume-time-centroid: n=8297 spearman=0.004129 inversion=0.493312 mean_abs=0.240617 maxdiff=0.603454 standing=False neighbor=False
+  vs 1-sealed-volume-time-centroid: n=8297 spearman=-0.004129 inversion=0.506688 mean_abs=0.240618 maxdiff=0.596498 standing=False neighbor=False
+  vs sealed-post-peak-share: n=8297 spearman=-0.010266 inversion=0.505595 mean_abs=0.258681 maxdiff=0.834967 standing=False neighbor=False
+  vs 1-sealed-post-peak-share: n=8297 spearman=0.010266 inversion=0.494405 mean_abs=0.258756 maxdiff=0.831027 standing=False neighbor=False
+  vs sealed-isolation: n=8297 spearman=0.015551 inversion=0.492791 mean_abs=0.326811 maxdiff=0.937040 standing=False neighbor=False
+  vs 1-sealed-isolation: n=8297 spearman=-0.015551 inversion=0.507209 mean_abs=0.323914 maxdiff=0.938140 standing=False neighbor=False
+  vs sealed-contrast: n=8297 spearman=-0.000003 inversion=0.494301 mean_abs=0.278154 maxdiff=0.921041 standing=False neighbor=False
+  vs 1-sealed-contrast: n=8297 spearman=0.000003 inversion=0.505699 mean_abs=0.280650 maxdiff=0.902849 standing=False neighbor=False
+  vs sealed-margin: n=8297 spearman=0.005798 inversion=0.494197 mean_abs=0.470499 maxdiff=0.977485 standing=False neighbor=False
+  vs 1-sealed-margin: n=8297 spearman=-0.005798 inversion=0.505803 mean_abs=0.470818 maxdiff=0.977913 standing=False neighbor=False
+  vs sealed-switch: n=8296 spearman=0.011201 inversion=0.488018 mean_abs=0.427251 maxdiff=0.978261 standing=False neighbor=False
+  vs 1-sealed-switch: n=8296 spearman=-0.011201 inversion=0.511982 mean_abs=0.427129 maxdiff=0.978261 standing=False neighbor=False
+  vs sealed-sign: n=8297 spearman=0.012322 inversion=0.495062 mean_abs=0.611672 maxdiff=1.978261 standing=False neighbor=False
+  vs 1-sealed-sign: n=8297 spearman=-0.012322 inversion=0.504938 mean_abs=0.608299 maxdiff=1.978261 standing=False neighbor=False
+  vs sealed-separation: n=8297 spearman=-0.000401 inversion=0.502561 mean_abs=0.269257 maxdiff=0.908185 standing=False neighbor=False
+  vs 1-sealed-separation: n=8297 spearman=0.000438 inversion=0.497515 mean_abs=0.267706 maxdiff=0.908185 standing=False neighbor=False
+  vs sealed-accel: n=8297 spearman=0.005879 inversion=0.493333 mean_abs=0.245158 maxdiff=0.666753 standing=False neighbor=False
+  vs 1-sealed-accel: n=8297 spearman=-0.005880 inversion=0.506641 mean_abs=0.245509 maxdiff=0.650880 standing=False neighbor=False
+  vs sealed-max-share: n=8297 spearman=0.018225 inversion=0.494197 mean_abs=0.356193 maxdiff=0.880021 standing=False neighbor=False
+  vs 1-sealed-max-share: n=8297 spearman=-0.018225 inversion=0.505803 mean_abs=0.355275 maxdiff=0.881802 standing=False neighbor=False
+  vs sealed-close-path-extreme-timing: n=8298 spearman=-0.008996 inversion=0.510770 mean_abs=0.317350 maxdiff=0.952899 standing=False neighbor=False
+  vs 1-sealed-close-path-extreme-timing: n=8298 spearman=0.008997 inversion=0.489230 mean_abs=0.319382 maxdiff=0.943841 standing=False neighbor=False
+  vs sealed-close-median-time: n=8297 spearman=0.006444 inversion=0.498460 mean_abs=0.256802 maxdiff=0.804348 standing=False neighbor=False
+  vs 1-sealed-close-median-time: n=8297 spearman=-0.006454 inversion=0.501620 mean_abs=0.257318 maxdiff=0.782609 standing=False neighbor=False
+  vs sealed-quoted-relative-spread: n=8320 spearman=0.003196 inversion=0.506531 mean_abs=0.499141 maxdiff=0.977782 standing=False neighbor=False
+  vs 1-sealed-quoted-relative-spread: n=8320 spearman=-0.003196 inversion=0.493469 mean_abs=0.498841 maxdiff=0.977753 standing=False neighbor=False
+  vs held-broker-quoted-spread-level: n=8320 spearman=-0.007802 inversion=0.501200 mean_abs=0.239473 maxdiff=0.497428 standing=False neighbor=False
+  vs 1-held-broker-quoted-spread-level: n=8320 spearman=0.007802 inversion=0.498800 mean_abs=0.239082 maxdiff=0.511371 standing=False neighbor=False
+EURUSD min_children 4 nearest_mean_abs held-broker-quoted-spread-level 0.23947267489313173
+  vs sealed-quoted-relative-spread-return-crosscorr: n=8320 spearman=-0.011180 inversion=0.508075 mean_abs=1.003152 maxdiff=1.978261 standing=False neighbor=False
+EURUSD H4 look 12 bars 2160 finite 2148 rebuild_maxdiff 0.0
+XAUUSD H1 min_children 8 bars 8332 stats {'n': 3813, 'median': 0.5, 'std': 0.24668995283084644, 'iqr': 0.3521739130434782, 'near_median_0p01': 0.04222397062680304, 'p10': 0.15217391304347827, 'p90': 0.8478260869565217, 'min': 0.0, 'max': 1.0}
+XAUUSD min_children 8 nearly_constant False
+XAUUSD min_children 8 rebuild_maxdiff 0.0 probe_maxdiff 0.0
+XAUUSD min_children 8 neighbors
+  vs sealed-#1222-mid-step: n=3813 spearman=-0.008922 inversion=0.505203 mean_abs=0.251023 maxdiff=0.797065 standing=False neighbor=False
+  vs 1-sealed-#1222-mid-step: n=3813 spearman=0.008922 inversion=0.494797 mean_abs=0.250503 maxdiff=0.861205 standing=False neighbor=False
+  vs sealed-#1220-low-step: n=3813 spearman=0.024231 inversion=0.497487 mean_abs=0.259350 maxdiff=0.859227 standing=False neighbor=False
+  vs 1-sealed-#1220-low-step: n=3813 spearman=-0.024231 inversion=0.502513 mean_abs=0.263390 maxdiff=0.824960 standing=False neighbor=False
+  vs sealed-#1217-high-step: n=3813 spearman=-0.035183 inversion=0.517740 mean_abs=0.235153 maxdiff=0.860746 standing=False neighbor=False
+  vs 1-sealed-#1217-high-step: n=3813 spearman=0.035183 inversion=0.482260 mean_abs=0.231673 maxdiff=0.894845 standing=False neighbor=False
+  vs sealed-#1215-open-step: n=3813 spearman=-0.035231 inversion=0.513375 mean_abs=0.229245 maxdiff=0.752094 standing=False neighbor=False
+  vs 1-sealed-#1215-open-step: n=3813 spearman=0.035231 inversion=0.486625 mean_abs=0.225516 maxdiff=0.728075 standing=False neighbor=False
+  vs sealed-#1213-body: n=3813 spearman=0.023474 inversion=0.489315 mean_abs=0.252388 maxdiff=0.842585 standing=False neighbor=False
+  vs 1-sealed-#1213-body: n=3813 spearman=-0.023474 inversion=0.510685 mean_abs=0.255062 maxdiff=0.852813 standing=False neighbor=False
+  vs sealed-#1211-level: n=3813 spearman=0.010466 inversion=0.492868 mean_abs=0.312454 maxdiff=0.922676 standing=False neighbor=False
+  vs 1-sealed-#1211-level: n=3813 spearman=-0.010466 inversion=0.507132 mean_abs=0.312071 maxdiff=0.904887 standing=False neighbor=False
+  vs sealed-close-step: n=3813 spearman=0.022353 inversion=0.490787 mean_abs=0.250831 maxdiff=0.843473 standing=False neighbor=False
+  vs 1-sealed-close-step: n=3813 spearman=-0.022353 inversion=0.509213 mean_abs=0.253216 maxdiff=0.850015 standing=False neighbor=False
+  vs sealed-range: n=3813 spearman=0.006567 inversion=0.497031 mean_abs=0.285793 maxdiff=0.891899 standing=False neighbor=False
+  vs 1-sealed-range: n=3813 spearman=-0.006567 inversion=0.502969 mean_abs=0.286239 maxdiff=0.917754 standing=False neighbor=False
+  vs sealed-wick: n=3813 spearman=-0.017828 inversion=0.510989 mean_abs=0.249618 maxdiff=0.834192 standing=False neighbor=False
+  vs 1-sealed-wick: n=3813 spearman=0.017828 inversion=0.489011 mean_abs=0.246956 maxdiff=0.846639 standing=False neighbor=False
+  vs sealed-lag7: n=3813 spearman=0.001617 inversion=0.499873 mean_abs=0.217379 maxdiff=0.717693 standing=False neighbor=False
+  vs 1-sealed-lag7: n=3813 spearman=-0.001617 inversion=0.500127 mean_abs=0.217721 maxdiff=0.704770 standing=False neighbor=False
+  vs sealed-lag6: n=3813 spearman=-0.025215 inversion=0.506675 mean_abs=0.232320 maxdiff=0.788775 standing=False neighbor=False
+  vs 1-sealed-lag6: n=3813 spearman=0.025215 inversion=0.493325 mean_abs=0.228869 maxdiff=0.809720 standing=False neighbor=False
+  vs sealed-lag5: n=3813 spearman=-0.019044 inversion=0.506726 mean_abs=0.219014 maxdiff=0.730237 standing=False neighbor=False
+  vs 1-sealed-lag5: n=3813 spearman=0.019044 inversion=0.493274 mean_abs=0.216807 maxdiff=0.768670 standing=False neighbor=False
+  vs sealed-lag4: n=3813 spearman=-0.026531 inversion=0.515101 mean_abs=0.219668 maxdiff=0.724814 standing=False neighbor=False
+  vs 1-sealed-lag4: n=3813 spearman=0.026531 inversion=0.484899 mean_abs=0.215201 maxdiff=0.697427 standing=False neighbor=False
+  vs sealed-lag3: n=3813 spearman=-0.000644 inversion=0.496625 mean_abs=0.213211 maxdiff=0.660009 standing=False neighbor=False
+  vs 1-sealed-lag3: n=3813 spearman=0.000644 inversion=0.503375 mean_abs=0.210879 maxdiff=0.611065 standing=False neighbor=False
+  vs sealed-lag2: n=3813 spearman=-0.031007 inversion=0.505913 mean_abs=0.217405 maxdiff=0.664012 standing=False neighbor=False
+  vs 1-sealed-lag2: n=3813 spearman=0.031007 inversion=0.494087 mean_abs=0.214104 maxdiff=0.681464 standing=False neighbor=False
+  vs sealed-size-memory: n=3813 spearman=-0.021122 inversion=0.508401 mean_abs=0.229518 maxdiff=0.788201 standing=False neighbor=False
+  vs 1-sealed-size-memory: n=3813 spearman=0.021122 inversion=0.491599 mean_abs=0.227080 maxdiff=0.777922 standing=False neighbor=False
+  vs sealed-std-ratio: n=3813 spearman=0.047920 inversion=0.483884 mean_abs=1.028775 maxdiff=11.531096 standing=False neighbor=False
+  vs 1-sealed-std-ratio: n=3813 spearman=-0.047920 inversion=0.516116 mean_abs=1.031013 maxdiff=11.605986 standing=False neighbor=False
+  vs sealed-mad-ratio: n=3813 spearman=0.044594 inversion=0.484189 mean_abs=0.880153 maxdiff=3.479394 standing=False neighbor=False
+  vs 1-sealed-mad-ratio: n=3813 spearman=-0.044594 inversion=0.515811 mean_abs=0.880119 maxdiff=3.526843 standing=False neighbor=False
+  vs sealed-iqr-ratio: n=3813 spearman=0.054103 inversion=0.478554 mean_abs=0.871059 maxdiff=4.120467 standing=False neighbor=False
+  vs 1-sealed-iqr-ratio: n=3813 spearman=-0.054103 inversion=0.521446 mean_abs=0.871858 maxdiff=4.351929 standing=False neighbor=False
+  vs sealed-min-ratio: n=3813 spearman=-0.002348 inversion=0.497944 mean_abs=3.507084 maxdiff=40.818418 standing=False neighbor=False
+  vs 1-sealed-min-ratio: n=3813 spearman=0.002348 inversion=0.502056 mean_abs=3.505984 maxdiff=40.608135 standing=False neighbor=False
+  vs sealed-median-ratio: n=3813 spearman=0.044435 inversion=0.483326 mean_abs=0.767405 maxdiff=3.759238 standing=False neighbor=False
+  vs 1-sealed-median-ratio: n=3813 spearman=-0.044435 inversion=0.516674 mean_abs=0.767320 maxdiff=3.887336 standing=False neighbor=False
+  vs sealed-max-ratio: n=3813 spearman=0.039917 inversion=0.488960 mean_abs=1.023396 maxdiff=9.940766 standing=False neighbor=False
+  vs 1-sealed-max-ratio: n=3813 spearman=-0.039917 inversion=0.511040 mean_abs=1.026356 maxdiff=10.020331 standing=False neighbor=False
+  vs sealed-size-ratio: n=3813 spearman=0.067022 inversion=0.476169 mean_abs=0.755481 maxdiff=4.304941 standing=False neighbor=False
+  vs 1-sealed-size-ratio: n=3813 spearman=-0.067022 inversion=0.523831 mean_abs=0.758261 maxdiff=4.641325 standing=False neighbor=False
+  vs sealed-late-share: n=3813 spearman=0.092708 inversion=0.466474 mean_abs=0.207137 maxdiff=0.610807 standing=False neighbor=False
+  vs 1-sealed-late-share: n=3813 spearman=-0.092708 inversion=0.533526 mean_abs=0.216205 maxdiff=0.616108 standing=False neighbor=False
+  vs sealed-volume-time-centroid: n=3813 spearman=0.086613 inversion=0.468910 mean_abs=0.205013 maxdiff=0.551712 standing=False neighbor=False
+  vs 1-sealed-volume-time-centroid: n=3813 spearman=-0.086613 inversion=0.531090 mean_abs=0.211452 maxdiff=0.595216 standing=False neighbor=False
+  vs sealed-post-peak-share: n=3813 spearman=-0.029486 inversion=0.507335 mean_abs=0.237164 maxdiff=0.767083 standing=False neighbor=False
+  vs 1-sealed-post-peak-share: n=3813 spearman=0.029486 inversion=0.492665 mean_abs=0.229601 maxdiff=0.771107 standing=False neighbor=False
+  vs sealed-isolation: n=3813 spearman=-0.045354 inversion=0.512918 mean_abs=0.322878 maxdiff=0.943624 standing=False neighbor=False
+  vs 1-sealed-isolation: n=3813 spearman=0.045354 inversion=0.487082 mean_abs=0.316458 maxdiff=0.982835 standing=False neighbor=False
+  vs sealed-contrast: n=3813 spearman=-0.012501 inversion=0.504746 mean_abs=0.250578 maxdiff=0.831875 standing=False neighbor=False
+  vs 1-sealed-contrast: n=3813 spearman=0.012501 inversion=0.495254 mean_abs=0.248490 maxdiff=0.840069 standing=False neighbor=False
+  vs sealed-margin: n=3813 spearman=-0.025653 inversion=0.512614 mean_abs=0.476301 maxdiff=0.995065 standing=False neighbor=False
+  vs 1-sealed-margin: n=3813 spearman=0.025653 inversion=0.487386 mean_abs=0.476454 maxdiff=0.997852 standing=False neighbor=False
+  vs sealed-switch: n=3813 spearman=-0.001381 inversion=0.503708 mean_abs=0.423123 maxdiff=1.000000 standing=False neighbor=False
+  vs 1-sealed-switch: n=3813 spearman=0.001381 inversion=0.496292 mean_abs=0.423011 maxdiff=0.958333 standing=False neighbor=False
+  vs sealed-sign: n=3813 spearman=0.014928 inversion=0.491880 mean_abs=0.570298 maxdiff=2.000000 standing=False neighbor=False
+  vs 1-sealed-sign: n=3813 spearman=-0.014928 inversion=0.508120 mean_abs=0.564097 maxdiff=2.000000 standing=False neighbor=False
+  vs sealed-separation: n=3813 spearman=-0.064925 inversion=0.523128 mean_abs=0.240752 maxdiff=0.849555 standing=False neighbor=False
+  vs 1-sealed-separation: n=3813 spearman=0.064936 inversion=0.477072 mean_abs=0.233281 maxdiff=0.869401 standing=False neighbor=False
+  vs sealed-accel: n=3813 spearman=0.030365 inversion=0.489828 mean_abs=0.210449 maxdiff=0.652778 standing=False neighbor=False
+  vs 1-sealed-accel: n=3813 spearman=-0.030363 inversion=0.510198 mean_abs=0.210864 maxdiff=0.626984 standing=False neighbor=False
+  vs sealed-max-share: n=3813 spearman=-0.011199 inversion=0.504492 mean_abs=0.347201 maxdiff=0.890120 standing=False neighbor=False
+  vs 1-sealed-max-share: n=3813 spearman=0.011199 inversion=0.495508 mean_abs=0.345872 maxdiff=0.878877 standing=False neighbor=False
+  vs sealed-close-path-extreme-timing: n=3813 spearman=0.028285 inversion=0.492895 mean_abs=0.287831 maxdiff=0.961957 standing=False neighbor=False
+  vs 1-sealed-close-path-extreme-timing: n=3813 spearman=-0.028286 inversion=0.507105 mean_abs=0.296551 maxdiff=0.943841 standing=False neighbor=False
+  vs sealed-close-median-time: n=3813 spearman=0.038790 inversion=0.489527 mean_abs=0.219887 maxdiff=0.744565 standing=False neighbor=False
+  vs 1-sealed-close-median-time: n=3813 spearman=-0.038863 inversion=0.510481 mean_abs=0.226055 maxdiff=0.806159 standing=False neighbor=False
+  vs sealed-quoted-relative-spread: n=3813 spearman=0.035587 inversion=0.487488 mean_abs=0.495043 maxdiff=0.997541 standing=False neighbor=False
+  vs 1-sealed-quoted-relative-spread: n=3813 spearman=-0.035587 inversion=0.512512 mean_abs=0.494889 maxdiff=0.997376 standing=False neighbor=False
+  vs held-broker-quoted-spread-level: n=3813 spearman=0.008688 inversion=0.497223 mean_abs=0.205474 maxdiff=0.504167 standing=False neighbor=False
+  vs 1-held-broker-quoted-spread-level: n=3813 spearman=-0.008694 inversion=0.502805 mean_abs=0.205716 maxdiff=0.517058 standing=False neighbor=False
+XAUUSD min_children 8 nearest_mean_abs sealed-volume-time-centroid 0.20501334142162364
+  vs sealed-quoted-relative-spread-return-crosscorr: n=3813 spearman=-0.050744 inversion=0.529146 mean_abs=1.061634 maxdiff=2.000000 standing=False neighbor=False
+XAUUSD H1 min_children 4 bars 8341 stats {'n': 3816, 'median': 0.5, 'std': 0.2468477394807997, 'iqr': 0.3521739130434782, 'near_median_0p01': 0.041928721174004195, 'p10': 0.15217391304347827, 'p90': 0.8478260869565217, 'min': 0.0, 'max': 1.0}
+XAUUSD min_children 4 nearly_constant False
+XAUUSD min_children 4 rebuild_maxdiff 0.0 probe_maxdiff 0.0
+XAUUSD min_children 4 neighbors
+  vs sealed-#1222-mid-step: n=3816 spearman=-0.003094 inversion=0.502844 mean_abs=0.250476 maxdiff=0.797065 standing=False neighbor=False
+  vs 1-sealed-#1222-mid-step: n=3816 spearman=0.003094 inversion=0.497156 mean_abs=0.250795 maxdiff=0.861205 standing=False neighbor=False
+  vs sealed-#1220-low-step: n=3816 spearman=0.024845 inversion=0.497055 mean_abs=0.259269 maxdiff=0.859227 standing=False neighbor=False
+  vs 1-sealed-#1220-low-step: n=3816 spearman=-0.024845 inversion=0.502945 mean_abs=0.263572 maxdiff=0.824960 standing=False neighbor=False
+  vs sealed-#1217-high-step: n=3816 spearman=-0.034249 inversion=0.517164 mean_abs=0.235136 maxdiff=0.860746 standing=False neighbor=False
+  vs 1-sealed-#1217-high-step: n=3816 spearman=0.034249 inversion=0.482836 mean_abs=0.231816 maxdiff=0.894845 standing=False neighbor=False
+  vs sealed-#1215-open-step: n=3816 spearman=-0.030701 inversion=0.512848 mean_abs=0.229093 maxdiff=0.752094 standing=False neighbor=False
+  vs 1-sealed-#1215-open-step: n=3816 spearman=0.030701 inversion=0.487152 mean_abs=0.225859 maxdiff=0.728075 standing=False neighbor=False
+  vs sealed-#1213-body: n=3816 spearman=0.023826 inversion=0.491012 mean_abs=0.252390 maxdiff=0.842585 standing=False neighbor=False
+  vs 1-sealed-#1213-body: n=3816 spearman=-0.023826 inversion=0.508988 mean_abs=0.255166 maxdiff=0.852813 standing=False neighbor=False
+  vs sealed-#1211-level: n=3816 spearman=0.008471 inversion=0.494769 mean_abs=0.312279 maxdiff=0.922676 standing=False neighbor=False
+  vs 1-sealed-#1211-level: n=3816 spearman=-0.008471 inversion=0.505231 mean_abs=0.311801 maxdiff=0.904887 standing=False neighbor=False
+  vs sealed-close-step: n=3816 spearman=0.023891 inversion=0.489437 mean_abs=0.250625 maxdiff=0.843473 standing=False neighbor=False
+  vs 1-sealed-close-step: n=3816 spearman=-0.023891 inversion=0.510563 mean_abs=0.253439 maxdiff=0.850015 standing=False neighbor=False
+  vs sealed-range: n=3816 spearman=0.006333 inversion=0.499441 mean_abs=0.285559 maxdiff=0.891899 standing=False neighbor=False
+  vs 1-sealed-range: n=3816 spearman=-0.006333 inversion=0.500559 mean_abs=0.286202 maxdiff=0.917754 standing=False neighbor=False
+  vs sealed-wick: n=3816 spearman=-0.017199 inversion=0.508328 mean_abs=0.249657 maxdiff=0.834192 standing=False neighbor=False
+  vs 1-sealed-wick: n=3816 spearman=0.017199 inversion=0.491672 mean_abs=0.246998 maxdiff=0.846639 standing=False neighbor=False
+  vs sealed-lag7: n=3816 spearman=0.004058 inversion=0.500863 mean_abs=0.217007 maxdiff=0.717693 standing=False neighbor=False
+  vs 1-sealed-lag7: n=3816 spearman=-0.004058 inversion=0.499137 mean_abs=0.218334 maxdiff=0.704770 standing=False neighbor=False
+  vs sealed-lag6: n=3816 spearman=-0.024258 inversion=0.510360 mean_abs=0.232506 maxdiff=0.788775 standing=False neighbor=False
+  vs 1-sealed-lag6: n=3816 spearman=0.024258 inversion=0.489640 mean_abs=0.229095 maxdiff=0.809720 standing=False neighbor=False
+  vs sealed-lag5: n=3816 spearman=-0.019936 inversion=0.509395 mean_abs=0.219250 maxdiff=0.730237 standing=False neighbor=False
+  vs 1-sealed-lag5: n=3816 spearman=0.019936 inversion=0.490605 mean_abs=0.217255 maxdiff=0.768670 standing=False neighbor=False
+  vs sealed-lag4: n=3816 spearman=-0.025684 inversion=0.514930 mean_abs=0.219838 maxdiff=0.724814 standing=False neighbor=False
+  vs 1-sealed-lag4: n=3816 spearman=0.025684 inversion=0.485070 mean_abs=0.215444 maxdiff=0.697427 standing=False neighbor=False
+  vs sealed-lag3: n=3816 spearman=-0.001593 inversion=0.498375 mean_abs=0.213456 maxdiff=0.660009 standing=False neighbor=False
+  vs 1-sealed-lag3: n=3816 spearman=0.001593 inversion=0.501625 mean_abs=0.211033 maxdiff=0.611065 standing=False neighbor=False
+  vs sealed-lag2: n=3816 spearman=-0.029521 inversion=0.509039 mean_abs=0.217528 maxdiff=0.664012 standing=False neighbor=False
+  vs 1-sealed-lag2: n=3816 spearman=0.029521 inversion=0.490961 mean_abs=0.214474 maxdiff=0.681464 standing=False neighbor=False
+  vs sealed-size-memory: n=3816 spearman=-0.021519 inversion=0.511121 mean_abs=0.229726 maxdiff=0.788201 standing=False neighbor=False
+  vs 1-sealed-size-memory: n=3816 spearman=0.021519 inversion=0.488879 mean_abs=0.227264 maxdiff=0.777922 standing=False neighbor=False
+  vs sealed-std-ratio: n=3816 spearman=0.046569 inversion=0.484511 mean_abs=1.028843 maxdiff=11.531096 standing=False neighbor=False
+  vs 1-sealed-std-ratio: n=3816 spearman=-0.046569 inversion=0.515489 mean_abs=1.031090 maxdiff=11.605986 standing=False neighbor=False
+  vs sealed-mad-ratio: n=3816 spearman=0.042524 inversion=0.483547 mean_abs=0.881660 maxdiff=3.479394 standing=False neighbor=False
+  vs 1-sealed-mad-ratio: n=3816 spearman=-0.042524 inversion=0.516453 mean_abs=0.881465 maxdiff=3.526843 standing=False neighbor=False
+  vs sealed-iqr-ratio: n=3816 spearman=0.050817 inversion=0.479382 mean_abs=0.872024 maxdiff=4.101246 standing=False neighbor=False
+  vs 1-sealed-iqr-ratio: n=3816 spearman=-0.050817 inversion=0.520618 mean_abs=0.872627 maxdiff=4.327445 standing=False neighbor=False
+  vs sealed-min-ratio: n=3816 spearman=-0.001029 inversion=0.495023 mean_abs=3.505530 maxdiff=40.818418 standing=False neighbor=False
+  vs 1-sealed-min-ratio: n=3816 spearman=0.001029 inversion=0.504977 mean_abs=3.504469 maxdiff=40.608135 standing=False neighbor=False
+  vs sealed-median-ratio: n=3816 spearman=0.045380 inversion=0.485527 mean_abs=0.766925 maxdiff=3.759238 standing=False neighbor=False
+  vs 1-sealed-median-ratio: n=3816 spearman=-0.045380 inversion=0.514473 mean_abs=0.766926 maxdiff=3.887336 standing=False neighbor=False
+  vs sealed-max-ratio: n=3816 spearman=0.038712 inversion=0.487101 mean_abs=1.023348 maxdiff=9.940766 standing=False neighbor=False
+  vs 1-sealed-max-ratio: n=3816 spearman=-0.038712 inversion=0.512899 mean_abs=1.026348 maxdiff=10.020331 standing=False neighbor=False
+  vs sealed-size-ratio: n=3816 spearman=0.066077 inversion=0.478672 mean_abs=0.755076 maxdiff=4.304941 standing=False neighbor=False
+  vs 1-sealed-size-ratio: n=3816 spearman=-0.066077 inversion=0.521328 mean_abs=0.757840 maxdiff=4.641325 standing=False neighbor=False
+  vs sealed-late-share: n=3816 spearman=0.092484 inversion=0.466789 mean_abs=0.207227 maxdiff=0.610807 standing=False neighbor=False
+  vs 1-sealed-late-share: n=3816 spearman=-0.092484 inversion=0.533211 mean_abs=0.216444 maxdiff=0.616108 standing=False neighbor=False
+  vs sealed-volume-time-centroid: n=3816 spearman=0.086314 inversion=0.468617 mean_abs=0.205107 maxdiff=0.551712 standing=False neighbor=False
+  vs 1-sealed-volume-time-centroid: n=3816 spearman=-0.086314 inversion=0.531383 mean_abs=0.211688 maxdiff=0.595216 standing=False neighbor=False
+  vs sealed-post-peak-share: n=3816 spearman=-0.029248 inversion=0.509242 mean_abs=0.237378 maxdiff=0.767083 standing=False neighbor=False
+  vs 1-sealed-post-peak-share: n=3816 spearman=0.029248 inversion=0.490758 mean_abs=0.229928 maxdiff=0.771107 standing=False neighbor=False
+  vs sealed-isolation: n=3816 spearman=-0.047186 inversion=0.514625 mean_abs=0.322978 maxdiff=0.943624 standing=False neighbor=False
+  vs 1-sealed-isolation: n=3816 spearman=0.047186 inversion=0.485375 mean_abs=0.316402 maxdiff=0.982835 standing=False neighbor=False
+  vs sealed-contrast: n=3816 spearman=-0.014324 inversion=0.506348 mean_abs=0.250560 maxdiff=0.831875 standing=False neighbor=False
+  vs 1-sealed-contrast: n=3816 spearman=0.014324 inversion=0.493652 mean_abs=0.248256 maxdiff=0.840069 standing=False neighbor=False
+  vs sealed-margin: n=3816 spearman=-0.025385 inversion=0.510055 mean_abs=0.476262 maxdiff=0.995065 standing=False neighbor=False
+  vs 1-sealed-margin: n=3816 spearman=0.025385 inversion=0.489945 mean_abs=0.476415 maxdiff=0.997852 standing=False neighbor=False
+  vs sealed-switch: n=3816 spearman=-0.001122 inversion=0.503923 mean_abs=0.423220 maxdiff=1.000000 standing=False neighbor=False
+  vs 1-sealed-switch: n=3816 spearman=0.001122 inversion=0.496077 mean_abs=0.423092 maxdiff=0.958333 standing=False neighbor=False
+  vs sealed-sign: n=3816 spearman=0.015128 inversion=0.492567 mean_abs=0.570142 maxdiff=2.000000 standing=False neighbor=False
+  vs 1-sealed-sign: n=3816 spearman=-0.015128 inversion=0.507433 mean_abs=0.564143 maxdiff=2.000000 standing=False neighbor=False
+  vs sealed-separation: n=3816 spearman=-0.064192 inversion=0.526324 mean_abs=0.240852 maxdiff=0.849555 standing=False neighbor=False
+  vs 1-sealed-separation: n=3816 spearman=0.064188 inversion=0.473738 mean_abs=0.233579 maxdiff=0.869401 standing=False neighbor=False
+  vs sealed-accel: n=3816 spearman=0.027938 inversion=0.486731 mean_abs=0.210738 maxdiff=0.652778 standing=False neighbor=False
+  vs 1-sealed-accel: n=3816 spearman=-0.027946 inversion=0.513323 mean_abs=0.210854 maxdiff=0.626984 standing=False neighbor=False
+  vs sealed-max-share: n=3816 spearman=-0.012555 inversion=0.506145 mean_abs=0.347353 maxdiff=0.890120 standing=False neighbor=False
+  vs 1-sealed-max-share: n=3816 spearman=0.012555 inversion=0.493855 mean_abs=0.345943 maxdiff=0.878877 standing=False neighbor=False
+  vs sealed-close-path-extreme-timing: n=3816 spearman=0.028513 inversion=0.492236 mean_abs=0.287810 maxdiff=0.961957 standing=False neighbor=False
+  vs 1-sealed-close-path-extreme-timing: n=3816 spearman=-0.028515 inversion=0.507764 mean_abs=0.296385 maxdiff=0.943841 standing=False neighbor=False
+  vs sealed-close-median-time: n=3816 spearman=0.039674 inversion=0.486615 mean_abs=0.219658 maxdiff=0.744565 standing=False neighbor=False
+  vs 1-sealed-close-median-time: n=3816 spearman=-0.039759 inversion=0.513296 mean_abs=0.225741 maxdiff=0.806159 standing=False neighbor=False
+  vs sealed-quoted-relative-spread: n=3816 spearman=0.035519 inversion=0.485426 mean_abs=0.495047 maxdiff=0.997407 standing=False neighbor=False
+  vs 1-sealed-quoted-relative-spread: n=3816 spearman=-0.035519 inversion=0.514574 mean_abs=0.494888 maxdiff=0.997376 standing=False neighbor=False
+  vs held-broker-quoted-spread-level: n=3816 spearman=0.008268 inversion=0.491867 mean_abs=0.205683 maxdiff=0.504167 standing=False neighbor=False
+  vs 1-held-broker-quoted-spread-level: n=3816 spearman=-0.008274 inversion=0.508107 mean_abs=0.205938 maxdiff=0.518935 standing=False neighbor=False
+XAUUSD min_children 4 nearest_mean_abs sealed-volume-time-centroid 0.20510715791928652
+  vs sealed-quoted-relative-spread-return-crosscorr: n=3816 spearman=-0.054703 inversion=0.528573 mean_abs=1.063751 maxdiff=2.000000 standing=False neighbor=False
+XAUUSD H4 look 12 bars 2255 finite 1171 rebuild_maxdiff 0.0
+NAMED_HOLDS []
+NEIGHBOR_HOLDS []
+REPRINT_HOLDS []
+GEOMETRY_HOLDS []
+LIVE_MAXDIFF_MEASURED True
+SCREEN_OK
