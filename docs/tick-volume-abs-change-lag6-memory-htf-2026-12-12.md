@@ -4,7 +4,7 @@
 Worker：cursor cloud agent · Exness M5 cache  
 Branch：`cursor/tick-volume-abs-change-lag6-memory-htf-3a4a`  
 Cloud prescreen：PRESCREEN_FAIL 0／6. Full 24 not opened.  
-Cloud screen SHA recorded in the following commit. Cloud screen is not the seal.  
+Cloud screen SHA `5820f47c3434e927b5b796ac98522e55b14aef9d`. Cloud screen is not the seal.  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Geometry is not a daily rate.
 
@@ -65,7 +65,7 @@ Cloud prescreen hits 0/6. EURUSD H1 Fail n_is=116 e_is=−0.0925；Clear n_is=32
 Best nonpass proxy ≈0.0271%/day on `XAUUSD-TVACL6HTF-H1-Tvacl6Both-L24-M2-R48-TS48`, n_is=55, e_is=−0.3165, e_oos=+0.5789, proxy 0.0002707694856131411, not admitted. No passer cleared 0.611%/day.
 Claimable stays 0.2782. ENABLE=false. ALLOW_SEND=false. near_0p61_claim=false. success_claim_3y_100x=false.
 Cloud log `research/evidence/_tvacl6_screen_run.log` left uncommitted. Probe `lib/a6research/scripts/_probe_tvacl6.py` left uncommitted. Probe log `research/evidence/_tvacl6_probe_run.log` left uncommitted. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_lag6_memory_htf_2026_12_12/`.
-Cloud screen SHA recorded in the following commit. The cloud screen is not the seal. The local desk seal is the seal.
+Cloud screen SHA `5820f47c3434e927b5b796ac98522e55b14aef9d`. The cloud screen is not the seal. The local desk seal is the seal.
 
 Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad6319af.npz` sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12`. XAUUSD `XAUUSD_M5_d9213a8896ae.npz` sha256 `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. GBPUSD `GBPUSD_M5_60a1e904aba4.npz` sha256 `331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a`. XAGUSD `XAGUSD_M5_ca2670432792.npz` sha256 `6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27`.
 
