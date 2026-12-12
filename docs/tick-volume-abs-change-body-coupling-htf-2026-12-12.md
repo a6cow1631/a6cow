@@ -4,7 +4,7 @@
 Worker：local cache · Exness M5  
 Branch：`cursor/tick-volume-abs-change-body-coupling-htf-3a4a`  
 Cloud screen：prescreen 1／6, then full 24. `THICK_EDGE_TVACBCHTF_ZERO_FAMILY_EXHAUSTED` 0／24.  
-Cloud screen is not the seal. The local desk seal is the seal.  
+Cloud screen SHA `2a2cbf096e0e6704e4f63c445d1f791c83191b8a`. Cloud screen is not the seal. The local desk seal is the seal.  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Geometry is not a daily rate.
 
@@ -74,7 +74,7 @@ Cloud prescreen hits 1/6. EURUSD H1 Fail n_is=109 e_is=−0.0168；Clear n_is=34
 Best scanned nonpass proxy ≈0.0899%/day on `GBPUSD-TVACBCHTF-H1-TvacbcFail-L24-M2-R48-TS48`, n_is=90, e_is negative, not admitted, below 0.611%/day.
 Claimable stays 0.2782. ENABLE=false. ALLOW_SEND=false. near_0p61_claim=false. success_claim_3y_100x=false.
 Cloud log `research/evidence/_tvacbc_screen_run.log` left uncommitted. Probe `lib/a6research/scripts/_probe_tvacbc.py` left uncommitted. Recheck `lib/a6research/scripts/_tmp_recheck_tvacbc.py` left uncommitted. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_body_coupling_htf_2026_12_12/`.
-The cloud screen is not the seal. The local desk seal is the seal.
+Cloud screen SHA `2a2cbf096e0e6704e4f63c445d1f791c83191b8a`. The cloud screen is not the seal. The local desk seal is the seal.
 
 Evidence source `local_npz_cache_force_fetch_false`. EURUSD bars sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12`. XAUUSD bars sha256 `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. GBPUSD bars sha256 `331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a`. XAGUSD bars sha256 `6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27`. Public bars were not downloaded.
 
