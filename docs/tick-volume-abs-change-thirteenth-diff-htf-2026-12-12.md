@@ -82,4 +82,5 @@ local run log：`research/evidence/_tvac13_seal_run.log`
 Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false, source `local_npz_cache_force_fetch_false`. Sealed books `EURUSD_M5_6c37ad6319af.npz` and `XAUUSD_M5_d9213a8896ae.npz`. Runner evidence rows point at that sealed cache through the local junction, sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12` and `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`.  
 Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, nonzero-diff run, dir-sign-run, pop, and #1082 volume-level late share stay held with no PR. #1128 stays held. Size-skew was not opened. Turn-density was not opened. Fourteenth-diff was not opened.  
 PRESCREEN_FAIL does not upgrade claimable.  
-Local seal finished 2026-12-12 17:47 HKT.
+Local seal finished 2026-12-12 17:47 HKT.  
+Seal commit：`7e10a0ada25ae36b4c983f5fa9905f227febf623`. The following commit records this SHA. The seal commit is not moved.
