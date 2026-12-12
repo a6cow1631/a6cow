@@ -1,15 +1,17 @@
 # tick-volume-down-run-htf — Track 1 TVDR
 
-整理時間：2026-12-12 13:50（香港時間 UTC+8）  
-Worker：cloud · Exness M5  
+整理時間：2026-12-12 13:47（香港時間 UTC+8）  
+Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-down-run-htf-3a4a`  
-Open tip：`e38bca8c9946f8da93884939901896fc4f717dc1`  
+Open tip：`757f3bf71691195d39be6513f822008b3bea57f3`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
-Cloud PRESCREEN_FAIL is not a seal. Geometry is not a daily rate and is not the seal.
+Cloud PRESCREEN_FAIL is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
 ## 上游
-- #1121 TVUR：PRESCREEN_FAIL 0／6；sealed. Seal SHA `634119e98e04fca71221d2ae5ad63c56cefc19c3`. Pushed head `7462d3b018bf755b1e7182c00c36447c8b357be6`.
+- #1121 TVUR：PRESCREEN_FAIL 0／6；accepted head `7462d3b018bf755b1e7182c00c36447c8b357be6`
+- Seal SHA `634119e98e04fca71221d2ae5ad63c56cefc19c3`
 - Merge-base equals that #1121 head. Git base equals that head.
+- GitHub stack：attached above #1121, position 4 of 4. Stack object number 1120. Stack object base is the #1116 seal `5d778d147a0e1ff60dfd0f87297ed4f05aa8d376`. Accepted because the merge-base check passed.
 - #1117 odd share stays held unsealed. Head `695afdfe97c494af5e8faa605fba9884b5617266`. Not an ancestor.
 - #1107, #1104, #1096, and #1094 are not ancestors.
 - #1121 and #1119 stay sealed.
@@ -17,17 +19,17 @@ Cloud PRESCREEN_FAIL is not a seal. Geometry is not a daily rate and is not the 
 
 ## 機制
 - Live series：sign(window close displacement) × longest consecutive tick-volume fall run, divided by look length
-- Level is the rolling mean of that down-run. Floor 0.20, near the EURUSD probed median ≈0.203.
-- `compute_tvdr_z_level` and the strategy call that series. Live median matches the probe.
-- Hold only if this is a monotonic rescale of sealed #1121 up-run or sealed #1119 up-share.
-- H1 unsigned level Spearman versus sealed #1121 up-run ≈−0.082 on EURUSD and ≈−0.066 on XAUUSD. Sampled pairwise rank inversion ≈52.9% on EURUSD and ≈52.2% on XAUUSD.
-- Versus sealed #1119 up-share ≈−0.566 and ≈−0.590. Rank inversion ≈70.4% and ≈71.2%.
+- Level is the rolling mean of that down-run. Floor 0.20. EURUSD local median ≈0.203. XAUUSD local median ≈0.168.
+- `compute_tvdr_z_level` tracks the longest consecutive run of `tv[j] < tv[j-1]` and signs by window close displacement. The strategy calls that series.
+- Hold only if this is a monotonic rescale of a sealed series, a held counter, or a banned family.
+- Local H1 unsigned level Spearman versus sealed #1121 up-run ≈−0.0822 on EURUSD and ≈−0.0659 on XAUUSD. Sampled pairwise rank inversion ≈52.9% on EURUSD and ≈52.2% on XAUUSD.
+- Versus sealed #1119 up-share ≈−0.5662 and ≈−0.5900. Rank inversion ≈70.4% and ≈71.2%.
 - Versus sealed quiet-run #1081 ≈0.153 and ≈0.162. Versus sealed #1095 rise-fall ≈−0.243 and ≈−0.297. Versus sealed tick-volume momentum ≈−0.086 and ≈−0.064.
-- Not a monotonic rescale. Not #1121 up-run. Not #1119 up-share. Not tick-volume down-share.
+- Levels versus #1121 and #1119 are not identical. Not a monotonic rescale. Seal proceeds.
 - Modes：TvdrFail／TvdrClear／TvdrBoth
 
 ## 成績
-Cloud screen only. Cloud PRESCREEN_FAIL is not a seal.
+Local rerun. Cloud 0/6 is not this seal.
 
 | 項 | 值 |
 |---|---|
@@ -41,4 +43,4 @@ Cloud screen only. Cloud PRESCREEN_FAIL is not a seal.
 
 ## Evidence
 `research/evidence/thick_edge_tick_volume_down_run_htf_2026_12_12/`  
-cloud run log：`research/evidence/_tvdr_prescreen_run.log`
+local run log：`research/evidence/_tvdr_seal_run.log`
