@@ -4,6 +4,7 @@
 Worker：cloud screen · Exness M5  
 Branch：`cursor/tick-volume-abs-change-half-window-median-ratio-htf-3a4a`  
 Cloud screen：PRESCREEN_FAIL 0／6. Full 24 stayed closed.  
+Cloud screen SHA `d669875f64fa321a17664621c8bfa54e31aada0f`. Cloud screen is not the seal.  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud screen is not a seal. Local desk seal on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
@@ -71,7 +72,8 @@ SHARE_HOLD false. NAMED_HOLD false. SEALED_SIZE_HOLD false. ABS_IDENTITY_HOLD fa
 ## Cloud screen
 Cloud screen is not the seal. Source `local_npz_cache_force_fetch_false`.
 Cloud prescreen hits 0/6. EURUSD H1 Fail n_is=113 e_is=−0.0567；Clear n_is=34 e_is=−0.4017；Both n_is=118 e_is=−0.1088. XAUUSD H1 Fail n_is=112 e_is=−0.0834；Clear n_is=25 e_is=−0.4246；Both n_is=119 e_is=−0.1362. No cell cleared n_is≥50 and e_is>0. Full 24 stayed closed.
-`THICK_EDGE_TVACHWMDRHTF_PRESCREEN_FAIL`. Pass 0/6.
+`THICK_EDGE_TVACHWMDRHTF_PRESCREEN_FAIL`. Pass 0/6.  
+Cloud screen SHA `d669875f64fa321a17664621c8bfa54e31aada0f`. This SHA is the screen commit, not the seal.
 Best nonpass proxy ≈0.0483%/day on `XAUUSD-TVACHWMDRHTF-H1-TvacHwmdrClear-L24-M2-R48-TS48`, n_is=25, e_is=−0.4246, e_oos=+0.5505, proxy 0.000482775730043684, not admitted. No passer cleared 0.611%/day.
 Claimable stays 0.2782. ENABLE=false. ALLOW_SEND=false. near_0p61_claim=false. success_claim_3y_100x=false.
 Cloud log `research/evidence/_tvachwmdr_prescreen_run.log` left uncommitted. Probe `lib/a6research/scripts/_probe_tvachwmdr.py` left uncommitted. Probe log `research/evidence/_tvachwmdr_probe_run.log` left uncommitted. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_half_window_median_ratio_htf_2026_12_12/`.
