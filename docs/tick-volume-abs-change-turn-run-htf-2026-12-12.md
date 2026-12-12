@@ -1,9 +1,9 @@
 # tick-volume-abs-change-turn-run-htf — Track 1 TVACTR
 
-整理時間：2026-12-12 14:55（香港時間 UTC+8）  
+整理時間：2026-12-12 14:53（香港時間 UTC+8）  
 Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-turn-run-htf-3a4a`  
-Open tip：recorded by the following commit  
+Open tip：`6d31efc0c13bf3b10b2f752536a208b522500ed6`  
 Screen commit：`6504ffe0017a039ef92e59e9e4c26b06087288ff`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud ZERO_FAMILY_EXHAUSTED is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
@@ -20,23 +20,25 @@ Cloud ZERO_FAMILY_EXHAUSTED is not a seal. Local rerun on DESKTOP-PKSLKH3 is the
 - Live series：sign(window close displacement) × longest consecutive reversal of absolute tick-volume change direction, divided by look length.
 - Change series is the first difference of tick volume: `Δtv[j] = tv[j] − tv[j−1]`. A turn is a rise of `|Δtv|` followed by a fall, or a fall followed by a rise. Unchanged absolute changes are skipped and break the run.
 - This is not sealed #1133 turn share. This is not sealed #1130, #1131, or #1132. This is not a volume-level turn run.
-- Level is the rolling mean of that abs-change-turn-run. Floor 0.20. EURUSD H1 median ≈0.2031. XAUUSD H1 median ≈0.2031.
-- `compute_tvactr_z_level` extends the run when the current absolute-change direction differs from the previous nonzero direction. The strategy calls that series at line 596.
-- Rolling level is not nearly constant. EURUSD std ≈0.0669, IQR ≈0.0825, near-median share ≈0.128. XAUUSD std ≈0.0605, IQR ≈0.0694, near-median share ≈0.160.
-- H1 Spearman versus sealed #1133 ≈0.7404 on EURUSD and ≈0.7067 on XAUUSD. Pair inversion ≈22.4% and ≈23.8%. Below the rescale gate of 0.995 and inversion 0.01.
-- Versus sealed #1130 ≈0.0463 and ≈0.0681. Pair inversion ≈48.6% and ≈47.7%.
-- Versus sealed #1131 ≈−0.1884 and ≈−0.1825. Pair inversion ≈56.6% and ≈56.4%.
-- Versus sealed #1132 ≈−0.2178 and ≈−0.2696. Pair inversion ≈57.4% and ≈59.5%.
-- Versus sealed #1125 ≈−0.2641 and ≈−0.1755. Versus #1127 ≈0.0031 and ≈−0.1283. Versus size memory ≈−0.2276 and ≈−0.1525. Versus held fall share ≈−0.0433 and ≈−0.0676.
-- Not a monotonic rescale, not a near-perfect inverse, and not a near complement of those series. Screen proceeds.
+- Level is the rolling mean of that abs-change-turn-run. Floor 0.20. Local EURUSD H1 median ≈0.2031. Local XAUUSD H1 median ≈0.2031.
+- `compute_tvactr_z_level` extends the run when the current absolute-change direction differs from the previous nonzero direction. Unchanged absolute changes reset the run. The strategy calls that series at line 596.
+- Local rolling level is not nearly constant. EURUSD n=8297, median ≈0.2031, std ≈0.0669, IQR ≈0.0833, near-median share ≈0.128. XAUUSD n=8294, median ≈0.2031, std ≈0.0606, IQR ≈0.0694, near-median share ≈0.161. Neither book meets the nearly-constant hold.
+- Local H1 Spearman versus sealed #1133 ≈0.7407 on EURUSD and ≈0.7054 on XAUUSD. Pair inversion ≈22.4% and ≈23.8%. Versus 1 minus the #1133 level ≈−0.7407 and ≈−0.7054. Below the rescale gate of 0.995 and inversion 0.01.
+- Versus sealed #1130 ≈0.0450 and ≈0.0697. Pair inversion ≈48.9% and ≈47.3%.
+- Versus sealed #1131 ≈−0.1910 and ≈−0.1756. Pair inversion ≈56.6% and ≈56.2%.
+- Versus sealed #1132 ≈−0.2154 and ≈−0.2666. Pair inversion ≈57.0% and ≈59.6%.
+- Versus sealed #1125 ≈−0.2627 and ≈−0.1785. Versus #1127 ≈0.0032 and ≈−0.1210.
+- Versus held fall share ≈−0.0419 and ≈−0.0687. Versus held flat share ≈−0.0309 and ≈−0.0382. Versus held nonzero-diff share ≈0.0309 and ≈0.0382.
+- Not a monotonic rescale, not a near-perfect inverse, and not a near complement of those series. Local seal proceeds.
 - Modes：TvactrFail／TvactrClear／TvactrBoth
 
 ## 成績
-Cloud screen. Not a seal.
+Local rerun. Cloud ZERO_FAMILY_EXHAUSTED is not this seal.
 
 | 項 | 值 |
 |---|---|
 | 預篩 | hits **1／6** → escalate full 24 |
+| 預篩 | EURUSD H1 Fail n_is=115 e_is=−0.0080；Clear n_is=27 e_is=−0.2530；Both n_is=121 e_is=−0.0479。XAUUSD H1 Fail n_is=120 e_is=+0.0278；Clear n_is=35 e_is=−0.2606；Both n_is=128 e_is=−0.0440。 |
 | 預篩 hit | XAUUSD H1 Fail n_is=120 e_is=+0.0278，但 e_is_knife<0.03 未過閘 |
 | 過閘 | **0／24** |
 | 狀態 | `THICK_EDGE_TVACTRHTF_ZERO_FAMILY_EXHAUSTED` |
@@ -46,4 +48,6 @@ Cloud screen. Not a seal.
 
 ## Evidence
 `research/evidence/thick_edge_tick_volume_abs_change_turn_run_htf_2026_12_12/`  
-cloud run log：`research/evidence/_tvactr_prescreen_run.log`
+local run log：`research/evidence/_tvactr_seal_run.log`  
+Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false.  
+Held abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This seal does not reopen them. #1128 stays held.
