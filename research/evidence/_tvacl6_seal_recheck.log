@@ -1,0 +1,331 @@
+GEOM_OK
+FLOOR=0.49 LOOK_H1=24 LOOK_H4=12 SEED=1208
+ENABLE False ALLOW_SEND False CLAIMABLE 0.002782 NEXT_FAMILY tick-volume-abs-change-lag7-memory-htf PRESCREEN 50 0.0
+strategy_calls_series True
+held_order_file C:\workspace\a6cow-tvacpto-tip\lib\a6research\tick_volume_abs_change_peak_trough_order_htf_strats_v1.py
+EURUSD bar_sha256 d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12 match True
+EURUSD H1 min_children 8 bars 8342 stats {'n': 8295, 'median': 0.48962140236680485, 'std': 0.07537320020172385, 'iqr': 0.10277445894294923, 'near_median_0p01': 0.11030741410488246, 'min': 0.2982339513502983, 'max': 0.7463400328445676}
+EURUSD nearly_constant False
+EURUSD min_children 8 probe_lag6_maxdiff 0.0 n 8295
+EURUSD min_children 8 neighbors
+  vs sealed-#1206-lag5: n=8295 spearman=0.003136 inversion=0.497400 mean_abs=0.084237 maxdiff=0.361759 rescale=False inverse=False standing=False
+  vs 1-sealed-#1206-lag5: n=8295 spearman=-0.003136 inversion=0.502600 mean_abs=0.086780 maxdiff=0.349739 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-#1206-lag5_maxdiff 0.3617586653617447
+  vs sealed-#1140-lag4: n=8295 spearman=-0.016282 inversion=0.501550 mean_abs=0.083732 maxdiff=0.436291 rescale=False inverse=False standing=False
+  vs 1-sealed-#1140-lag4: n=8295 spearman=0.016282 inversion=0.498450 mean_abs=0.083435 maxdiff=0.359595 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-#1140-lag4_maxdiff 0.43629053240804105
+  vs sealed-#1137-lag3: n=8295 spearman=0.035906 inversion=0.488300 mean_abs=0.082672 maxdiff=0.352351 rescale=False inverse=False standing=False
+  vs 1-sealed-#1137-lag3: n=8295 spearman=-0.035906 inversion=0.511700 mean_abs=0.087830 maxdiff=0.369910 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-#1137-lag3_maxdiff 0.35235118004464
+  vs sealed-#1136-lag2: n=8295 spearman=-0.207169 inversion=0.564300 mean_abs=0.094655 maxdiff=0.389966 rescale=False inverse=False standing=False
+  vs 1-sealed-#1136-lag2: n=8295 spearman=0.207169 inversion=0.435700 mean_abs=0.075372 maxdiff=0.300677 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-#1136-lag2_maxdiff 0.3899661150933215
+  vs sealed-change-size-memory: n=8295 spearman=-0.281938 inversion=0.597300 mean_abs=0.121540 maxdiff=0.423402 rescale=False inverse=False standing=False
+  vs 1-sealed-change-size-memory: n=8295 spearman=0.281938 inversion=0.402700 mean_abs=0.093526 maxdiff=0.355199 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-change-size-memory_maxdiff 0.42340203006455474
+  vs sealed-#1204-std-ratio: n=8295 spearman=-0.065438 inversion=0.523000 mean_abs=1.135253 maxdiff=14.813645 rescale=False inverse=False standing=False
+  vs 1-sealed-#1204-std-ratio: n=8295 spearman=0.065438 inversion=0.477000 mean_abs=1.127658 maxdiff=14.671434 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-#1204-std-ratio_maxdiff 14.813645477104942
+  vs sealed-#1202-mad-ratio: n=8295 spearman=-0.033414 inversion=0.513350 mean_abs=0.878756 maxdiff=4.097110 rescale=False inverse=False standing=False
+  vs 1-sealed-#1202-mad-ratio: n=8295 spearman=0.033414 inversion=0.486650 mean_abs=0.871146 maxdiff=4.119356 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-#1202-mad-ratio_maxdiff 4.097109823919792
+  vs sealed-#1200-iqr-ratio: n=8295 spearman=-0.024761 inversion=0.508550 mean_abs=0.909782 maxdiff=5.383165 rescale=False inverse=False standing=False
+  vs 1-sealed-#1200-iqr-ratio: n=8295 spearman=0.024761 inversion=0.491450 mean_abs=0.902211 maxdiff=5.466866 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-#1200-iqr-ratio_maxdiff 5.383164688914289
+  vs sealed-#1198-min-ratio: n=8295 spearman=-0.054921 inversion=0.522300 mean_abs=2.480847 maxdiff=45.272760 rescale=False inverse=False standing=False
+  vs 1-sealed-#1198-min-ratio: n=8295 spearman=0.054921 inversion=0.477700 mean_abs=2.469976 maxdiff=45.180247 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-#1198-min-ratio_maxdiff 45.27275962015952
+  vs sealed-#1196-median-ratio: n=8295 spearman=-0.015685 inversion=0.507200 mean_abs=0.760379 maxdiff=3.594545 rescale=False inverse=False standing=False
+  vs 1-sealed-#1196-median-ratio: n=8295 spearman=0.015685 inversion=0.492800 mean_abs=0.752741 maxdiff=3.615830 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-#1196-median-ratio_maxdiff 3.594544752192139
+  vs sealed-#1194-max-ratio: n=8295 spearman=-0.050547 inversion=0.516200 mean_abs=1.151445 maxdiff=13.583672 rescale=False inverse=False standing=False
+  vs 1-sealed-#1194-max-ratio: n=8295 spearman=0.050547 inversion=0.483800 mean_abs=1.143811 maxdiff=13.441460 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-#1194-max-ratio_maxdiff 13.583672040454559
+  vs sealed-#1192-size-ratio: n=8295 spearman=-0.044921 inversion=0.515800 mean_abs=0.804377 maxdiff=4.892419 rescale=False inverse=False standing=False
+  vs 1-sealed-#1192-size-ratio: n=8295 spearman=0.044921 inversion=0.484200 mean_abs=0.796883 maxdiff=5.001604 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-#1192-size-ratio_maxdiff 4.892419176379812
+  vs sealed-#1144-late-share: n=8295 spearman=0.001194 inversion=0.502850 mean_abs=0.078478 maxdiff=0.320303 rescale=False inverse=False standing=False
+  vs 1-sealed-#1144-late-share: n=8295 spearman=-0.001194 inversion=0.497150 mean_abs=0.075352 maxdiff=0.304032 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-#1144-late-share_maxdiff 0.3203031292544572
+  vs sealed-#1175-time-centroid: n=8295 spearman=0.004953 inversion=0.499950 mean_abs=0.067655 maxdiff=0.259651 rescale=False inverse=False standing=False
+  vs 1-sealed-#1175-time-centroid: n=8295 spearman=-0.004953 inversion=0.500050 mean_abs=0.068259 maxdiff=0.257464 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-#1175-time-centroid_maxdiff 0.2596508079275472
+  vs sealed-#1190-post-peak-share: n=8295 spearman=0.111091 inversion=0.458650 mean_abs=0.111012 maxdiff=0.493161 rescale=False inverse=False standing=False
+  vs 1-sealed-#1190-post-peak-share: n=8295 spearman=-0.111091 inversion=0.541350 mean_abs=0.124948 maxdiff=0.461517 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-#1190-post-peak-share_maxdiff 0.4931607866181281
+  vs sealed-isolation: n=8295 spearman=0.053480 inversion=0.484900 mean_abs=0.252245 maxdiff=0.684232 rescale=False inverse=False standing=False
+  vs 1-sealed-isolation: n=8295 spearman=-0.053480 inversion=0.515100 mean_abs=0.261505 maxdiff=0.614823 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-isolation_maxdiff 0.6842318795446815
+  vs sealed-contrast: n=8295 spearman=-0.057635 inversion=0.519100 mean_abs=0.170571 maxdiff=0.591379 rescale=False inverse=False standing=False
+  vs 1-sealed-contrast: n=8295 spearman=0.057635 inversion=0.480900 mean_abs=0.160300 maxdiff=0.543628 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-contrast_maxdiff 0.5913786941879678
+  vs sealed-margin: n=8295 spearman=0.013790 inversion=0.500500 mean_abs=0.473309 maxdiff=0.684743 rescale=False inverse=False standing=False
+  vs 1-sealed-margin: n=8295 spearman=-0.013790 inversion=0.499500 mean_abs=0.465619 maxdiff=0.735104 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-margin_maxdiff 0.6847425229491741
+  vs sealed-switch: n=8294 spearman=-0.013453 inversion=0.503493 mean_abs=0.416019 maxdiff=0.721865 rescale=False inverse=False standing=False
+  vs 1-sealed-switch: n=8294 spearman=0.013453 inversion=0.496507 mean_abs=0.423705 maxdiff=0.660099 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-switch_maxdiff 0.7218649344117217
+  vs sealed-sign: n=8295 spearman=-0.075512 inversion=0.531014 mean_abs=0.570292 maxdiff=1.648438 rescale=False inverse=False standing=False
+  vs 1-sealed-sign: n=8295 spearman=0.075512 inversion=0.468986 mean_abs=0.574526 maxdiff=1.633514 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-sign_maxdiff 1.6484382018654027
+  vs sealed-separation: n=8295 spearman=0.012919 inversion=0.487343 mean_abs=0.136797 maxdiff=0.637430 rescale=False inverse=False standing=False
+  vs 1-sealed-separation: n=8295 spearman=-0.012823 inversion=0.512694 mean_abs=0.147285 maxdiff=0.561807 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-separation_maxdiff 0.6374299815582406
+  vs sealed-accel: n=8295 spearman=0.065922 inversion=0.474975 mean_abs=0.084724 maxdiff=0.326766 rescale=False inverse=False standing=False
+  vs 1-sealed-accel: n=8295 spearman=-0.065924 inversion=0.525054 mean_abs=0.081430 maxdiff=0.326663 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_sealed-accel_maxdiff 0.3267660486497017
+  vs held-#1178-order: n=8295 spearman=-0.086254 inversion=0.538839 mean_abs=0.506799 maxdiff=1.214441 rescale=False inverse=False standing=False
+  vs 1-held-#1178-order: n=8295 spearman=0.086408 inversion=0.461033 mean_abs=0.513800 maxdiff=1.153956 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_held-#1178-order_maxdiff 1.2144411140811213
+  vs held-pop-share: n=8295 spearman=0.034537 inversion=0.483348 mean_abs=0.066338 maxdiff=0.253693 rescale=False inverse=False standing=False
+  vs 1-held-pop-share: n=8295 spearman=-0.034630 inversion=0.516617 mean_abs=0.067981 maxdiff=0.309695 rescale=False inverse=False standing=False
+EURUSD min_children 8 live_vs_held-pop-share_maxdiff 0.2536929740210382
+EURUSD min_children 8 live_vs_sealed-#1206-lag5-shift1_maxdiff 0.3662375368085024 n 8294
+  vs sealed-#1206-lag5-shift1: n=8294 spearman=0.001032 inversion=0.498650 mean_abs=0.084226 maxdiff=0.366238 rescale=False inverse=False standing=False
+EURUSD min_children 8 signed_finite 8295 signed_min -4.756071826775299 signed_max 4.749351304232966
+EURUSD H1 min_children 4 bars 8344 stats {'n': 8297, 'median': 0.48957729364665487, 'std': 0.07530215549924293, 'iqr': 0.10209879879776157, 'near_median_0p01': 0.11076292635892492, 'min': 0.2982339513502983, 'max': 0.7463400328445676}
+EURUSD nearly_constant False
+EURUSD min_children 4 probe_lag6_maxdiff 0.0 n 8297
+EURUSD min_children 4 neighbors
+  vs sealed-#1206-lag5: n=8297 spearman=0.003183 inversion=0.496950 mean_abs=0.084154 maxdiff=0.361759 rescale=False inverse=False standing=False
+  vs 1-sealed-#1206-lag5: n=8297 spearman=-0.003183 inversion=0.503050 mean_abs=0.086813 maxdiff=0.349739 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-#1206-lag5_maxdiff 0.3617586653617447
+  vs sealed-#1140-lag4: n=8297 spearman=-0.013570 inversion=0.498650 mean_abs=0.083501 maxdiff=0.436291 rescale=False inverse=False standing=False
+  vs 1-sealed-#1140-lag4: n=8297 spearman=0.013570 inversion=0.501350 mean_abs=0.083480 maxdiff=0.359595 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-#1140-lag4_maxdiff 0.43629053240804105
+  vs sealed-#1137-lag3: n=8297 spearman=0.035579 inversion=0.490000 mean_abs=0.082683 maxdiff=0.352351 rescale=False inverse=False standing=False
+  vs 1-sealed-#1137-lag3: n=8297 spearman=-0.035579 inversion=0.510000 mean_abs=0.087946 maxdiff=0.369910 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-#1137-lag3_maxdiff 0.35235118004464
+  vs sealed-#1136-lag2: n=8297 spearman=-0.206042 inversion=0.564700 mean_abs=0.094515 maxdiff=0.389966 rescale=False inverse=False standing=False
+  vs 1-sealed-#1136-lag2: n=8297 spearman=0.206042 inversion=0.435300 mean_abs=0.075474 maxdiff=0.300677 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-#1136-lag2_maxdiff 0.3899661150933215
+  vs sealed-change-size-memory: n=8297 spearman=-0.281447 inversion=0.595550 mean_abs=0.121525 maxdiff=0.423402 rescale=False inverse=False standing=False
+  vs 1-sealed-change-size-memory: n=8297 spearman=0.281447 inversion=0.404450 mean_abs=0.093419 maxdiff=0.355199 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-change-size-memory_maxdiff 0.42340203006455474
+  vs sealed-#1204-std-ratio: n=8297 spearman=-0.067610 inversion=0.522650 mean_abs=1.137064 maxdiff=15.651412 rescale=False inverse=False standing=False
+  vs 1-sealed-#1204-std-ratio: n=8297 spearman=0.067610 inversion=0.477350 mean_abs=1.129172 maxdiff=15.516454 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-#1204-std-ratio_maxdiff 15.65141177915216
+  vs sealed-#1202-mad-ratio: n=8297 spearman=-0.035822 inversion=0.513150 mean_abs=0.878682 maxdiff=4.097110 rescale=False inverse=False standing=False
+  vs 1-sealed-#1202-mad-ratio: n=8297 spearman=0.035822 inversion=0.486850 mean_abs=0.870775 maxdiff=4.119356 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-#1202-mad-ratio_maxdiff 4.097109823919792
+  vs sealed-#1200-iqr-ratio: n=8297 spearman=-0.026998 inversion=0.509550 mean_abs=0.909875 maxdiff=5.383165 rescale=False inverse=False standing=False
+  vs 1-sealed-#1200-iqr-ratio: n=8297 spearman=0.026998 inversion=0.490450 mean_abs=0.902006 maxdiff=5.466866 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-#1200-iqr-ratio_maxdiff 5.383164688914289
+  vs sealed-#1198-min-ratio: n=8297 spearman=-0.054889 inversion=0.522500 mean_abs=2.484533 maxdiff=45.272760 rescale=False inverse=False standing=False
+  vs 1-sealed-#1198-min-ratio: n=8297 spearman=0.054889 inversion=0.477500 mean_abs=2.473365 maxdiff=45.180247 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-#1198-min-ratio_maxdiff 45.27275962015952
+  vs sealed-#1196-median-ratio: n=8297 spearman=-0.016510 inversion=0.509250 mean_abs=0.760594 maxdiff=3.594545 rescale=False inverse=False standing=False
+  vs 1-sealed-#1196-median-ratio: n=8297 spearman=0.016510 inversion=0.490750 mean_abs=0.752659 maxdiff=3.615830 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-#1196-median-ratio_maxdiff 3.594544752192139
+  vs sealed-#1194-max-ratio: n=8297 spearman=-0.052503 inversion=0.516850 mean_abs=1.152961 maxdiff=14.222841 rescale=False inverse=False standing=False
+  vs 1-sealed-#1194-max-ratio: n=8297 spearman=0.052503 inversion=0.483150 mean_abs=1.145029 maxdiff=14.087883 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-#1194-max-ratio_maxdiff 14.22284098562699
+  vs sealed-#1192-size-ratio: n=8297 spearman=-0.046737 inversion=0.516950 mean_abs=0.804960 maxdiff=4.892419 rescale=False inverse=False standing=False
+  vs 1-sealed-#1192-size-ratio: n=8297 spearman=0.046737 inversion=0.483050 mean_abs=0.797169 maxdiff=5.001604 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-#1192-size-ratio_maxdiff 4.892419176379812
+  vs sealed-#1144-late-share: n=8297 spearman=-0.000851 inversion=0.503250 mean_abs=0.078634 maxdiff=0.320303 rescale=False inverse=False standing=False
+  vs 1-sealed-#1144-late-share: n=8297 spearman=0.000851 inversion=0.496750 mean_abs=0.075223 maxdiff=0.304032 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-#1144-late-share_maxdiff 0.3203031292544572
+  vs sealed-#1175-time-centroid: n=8297 spearman=0.002858 inversion=0.501500 mean_abs=0.067677 maxdiff=0.259651 rescale=False inverse=False standing=False
+  vs 1-sealed-#1175-time-centroid: n=8297 spearman=-0.002858 inversion=0.498500 mean_abs=0.068121 maxdiff=0.257464 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-#1175-time-centroid_maxdiff 0.2596508079275472
+  vs sealed-#1190-post-peak-share: n=8297 spearman=0.111561 inversion=0.458700 mean_abs=0.110844 maxdiff=0.493161 rescale=False inverse=False standing=False
+  vs 1-sealed-#1190-post-peak-share: n=8297 spearman=-0.111561 inversion=0.541300 mean_abs=0.124964 maxdiff=0.461517 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-#1190-post-peak-share_maxdiff 0.4931607866181281
+  vs sealed-isolation: n=8297 spearman=0.052834 inversion=0.486350 mean_abs=0.252278 maxdiff=0.684232 rescale=False inverse=False standing=False
+  vs 1-sealed-isolation: n=8297 spearman=-0.052834 inversion=0.513650 mean_abs=0.261835 maxdiff=0.614823 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-isolation_maxdiff 0.6842318795446815
+  vs sealed-contrast: n=8297 spearman=-0.059150 inversion=0.519850 mean_abs=0.170757 maxdiff=0.591379 rescale=False inverse=False standing=False
+  vs 1-sealed-contrast: n=8297 spearman=0.059150 inversion=0.480150 mean_abs=0.160189 maxdiff=0.543628 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-contrast_maxdiff 0.5913786941879678
+  vs sealed-margin: n=8297 spearman=0.012079 inversion=0.500900 mean_abs=0.473462 maxdiff=0.684743 rescale=False inverse=False standing=False
+  vs 1-sealed-margin: n=8297 spearman=-0.012079 inversion=0.499100 mean_abs=0.465475 maxdiff=0.735104 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-margin_maxdiff 0.6847425229491741
+  vs sealed-switch: n=8296 spearman=-0.013095 inversion=0.501680 mean_abs=0.415880 maxdiff=0.721865 rescale=False inverse=False standing=False
+  vs 1-sealed-switch: n=8296 spearman=0.013095 inversion=0.498320 mean_abs=0.423862 maxdiff=0.660099 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-switch_maxdiff 0.7218649344117217
+  vs sealed-sign: n=8297 spearman=-0.078502 inversion=0.532332 mean_abs=0.571175 maxdiff=1.648438 rescale=False inverse=False standing=False
+  vs 1-sealed-sign: n=8297 spearman=0.078502 inversion=0.467668 mean_abs=0.575519 maxdiff=1.633514 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-sign_maxdiff 1.6484382018654027
+  vs sealed-separation: n=8297 spearman=0.012053 inversion=0.489314 mean_abs=0.136683 maxdiff=0.637430 rescale=False inverse=False standing=False
+  vs 1-sealed-separation: n=8297 spearman=-0.011951 inversion=0.510872 mean_abs=0.147386 maxdiff=0.561807 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-separation_maxdiff 0.6374299815582406
+  vs sealed-accel: n=8297 spearman=0.064376 inversion=0.475372 mean_abs=0.084745 maxdiff=0.326766 rescale=False inverse=False standing=False
+  vs 1-sealed-accel: n=8297 spearman=-0.064377 inversion=0.524657 mean_abs=0.081218 maxdiff=0.326663 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_sealed-accel_maxdiff 0.3267660486497017
+  vs held-#1178-order: n=8297 spearman=-0.087177 inversion=0.538997 mean_abs=0.506866 maxdiff=1.214441 rescale=False inverse=False standing=False
+  vs 1-held-#1178-order: n=8297 spearman=0.087320 inversion=0.460898 mean_abs=0.514165 maxdiff=1.153956 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_held-#1178-order_maxdiff 1.2144411140811213
+  vs held-pop-share: n=8297 spearman=0.034279 inversion=0.485515 mean_abs=0.066260 maxdiff=0.253693 rescale=False inverse=False standing=False
+  vs 1-held-pop-share: n=8297 spearman=-0.034358 inversion=0.514315 mean_abs=0.067849 maxdiff=0.309695 rescale=False inverse=False standing=False
+EURUSD min_children 4 live_vs_held-pop-share_maxdiff 0.2536929740210382
+EURUSD min_children 4 live_vs_sealed-#1206-lag5-shift1_maxdiff 0.3662375368085024 n 8296
+  vs sealed-#1206-lag5-shift1: n=8296 spearman=0.001187 inversion=0.498500 mean_abs=0.084137 maxdiff=0.366238 rescale=False inverse=False standing=False
+EURUSD min_children 4 signed_finite 8297 signed_min -4.756071826775299 signed_max 4.749351304232966
+EURUSD H4 min_children 8 finite 2137 bars 2160
+XAUUSD bar_sha256 81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea match True
+XAUUSD H1 min_children 8 bars 8332 stats {'n': 8285, 'median': 0.39728726516663726, 'std': 0.08732554134798806, 'iqr': 0.11562682936504337, 'near_median_0p01': 0.09209414604707303, 'min': 0.15527203056806477, 'max': 0.7182036658587422}
+XAUUSD nearly_constant False
+XAUUSD min_children 8 probe_lag6_maxdiff 0.0 n 8285
+XAUUSD min_children 8 neighbors
+  vs sealed-#1206-lag5: n=8285 spearman=0.440454 inversion=0.354900 mean_abs=0.075967 maxdiff=0.325922 rescale=False inverse=False standing=False
+  vs 1-sealed-#1206-lag5: n=8285 spearman=-0.440454 inversion=0.645100 mean_abs=0.180129 maxdiff=0.622585 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-#1206-lag5_maxdiff 0.3259220751894753
+  vs sealed-#1140-lag4: n=8285 spearman=0.269597 inversion=0.412250 mean_abs=0.085070 maxdiff=0.514701 rescale=False inverse=False standing=False
+  vs 1-sealed-#1140-lag4: n=8285 spearman=-0.269597 inversion=0.587750 mean_abs=0.166444 maxdiff=0.545441 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-#1140-lag4_maxdiff 0.5147013444947779
+  vs sealed-#1137-lag3: n=8285 spearman=0.025989 inversion=0.490800 mean_abs=0.128589 maxdiff=0.363974 rescale=False inverse=False standing=False
+  vs 1-sealed-#1137-lag3: n=8285 spearman=-0.025989 inversion=0.509200 mean_abs=0.117214 maxdiff=0.394317 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-#1137-lag3_maxdiff 0.3639737515934546
+  vs sealed-#1136-lag2: n=8285 spearman=-0.113898 inversion=0.541800 mean_abs=0.152934 maxdiff=0.465669 rescale=False inverse=False standing=False
+  vs 1-sealed-#1136-lag2: n=8285 spearman=0.113898 inversion=0.458200 mean_abs=0.100756 maxdiff=0.508581 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-#1136-lag2_maxdiff 0.4656694451593356
+  vs sealed-change-size-memory: n=8285 spearman=-0.106296 inversion=0.536800 mean_abs=0.197209 maxdiff=0.602763 rescale=False inverse=False standing=False
+  vs 1-sealed-change-size-memory: n=8285 spearman=0.106296 inversion=0.463200 mean_abs=0.094922 maxdiff=0.452159 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-change-size-memory_maxdiff 0.6027630179426786
+  vs sealed-#1204-std-ratio: n=8285 spearman=0.145268 inversion=0.449850 mean_abs=1.084543 maxdiff=11.405483 rescale=False inverse=False standing=False
+  vs 1-sealed-#1204-std-ratio: n=8285 spearman=-0.145268 inversion=0.550150 mean_abs=0.893439 maxdiff=11.328229 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-#1204-std-ratio_maxdiff 11.405482547579743
+  vs sealed-#1202-mad-ratio: n=8285 spearman=0.125494 inversion=0.456400 mean_abs=0.966937 maxdiff=4.604214 rescale=False inverse=False standing=False
+  vs 1-sealed-#1202-mad-ratio: n=8285 spearman=-0.125494 inversion=0.543600 mean_abs=0.775574 maxdiff=4.353577 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-#1202-mad-ratio_maxdiff 4.604214361140577
+  vs sealed-#1200-iqr-ratio: n=8285 spearman=0.132794 inversion=0.452000 mean_abs=0.971693 maxdiff=4.629287 rescale=False inverse=False standing=False
+  vs 1-sealed-#1200-iqr-ratio: n=8285 spearman=-0.132794 inversion=0.548000 mean_abs=0.780198 maxdiff=4.507940 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-#1200-iqr-ratio_maxdiff 4.629286807364611
+  vs sealed-#1198-min-ratio: n=8285 spearman=0.074477 inversion=0.474750 mean_abs=3.368989 maxdiff=46.419215 rescale=False inverse=False standing=False
+  vs 1-sealed-#1198-min-ratio: n=8285 spearman=-0.074477 inversion=0.525250 mean_abs=3.186800 maxdiff=46.503645 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-#1198-min-ratio_maxdiff 46.41921518350249
+  vs sealed-#1196-median-ratio: n=8285 spearman=0.158902 inversion=0.446550 mean_abs=0.851254 maxdiff=3.517025 rescale=False inverse=False standing=False
+  vs 1-sealed-#1196-median-ratio: n=8285 spearman=-0.158902 inversion=0.553450 mean_abs=0.659721 maxdiff=3.456885 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-#1196-median-ratio_maxdiff 3.517024756231547
+  vs sealed-#1194-max-ratio: n=8285 spearman=0.139065 inversion=0.456700 mean_abs=1.084123 maxdiff=9.820203 rescale=False inverse=False standing=False
+  vs 1-sealed-#1194-max-ratio: n=8285 spearman=-0.139065 inversion=0.543300 mean_abs=0.892926 maxdiff=9.742574 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-#1194-max-ratio_maxdiff 9.820203063634153
+  vs sealed-#1192-size-ratio: n=8285 spearman=0.197043 inversion=0.436700 mean_abs=0.840438 maxdiff=4.441922 rescale=False inverse=False standing=False
+  vs 1-sealed-#1192-size-ratio: n=8285 spearman=-0.197043 inversion=0.563300 mean_abs=0.648499 maxdiff=4.251887 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-#1192-size-ratio_maxdiff 4.441921524069356
+  vs sealed-#1144-late-share: n=8285 spearman=0.042456 inversion=0.482400 mean_abs=0.132920 maxdiff=0.373289 rescale=False inverse=False standing=False
+  vs 1-sealed-#1144-late-share: n=8285 spearman=-0.042456 inversion=0.517600 mean_abs=0.107213 maxdiff=0.344983 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-#1144-late-share_maxdiff 0.37328932285250094
+  vs sealed-#1175-time-centroid: n=8285 spearman=0.042116 inversion=0.483500 mean_abs=0.113631 maxdiff=0.344315 rescale=False inverse=False standing=False
+  vs 1-sealed-#1175-time-centroid: n=8285 spearman=-0.042116 inversion=0.516500 mean_abs=0.115183 maxdiff=0.352288 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-#1175-time-centroid_maxdiff 0.3443147774947751
+  vs sealed-#1190-post-peak-share: n=8285 spearman=-0.005046 inversion=0.506750 mean_abs=0.126867 maxdiff=0.524549 rescale=False inverse=False standing=False
+  vs 1-sealed-#1190-post-peak-share: n=8285 spearman=0.005046 inversion=0.493250 mean_abs=0.174313 maxdiff=0.607415 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-#1190-post-peak-share_maxdiff 0.5245489581707855
+  vs sealed-isolation: n=8285 spearman=0.040160 inversion=0.490850 mean_abs=0.195458 maxdiff=0.536786 rescale=False inverse=False standing=False
+  vs 1-sealed-isolation: n=8285 spearman=-0.040160 inversion=0.509150 mean_abs=0.374540 maxdiff=0.804642 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-isolation_maxdiff 0.5367857009000118
+  vs sealed-contrast: n=8285 spearman=0.052153 inversion=0.481950 mean_abs=0.234477 maxdiff=0.558480 rescale=False inverse=False standing=False
+  vs 1-sealed-contrast: n=8285 spearman=-0.052153 inversion=0.518050 mean_abs=0.130118 maxdiff=0.502894 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-contrast_maxdiff 0.5584798003374194
+  vs sealed-margin: n=8285 spearman=0.006747 inversion=0.495350 mean_abs=0.569761 maxdiff=0.835682 rescale=False inverse=False standing=False
+  vs 1-sealed-margin: n=8285 spearman=-0.006747 inversion=0.504650 mean_abs=0.377494 maxdiff=0.667669 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-margin_maxdiff 0.8356822307465307
+  vs sealed-switch: n=8284 spearman=-0.026710 inversion=0.513833 mean_abs=0.319321 maxdiff=0.639719 rescale=False inverse=False standing=False
+  vs 1-sealed-switch: n=8284 spearman=0.026710 inversion=0.486167 mean_abs=0.511588 maxdiff=0.803061 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-switch_maxdiff 0.6397186217674289
+  vs sealed-sign: n=8285 spearman=0.031262 inversion=0.483947 mean_abs=0.471259 maxdiff=1.609003 rescale=False inverse=False standing=False
+  vs 1-sealed-sign: n=8285 spearman=-0.031262 inversion=0.516053 mean_abs=0.573061 maxdiff=1.734980 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-sign_maxdiff 1.6090030867479492
+  vs sealed-separation: n=8285 spearman=0.052366 inversion=0.478429 mean_abs=0.104967 maxdiff=0.596241 rescale=False inverse=False standing=False
+  vs 1-sealed-separation: n=8285 spearman=-0.052451 inversion=0.521573 mean_abs=0.228826 maxdiff=0.602706 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-separation_maxdiff 0.5962408707216591
+  vs sealed-accel: n=8285 spearman=-0.050752 inversion=0.517879 mean_abs=0.149729 maxdiff=0.501474 rescale=False inverse=False standing=False
+  vs 1-sealed-accel: n=8285 spearman=0.050761 inversion=0.482146 mean_abs=0.088762 maxdiff=0.356655 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_sealed-accel_maxdiff 0.501474001177967
+  vs held-#1178-order: n=8285 spearman=-0.006031 inversion=0.493142 mean_abs=0.408477 maxdiff=1.192841 rescale=False inverse=False standing=False
+  vs 1-held-#1178-order: n=8285 spearman=0.006260 inversion=0.506893 mean_abs=0.598345 maxdiff=1.407328 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_held-#1178-order_maxdiff 1.1928412527605672
+  vs held-pop-share: n=8285 spearman=-0.054755 inversion=0.517692 mean_abs=0.117456 maxdiff=0.369657 rescale=False inverse=False standing=False
+  vs 1-held-pop-share: n=8285 spearman=0.054847 inversion=0.482218 mean_abs=0.110535 maxdiff=0.397495 rescale=False inverse=False standing=False
+XAUUSD min_children 8 live_vs_held-pop-share_maxdiff 0.36965656380478695
+XAUUSD min_children 8 live_vs_sealed-#1206-lag5-shift1_maxdiff 0.3338038935961504 n 8284
+  vs sealed-#1206-lag5-shift1: n=8284 spearman=0.438377 inversion=0.355600 mean_abs=0.076134 maxdiff=0.333804 rescale=False inverse=False standing=False
+XAUUSD min_children 8 signed_finite 8285 signed_min -4.744441357804317 signed_max 4.728599383324821
+XAUUSD H1 min_children 4 bars 8341 stats {'n': 8294, 'median': 0.3971925502027135, 'std': 0.08766493832115202, 'iqr': 0.11502215921240005, 'near_median_0p01': 0.0917530745116952, 'min': 0.15527203056806477, 'max': 0.7182036658587422}
+XAUUSD nearly_constant False
+XAUUSD min_children 4 probe_lag6_maxdiff 0.0 n 8294
+XAUUSD min_children 4 neighbors
+  vs sealed-#1206-lag5: n=8294 spearman=0.434269 inversion=0.358250 mean_abs=0.076884 maxdiff=0.325922 rescale=False inverse=False standing=False
+  vs 1-sealed-#1206-lag5: n=8294 spearman=-0.434269 inversion=0.641750 mean_abs=0.180087 maxdiff=0.622585 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-#1206-lag5_maxdiff 0.3259220751894753
+  vs sealed-#1140-lag4: n=8294 spearman=0.269167 inversion=0.411550 mean_abs=0.085413 maxdiff=0.514701 rescale=False inverse=False standing=False
+  vs 1-sealed-#1140-lag4: n=8294 spearman=-0.269167 inversion=0.588450 mean_abs=0.166947 maxdiff=0.545441 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-#1140-lag4_maxdiff 0.5147013444947779
+  vs sealed-#1137-lag3: n=8294 spearman=0.027879 inversion=0.490750 mean_abs=0.129130 maxdiff=0.363974 rescale=False inverse=False standing=False
+  vs 1-sealed-#1137-lag3: n=8294 spearman=-0.027879 inversion=0.509250 mean_abs=0.117410 maxdiff=0.394317 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-#1137-lag3_maxdiff 0.3639737515934546
+  vs sealed-#1136-lag2: n=8294 spearman=-0.108941 inversion=0.539300 mean_abs=0.153113 maxdiff=0.465669 rescale=False inverse=False standing=False
+  vs 1-sealed-#1136-lag2: n=8294 spearman=0.108941 inversion=0.460700 mean_abs=0.101241 maxdiff=0.508581 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-#1136-lag2_maxdiff 0.4656694451593356
+  vs sealed-change-size-memory: n=8294 spearman=-0.103568 inversion=0.537400 mean_abs=0.197164 maxdiff=0.602763 rescale=False inverse=False standing=False
+  vs 1-sealed-change-size-memory: n=8294 spearman=0.103568 inversion=0.462600 mean_abs=0.095210 maxdiff=0.452159 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-change-size-memory_maxdiff 0.6027630179426786
+  vs sealed-#1204-std-ratio: n=8294 spearman=0.146502 inversion=0.451550 mean_abs=1.085464 maxdiff=11.405483 rescale=False inverse=False standing=False
+  vs 1-sealed-#1204-std-ratio: n=8294 spearman=-0.146502 inversion=0.548450 mean_abs=0.894425 maxdiff=11.328229 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-#1204-std-ratio_maxdiff 11.405482547579743
+  vs sealed-#1202-mad-ratio: n=8294 spearman=0.125529 inversion=0.457100 mean_abs=0.968436 maxdiff=5.305178 rescale=False inverse=False standing=False
+  vs 1-sealed-#1202-mad-ratio: n=8294 spearman=-0.125529 inversion=0.542900 mean_abs=0.777141 maxdiff=5.074691 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-#1202-mad-ratio_maxdiff 5.305177755056425
+  vs sealed-#1200-iqr-ratio: n=8294 spearman=0.132157 inversion=0.450450 mean_abs=0.973770 maxdiff=4.629287 rescale=False inverse=False standing=False
+  vs 1-sealed-#1200-iqr-ratio: n=8294 spearman=-0.132157 inversion=0.549550 mean_abs=0.782331 maxdiff=4.507940 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-#1200-iqr-ratio_maxdiff 4.629286807364611
+  vs sealed-#1198-min-ratio: n=8294 spearman=0.069355 inversion=0.477800 mean_abs=3.367601 maxdiff=46.419215 rescale=False inverse=False standing=False
+  vs 1-sealed-#1198-min-ratio: n=8294 spearman=-0.069355 inversion=0.522200 mean_abs=3.185481 maxdiff=46.503645 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-#1198-min-ratio_maxdiff 46.41921518350249
+  vs sealed-#1196-median-ratio: n=8294 spearman=0.158570 inversion=0.446050 mean_abs=0.850739 maxdiff=3.517025 rescale=False inverse=False standing=False
+  vs 1-sealed-#1196-median-ratio: n=8294 spearman=-0.158570 inversion=0.553950 mean_abs=0.659263 maxdiff=3.456885 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-#1196-median-ratio_maxdiff 3.517024756231547
+  vs sealed-#1194-max-ratio: n=8294 spearman=0.140466 inversion=0.455100 mean_abs=1.084766 maxdiff=9.820203 rescale=False inverse=False standing=False
+  vs 1-sealed-#1194-max-ratio: n=8294 spearman=-0.140466 inversion=0.544900 mean_abs=0.893621 maxdiff=9.742574 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-#1194-max-ratio_maxdiff 9.820203063634153
+  vs sealed-#1192-size-ratio: n=8294 spearman=0.196499 inversion=0.435500 mean_abs=0.840457 maxdiff=4.441922 rescale=False inverse=False standing=False
+  vs 1-sealed-#1192-size-ratio: n=8294 spearman=-0.196499 inversion=0.564500 mean_abs=0.648576 maxdiff=4.251887 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-#1192-size-ratio_maxdiff 4.441921524069356
+  vs sealed-#1144-late-share: n=8294 spearman=0.040875 inversion=0.483550 mean_abs=0.133136 maxdiff=0.373289 rescale=False inverse=False standing=False
+  vs 1-sealed-#1144-late-share: n=8294 spearman=-0.040875 inversion=0.516450 mean_abs=0.107555 maxdiff=0.344983 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-#1144-late-share_maxdiff 0.37328932285250094
+  vs sealed-#1175-time-centroid: n=8294 spearman=0.040534 inversion=0.485100 mean_abs=0.113877 maxdiff=0.344315 rescale=False inverse=False standing=False
+  vs 1-sealed-#1175-time-centroid: n=8294 spearman=-0.040534 inversion=0.514900 mean_abs=0.115584 maxdiff=0.352288 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-#1175-time-centroid_maxdiff 0.3443147774947751
+  vs sealed-#1190-post-peak-share: n=8294 spearman=-0.003306 inversion=0.506000 mean_abs=0.126772 maxdiff=0.524549 rescale=False inverse=False standing=False
+  vs 1-sealed-#1190-post-peak-share: n=8294 spearman=0.003306 inversion=0.494000 mean_abs=0.174532 maxdiff=0.607415 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-#1190-post-peak-share_maxdiff 0.5245489581707855
+  vs sealed-isolation: n=8294 spearman=0.044223 inversion=0.488350 mean_abs=0.195345 maxdiff=0.536786 rescale=False inverse=False standing=False
+  vs 1-sealed-isolation: n=8294 spearman=-0.044223 inversion=0.511650 mean_abs=0.374338 maxdiff=0.804642 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-isolation_maxdiff 0.5367857009000118
+  vs sealed-contrast: n=8294 spearman=0.054565 inversion=0.483200 mean_abs=0.234429 maxdiff=0.558480 rescale=False inverse=False standing=False
+  vs 1-sealed-contrast: n=8294 spearman=-0.054565 inversion=0.516800 mean_abs=0.130260 maxdiff=0.502894 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-contrast_maxdiff 0.5584798003374194
+  vs sealed-margin: n=8294 spearman=0.008314 inversion=0.496300 mean_abs=0.569685 maxdiff=0.835682 rescale=False inverse=False standing=False
+  vs 1-sealed-margin: n=8294 spearman=-0.008314 inversion=0.503700 mean_abs=0.377476 maxdiff=0.667669 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-margin_maxdiff 0.8356822307465307
+  vs sealed-switch: n=8293 spearman=-0.030204 inversion=0.510109 mean_abs=0.319442 maxdiff=0.639719 rescale=False inverse=False standing=False
+  vs 1-sealed-switch: n=8293 spearman=0.030204 inversion=0.489891 mean_abs=0.511651 maxdiff=0.803061 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-switch_maxdiff 0.6397186217674289
+  vs sealed-sign: n=8294 spearman=0.031434 inversion=0.484984 mean_abs=0.471646 maxdiff=1.609003 rescale=False inverse=False standing=False
+  vs 1-sealed-sign: n=8294 spearman=-0.031434 inversion=0.515016 mean_abs=0.573940 maxdiff=1.734980 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-sign_maxdiff 1.6090030867479492
+  vs sealed-separation: n=8294 spearman=0.048851 inversion=0.484086 mean_abs=0.105234 maxdiff=0.596241 rescale=False inverse=False standing=False
+  vs 1-sealed-separation: n=8294 spearman=-0.048935 inversion=0.516059 mean_abs=0.228834 maxdiff=0.602706 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-separation_maxdiff 0.5962408707216591
+  vs sealed-accel: n=8294 spearman=-0.060675 inversion=0.522562 mean_abs=0.150144 maxdiff=0.501474 rescale=False inverse=False standing=False
+  vs 1-sealed-accel: n=8294 spearman=0.060692 inversion=0.477410 mean_abs=0.088658 maxdiff=0.356655 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_sealed-accel_maxdiff 0.501474001177967
+  vs held-#1178-order: n=8294 spearman=-0.006161 inversion=0.492542 mean_abs=0.408226 maxdiff=1.192841 rescale=False inverse=False standing=False
+  vs 1-held-#1178-order: n=8294 spearman=0.006415 inversion=0.507490 mean_abs=0.598387 maxdiff=1.407328 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_held-#1178-order_maxdiff 1.1928412527605672
+  vs held-pop-share: n=8294 spearman=-0.052841 inversion=0.516129 mean_abs=0.117898 maxdiff=0.369657 rescale=False inverse=False standing=False
+  vs 1-held-pop-share: n=8294 spearman=0.052943 inversion=0.483648 mean_abs=0.110757 maxdiff=0.397495 rescale=False inverse=False standing=False
+XAUUSD min_children 4 live_vs_held-pop-share_maxdiff 0.36965656380478695
+XAUUSD min_children 4 live_vs_sealed-#1206-lag5-shift1_maxdiff 0.3338038935961504 n 8293
+  vs sealed-#1206-lag5-shift1: n=8293 spearman=0.432194 inversion=0.363100 mean_abs=0.077067 maxdiff=0.333804 rescale=False inverse=False standing=False
+XAUUSD min_children 4 signed_finite 8294 signed_min -4.744441357804317 signed_max 4.728599383324821
+XAUUSD H4 min_children 8 finite 2232 bars 2255
+NAMED_HOLDS []
+NEIGHBOR_HOLDS []
+SEALED_SIZE_HOLDS []
+REPRINT_HOLDS []
+SCREEN_OK True
+SCREEN_OK_ALL True
