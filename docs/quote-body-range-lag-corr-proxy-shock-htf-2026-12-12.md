@@ -1,15 +1,28 @@
-# quote-body-range-lag-corr-proxy-shock-htf (Q2FS)
+# quote-body-range-lag-corr-proxy-shock-htf — Track2 Q2FS
 
-Track-2 non-indicator tip: lag-1 correlation of bar range with the prior body.
+整理時間：2026-12-12 08:34（香港時間 UTC+8）  
+Worker：DESKTOP-PKSLKH3 · Exness M5  
+Branch：`cursor/q2fs-quote-body-range-lag-corr-proxy-shock-htf-a730` · PR #978  
+Tip SHA：`05343928`  
+**ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。
 
-- `body = |close − open|`; `range = high − low`
-- `rho = corr(range[k], body[k−1])` over WIN=24
-- `rho = 0` when either series has ~0 variance
-- Modes: `QbrlFail` / `QbrlClear` / `QbrlBoth`
-- Opened after #975 QVHR ZERO 0/24
-- Skipped volume-hour resultant and other clock-hour volume renames
-- ≠ QVHR #975; ≠ IES hour-volume entropy; ≠ QBRD #967 disagreement rate; ≠ body-range ratio; ≠ MRC mid-return × range lag
-- Params: `Z_HI=1.50`, `Z_FAIL=0.40`, `EXT_Z=0.35`, `LOOK_H1/H4=24/12`, `COST_MULT=1.5`
-- `_safe_sim` IndexError harden retained
-- `ENABLE=false`; claimable holds ≈0.2782%/day
-- Upstream tip: #975 QVHR sealed ZERO 0/24 @ `e0587469` (best proxy ≈0.0249%/day, not admitted)
+## 上游
+- #975 QVHR：ZERO 0／24（best proxy ~0.0249%/d 未准入）
+
+## 成績
+| 項 | 值 |
+|---|---|
+| 預篩 | hits **3／6** → 升满 24 |
+| 預篩命中 | XAUUSD H1 QbrlFail n_is=219 e_is=+0.0792；XAUUSD H1 QbrlClear n_is=59 e_is=+0.1689；XAUUSD H1 QbrlBoth n_is=230 e_is=+0.0815 |
+| 過閘 | **0／24** |
+| 狀態 | `THICK_EDGE_QBRLHTF_ZERO_FAMILY_EXHAUSTED` |
+| 最佳日率代理 | ≈**0.0332%/日**（GBPUSD H1 QbrlClear，best_positive_oos_proxy_nonpass_not_admitted；IS≪OOS）≪0.61% |
+| claimable | **≈0.2782%/日**（唔升級） |
+
+## 結論
+IS-stable 0／24；≠QVHR/#975 ≠QBRD/#967；唔假槓桿；唔放寬閘。  
+下一：`next-class-chosen-at-seal`（唔再串 clock-hour volume rename）。
+
+## Evidence
+`research/evidence/thick_edge_quote_body_range_lag_corr_proxy_shock_htf_2026_12_12/`  
+run log：`research/evidence/_qbrlc_seal_run.log`
