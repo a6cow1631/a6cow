@@ -1,11 +1,11 @@
 # tick-volume-abs-change-post-peak-share-htf — Track 1 TVACPPS
 
-整理時間：2026-12-12 20:18（香港時間 UTC+8）  
-Worker：cloud · Exness M5  
+整理時間：2026-12-12 20:21（香港時間 UTC+8）  
+Worker：local desk seal DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-post-peak-share-htf-3a4a`  
-Cloud screen：ZERO_FAMILY_EXHAUSTED 0／24. Prescreen hit 1／6, so the full 24 opened.  
+Local screen：ZERO_FAMILY_EXHAUSTED 0／24. Prescreen hit 1／6, so the full 24 opened.  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
-Cloud screen is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
+Cloud screen is not a seal. The local desk ran the screen and the seal. Geometry is not a daily rate.
 
 ## Upstream
 - #1188 TVACPTI：local seal PRESCREEN_FAIL 0／6. Full 24 stayed closed. Accepted head `2bb5a907661a3dd4da5a18b9302eff78fc081d93`
@@ -76,6 +76,28 @@ Cloud prescreen hits 1/6. EURUSD H1 Fail n_is=117 e_is=−0.2386；Clear n_is=23
 Best nonpass proxy ≈0.0671%/day on `XAUUSD-TVACPPSHTF-H1-TvacppsFail-L24-M2-R48-TS48`, n_is=116, e_is=−0.0721, e_oos=+0.1946, proxy 0.0006711586844575828, not admitted. No passer cleared 0.611%/day.
 Claimable stays 0.2782. ENABLE=false. near_0p61_claim=false. success_claim_3y_100x=false.
 Cloud log `research/evidence/_tvacpps_prescreen_run.log` left uncommitted. Probe `lib/a6research/scripts/_probe_tvacpps.py` and probe log left uncommitted. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_post_peak_share_htf_2026_12_12/`.
-Runner next family, not opened: `tick-volume-abs-change-half-window-size-ratio-htf`.
-Cloud screen SHA `649c6b7d8c5262da4f4669ddaff5f0d90950fcf7`. The screen commit is not moved. This commit records that SHA.
-Do not merge. Peak-trough floor-isolation stays held. Peak-trough order stays held. Early-share stays held. #1128 and pop stay held. No second tip.
+Cloud screen SHA `649c6b7d8c5262da4f4669ddaff5f0d90950fcf7`. The cloud screen is not the seal.
+
+## Local screen
+Local desk seal on DESKTOP-PKSLKH3. Cloud screen is not the seal.
+Identity recheck cleared before the screen. Geometry assert GEOM_OK. Live rolling post-peak share matches the frozen last-peak rebuild, maxdiff 0. Sealed peak-lag, late-share, and isolation rebuilds match those sealed modules, maxdiff 0. Live level differs from sealed peak-lag, late-share, time-centroid, median-time, isolation, contrast, and margin. Strategy calls `compute_tvacpps_z_level(bars, look)`. ENABLE=false. ALLOW_SEND=false. CLAIMABLE=0.002782. Floor 0.45. LOOK_H1=24. LOOK_H4=12.
+
+Local H1 resample min_children=4. Seed 1190. EURUSD n=8297, median ≈0.448718, std ≈0.118155, IQR ≈0.151801, near-median ≈0.086296, mean level ≈0.448301. XAUUSD n=8294, median ≈0.458722, std ≈0.121510, IQR ≈0.158047, near-median ≈0.078490, mean level ≈0.448062. Nearly constant did not fire. H4 finite n: EURUSD 2137, XAUUSD 2232.
+
+Hold if |Spearman| ≥0.995 or pair inversion ≤0.01 or ≥0.99, or a near-perfect inverse, complement, nearly constant level, or sealed size-form hold. NAMED_HOLDS []. NEIGHBOR_HOLDS []. SEALED_SIZE_HOLDS []. SCREEN_OK True.
+- Local H1 versus sealed #1142 peak-lag Spearman ≈−0.881365 / −0.893734, inversion ≈0.860875 / 0.866657. Versus 1−peak-lag ≈0.881370 / 0.893753, inversion ≈0.138914 / 0.133223. Not a near-perfect inverse.
+- Versus sealed #1144 late-share ≈−0.379444 / −0.435672, inversion ≈0.629600 / 0.651600. Versus held early-share ≈0.379444 / 0.435672.
+- Versus sealed #1175 time-centroid ≈−0.389038 / −0.445186. Versus sealed #1146 median-time ≈−0.432698 / −0.498833.
+- Versus sealed #1188 isolation ≈0.049346 / 0.046836. Versus sealed #1186 contrast ≈−0.032218 / −0.053505. Versus sealed #1184 margin ≈0.032179 / −0.107281. Versus sealed #1181 switch ≈−0.075685 / 0.005486. Versus sealed #1179 sign ≈−0.355296 / −0.372754. Versus sealed #1177 separation ≈0.054784 / 0.038291. Versus held #1178 order ≈−0.606300 / −0.623652, inversion ≈0.717876 / 0.726527.
+- Versus sealed trough-lag ≈0.067222 / 0.037801. Versus sealed last-to-mean ≈−0.343783 / −0.419712. Versus held pop share ≈0.055781 / −0.022747. Closest sealed size form was median-gap ≈−0.291502 / −0.376954.
+- Peak-lag uses the first window peak. Post-peak share uses the last index equal to the peak. Last-peak versus first-peak share maxdiff ≈0.076594 on EURUSD and 0 on XAUUSD. The standing rescale hold stayed clear on both books.
+
+Local prescreen hits **1／6**. EURUSD H1 Fail n_is=117 e_is=−0.2386；Clear n_is=23 e_is=+0.0343；Both n_is=121 e_is=−0.2994. XAUUSD H1 Fail n_is=116 e_is=−0.0721；Clear n_is=22 e_is=+0.1448；Both n_is=119 e_is=+0.0041. Full 24 opened because XAUUSD Both has n_is≥50 and e_is>0.
+
+Status：`THICK_EDGE_TVACPPSHTF_ZERO_FAMILY_EXHAUSTED` **0／24**. Declared 24. Best nonpass proxy ≈**0.0671%/day** on `XAUUSD-TVACPPSHTF-H1-TvacppsFail-L24-M2-R48-TS48`, n_is=116, e_is=−0.0721, e_oos=+0.1946, proxy 0.0006711586844575828, not admitted. Claimable stays 0.2782. ENABLE=false. near_0p61_claim=false. success_claim_3y_100x=false.
+
+Evidence source `local_npz_cache_force_fetch_false`. EURUSD `EURUSD_M5_6c37ad6319af.npz` sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12`. XAUUSD `XAUUSD_M5_d9213a8896ae.npz` sha256 `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`. GBPUSD `GBPUSD_M5_60a1e904aba4.npz` sha256 `331cc5604f270785601ec4aa3e6790df3aeb29fc5f46a05680f7bb600242679a`. XAGUSD `XAGUSD_M5_ca2670432792.npz` sha256 `6cd1334c29e511de6de41208592d885cfefef756ae78d2fccea41e6bd40b8f27`. Local log `research/evidence/_tvacpps_seal_run.log`. Local recheck log `research/evidence/_tvacpps_seal_recheck.log`. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_post_peak_share_htf_2026_12_12/`.
+
+Runner next family, not opened：`tick-volume-abs-change-half-window-size-ratio-htf`. Half-window size ratio stays unopened. Floor-isolation, order, early-share, #1128, and pop stay held.
+The following commit records the local seal SHA. The seal commit is not moved.
+Do not merge. Cloud screen is not the seal. Half-window size ratio stays unopened.
