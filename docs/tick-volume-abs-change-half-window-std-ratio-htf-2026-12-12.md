@@ -4,7 +4,7 @@
 Worker：cloud agent · Exness M5 cache  
 Branch：`cursor/tick-volume-abs-change-half-window-std-ratio-htf-3a4a`  
 Cloud screen：PRESCREEN_FAIL 0／6. Full 24 not opened.  
-Cloud screen is not the seal. Hand this tip for the local desk seal on DESKTOP-PKSLKH3.  
+Cloud screen SHA `05374e2ad41fe0d03bc399e0491bdfd47887deca`. Cloud screen is not the seal. Hand this tip for the local desk seal on DESKTOP-PKSLKH3.  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Geometry is not a daily rate.
 
@@ -82,7 +82,7 @@ Cloud prescreen hits 0/6. EURUSD H1 Fail n_is=121 e_is=−0.0229；Clear n_is=32
 Best nonpass proxy ≈0.0717%/day on `XAUUSD-TVACHWSTDRHTF-H1-TvacHwstdrBoth-L24-M2-R48-TS48`, n_is=121, e_is=−0.0740, e_oos=+0.2406, proxy 0.000717434989744783, not admitted. No passer cleared 0.611%/day.
 Claimable stays 0.2782. ENABLE=false. ALLOW_SEND=false. near_0p61_claim=false. success_claim_3y_100x=false.
 Cloud log `research/evidence/_tvachwsdr_screen_run.log` left uncommitted. Probe `lib/a6research/scripts/_probe_tvachwsdr.py` left uncommitted. Probe log `research/evidence/_tvachwsdr_probe_run.log` left uncommitted. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_half_window_std_ratio_htf_2026_12_12/`.
-The cloud screen is not the seal. The local desk seal is the seal.
+Cloud screen SHA `05374e2ad41fe0d03bc399e0491bdfd47887deca`. The cloud screen is not the seal. The local desk seal is the seal.
 
 Runner next family, not opened：`tick-volume-abs-change-half-window-range-ratio-htf`. Half-window range ratio stays unopened. Do not open a class after std-ratio. Floor-isolation, order, half-window MAD ratio, half-window IQR ratio, half-window min ratio, half-window median ratio, half-window max ratio, half-window size ratio, #1128, and pop stay held.
 Do not merge #1202, #1200, #1198, #1196, #1194, #1192, or any earlier PR.
