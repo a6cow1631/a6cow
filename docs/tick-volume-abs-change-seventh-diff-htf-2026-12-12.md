@@ -4,7 +4,7 @@
 Worker：cloud prescreen · Exness M5  
 Branch：`cursor/tick-volume-abs-change-seventh-diff-htf-3a4a`  
 Open tip：handed for the local desk seal  
-Screen commit：pending  
+Screen commit：`aca21a1ea04f592499946eaa265138b6b384781d`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PRESCREEN_FAIL is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
@@ -70,3 +70,4 @@ Bar caches：`research/evidence/wave32_nonoil_2026_12_09/bars`, force_fetch=fals
 Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, nonzero-diff run, dir-sign-run, pop, and #1082 volume-level late share stay held with no PR. #1128 stays held. Size-skew was not opened. Turn-density was not opened. Eighth-diff was not opened.  
 PRESCREEN_FAIL does not upgrade claimable.  
 Cloud screen finished 2026-12-12 16:48 HKT. The local desk seal has not run.
+Screen commit：`aca21a1ea04f592499946eaa265138b6b384781d`. The following commit records this SHA. The screen commit is not moved.
