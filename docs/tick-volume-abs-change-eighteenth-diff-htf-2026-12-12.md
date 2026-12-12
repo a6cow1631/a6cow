@@ -1,9 +1,9 @@
 # tick-volume-abs-change-eighteenth-diff-htf — Track 1 TVAC18
 
-整理時間：2026-12-12 18:27（香港時間 UTC+8）  
-Worker：cloud prescreen · Exness M5  
+整理時間：2026-12-12 18:32（香港時間 UTC+8）  
+Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-eighteenth-diff-htf-3a4a`  
-Open tip：handed for the local desk seal  
+Local seal：PRESCREEN_FAIL 0／6. Full 24 was not opened.  
 Screen commit：`03ad412a17df30e4dc1463cf776b2ae2b6d752e1`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud PRESCREEN_FAIL is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
@@ -34,40 +34,40 @@ Cloud PRESCREEN_FAIL is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. 
 - ENABLE=false. ALLOW_SEND=false. CLAIMABLE=0.002782.
 
 ## Rolling level
-Cloud probe on the sealed wave32 books. H1 resample min_children=8. The hold did not fire.
-- EURUSD H1：n=8295, median 0.5000, std ≈0.0295, IQR ≈0.0333, near-median share ≈0.383. Not nearly constant.
-- XAUUSD H1：n=8285, median 0.5000, std ≈0.0330, IQR ≈0.0500, near-median share ≈0.256. Not nearly constant.
+Local recheck on the sealed wave32 books. H1 resample min_children=4. The hold did not fire.
+- EURUSD H1：n=8297, median 0.5000, std ≈0.0295, IQR ≈0.0333, near-median share ≈0.383. Not nearly constant.
+- XAUUSD H1：n=8294, median 0.5000, std ≈0.0330, IQR ≈0.0500, near-median share ≈0.252. Not nearly constant.
 - Neither book has std ≤0.01, IQR ≤0.02, or near-median share ≥0.95.
-- Geometry recheck used H1 resample min_children=4 and finite-level n 8297 and 8294. The local seal will use that local n.
+- Cloud probe n was 8295 and 8285. Local n is the seal figure.
 
 ## Neighbor hold
-Cloud H1 unsigned level Spearman / sampled pair inversion. The rescale hold fires only at Spearman ≥0.995 or pair inversion ≤0.01. Standing inverse is |Spearman| ≥0.995.
-- Versus sealed #1168 ≈−0.0167 / 0.5131 and ≈−0.0055 / 0.4992.
-- Versus sealed #1167 ≈−0.7452 / 0.8426 and ≈−0.7178 / 0.8056.
-- Versus sealed #1165 ≈−0.0021 / 0.4985 and ≈0.0515 / 0.4828.
-- Versus sealed #1164 ≈0.5403 / 0.2692 and ≈0.4935 / 0.3033.
-- Versus sealed #1163 ≈0.0068 / 0.5034 and ≈−0.0594 / 0.5208.
-- Versus sealed #1161 ≈−0.3206 / 0.6298 and ≈−0.2921 / 0.6136.
-- Versus sealed #1159 ≈0.0153 / 0.4885 and ≈0.0419 / 0.4861.
-- Versus sealed #1157 ≈0.1946 / 0.4254 and ≈0.2022 / 0.4250.
-- Versus sealed #1155 ≈0.0239 / 0.4952 and ≈−0.0581 / 0.5206.
-- Versus sealed #1154 ≈−0.1178 / 0.5437 and ≈−0.1341 / 0.5493.
-- Versus sealed #1151 ≈−0.0058 / 0.4995 and ≈0.0956 / 0.4653.
-- Versus held pop share ≈−0.0087 / 0.5037 and ≈0.0825 / 0.4711.
-- Versus sealed #1150 ≈0.0228 / 0.4889 and ≈−0.0431 / 0.5151.
-- Versus sealed #1149 ≈0.0060 / 0.4976 and ≈0.0203 / 0.4920.
-- Versus sealed #1148 ≈−0.0513 / 0.5215 and ≈0.0384 / 0.4870.
-- Versus sealed #1147 ≈−0.0103 / 0.5038 and ≈0.0324 / 0.4874.
-- Versus sealed #1146 ≈−0.0510 / 0.5205 and ≈−0.0113 / 0.5054.
-- Versus sealed #1144 ≈−0.0418 / 0.5170 and ≈−0.0021 / 0.5019.
-- Versus held expand share ≈0.0118 / 0.4934 and ≈−0.0675 / 0.5234.
-- Versus sealed price jerk ≈0.1127 / 0.4571 and ≈−0.0173 / 0.5066.
+Local H1 unsigned level Spearman / sampled pair inversion, seed 1170. The rescale hold fires only at Spearman ≥0.995 or pair inversion ≤0.01. Standing inverse is |Spearman| ≥0.995. Higher-diff sealed levels matched the iterated-difference series, maxdiff 0.
+- Versus sealed #1168 ≈−0.0358 / 0.5187 and ≈−0.0030 / 0.5002.
+- Versus sealed #1167 ≈−0.7535 / 0.8450 and ≈−0.7167 / 0.8071.
+- Versus sealed #1165 ≈0.0101 / 0.4888 and ≈0.0523 / 0.4793.
+- Versus sealed #1164 ≈0.5412 / 0.2703 and ≈0.4983 / 0.3033.
+- Versus sealed #1163 ≈−0.0130 / 0.5108 and ≈−0.0569 / 0.5232.
+- Versus sealed #1161 ≈−0.3275 / 0.6357 and ≈−0.2932 / 0.6097.
+- Versus sealed #1159 ≈0.0395 / 0.4794 and ≈0.0410 / 0.4830.
+- Versus sealed #1157 ≈0.1993 / 0.4205 and ≈0.1984 / 0.4294.
+- Versus sealed #1155 ≈0.0050 / 0.5006 and ≈−0.0562 / 0.5312.
+- Versus sealed #1154 ≈−0.1091 / 0.5398 and ≈−0.1305 / 0.5451.
+- Versus sealed #1151 ≈0.0041 / 0.4937 and ≈0.0979 / 0.4594.
+- Versus held pop share ≈−0.0121 / 0.5065 and ≈0.0838 / 0.4713.
+- Versus sealed #1150 ≈0.0290 / 0.4919 and ≈−0.0422 / 0.5166.
+- Versus sealed #1149 ≈0.0040 / 0.4958 and ≈0.0189 / 0.4939.
+- Versus sealed #1148 ≈−0.0611 / 0.5252 and ≈0.0364 / 0.4841.
+- Versus sealed #1147 ≈−0.0070 / 0.4927 and ≈0.0311 / 0.4895.
+- Versus sealed #1146 ≈−0.0476 / 0.5252 and ≈−0.0160 / 0.5061.
+- Versus sealed #1144 ≈−0.0375 / 0.5237 and ≈−0.0061 / 0.5002.
+- Versus held expand share ≈0.0115 / 0.5011 and ≈−0.0709 / 0.5294.
+- Versus sealed price jerk ≈0.1276 / 0.4488 and ≈−0.0245 / 0.5101.
 - Complements of those named series also stayed inside the same gates.
 - Spearman stayed below 0.995 and above −0.995. Pair inversion stayed above 0.01 and below 0.99. Not a monotonic rescale, not a near-perfect inverse, and not a near complement of those series.
-- Size form: mean absolute eighteenth difference divided by mean absolute change, then the rolling mean. Spearman versus every sealed size form stayed below 0.995. Versus sealed accel size ≈0.724288 / 0.698592. Versus sealed jerk size ≈0.797854 / 0.770180. Versus sealed snap size ≈0.841605 / 0.812915. Versus sealed crackle size ≈0.877103 / 0.848559. Versus held pop size ≈0.902651 / 0.877489. Pop size was never sealed. Versus twelfth size ≈0.981970 / 0.976314. Twelfth size was never sealed. Versus thirteenth size ≈0.987940 / 0.984192. Thirteenth size was never sealed. Versus fourteenth size ≈0.992688 / 0.990414. Fourteenth size was never sealed. Versus fifteenth size ≈0.996024 / 0.994781. Fifteenth size was never sealed. Versus sixteenth size ≈0.998369 / 0.997846. Sixteenth size was never sealed. Versus seventeenth size ≈0.999524 / 0.999347. Seventeenth size was never sealed. SIZE_FORM_SEALED_HITS was empty. The handed family is the positive eighteenth-difference share.
+- Size form recomputed locally: mean absolute eighteenth difference divided by mean absolute change, then the rolling mean. Spearman versus every sealed size form stayed below 0.995. Versus sealed accel size ≈0.724952 / 0.697954. Versus sealed jerk size ≈0.798621 / 0.770100. Versus sealed snap size ≈0.842249 / 0.813223. Versus sealed crackle size ≈0.877747 / 0.848940. Versus held pop size ≈0.903184 / 0.877903. Pop size was never sealed. Versus seventh size ≈0.924069 / 0.901815. Seventh size was never sealed. Versus eighth size ≈0.940951 / 0.922412. Eighth size was never sealed. Versus ninth size ≈0.954252 / 0.939619. Ninth size was never sealed. Versus tenth size ≈0.965534 / 0.954357. Tenth size was never sealed. Versus eleventh size ≈0.974532 / 0.966357. Eleventh size was never sealed. Versus twelfth size ≈0.982080 / 0.976565. Twelfth size was never sealed. Versus thirteenth size ≈0.988009 / 0.984359. Thirteenth size was never sealed. Versus fourteenth size ≈0.992729 / 0.990534. Fourteenth size was never sealed. Versus fifteenth size ≈0.996044 / 0.994835. Fifteenth size was never sealed. Versus sixteenth size ≈0.998378 / 0.997874. Sixteenth size was never sealed. Versus seventeenth size ≈0.999525 / 0.999352. Seventeenth size was never sealed. EURUSD size-form Spearman and inversion versus unsealed seventeenth size also sit at the standing hold numbers, and that size form was never sealed. SIZE_FORM_SEALED_HITS was empty. The handed family is the positive eighteenth-difference share.
 
 ## 成績
-Cloud screen. Local rerun on DESKTOP-PKSLKH3 is the seal.
+Local rerun. Cloud PRESCREEN_FAIL is not this seal. Local gate figures match the cloud screen. Cloud is still not the seal.
 
 | 項 | 值 |
 |---|---|
@@ -81,9 +81,9 @@ Cloud screen. Local rerun on DESKTOP-PKSLKH3 is the seal.
 
 ## Evidence
 `research/evidence/thick_edge_tick_volume_abs_change_eighteenth_diff_htf_2026_12_12/`  
-cloud run log left uncommitted：`research/evidence/_tvac18_prescreen_run.log`  
-Bar caches：wave32, force_fetch=false, source `local_npz_cache_force_fetch_false`. Runner evidence rows point at that sealed cache, sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12` and `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`.  
+local run log：`research/evidence/_tvac18_seal_run.log`  
+Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false, source `local_npz_cache_force_fetch_false`. Sealed books `EURUSD_M5_6c37ad6319af.npz` and `XAUUSD_M5_d9213a8896ae.npz`. Runner evidence rows point at that sealed cache through the local junction, sha256 `d676daa1359ee3b1c2707eae43e569c39e0fc0bf9da647720c8e11c17e460e12` and `81abd39df32f32fff9e26ce31d9c528a9cab14c1bd51da3a18497764f0a1ccea`.  
 Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, nonzero-diff run, dir-sign-run, pop, and #1082 volume-level late share stay held with no PR. #1128 stays held. Size-skew was not opened. Turn-density was not opened. Nineteenth-diff was not opened.  
 PRESCREEN_FAIL does not upgrade claimable.  
-Cloud screen finished 2026-12-12 18:27 HKT.  
-Screen commit：`03ad412a17df30e4dc1463cf776b2ae2b6d752e1`. The following commit records this SHA.
+Local seal finished 2026-12-12 18:32 HKT.  
+Seal commit：pending. The following commit records this SHA. The seal commit is not moved.
