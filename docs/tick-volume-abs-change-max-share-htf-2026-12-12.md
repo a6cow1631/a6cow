@@ -1,11 +1,12 @@
 # tick-volume-abs-change-max-share-htf — Track 1 TVACMS
 
-整理時間：2026-12-12 15:36（香港時間 UTC+8）  
+整理時間：2026-12-12 15:39（香港時間 UTC+8）  
 Worker：local DESKTOP-PKSLKH3 · Exness M5  
 Branch：`cursor/tick-volume-abs-change-max-share-htf-3a4a`  
-Open tip：`3d02dec0fd0d11de5b66eef37528abe7e5281278`  
+Open tip：`744133580ddadc60098c8612be66c3445777ec8b`  
+Screen commit：`3d02dec0fd0d11de5b66eef37528abe7e5281278`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
-Cloud screen is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
+Cloud PRESCREEN_FAIL is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
 ## 上游
 - #1137 TVACL3：local seal ZERO_FAMILY_EXHAUSTED 0／24；local prescreen 2／6；accepted head `c19416715cea0651d0571b76dbc65135e690011c`
@@ -33,14 +34,16 @@ All checks used sealed wave32 H1.
 - Change series is the first difference of tick volume: `Δtv[j] = tv[j] − tv[j−1]`. Max share is `max(|Δtv|) / sum(|Δtv|)`.
 - Sealed change-size gini and dispersion use the same absolute-change series. They are not this ratio.
 - Level is the rolling mean of that max share. Floor 0.16. Local EURUSD H1 median ≈0.1613. Local XAUUSD H1 median ≈0.1610.
-- `compute_tvacms_z_level` takes the largest absolute change over the look window, divides by the window sum, and the strategy calls that series at line 564. Generated level matches the probe series, maxdiff 0 on both books.
-- Local rolling level is not nearly constant. EURUSD median ≈0.1613, std ≈0.0549, IQR ≈0.0682, near-median share ≈0.178. XAUUSD median ≈0.1610, std ≈0.0429, IQR ≈0.0524, near-median share ≈0.197. Neither book meets the nearly-constant hold.
-- Local H1 Spearman versus sealed change-size dispersion ≈0.9496 on EURUSD and ≈0.9383 on XAUUSD. Versus sealed change-size gini ≈0.8503 and ≈0.8464. Versus volume gini ≈0.6864 and ≈0.5033. Versus #1137 ≈0.2071 and ≈0.0056. Versus #1136 ≈0.2630 and ≈0.1059.
-- Not a monotonic rescale, not a near-perfect inverse, and not a near complement of those series. Screen proceeds.
+- `compute_tvacms_z_level` takes the largest absolute change over the look window, divides by the window sum, and the strategy calls that series at line 564.
+- Local rolling level is not nearly constant. EURUSD n=8297, median ≈0.1613, std ≈0.0549, IQR ≈0.0681, near-median share ≈0.178. XAUUSD n=8294, median ≈0.1610, std ≈0.0429, IQR ≈0.0523, near-median share ≈0.196. Neither book meets the nearly-constant hold.
+- Local H1 Spearman versus sealed change-size dispersion ≈0.9496 on EURUSD and ≈0.9382 on XAUUSD. Pair inversion ≈9.8% and ≈11.1%. Versus 1 minus that dispersion ≈−0.9496 and ≈−0.9382.
+- Versus sealed change-size gini ≈0.8505 and ≈0.8455. Pair inversion ≈17.2% and ≈17.8%. Versus 1 minus that gini ≈−0.8505 and ≈−0.8455.
+- Versus sealed volume gini ≈0.6887 and ≈0.5061. Versus #1137 ≈0.2048 and ≈0.0019. Versus #1136 ≈0.2634 and ≈0.1051. Versus #1135 ≈0.0788 and ≈0.0629. Versus #1133 ≈0.0032 and ≈−0.0865. Versus #1130 ≈−0.0606 and ≈0.0052.
+- Not a monotonic rescale, not a near-perfect inverse, and not a near complement of those series. Local seal proceeds.
 - Modes：TvacmsFail／TvacmsClear／TvacmsBoth
 
 ## 成績
-Cloud screen. Not the local seal.
+Local rerun. Cloud PRESCREEN_FAIL is not this seal.
 
 | 項 | 值 |
 |---|---|
@@ -54,7 +57,7 @@ Cloud screen. Not the local seal.
 
 ## Evidence
 `research/evidence/thick_edge_tick_volume_abs_change_max_share_htf_2026_12_12/`  
-run log：`research/evidence/_tvacms_prescreen_run.log`  
+local run log：`research/evidence/_tvacms_seal_run.log`  
 Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false.  
-Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This screen does not reopen them. #1128 stays held. Size-skew was not opened. Median-gap was not opened.  
-Screen commit：`3d02dec0fd0d11de5b66eef37528abe7e5281278`. The following commit records this SHA. PRESCREEN_FAIL does not upgrade claimable.
+Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This seal does not reopen them. #1128 stays held. Size-skew was not opened. Median-gap was not opened.  
+PRESCREEN_FAIL does not upgrade claimable.
