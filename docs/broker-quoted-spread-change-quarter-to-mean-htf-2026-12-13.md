@@ -46,7 +46,7 @@ Prescreen is EURUSD+XAUUSD H1, 6 declared cells. Gate is `n_is>=50` and `e_is>0`
 
 Status `THICK_EDGE_BQSCQTMHTF_ZERO_FAMILY_EXHAUSTED`. IS-stable pass 0/24. Best positive OOS proxy `0.0004271219844239182` on `XAGUSD-BQSCQTMHTF-H1-BqscqtmFail-L24-M2-R48-TS48`, about 0.0427%/day, not admitted. Near 0.61%/day: false.
 
-Cloud screen SHA: pending
+Cloud screen SHA: `20be68551e767646fb461adc52cacad93ab0b0ef`
 
 Evidence: `research/evidence/thick_edge_broker_quoted_spread_change_quarter_to_mean_htf_2026_12_12/`
 
