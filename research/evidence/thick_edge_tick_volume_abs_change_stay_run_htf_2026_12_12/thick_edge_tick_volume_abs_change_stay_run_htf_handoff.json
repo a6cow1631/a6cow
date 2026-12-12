@@ -235,7 +235,7 @@
       "tpd_oos_measured": 0.33918128654970753,
       "day_rate_proxy_oos_1pct_risk": 0.000507222521086107,
       "clock_hold_hours": 72.0,
-      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_stay_run_htf_2026_12_12\\lines\\XAUUSD-TVACSRHTF-H4-TvacsrFail-L12-M1-R18-TS18_evidence.json"
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_stay_run_htf_2026_12_12\\lines\\XAUUSD-TVACSRHTF-H4-TvacsrFail-L12-M1-R18-TS18_evidence.json"
     },
     {
       "cell_id": "XAUUSD-TVACSRHTF-H4-TvacsrBoth-L12-M1-R18-TS18",
@@ -255,14 +255,14 @@
       "tpd_oos_measured": 0.3450292397660818,
       "day_rate_proxy_oos_1pct_risk": 0.00044576779582865836,
       "clock_hold_hours": 72.0,
-      "evidence_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_stay_run_htf_2026_12_12\\lines\\XAUUSD-TVACSRHTF-H4-TvacsrBoth-L12-M1-R18-TS18_evidence.json"
+      "evidence_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_stay_run_htf_2026_12_12\\lines\\XAUUSD-TVACSRHTF-H4-TvacsrBoth-L12-M1-R18-TS18_evidence.json"
     }
   ],
   "next_shortest_step": "有過閘但日率代理遠低於 0.61%/日 → 下一最短非暫停＝`tick-volume-abs-change-stay-share-htf`（tick-volume-abs-change-stay-run；≠ tick-volume-abs-change-stay-run／idio／dispersion／corr／vol／β／risk-on-off／lead-lag／pair 基差 z／SMT／calendar-open-liq；oil_mass=0）；唔放寬閘；唔開暫停系變體。",
   "next_family": "tick-volume-abs-change-stay-share-htf",
   "distance_zh": "厚邊族 tick-volume-abs-change-stay-run-htf：過閘 2／24；最佳日率代理≈0.0507%/日，距 0.6110%/日 仲差 ≈0.5603 個百分點／日（約 12.045995092877108×）。唔升級（維持 ≈0.2782%/日）。success_claim=false。",
-  "evidence_dir": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_stay_run_htf_2026_12_12",
-  "summary_path": "C:\\Users\\USER\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_stay_run_htf_2026_12_12\\thick_edge_tick_volume_abs_change_stay_run_htf_summary.json",
-  "ts_hk": "2026-12-12 14:57:45",
+  "evidence_dir": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_stay_run_htf_2026_12_12",
+  "summary_path": "C:\\workspace\\a6cow\\research\\evidence\\thick_edge_tick_volume_abs_change_stay_run_htf_2026_12_12\\thick_edge_tick_volume_abs_change_stay_run_htf_summary.json",
+  "ts_hk": "2026-12-12 14:59:51",
   "handoff_to": "tick-volume-abs-change-stay-share-htf"
 }
