@@ -62,4 +62,4 @@ Full 24 pass 0/24. `THICK_EDGE_TVACTCHTF_ZERO_FAMILY_EXHAUSTED`.
 Best nonpass proxy ≈0.0326%/day on `GBPUSD-TVACTCHTF-H1-TvactcClear-L24-M2-R48-TS48`, n_is=26, e_is=−0.2302, e_oos=+0.4434, proxy 0.000325756190818071, not admitted.
 Runner next family, not opened: `tick-volume-abs-change-early-share-htf`.
 Untracked probe `_probe_tvactc.py`, probe log, and cloud prescreen log left uncommitted.
-Screen SHA is recorded by the following commit.
+Screen SHA `64918c9020446cf73919fc760925d40576ba18eb`. The following commit records that SHA.
