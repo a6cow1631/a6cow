@@ -5,6 +5,7 @@ Worker：local DESKTOP-PKSLKH3 · Exness M5
 Branch：`cursor/tick-volume-abs-change-lag3-memory-htf-3a4a`  
 Open tip：`c1570011bc6803ed63beb2942dbaf853cbc1b451`  
 Screen commit：`cfa0afd38d6a78fea69b13f25495c5ec039a01c2`  
+Seal SHA：`75878d326e04f1fced9e04ebe2f52fab617def9b`  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud ZERO_FAMILY_EXHAUSTED is not a seal. Local rerun on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
 
@@ -58,4 +59,5 @@ Local rerun. Cloud ZERO_FAMILY_EXHAUSTED is not this seal.
 `research/evidence/thick_edge_tick_volume_abs_change_lag3_memory_htf_2026_12_12/`  
 local run log：`research/evidence/_tvacl3_seal_run.log`  
 Bar caches：`C:\workspace\a6cow\research\evidence\wave32_nonoil_2026_12_09\bars`, force_fetch=false.  
-Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This seal does not reopen them. #1128 stays held. Size-skew was not opened.
+Held stay-share, lag-1 memory, last-rank, size dispersion, size gini, above-median share, relative size, expand share, abs-change fall share, flat-share, flat-run, nonzero-diff share, and nonzero-diff run stay held with no PR. This seal does not reopen them. #1128 stays held. Size-skew was not opened.  
+Seal SHA：`75878d326e04f1fced9e04ebe2f52fab617def9b`. The following commit records this SHA. Local seal finished 2026-12-12 15:33 HKT. Runner next family tick-volume-abs-change-size-skew-htf was not started. ZERO_FAMILY_EXHAUSTED does not upgrade claimable.
