@@ -72,3 +72,4 @@ Cloud log `research/evidence/_tvacptsng_prescreen_run.log` left uncommitted. Pro
 Runner next family, not opened: `tick-volume-abs-change-peak-trough-switch-htf`.
 Cloud screen SHA is recorded by the following commit. The screen commit is not moved.
 Do not merge. Peak-trough order stays held. Early-share stays held. #1128 and pop stay held. Separation stays sealed. No second tip.
+Cloud screen SHA `bf5620446bbc83a8d090be85fed6a0ae6b19a299`.
