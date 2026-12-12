@@ -6,6 +6,7 @@ Branch：`cursor/tick-volume-abs-change-half-window-min-ratio-htf-3a4a`
 Cloud screen：ZERO_FAMILY_EXHAUSTED 0／24 after prescreen 1／6.  
 **ENABLE=false**；可宣稱維持 **PTISRC ≈0.2782%/日**。  
 Cloud screen is not a seal. Local desk seal on DESKTOP-PKSLKH3 is the seal. Geometry is not a daily rate.
+Cloud screen SHA `17a32c043deda338cfb27ba85afc9db4dc6d6ab8`. Cloud screen is not the seal.
 
 ## Upstream
 - #1196 TVACHWMDR：local seal PRESCREEN_FAIL 0／6. Accepted head `7cef5d08689c5c4c3b1467107de44e1db276fade`
