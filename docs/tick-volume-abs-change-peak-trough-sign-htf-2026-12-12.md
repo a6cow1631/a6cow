@@ -84,5 +84,5 @@ Best nonpass proxy ≈0.0565%/day on `GBPUSD-TVACPTSNGHTF-H1-TvacptsngClear-L24-
 Claimable stays 0.2782. ENABLE=false. near_0p61_claim=false. success_claim_3y_100x=false.
 Local log `research/evidence/_tvacptsng_seal_run.log`. Local recheck log `research/evidence/_tvacptsng_seal_recheck.log`. Evidence directory `research/evidence/thick_edge_tick_volume_abs_change_peak_trough_sign_htf_2026_12_12/`.
 Runner next family, not opened: `tick-volume-abs-change-peak-trough-switch-htf`.
-Cloud screen SHA `bf5620446bbc83a8d090be85fed6a0ae6b19a299`. Local seal commit is recorded by the following commit. The seal commit is not moved.
+Cloud screen SHA `bf5620446bbc83a8d090be85fed6a0ae6b19a299`. Local seal commit `562176ee5c50dd7f98baeb5467059e2b735ab1d7`. The following commit records this SHA. The seal commit is not moved.
 Do not merge. Peak-trough order stays held. Early-share stays held. #1128 and pop stay held. Separation stays sealed. Peak-trough-switch stays unopened. No second tip.
