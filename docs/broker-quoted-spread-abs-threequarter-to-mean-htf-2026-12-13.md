@@ -44,3 +44,24 @@ Opened from accepted #1254 head `60ad149b510ad801de8cc308eabd805fe794fc8e`. Git 
 - LOOK_H4=12
 - Do not merge
 - Cloud screen is not the seal
+
+## Cloud prescreen
+
+Command: `python lib/a6research/scripts/run_broker_quoted_spread_abs_threequarter_to_mean_htf_v1.py`
+
+Prescreen is EURUSD+XAUUSD H1, 6 declared cells. Gate is `n_is>=50` and `e_is>0`. Hits 0/6. Escalate full 24: false.
+
+| Cell | n_is | e_is | e_oos | proxy_oos |
+| --- | ---: | ---: | ---: | ---: |
+| EURUSD H1 Fail | 5 | -0.5600000000000261 | 0.0 | 0.0 |
+| EURUSD H1 Clear | 2 | 1.839999999999978 | 0.0 | 0.0 |
+| EURUSD H1 Both | 6 | 0.33999999999997604 | 0.0 | 0.0 |
+| XAUUSD H1 Fail | 50 | -0.1646266281282682 | -0.10130143121657742 | -0.00011846196276747722 |
+| XAUUSD H1 Clear | 17 | 0.08978088226606168 | 0.3980944180357331 | 0.00018621275360450074 |
+| XAUUSD H1 Both | 52 | -0.11383769829206228 | 0.17174398911396876 | 0.00021087941492636085 |
+
+Status `THICK_EDGE_BQSATQTMHTF_PRESCREEN_FAIL`. Best positive OOS proxy `0.00021087941492636085` on `XAUUSD-BQSATQTMHTF-H1-BqsatqtmBoth-L24-M2-R48-TS48`, not admitted. Near 0.61%/day: false.
+
+Cloud screen SHA: pending
+
+Evidence: `research/evidence/thick_edge_broker_quoted_spread_abs_threequarter_to_mean_htf_2026_12_12/`
