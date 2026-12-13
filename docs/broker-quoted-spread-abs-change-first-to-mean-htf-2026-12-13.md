@@ -1,0 +1,69 @@
+# Broker quoted-spread abs-change-first-to-mean HTF — 2026-12-13
+
+RESEARCH_ONLY. `ENABLE=false`. `ALLOW_SEND=false`. Claimable stays **0.2782%/day**. Cloud screen is not the seal.
+
+Family: `broker-quoted-spread-abs-change-first-to-mean-htf`
+
+## Frozen definition
+
+Inside the look window, the first absolute change is the absolute difference of the first two resampled spreads. The level is the absolute gap from that first absolute change to the mean of the finite absolute changes in the same window. A window is dropped when either of the first two spreads is not finite, or when fewer than 4 finite absolute changes remain. The level stays in broker-spread points. LOOK_H1=24. LOOK_H4=12.
+
+Sealed change first-to-mean keeps the sign of first absolute change minus that mean. This class keeps the absolute gap. Sealed abs-change-last-to-mean uses the last absolute change.
+
+The strategy arm is `|bqsacftm_z|>=1.50` and `level>=BQSACFTM_FLOOR`. Floor is locked at the EURUSD H1 wait-note median `3.8260869565217392`. Modes are `BqsacftmFail`, `BqsacftmClear`, `BqsacftmBoth`.
+
+## Wait-note identity
+
+Wait-note resample `resample_ohlc(bars, 60, 8)`. Source `local_npz_cache_force_fetch_false`.
+
+| Book | n | median | std | IQR | near-median |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| EURUSD | 8318 | 3.8260869565217392 | 14.743874011503848 | 2.347826086956522 | 0.03390238037989901 |
+| XAUUSD | 8308 | 0.0 | 31.910878686415014 | 6.956521739130435 | 0.5451372171401059 |
+
+H4 look=12 finite counts: EURUSD 2148, XAUUSD 2243.
+
+Strategy level versus the wait-note rebuild is maxdiff **0** at screen resample `min_children=4` and wait-note resample `min_children=8`. Geometry assert `GEOM_OK`. Screen-resample finite counts: EURUSD 8320, XAUUSD 8317. Screen H1 bars EURUSD 8344, XAUUSD 8341. Screen EURUSD std 14.744676328837114, XAUUSD std 56.66550685476985. H4 look=12 stayed 2148 and 2243. Neighbor wait-note nearest compared mean abs: EURUSD 3.887080924553352 sealed mean-abs-change, XAUUSD 3.474817357811225 sealed mean-abs-change. Screen nearest EURUSD 3.8945077341137124, XAUUSD 4.101301158967227, both sealed mean-abs-change.
+
+## Worker live H1 maxdiff
+
+Worker live H1 maxdiff is a measurement only, not a desk seal. HOLD false. Smallest finite overlap maxdiff **10.571708937198068**, not 0. That overlap is EURUSD rolling level versus sealed change first-to-mean. Worker raw reprint 34.08695652173913 is the wait-note and screen raw overlap versus that peer, not the smallest finite overlap. Highest |Spearman| 0.9874592221725857 is the screen-resample XAUUSD raw figure versus sealed mean-abs-change and stays below 0.995. Wait-note highest |Spearman| 0.9872825531509646. Highest rolling-level |Spearman| 0.9868103009884663. Lowest defined inversion 0.02096606904726626, usable 13498. Highest defined inversion 0.9518963922294172. Standing inversion on the highest rolling-level pair rematched 0.04041681725093362, usable 16602. Inversion stayed inside 0.01 and 0.99. USABLE_1_OR_2 0.
+
+Worker note: `internal/broker-quoted-spread-abs-change-first-to-mean-live-maxdiff-2026-12-13.md`.
+
+This cloud screen is not the seal. Do not ask the desk to seal yet.
+
+## Stack
+
+Opened from accepted #1256 record head `8cfaaef3e0dbf4d2a5aac834fca2b4bf7a8fb342`. Git base `cursor/broker-quoted-spread-abs-change-last-to-mean-htf-3a4a`. Not stacked on held #1246, held #1223, or held #1219.
+
+## Locks
+
+- ENABLE=false
+- ALLOW_SEND=false
+- Claimable 0.2782%/day
+- LOOK_H1=24
+- LOOK_H4=12
+- Do not merge
+- Cloud screen is not the seal
+
+## Cloud prescreen
+
+Command: `python lib/a6research/scripts/run_broker_quoted_spread_abs_change_first_to_mean_htf_v1.py`
+
+Prescreen is EURUSD+XAUUSD H1, 6 declared cells. Gate is `n_is>=50` and `e_is>0`. Hits 2/6. Escalate full 24: true.
+
+| Cell | n_is | e_is | e_oos | proxy_oos |
+| --- | ---: | ---: | ---: | ---: |
+| EURUSD H1 Fail | 223 | -0.20758727587038225 | -0.19431245268446526 | -0.0013448967375932022 |
+| EURUSD H1 Clear | 15 | -0.3628990954421407 | -0.2558628543368788 | -0.0003134347173501534 |
+| EURUSD H1 Both | 227 | -0.21115401990790875 | -0.22752794534568463 | -0.0016305362922943826 |
+| XAUUSD H1 Fail | 88 | 0.08050677180220273 | 0.05528898481434679 | 0.00019719767849976535 |
+| XAUUSD H1 Clear | 23 | 0.2065256601305957 | 0.012129883891253 | 0.000004964643073892733 |
+| XAUUSD H1 Both | 90 | 0.09882594462524655 | 0.043306732040148406 | 0.00015699305816730752 |
+
+Full 24 then ran. Status `THICK_EDGE_BQSACFTMHTF_ZERO_FAMILY_EXHAUSTED`. Pass 0/24. Best positive OOS proxy `0.0002801248361134615` on `GBPUSD-BQSACFTMHTF-H4-BqsacftmClear-L12-M1-R18-TS18`, not admitted. Near 0.61%/day: false. The screen printed EURUSD H1 bars=8344 and EURUSD H4 bars=2160.
+
+Cloud screen SHA: pending
+
+Evidence: `research/evidence/thick_edge_broker_quoted_spread_abs_change_first_to_mean_htf_2026_12_12/`
