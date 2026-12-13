@@ -64,6 +64,6 @@ Prescreen is EURUSD+XAUUSD H1, 6 declared cells. Gate is `n_is>=50` and `e_is>0`
 
 Full 24 then ran. Status `THICK_EDGE_BQSACFTMHTF_ZERO_FAMILY_EXHAUSTED`. Pass 0/24. Best positive OOS proxy `0.0002801248361134615` on `GBPUSD-BQSACFTMHTF-H4-BqsacftmClear-L12-M1-R18-TS18`, not admitted. Near 0.61%/day: false. The screen printed EURUSD H1 bars=8344 and EURUSD H4 bars=2160.
 
-Cloud screen SHA: pending
+Cloud screen SHA: `da10d755cfd13eee56a70f1fa6551ab0f9257d71`
 
 Evidence: `research/evidence/thick_edge_broker_quoted_spread_abs_change_first_to_mean_htf_2026_12_12/`
