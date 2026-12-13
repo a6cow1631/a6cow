@@ -46,3 +46,24 @@ Opened from accepted #1255 record head `4f0bd32f468b711a6197dfc83dc17d5e01b18ae9
 - LOOK_H4=12
 - Do not merge
 - Cloud screen is not the seal
+
+## Cloud prescreen
+
+Command: `python lib/a6research/scripts/run_broker_quoted_spread_abs_change_last_to_mean_htf_v1.py`
+
+Prescreen is EURUSD+XAUUSD H1, 6 declared cells. Gate is `n_is>=50` and `e_is>0`. Hits 0/6. Escalate full 24: false.
+
+| Cell | n_is | e_is | e_oos | proxy_oos |
+| --- | ---: | ---: | ---: | ---: |
+| EURUSD H1 Fail | 221 | -0.2722730925189726 | -0.155323979928373 | -0.0010560180753615967 |
+| EURUSD H1 Clear | 25 | -0.23244855280052687 | -0.343457499048953 | -0.00031555431643800016 |
+| EURUSD H1 Both | 221 | -0.2722730925189726 | -0.155323979928373 | -0.0010560180753615967 |
+| XAUUSD H1 Fail | 76 | -0.13647190519551147 | 0.07068032162420554 | 0.0002314301257014753 |
+| XAUUSD H1 Clear | 12 | -0.13842634213614421 | -1.0495462648372265 | -0.00012273401180490546 |
+| XAUUSD H1 Both | 79 | -0.10957143105300611 | 0.07068032162420554 | 0.0002314301257014753 |
+
+Status `THICK_EDGE_BQSACLTMHTF_PRESCREEN_FAIL`. Best positive OOS proxy `0.0002314301257014753` on `XAUUSD-BQSACLTMHTF-H1-BqsacltmFail-L24-M2-R48-TS48`, not admitted. Near 0.61%/day: false.
+
+Cloud screen SHA: pending
+
+Evidence: `research/evidence/thick_edge_broker_quoted_spread_abs_change_last_to_mean_htf_2026_12_12/`
