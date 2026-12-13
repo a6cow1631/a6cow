@@ -1,0 +1,18 @@
+EURUSD H1 bars=8344 atr_med=0.00109571
+EURUSD H4 bars=2160 atr_med=0.00223571
+THICK_EDGE_BQSACMTMHTF prescreen n=6 syms=['EURUSD', 'XAUUSD'] tf=H1 gate n_is>=50 e_is>0.0; full_books=24 valid=['EURUSD', 'GBPUSD', 'XAUUSD', 'XAGUSD'] modes=['BqsacmtmFail', 'BqsacmtmClear', 'BqsacmtmBoth']
+  [pre 1/6] EURUSD-BQSACMTMHTF-H1-BqsacmtmFail-L24-M2-R48-TS48
+    FAIL n_is=221 e_is=-0.2401669362702069 e_oos=0.14522583854140636 net_cap=-0.2401669362702069 proxy_oos=0.0009784675808149198 reasons=['e_is<=0 (-0.2402)', 'IS≪OOS is_ratio=-1.654<0.6']
+  [pre 2/6] EURUSD-BQSACMTMHTF-H1-BqsacmtmClear-L24-M2-R48-TS48
+    FAIL n_is=30 e_is=-0.059999999999990825 e_oos=-0.5600000000000077 net_cap=-0.5600000000000077 proxy_oos=-0.0006860059549128124 reasons=['n_is<100 (30)', 'e_is<=0 (-0.0600)', 'e_oos<=0 (-0.5600)']
+  [pre 3/6] EURUSD-BQSACMTMHTF-H1-BqsacmtmBoth-L24-M2-R48-TS48
+    FAIL n_is=222 e_is=-0.22005396001176694 e_oos=0.0951325199960267 net_cap=-0.22005396001176694 proxy_oos=0.0006526147522313561 reasons=['e_is<=0 (-0.2201)', 'IS≪OOS is_ratio=-2.313<0.6']
+  [pre 4/6] XAUUSD-BQSACMTMHTF-H1-BqsacmtmFail-L24-M2-R48-TS48
+    FAIL n_is=85 e_is=-0.052644973121785364 e_oos=-0.46168865999637226 net_cap=-0.46168865999637226 proxy_oos=-0.0015387122467314532 reasons=['n_is<100 (85)', 'e_is<=0 (-0.0526)', 'e_oos<=0 (-0.4617)']
+  [pre 5/6] XAUUSD-BQSACMTMHTF-H1-BqsacmtmClear-L24-M2-R48-TS48
+    FAIL n_is=18 e_is=-0.17737170567175692 e_oos=-0.3517427598508536 net_cap=-0.3517427598508536 proxy_oos=-0.00010283205582776294 reasons=['n_is<100 (18)', 'e_is<=0 (-0.1774)', 'e_oos<=0 (-0.3517)']
+  [pre 6/6] XAUUSD-BQSACMTMHTF-H1-BqsacmtmBoth-L24-M2-R48-TS48
+    FAIL n_is=93 e_is=-0.04800027992538047 e_oos=-0.4098324325392579 net_cap=-0.4098324325392579 proxy_oos=-0.0014377749785362951 reasons=['n_is<100 (93)', 'e_is<=0 (-0.0480)', 'e_oos<=0 (-0.4098)']
+PRESCREEN hits=0/6 escalate_full24=False
+PRESCREEN fail — skip remaining cells (first-principles efficiency).
+DONE status=THICK_EDGE_BQSACMTMHTF_PRESCREEN_FAIL pass=0/6 declared=24 near_0p61=False proxy=0.0009784675808149198
