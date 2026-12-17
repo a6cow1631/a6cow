@@ -1,0 +1,53 @@
+{
+  "AllowSend": false,
+  "ENABLE": false,
+  "bars_required": false,
+  "brain_tick_wired": true,
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "claimable_upgraded": false,
+  "code": "MERSTR",
+  "contrast": {
+    "delta_max_mdd": -0.13683,
+    "equity_ratio": 1.164466,
+    "false_shrink_rate": 0.054054,
+    "false_widen_rate": 0.0,
+    "label": "OPTIMIZE_EDGE",
+    "optimize": true,
+    "preserve": true,
+    "unchanged_vs_mer_v2": true
+  },
+  "day_rate_minted": false,
+  "decision_ids_head": [
+    "a36764f4f806e45671ebb9ff3d1e33ae12717419a2401540efd5ef87b543ec8e",
+    "b48cc3561be858f16b3395a13ff9730cc7b1068822b78ab9473aa81220651afc",
+    "f3d63029cb62b2d11677c06399dbda6fa5b906527d0f5dfe03882890a1adea8a",
+    "9457fe5842562ef1c82581eb70a1ea0ecfa91575e42f27cc01d9f076487f79a0",
+    "361cdbcae2c0b01b9a1354b1d504424cae51bb80d402b76a2fcfb392b3ef106f",
+    "5fa89165f4ad705860f0fe0c9eca964be8a7ff194b1c6d5e52b761604dbfd62a",
+    "11e6587bf66629c68a78ba418a11e3891eec2145870c89761d5a9c87615ef0a0",
+    "541fbc2e5ea723a5c13be3a7aa9b07fed7767a9530a6f24c958596118f746268"
+  ],
+  "fake_leverage": false,
+  "family": "market-edge-regulator-sealed-trades-replay-htf",
+  "final_equity": 9432.9558,
+  "independent_replay_ok": true,
+  "lift": false,
+  "max_mdd": 0.208512,
+  "n_days": 160,
+  "n_decisions": 160,
+  "note": "MER decisions replayed against sealed PTISRC trades; each step bound by decision_id + replay_id; BrainTick overlay does not mint day-rate. OPTIMIZE_EDGE contrast unchanged vs MER v2. Claimable holds \u22480.2782%/day.",
+  "pass": true,
+  "policy_id": "mer_cal_min0.55_rec0.4_fl0.55",
+  "rate": null,
+  "replay_ids_head": [
+    "11c4c2882b7dc09946249504e2ea07141f21db30ce497e0523be2717387fa157",
+    "dcf79123f1746b8186a834b1c20ab301911cd9679191ffc2b52a4644440d55f2",
+    "976acd97e67dc8d8480e7ebc0e12e6cdbe072a5ad0150be1f317bdb2d611635b",
+    "cccddf87ac34f2d13134c4458768bdc72f93121dbf16732958ea416eda24eef2",
+    "d7a37b32b046bc0cf9d3ac668895fc5aa945cc23da2427bafa708c266b008a12",
+    "5ef7b306024bb0aa45ffa825c2fcf8840cccab160237f9f8660a91c8bb05404c",
+    "0645dda618f4375ad53f34d4a0a02d893133074a46cf37129802db8b341ba66f",
+    "d6ddcfc172af18b4421a41fc2a7c0e210b34338ce1cbd9171c38586c326ef187"
+  ],
+  "status": "MERSTR_REPLAY_PASS"
+}

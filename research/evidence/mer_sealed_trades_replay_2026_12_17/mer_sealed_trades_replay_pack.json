@@ -1,0 +1,497 @@
+{
+  "AllowSend": false,
+  "ENABLE": false,
+  "bars_required": false,
+  "blocked_self_hosted_bars": true,
+  "brain_tick": {
+    "claimable_ptisrc_daily_rate": 0.0027822595329573497,
+    "day_rate_touched": false,
+    "product_sealed_daily_rate": 0.000846,
+    "sample_head": {
+      "AllowSend": false,
+      "ENABLE": false,
+      "applied_r_diagnostic": -1.045735,
+      "claimable_holds_ptisrc": 0.0027822595329573497,
+      "claimable_upgraded": false,
+      "day": "2025-07-18",
+      "day_rate_minted": false,
+      "decision_id": "a36764f4f806e45671ebb9ff3d1e33ae12717419a2401540efd5ef87b543ec8e",
+      "edge_budget_mult": 1.0,
+      "fake_leverage": false,
+      "replay_id": "11c4c2882b7dc09946249504e2ea07141f21db30ce497e0523be2717387fa157",
+      "switches": {
+        "ptisrc_both": true,
+        "ptisrc_fade": true
+      },
+      "weights": {
+        "ptisrc_both": 0.5,
+        "ptisrc_fade": 0.5
+      }
+    },
+    "sample_tail": {
+      "AllowSend": false,
+      "ENABLE": false,
+      "applied_r_diagnostic": 0.034373,
+      "claimable_holds_ptisrc": 0.0027822595329573497,
+      "claimable_upgraded": false,
+      "day": "2026-12-10",
+      "day_rate_minted": false,
+      "decision_id": "e21e2e4d00da9b285bafe66aa32c4a8d1bfa8dda9e4960a29468d3d2de3d16c7",
+      "edge_budget_mult": 1.0,
+      "fake_leverage": false,
+      "replay_id": "262c1c7139a8722d141a37a8537b90fcef232612451b2d8fb8137f4f1821a905",
+      "switches": {
+        "ptisrc_both": true,
+        "ptisrc_fade": true
+      },
+      "weights": {
+        "ptisrc_both": 0.5,
+        "ptisrc_fade": 0.5
+      }
+    },
+    "wired": true
+  },
+  "claimable_holds_ptisrc": 0.0027822595329573497,
+  "claimable_upgraded": false,
+  "code": "MERSTR",
+  "contrast": {
+    "delta_max_mdd": -0.13683,
+    "equity_ratio": 1.164466,
+    "false_shrink_rate": 0.054054,
+    "false_widen_rate": 0.0,
+    "label": "OPTIMIZE_EDGE",
+    "optimize": true,
+    "preserve": true,
+    "unchanged_vs_mer_v2": true
+  },
+  "day_rate_minted": false,
+  "day_rates_summed": false,
+  "decision_ids_head": [
+    "a36764f4f806e45671ebb9ff3d1e33ae12717419a2401540efd5ef87b543ec8e",
+    "b48cc3561be858f16b3395a13ff9730cc7b1068822b78ab9473aa81220651afc",
+    "f3d63029cb62b2d11677c06399dbda6fa5b906527d0f5dfe03882890a1adea8a",
+    "9457fe5842562ef1c82581eb70a1ea0ecfa91575e42f27cc01d9f076487f79a0",
+    "361cdbcae2c0b01b9a1354b1d504424cae51bb80d402b76a2fcfb392b3ef106f",
+    "5fa89165f4ad705860f0fe0c9eca964be8a7ff194b1c6d5e52b761604dbfd62a",
+    "11e6587bf66629c68a78ba418a11e3891eec2145870c89761d5a9c87615ef0a0",
+    "541fbc2e5ea723a5c13be3a7aa9b07fed7767a9530a6f24c958596118f746268"
+  ],
+  "fake_24_cell": false,
+  "fake_leverage": false,
+  "family": "market-edge-regulator-sealed-trades-replay-htf",
+  "final_equity": 9432.9558,
+  "independent_replay": {
+    "decision_ids_head": [
+      "a36764f4f806e45671ebb9ff3d1e33ae12717419a2401540efd5ef87b543ec8e",
+      "b48cc3561be858f16b3395a13ff9730cc7b1068822b78ab9473aa81220651afc",
+      "f3d63029cb62b2d11677c06399dbda6fa5b906527d0f5dfe03882890a1adea8a",
+      "9457fe5842562ef1c82581eb70a1ea0ecfa91575e42f27cc01d9f076487f79a0",
+      "361cdbcae2c0b01b9a1354b1d504424cae51bb80d402b76a2fcfb392b3ef106f",
+      "5fa89165f4ad705860f0fe0c9eca964be8a7ff194b1c6d5e52b761604dbfd62a",
+      "11e6587bf66629c68a78ba418a11e3891eec2145870c89761d5a9c87615ef0a0",
+      "541fbc2e5ea723a5c13be3a7aa9b07fed7767a9530a6f24c958596118f746268"
+    ],
+    "mismatches": [],
+    "n_ledger": 160,
+    "n_replayed": 160,
+    "ok": true
+  },
+  "kind": "mer_sealed_trades_replay",
+  "ledger_head": [
+    {
+      "AllowSend": false,
+      "ENABLE": false,
+      "applied_r": -1.045735,
+      "brain_claimable_ptisrc": 0.0027822595329573497,
+      "brain_sealed_daily_rate": 0.000846,
+      "brain_tick_mer": {
+        "AllowSend": false,
+        "ENABLE": false,
+        "applied_r_diagnostic": -1.045735,
+        "claimable_holds_ptisrc": 0.0027822595329573497,
+        "claimable_upgraded": false,
+        "day": "2025-07-18",
+        "day_rate_minted": false,
+        "decision_id": "a36764f4f806e45671ebb9ff3d1e33ae12717419a2401540efd5ef87b543ec8e",
+        "edge_budget_mult": 1.0,
+        "fake_leverage": false,
+        "replay_id": "11c4c2882b7dc09946249504e2ea07141f21db30ce497e0523be2717387fa157",
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      },
+      "day": "2025-07-18",
+      "decision_id": "a36764f4f806e45671ebb9ff3d1e33ae12717419a2401540efd5ef87b543ec8e",
+      "edge_budget_mult": 1.0,
+      "equity": 9895.4265,
+      "fair_weights": {
+        "ptisrc_both": 0.5,
+        "ptisrc_fade": 0.5
+      },
+      "mdd": 0.010457,
+      "peak": 10000.0,
+      "raw_r": -2.09147,
+      "regime": "FRESH_ALLOW",
+      "replay_id": "11c4c2882b7dc09946249504e2ea07141f21db30ce497e0523be2717387fa157",
+      "session": "asia",
+      "sleeve_r": {
+        "ptisrc_both": -1.0457350137,
+        "ptisrc_fade": -1.0457350137
+      },
+      "step_index": 0,
+      "surv_event": "SURV_NOMINAL",
+      "switches": {
+        "ptisrc_both": true,
+        "ptisrc_fade": true
+      },
+      "weights": {
+        "ptisrc_both": 0.5,
+        "ptisrc_fade": 0.5
+      }
+    },
+    {
+      "AllowSend": false,
+      "ENABLE": false,
+      "applied_r": -1.045735,
+      "brain_claimable_ptisrc": 0.0027822595329573497,
+      "brain_sealed_daily_rate": 0.000846,
+      "brain_tick_mer": {
+        "AllowSend": false,
+        "ENABLE": false,
+        "applied_r_diagnostic": -1.045735,
+        "claimable_holds_ptisrc": 0.0027822595329573497,
+        "claimable_upgraded": false,
+        "day": "2025-07-23",
+        "day_rate_minted": false,
+        "decision_id": "b48cc3561be858f16b3395a13ff9730cc7b1068822b78ab9473aa81220651afc",
+        "edge_budget_mult": 1.0,
+        "fake_leverage": false,
+        "replay_id": "dcf79123f1746b8186a834b1c20ab301911cd9679191ffc2b52a4644440d55f2",
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      },
+      "day": "2025-07-23",
+      "decision_id": "b48cc3561be858f16b3395a13ff9730cc7b1068822b78ab9473aa81220651afc",
+      "edge_budget_mult": 1.0,
+      "equity": 9791.9466,
+      "fair_weights": {
+        "ptisrc_both": 0.5,
+        "ptisrc_fade": 0.5
+      },
+      "mdd": 0.020805,
+      "peak": 10000.0,
+      "raw_r": -2.09147,
+      "regime": "FRESH_ALLOW",
+      "replay_id": "dcf79123f1746b8186a834b1c20ab301911cd9679191ffc2b52a4644440d55f2",
+      "session": "london",
+      "sleeve_r": {
+        "ptisrc_both": -1.0457350137,
+        "ptisrc_fade": -1.0457350137
+      },
+      "step_index": 1,
+      "surv_event": "SURV_NOMINAL",
+      "switches": {
+        "ptisrc_both": true,
+        "ptisrc_fade": true
+      },
+      "weights": {
+        "ptisrc_both": 0.5,
+        "ptisrc_fade": 0.5
+      }
+    },
+    {
+      "AllowSend": false,
+      "ENABLE": false,
+      "applied_r": 0.384555,
+      "brain_claimable_ptisrc": 0.0027822595329573497,
+      "brain_sealed_daily_rate": 0.000846,
+      "brain_tick_mer": {
+        "AllowSend": false,
+        "ENABLE": false,
+        "applied_r_diagnostic": 0.384555,
+        "claimable_holds_ptisrc": 0.0027822595329573497,
+        "claimable_upgraded": false,
+        "day": "2025-07-29",
+        "day_rate_minted": false,
+        "decision_id": "f3d63029cb62b2d11677c06399dbda6fa5b906527d0f5dfe03882890a1adea8a",
+        "edge_budget_mult": 1.0,
+        "fake_leverage": false,
+        "replay_id": "976acd97e67dc8d8480e7ebc0e12e6cdbe072a5ad0150be1f317bdb2d611635b",
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      },
+      "day": "2025-07-29",
+      "decision_id": "f3d63029cb62b2d11677c06399dbda6fa5b906527d0f5dfe03882890a1adea8a",
+      "edge_budget_mult": 1.0,
+      "equity": 9829.602,
+      "fair_weights": {
+        "ptisrc_both": 0.5,
+        "ptisrc_fade": 0.5
+      },
+      "mdd": 0.01704,
+      "peak": 10000.0,
+      "raw_r": 0.76911,
+      "regime": "FRESH_ALLOW",
+      "replay_id": "976acd97e67dc8d8480e7ebc0e12e6cdbe072a5ad0150be1f317bdb2d611635b",
+      "session": "ny",
+      "sleeve_r": {
+        "ptisrc_both": 0.3845552402,
+        "ptisrc_fade": 0.3845552402
+      },
+      "step_index": 2,
+      "surv_event": "SURV_NOMINAL",
+      "switches": {
+        "ptisrc_both": true,
+        "ptisrc_fade": true
+      },
+      "weights": {
+        "ptisrc_both": 0.5,
+        "ptisrc_fade": 0.5
+      }
+    }
+  ],
+  "ledger_tail": [
+    {
+      "AllowSend": false,
+      "ENABLE": false,
+      "applied_r": 1.954265,
+      "brain_claimable_ptisrc": 0.0027822595329573497,
+      "brain_sealed_daily_rate": 0.000846,
+      "brain_tick_mer": {
+        "AllowSend": false,
+        "ENABLE": false,
+        "applied_r_diagnostic": 1.954265,
+        "claimable_holds_ptisrc": 0.0027822595329573497,
+        "claimable_upgraded": false,
+        "day": "2026-12-04",
+        "day_rate_minted": false,
+        "decision_id": "8c1a4706950584efe54f2766d0b46cb648de8468bae3de626f9f96ae0e7f449a",
+        "edge_budget_mult": 1.0,
+        "fake_leverage": false,
+        "replay_id": "0b8ebf2442a166d848518f934a6803c0b6b53c5909d186402ae3ac1e2993a6b2",
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      },
+      "day": "2026-12-04",
+      "decision_id": "8c1a4706950584efe54f2766d0b46cb648de8468bae3de626f9f96ae0e7f449a",
+      "edge_budget_mult": 1.0,
+      "equity": 9631.1471,
+      "fair_weights": {
+        "ptisrc_both": 0.5,
+        "ptisrc_fade": 0.5
+      },
+      "mdd": 0.165234,
+      "peak": 11537.5436,
+      "raw_r": 3.90853,
+      "regime": "FRESH_ALLOW",
+      "replay_id": "0b8ebf2442a166d848518f934a6803c0b6b53c5909d186402ae3ac1e2993a6b2",
+      "session": "london",
+      "sleeve_r": {
+        "ptisrc_both": 1.9542649863,
+        "ptisrc_fade": 1.9542649863
+      },
+      "step_index": 157,
+      "surv_event": "SURV_NOMINAL",
+      "switches": {
+        "ptisrc_both": true,
+        "ptisrc_fade": true
+      },
+      "weights": {
+        "ptisrc_both": 0.5,
+        "ptisrc_fade": 0.5
+      }
+    },
+    {
+      "AllowSend": false,
+      "ENABLE": false,
+      "applied_r": -2.09147,
+      "brain_claimable_ptisrc": 0.0027822595329573497,
+      "brain_sealed_daily_rate": 0.000846,
+      "brain_tick_mer": {
+        "AllowSend": false,
+        "ENABLE": false,
+        "applied_r_diagnostic": -2.09147,
+        "claimable_holds_ptisrc": 0.0027822595329573497,
+        "claimable_upgraded": false,
+        "day": "2026-12-09",
+        "day_rate_minted": false,
+        "decision_id": "b0ccbe88215b164191e8a6e03d9e8af3a42ee807bb5b67a60b24547281b28bf6",
+        "edge_budget_mult": 1.0,
+        "fake_leverage": false,
+        "replay_id": "57bd256d0ca6666691cba2feecf75702cfea8f2903c49f542cdf8480ec4ef7be",
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      },
+      "day": "2026-12-09",
+      "decision_id": "b0ccbe88215b164191e8a6e03d9e8af3a42ee807bb5b67a60b24547281b28bf6",
+      "edge_budget_mult": 1.0,
+      "equity": 9429.7145,
+      "fair_weights": {
+        "ptisrc_both": 0.5,
+        "ptisrc_fade": 0.5
+      },
+      "mdd": 0.182693,
+      "peak": 11537.5436,
+      "raw_r": -4.18294,
+      "regime": "FRESH_ALLOW",
+      "replay_id": "57bd256d0ca6666691cba2feecf75702cfea8f2903c49f542cdf8480ec4ef7be",
+      "session": "ny",
+      "sleeve_r": {
+        "ptisrc_both": -2.0914700274,
+        "ptisrc_fade": -2.0914700274
+      },
+      "step_index": 158,
+      "surv_event": "SURV_NOMINAL",
+      "switches": {
+        "ptisrc_both": true,
+        "ptisrc_fade": true
+      },
+      "weights": {
+        "ptisrc_both": 0.5,
+        "ptisrc_fade": 0.5
+      }
+    },
+    {
+      "AllowSend": false,
+      "ENABLE": false,
+      "applied_r": 0.034373,
+      "brain_claimable_ptisrc": 0.0027822595329573497,
+      "brain_sealed_daily_rate": 0.000846,
+      "brain_tick_mer": {
+        "AllowSend": false,
+        "ENABLE": false,
+        "applied_r_diagnostic": 0.034373,
+        "claimable_holds_ptisrc": 0.0027822595329573497,
+        "claimable_upgraded": false,
+        "day": "2026-12-10",
+        "day_rate_minted": false,
+        "decision_id": "e21e2e4d00da9b285bafe66aa32c4a8d1bfa8dda9e4960a29468d3d2de3d16c7",
+        "edge_budget_mult": 1.0,
+        "fake_leverage": false,
+        "replay_id": "262c1c7139a8722d141a37a8537b90fcef232612451b2d8fb8137f4f1821a905",
+        "switches": {
+          "ptisrc_both": true,
+          "ptisrc_fade": true
+        },
+        "weights": {
+          "ptisrc_both": 0.5,
+          "ptisrc_fade": 0.5
+        }
+      },
+      "day": "2026-12-10",
+      "decision_id": "e21e2e4d00da9b285bafe66aa32c4a8d1bfa8dda9e4960a29468d3d2de3d16c7",
+      "edge_budget_mult": 1.0,
+      "equity": 9432.9558,
+      "fair_weights": {
+        "ptisrc_both": 0.5,
+        "ptisrc_fade": 0.5
+      },
+      "mdd": 0.182412,
+      "peak": 11537.5436,
+      "raw_r": 0.068745,
+      "regime": "FRESH_ALLOW",
+      "replay_id": "262c1c7139a8722d141a37a8537b90fcef232612451b2d8fb8137f4f1821a905",
+      "session": "asia",
+      "sleeve_r": {
+        "ptisrc_both": 0.0343725782,
+        "ptisrc_fade": 0.0343725782
+      },
+      "step_index": 159,
+      "surv_event": "SURV_NOMINAL",
+      "switches": {
+        "ptisrc_both": true,
+        "ptisrc_fade": true
+      },
+      "weights": {
+        "ptisrc_both": 0.5,
+        "ptisrc_fade": 0.5
+      }
+    }
+  ],
+  "lift": false,
+  "max_mdd": 0.208512,
+  "n_days": 160,
+  "n_decisions": 160,
+  "n_replay_ids": 160,
+  "note": "MER decisions replayed against sealed PTISRC trades; each step bound by decision_id + replay_id; BrainTick overlay does not mint day-rate. OPTIMIZE_EDGE contrast unchanged vs MER v2. Claimable holds \u22480.2782%/day.",
+  "pass": true,
+  "policy": {
+    "claimable_min_ask": 0.3,
+    "claimable_stress_boost": 1.12,
+    "edge_negative_research_tilt": 0.75,
+    "edge_positive_research_tilt": 1.08,
+    "forbid_claimable_upgrade_here": true,
+    "forbid_day_rate_mint": true,
+    "forbid_fake_leverage": true,
+    "hl_suppress_days": 42.0,
+    "hl_suppress_score_floor": 0.55,
+    "hl_warn_days": 21.0,
+    "max_budget_mult": 1.0,
+    "max_sleeve_share": 0.5,
+    "min_budget_mult": 0.55,
+    "min_sleeve_share": 0.05,
+    "policy_id": "mer_cal_min0.55_rec0.4_fl0.55",
+    "recover_step": 0.4,
+    "research_off_when_hl_suppress": true,
+    "research_off_when_no_sealed_rate": true,
+    "research_off_when_surv_hard": true,
+    "surv_hard_floor": 0.0
+  },
+  "policy_id": "mer_cal_min0.55_rec0.4_fl0.55",
+  "rate": null,
+  "replay_ids_head": [
+    "11c4c2882b7dc09946249504e2ea07141f21db30ce497e0523be2717387fa157",
+    "dcf79123f1746b8186a834b1c20ab301911cd9679191ffc2b52a4644440d55f2",
+    "976acd97e67dc8d8480e7ebc0e12e6cdbe072a5ad0150be1f317bdb2d611635b",
+    "cccddf87ac34f2d13134c4458768bdc72f93121dbf16732958ea416eda24eef2",
+    "d7a37b32b046bc0cf9d3ac668895fc5aa945cc23da2427bafa708c266b008a12",
+    "5ef7b306024bb0aa45ffa825c2fcf8840cccab160237f9f8660a91c8bb05404c",
+    "0645dda618f4375ad53f34d4a0a02d893133074a46cf37129802db8b341ba66f",
+    "d6ddcfc172af18b4421a41fc2a7c0e210b34338ce1cbd9171c38586c326ef187"
+  ],
+  "screen_ran": false,
+  "sealed_at_utc": "2026-12-17T14:04:49.563296+00:00",
+  "status": "MERSTR_REPLAY_PASS",
+  "target_0p61": 0.00611008583999495,
+  "trade_files": [
+    {
+      "bytes": 83299,
+      "path": "research/evidence/thick_edge_perm_temp_impact_share_return_crosscorr_htf_2026_12_10/cand_ptisrc-XAUUSD-PTISRCHTF-H1-PtisrcFade-L24-F6-W24-I24-M12-TS48_trades.json",
+      "sha256": "0135e3d2c76f7cfabdd8267f5441912dca48b56fe848bb390346de3ce366b998"
+    },
+    {
+      "bytes": 83299,
+      "path": "research/evidence/thick_edge_perm_temp_impact_share_return_crosscorr_htf_2026_12_10/cand_ptisrc-XAUUSD-PTISRCHTF-H1-PtisrcBoth-L24-F6-W24-I24-M12-TS48_trades.json",
+      "sha256": "21b94a888c5bf52fcfa0b6f48f51c158f554f0a76d2c52a025a873d5c3af4808"
+    }
+  ]
+}

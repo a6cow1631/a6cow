@@ -406,6 +406,101 @@ def _decision_hash(payload: Dict[str, Any]) -> str:
     return hashlib.sha256(blob).hexdigest()
 
 
+def decision_evidence_core(decision: Dict[str, Any]) -> Dict[str, Any]:
+    """Canonical DecisionRecord core used for decision_id (replay-stable)."""
+    outputs = decision.get("outputs") or {}
+    return {
+        "inputs": decision["inputs"],
+        "features": decision["features"],
+        "formula_terms": decision["formula_terms"],
+        "outputs": {
+            "edge_budget_mult": outputs["edge_budget_mult"],
+            "risk_budget_money_adapted": outputs["risk_budget_money_adapted"],
+            "switches": outputs["switches"],
+            "asks": outputs["asks"],
+            "weights": outputs["weights"],
+        },
+    }
+
+
+def recompute_decision_id(decision: Dict[str, Any]) -> str:
+    """Independent hash of a stored DecisionRecord. Tamper → mismatch."""
+    return _decision_hash(decision_evidence_core(decision))
+
+
+def book_from_decision_inputs(decision: Dict[str, Any]) -> List[SealedSleeve]:
+    """Rebuild sealed book from a DecisionRecord (JSON lists → tuples)."""
+    rows = (decision.get("inputs") or {}).get("book") or []
+    out: List[SealedSleeve] = []
+    for row in rows:
+        sessions = row.get("sessions") or ("asia", "london", "ny")
+        out.append(
+            SealedSleeve(
+                sleeve_id=str(row["sleeve_id"]),
+                kind=str(row["kind"]),
+                sealed_day_rate=float(row["sealed_day_rate"]),
+                gated=bool(row.get("gated", True)),
+                nominal_weight=float(row.get("nominal_weight") or 0.0),
+                source=str(row.get("source") or ""),
+                sessions=tuple(sessions),
+            )
+        )
+    return out
+
+
+def signals_from_decision_inputs(decision: Dict[str, Any]) -> MerSignals:
+    """Rebuild MerSignals from a DecisionRecord.
+
+    Contrast / trades-replay paths stamp half_life_days explicitly, so
+    rolling_edge need not be rehydrated for those records.
+    """
+    sig = (decision.get("inputs") or {}).get("signals") or {}
+    n_roll = int(sig.get("n_rolling_edge") or 0)
+    if n_roll and sig.get("half_life_days") is None:
+        raise ValueError(
+            "DecisionRecord omitted rolling_edge values; cannot replay hl estimate"
+        )
+    return MerSignals(
+        half_life_days=sig.get("half_life_days"),
+        edsg_action=str(sig.get("edsg_action") or "PASS_THROUGH"),
+        surv_event=str(sig.get("surv_event") or "SURV_NOMINAL"),
+        surv_scale=float(sig.get("surv_scale") if sig.get("surv_scale") is not None else 1.0),
+        session=str(sig.get("session") or "london"),
+        edge_proxy_recent=float(sig.get("edge_proxy_recent") or 0.0),
+        rolling_edge=tuple(),
+        regime_hint=sig.get("regime_hint"),
+    )
+
+
+def replay_decision_record(
+    decision: Dict[str, Any],
+    *,
+    policy: Optional[MerPolicy] = None,
+) -> Dict[str, Any]:
+    """Re-run regulate() from a stored DecisionRecord and require the same id."""
+    stored_id = str(decision.get("decision_id") or "")
+    recomputed = recompute_decision_id(decision)
+    if stored_id and recomputed != stored_id:
+        raise AssertionError("stored decision_id does not match DecisionRecord hash")
+    pol = policy
+    if pol is None and isinstance(decision.get("policy"), dict):
+        raw = dict(decision["policy"])
+        allowed = {k: raw[k] for k in MerPolicy.__dataclass_fields__ if k in raw}
+        pol = MerPolicy(**allowed)
+    inputs = decision.get("inputs") or {}
+    step = regulate(
+        book_from_decision_inputs(decision),
+        signals_from_decision_inputs(decision),
+        risk_budget_money=float(inputs.get("risk_budget_money") or 300.0),
+        prior_mult=float(inputs.get("prior_mult") or 1.0),
+        policy=pol,
+        step_index=int(inputs.get("step_index") or 0),
+    )
+    if step["decision_id"] != recomputed:
+        raise AssertionError("replayed regulate() decision_id drifted")
+    return step
+
+
 def regulate(
     book: Sequence[SealedSleeve],
     signals: MerSignals,
