@@ -156,7 +156,7 @@ def load_claimable_sleeve_dailies(
                 sealed_day_rate=share,
                 gated=True,
                 nominal_weight=1.0 / n,
-                source=str(p.as_posix()),
+                source=str(p.relative_to(repo_root).as_posix()),
                 sessions=("asia", "london", "ny"),
             )
         )

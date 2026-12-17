@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
 from a6port.mer_sealed_contrast_v1 import (  # noqa: E402
     CLAIMABLE,
     build_mer_sealed_contrast_pack,
+    load_claimable_sleeve_dailies,
 )
 
 
@@ -36,6 +37,13 @@ class TestMerSealedContrast(unittest.TestCase):
         self.assertTrue(pack["verdict"]["equity_ok"])
         self.assertTrue(pack["verdict"]["mdd_strict"])
         self.assertFalse(pack["lift"])
+
+    def test_sleeve_source_is_repo_relative(self) -> None:
+        book, _days_map, days = load_claimable_sleeve_dailies(REPO)
+        self.assertGreaterEqual(len(days), 30)
+        for sleeve in book:
+            self.assertFalse(sleeve.source.startswith("/"))
+            self.assertIn("cand_ptisrc-", sleeve.source)
 
 
 if __name__ == "__main__":
